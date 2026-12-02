@@ -5,7 +5,12 @@
   {
    "id": "cut-edgeband",
    "en": "cutting and edge-banding boards",
-   "zh": "开料封边"
+   "zh": "开料封边",
+   "see_job": "carpenter-joiner",
+   "see_job_note": {
+    "en": "IARC's evaluation of carpentry and joinery (Group 2B) is shown on the carpenter and joiner page.",
+    "zh": "IARC 对木工、细木工的评估（2B类）见“木工、细木工”页面。"
+   }
   },
   {
    "id": "sanding",
@@ -86,45 +91,6 @@
     }
    ],
    "notes": "IARC evaluated 'Furniture and cabinet-making' itself (Group 1, Suppl. 7); that evaluation is not an explorer agent and is recorded in iarc_notes. WOODEX 59% is a sector figure."
-  },
-  {
-   "job": "furniture-woodworker",
-   "agent": "Carpentry and joinery",
-   "type": "iarc_occupation",
-   "tier": "T1",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "No figure for this job or sector was found in the sources read.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "en": "cutting and edge-banding boards",
-     "zh": "开料封边"
-    },
-    {
-     "en": "gluing and assembly",
-     "zh": "涂胶组装"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Joinery work with many wood types, treated wood and chemicals was judged by IARC to carry a possible cancer risk (Group 2B).",
-    "zh": "木工、细木工接触多种木材、处理过的木材和化学品，IARC 认为可能有致癌风险（2B类）。"
-   },
-   "confidence": "medium",
-   "sources": [
-    {
-     "citation": "IARC Monographs Suppl. 7 (1987), Carpentry and joinery",
-     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
-     "locator": "Carpentry and joinery (Group 2B)",
-     "quote": "Carpenters and joiners usually work with impregnated wood, use a variety of types of wood and are exposed to many chemicals used in carpentry",
-     "verified": true
-    }
-   ],
-   "notes": "Evaluated occupation is carpentry/joinery, not furniture making as such; IARC notes factory joinery (door and window frames) and that some joiners may have worked in furniture. Possible overlap with a carpenter job file: coordinator to decide."
   },
   {
    "job": "furniture-woodworker",
@@ -224,7 +190,8 @@
      "quote": "The highest exposure levels were estimated to occur in the construction sector and furniture industry.",
      "verified": true
     }
-   ]
+   ],
+   "verified_group": "Group 1 confirmed in the Suppl. 7 text read (heading 'FURNITURE AND CABINET-MAKING (Group 1)')"
   }
  ],
  "considered_not_included": [
@@ -251,6 +218,10 @@
   {
    "agent": "Toluene, xylene (thinners)",
    "reason": "Not IARC Group 1/2A/2B in the explorer."
+  },
+  {
+   "agent": "Carpentry and joinery",
+   "reason": "IARC evaluation belongs to the carpenter-joiner job (decisions-d3 item 7); cross-reference placed on task cut-edgeband."
   }
  ]
 }

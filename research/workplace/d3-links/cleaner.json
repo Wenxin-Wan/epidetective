@@ -28,45 +28,13 @@
    "zh": "夜间写字楼保洁"
   }
  ],
- "items": [
-  {
-   "job": "cleaner",
-   "agent": "Asbestos (all forms)",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "CAREX Canada gives 19,000 exposed janitors, caretakers and building superintendents, no share of the group.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [],
-   "products": [
-    {
-     "en": "asbestos-containing building materials in older buildings",
-     "zh": "旧建筑中含石棉的建筑材料"
-    }
-   ],
-   "how": {
-    "en": "Janitors, caretakers and building superintendents may disturb asbestos-containing materials in older buildings, according to a Canadian exposure estimate.",
-    "zh": "加拿大的接触估计显示，物业清洁、看管和楼宇维护人员在旧建筑中可能碰到含石棉材料。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "CAREX Canada, Asbestos - Occupational Exposures",
-     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
-     "locator": "Prevalence estimate",
-     "quote": "the largest exposed groups are carpenters, construction trades helpers and labourers, electricians, and janitors, caretakers and building superintendents (19,000 workers exposed)",
-     "verified": true
-    }
-   ],
-   "notes": "Weakest link in the batch: expert-model estimate (CAREX Canada) for the Canadian group 'janitors, caretakers and building superintendents', which includes maintenance duties; no task is named in the source and it may not apply to cleaners in offices or homes. For review before publication; may be dropped."
-  }
- ],
+ "items": [],
  "iarc_notes": [],
  "considered_not_included": [
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Dropped by coordinator: only a CAREX Canada expert estimate for 'janitors, caretakers and building superintendents', no task named, may not apply to cleaners (19,000 workers; https://www.carexcanada.ca/profile/asbestos-occupational-exposures/)."
+  },
   {
    "agent": "Night shift work",
    "reason": "IARC Vol. 124: night shift work is Group 2A, higher shares in manufacturing, medical, retail, service sectors; no source found giving the prevalence of night work among cleaners, so no link is made (lead remains for night cleaners)."

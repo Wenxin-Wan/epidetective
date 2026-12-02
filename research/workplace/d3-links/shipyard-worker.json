@@ -14,7 +14,12 @@
   {
    "id": "blasting-painting",
    "en": "blasting and painting hulls and tanks",
-   "zh": "船体喷砂涂装"
+   "zh": "船体喷砂涂装",
+   "see_job": "painter",
+   "see_job_note": {
+    "en": "Shipyard painters: see the painter page, where IARC's evaluation of painting applies.",
+    "zh": "船厂涂装工：请看“油漆工”页面，IARC 对油漆作业的评估适用于该页。"
+   }
   },
   {
    "id": "removing-lagging",
@@ -362,64 +367,6 @@
   },
   {
    "job": "shipyard-worker",
-   "agent": "Painter (occupational)",
-   "type": "task_specific",
-   "tier": "T1",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
-    "source": {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
-     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
-     "locator": "Section 5 Evaluation",
-     "quote": null,
-     "verified": true
-    }
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "blasting-painting",
-     "en": "blasting and painting hulls and tanks",
-     "zh": "船体喷砂涂装"
-    }
-   ],
-   "products": [
-    {
-     "en": "special waterproof coatings for ships, tanks and pipes",
-     "zh": "船舶、油罐、管道用的特种防水涂料"
-    },
-    {
-     "en": "anti-corrosion and antifouling paints",
-     "zh": "防锈漆、防污漆"
-    }
-   ],
-   "how": {
-    "en": "Hull and tank painting means breathing paint solvents and the fine dust of old paint, with pigments and fillers in the coating.",
-    "zh": "给船体、油舱喷涂时会吸入油漆溶剂，以及打磨旧漆产生的粉尘，涂料里还有颜料、填料。"
-   },
-   "confidence": "medium",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
-     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
-     "locator": "Section 5 Evaluation",
-     "quote": "There is sufficient evidence in humans for the carcinogenicity of occupational exposure as a painter",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
-     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
-     "locator": "Section 1 Exposure data, table of paint ingredients: 'Special waterproof coatings (ships, tanks, pipes)'",
-     "quote": "Special waterproof coatings (ships, tanks, pipes)",
-     "verified": true
-    }
-   ],
-   "notes": "IARC evaluated painters as an occupation; shipyard painters are not separately evaluated, so the link applies to the painting task and confidence is medium. Cancers: lung, mesothelioma, bladder."
-  },
-  {
-   "job": "shipyard-worker",
    "agent": "Lead compounds, inorganic",
    "type": "task_specific",
    "tier": "T2",
@@ -614,6 +561,10 @@
   {
    "agent": "Formaldehyde, Benzene (paint solvents)",
    "reason": "Covered by the IARC painter evaluation (T1 link); no separate shipyard exposure data."
+  },
+  {
+   "agent": "Painter (occupational)",
+   "reason": "Removed as a link: a job page does not absorb another job's IARC evaluation (decisions-d3.md item 7). The painting task carries a cross-reference (see_job: painter) instead."
   }
  ]
 }

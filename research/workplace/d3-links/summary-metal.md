@@ -1,6 +1,6 @@
 # D3 summary, batch "metal" (2 December 2026, agent D3-metal)
 
-Files: welder, foundry-worker, machinist, aluminium-smelter, coke-steel-worker, electroplater, battery-worker, shipyard-worker (`<job>.json`). 59 links in total. Build scripts and downloaded texts: `work/metal/` (not for publication). Coordinator decisions applied: `prevalence.level` on every link, `iarc_notes` for evaluations missing from the explorer (cobalt, three jobs), no proxy agents.
+Files: welder, foundry-worker, machinist, aluminium-smelter, coke-steel-worker, electroplater, battery-worker, shipyard-worker (`<job>.json`). 58 links in total. Build scripts and downloaded texts: `work/metal/` (not for publication). Coordinator decisions applied: `prevalence.level` on every link, `iarc_notes` for evaluations missing from the explorer (cobalt, three jobs), no proxy agents.
 
 ## Links per job (type / tier)
 | Job | Links | iarc_occupation T1 | task_specific T2 | exposure_sources T2 | other |
@@ -12,7 +12,7 @@ Files: welder, foundry-worker, machinist, aluminium-smelter, coke-steel-worker, 
 | coke-steel-worker | 6 | 1 | 5 | 0 | |
 | electroplater | 6 | 0 | 6 | 0 | |
 | battery-worker | 8 | 0 | 6 | 1 | 1 task_specific T3 (dioxin, Ghana) |
-| shipyard-worker | 9 | 0 (1 task_specific T1: Painter) | 8 | 0 | |
+| shipyard-worker | 8 | 0 | 8 | 0 | painting task cross-references the painter page (`see_job`) |
 
 Prevalence bands: only two links carry a figure for the job: welder "Welding fumes" = most (Vol. 118 Table 1.5, 64% and 98% of job periods), machinist "Welding fumes" = some (mechanics and fitters, 50%/44%; weak match). Battery-worker cadmium and nickel = some, level "sector" (WES, waste and material recovery sector, 13.6% and 14.0%). Everything else not_quantified. CAREX Canada gives exposed counts, not shares, and WES task shares are shares of exposed workers, so neither is used as a band.
 
@@ -24,7 +24,7 @@ Prevalence bands: only two links carry a figure for the job: welder "Welding fum
 - coke-steel-worker: Coal-tar distillation (IARC evaluated tar distillers; equivalence with coke by-product plants not established), Asbestos (list entry).
 - electroplater: Silica (depends on blasting abrasive). Chrome-plating T3 abstract: country not confirmed.
 - battery-worker: Arsenic (use in lead alloys only).
-- shipyard-worker: Lead, Arsenic (general sources only). Painter link is T1 but IARC evaluated painters, not shipyard painters (confidence medium).
+- shipyard-worker: Lead, Arsenic (general sources only). Painter link removed per decisions-d3.md item 7; the blasting-painting task has `see_job: painter` and the agent is listed in considered_not_included.
 - Welding fumes for welders: tiered T2 because IARC evaluated the process, not the occupation; coordinator may prefer T1.
 
 ## Agents that matter but are not in the explorer (for the owner)
