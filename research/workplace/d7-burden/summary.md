@@ -24,7 +24,7 @@ Written 2026-12-02. Data: `burden.json` (21 items). Items marked `verified: fals
 | Scope | Headline | Year | Covers | Status |
 |---|---|---|---|---|
 | EU | more than 100,000 deaths/yr; 45.6% of work-related deaths | ICOH 2019/2022 | modelled, all cancers from work | verified, year unclear |
-| EU | 102,500 deaths (EU28) | about 2011-13 | Takala 2015, European-level exposure data | outdated, not read at source |
+| EU | 102,500 deaths (EU28) | 2010-2011 data | Takala 2015 (OSHwiki), WHO/ILO-type data | outdated, verified at source |
 | EU | 3,309 newly recognised cancers 2022; 37,022 in 2013-2022 | 2013-22 | Eurostat EODS, 24 states, experimental | verified |
 | US | about 49,000 deaths from selected occupational diseases (all causes) | 1997 data | Steenland 2003 | outdated, unverified |
 | US | 42,848 cancer deaths from 13 carcinogens | 2017 | GBD 2017 | verified, modelled |
@@ -36,7 +36,7 @@ Written 2026-12-02. Data: `burden.json` (21 items). Items marked `verified: fals
 | World | about 292,000 carcinogen cancer deaths (our sum), asbestos about 209,500 | 2016 | WHO/ILO Table 1 | derived, check against WHO/ILO report |
 | World | 349,000 (3.9% of cancer deaths); 319,000 | 2016; 2017 | GBD | verified |
 | World | asbestos 9.4% of lung cancer deaths | 2021 | GBD 2021 | verified |
-| France | more than 2,600 recognised in 2023; under 1,800 older; estimates 15,000-33,000 | | | secondary only |
+| France | 2024: about 862 asbestos cancers + 312 others recognised (search summary); 2023 >2,600 (Senate question) | 2023-24 | Assurance Maladie | NOT verified; do not use. 1999 SpF estimate (lung 2,500-5,000/yr) verified but old |
 | Germany | 2,151 BK deaths in 2023 (62% asbestos); 2024 BK 4104 320, 4105 562 | | | secondary only |
 
 ## Outdated or contested
@@ -47,5 +47,10 @@ Written 2026-12-02. Data: `burden.json` (21 items). Items marked `verified: fals
 - US: Steenland (1997 data) is outdated and its cancer share is not confirmed. The 2-8% range is wide. No NIOSH-issued current US occupational cancer count was found, and no national count of recognised occupational cancers; the North American recognition proxy found is Canadian (1.2% Ontario, 0.6% Canada of lung cancer deaths, 2006-2010).
 - One search result gave "285,628 occupational-carcinogen deaths in 2021 (GBD 2021)", but another source attributes that number to COPD. Not used.
 
+## Follow-up verification (same day)
+- Takala/OSHwiki 102,500 (EU28) now read at source: based on 2010-2011 WHO/ILO data; 666,000 global is also 2010-2011. Both old.
+- China CDC Weekly 2022 read at source: 1,116 cases 2006-2020 confirmed by Table 1 (the Discussion's '1,611' looks like a typo).
+- France: Assurance Maladie hosts could not be reached (assurance-maladie.ameli.fr is the host that needs allowing; www.ameli.fr returns 403). The latest-year figure stays unverified. Search summaries say 2024 had about 862 asbestos cancers and 312 other cancers recognised, conflicting with '>2,600 in 2023'. No France framing sentence is proposed.
+
 ## Not verified (blocked hosts)
-France recognised counts (Assurance Maladie, Senate question), estimates (Sante publique France), Germany DGUV and Bundestag report, Steenland 2003 full text, the OSHwiki text of Takala. EU-OSHA's own OSHwiki page and ETUI PDF were unreachable; the 102,500 figure is from search excerpts. The coordinator's "France under 2,000 per year" is supported only as "under 1,800" (older) and contradicted by "over 2,600 in 2023"; needs a primary check.
+France recognised counts (Assurance Maladie, Senate question), modern estimates (cancer.fr), Germany DGUV and Bundestag report, Steenland 2003 full text. The coordinator's "France under 2,000 per year" is supported only as "under 1,800" (older) and contradicted by "over 2,600 in 2023"; needs a primary check.

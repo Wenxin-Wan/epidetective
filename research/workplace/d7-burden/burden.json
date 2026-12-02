@@ -1,5 +1,5 @@
 {
- "_about": "D7 burden of occupational cancer, written 2026-12-02 by research agent D7. Figures read at source (verified true) through Europe PMC full text, Eurostat news page, EU-OSHA web page, ECAC policy brief, gov.cn document. Figures with verified false were seen only in web-search excerpts because the host (pmc, oshwiki, senat.fr, santepubliquefrance.fr, dguv.de, stacks.cdc.gov, cancer.fr, weekly.chinacdc.cn) was blocked from this session. 'status' is an extra field not in schema D7.",
+ "_about": "D7 burden of occupational cancer, written 2026-12-02 by research agent D7. Figures read at source (verified true) through Europe PMC full text, Eurostat news page, EU-OSHA web page, ECAC policy brief, gov.cn document. Figures with verified false were seen only in web-search excerpts because the host (pmc, oshwiki, senat.fr, santepubliquefrance.fr, dguv.de, stacks.cdc.gov, cancer.fr, weekly.chinacdc.cn) was blocked from this session. 'status' is an extra field not in schema D7. Follow-up 2026-12-02: Takala/OSHwiki, China CDC Weekly and the SpF 2003 report were read at source; the Assurance Maladie report could not be reached (www.assurance-maladie.ameli.fr not allowed; www.ameli.fr 403).",
  "schema": "D7",
  "items": [
   {
@@ -37,17 +37,17 @@
    "scope": "EU",
    "measure": "deaths per year",
    "value": "102,500 (EU28)",
-   "year": "about 2011-2013 data (not confirmed)",
-   "what_it_covers": "Takala's working-paper estimate of occupational cancer deaths in EU28; based on European-level exposure data, not member-state exposure levels (per OSHwiki excerpt). Asbestos put at about 47,000 of them in the same paper.",
+   "year": "based on 2010 and 2011 WHO/ILO data, presented at the ILO-ISSA World Congress, Aug 2014 (paper 2015)",
+   "what_it_covers": "Takala's estimate of occupational cancer deaths in EU28 (ILO-type method on WHO mortality data), plus asbestos 30,000 (old) to 47,000 of them. Same article: 666,000 global (ILO, 2010-2011 data), 610,000 (2008 data); IHME lists 304,000 global.",
    "source": {
     "citation": "Takala J. Eliminating occupational cancer in Europe and globally. ETUI Working Paper 2015.10 (summary on EU-OSHA OSHwiki)",
-    "url": "https://osha.europa.eu/en/oshwiki/eliminating-occupational-cancer-europe-and-globally",
-    "locator": "OSHwiki summary; 102,500 EU28 deaths and 666,000 global figure seen only in web-search excerpts, full text not reachable from this session",
-    "quote": null,
-    "verified": false
+    "url": "https://oshwiki.osha.europa.eu/en/themes/eliminating-occupational-cancer-europe-and-globally",
+    "locator": "OSHwiki article text, Introduction and Estimates sections (read at source 2026-12-02; ETUI PDF itself returned 403)",
+    "quote": "In the European Union (EU28), 102,500 deaths take place each year, twenty times the number caused by occupational accidents.",
+    "verified": true
    },
    "status": "older_and_contested",
-   "notes": "Source of the long-quoted '~100,000'. Superseded in EU-OSHA wording by the ICOH figure. Not verified at source."
+   "notes": "Verified at source. Basis is 2010-2011 data, so about 15 years old; EU-OSHA now uses the ICOH-based wording. The 'about 100,000' in the hub should cite EU-OSHA/ECAC, not this paper."
   },
   {
    "scope": "EU",
@@ -185,12 +185,12 @@
    "source": {
     "citation": "Epidemiological Characteristics of Occupational Cancers Reported - China, 2006-2020. China CDC Weekly 2022;4(17) (doi 10.46234/ccdcw2022.086)",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081897/",
-    "locator": "Abstract Results and Conclusions",
+    "locator": "Abstract; Results; Table 1 total 1,116; Figure 1; Discussion",
     "quote": "a total of 1,116 cases of occupational cancers were reported between 2006 and 2020",
     "verified": true
    },
    "status": "usable_with_caveat",
-   "notes": "Compare with the 68,396 GBD deaths in 2017 to show the order-of-magnitude gap; the GBD figure is a modelled estimate, not a medical count."
+   "notes": "Compare with the 68,396 GBD deaths in 2017 to show the order-of-magnitude gap; the GBD figure is a modelled estimate, not a medical count. Source PDF read (weekly.chinacdc.cn): abstract says 1,116; the Discussion says '1,611 cases ... over the last 15 years', apparently a transposition. The 1,116 matches Table 1 totals. The Discussion also quotes WHO/ILO asbestos numbers with lung and mesothelioma swapped."
   },
   {
    "scope": "World",
@@ -274,8 +274,8 @@
   {
    "scope": "France",
    "measure": "cases",
-   "value": "more than 2,600 cancers recognised as occupational in 2023 (earlier statements: under 1,800 per year; 1,940 in 2017)",
-   "year": "2023",
+   "value": "2024: about 862 asbestos-related cancers and 312 other occupational cancers recognised (about 1,200 without mesothelioma; about 1,500 if mesothelioma is added to the 862 is not confirmed). Earlier figures: more than 2,600 in 2023 (Senate question), 1,940 in 2017.",
+   "year": "2024 (also 2017, 2023)",
    "what_it_covers": "Cancers recognised by the French health insurance (Assurance Maladie, occupational risks branch), as quoted in a Senate question",
    "source": {
     "citation": "French Senate written question no. 3652, 6 March 2025 (quoting Assurance Maladie - Risques professionnels figures)",
@@ -285,7 +285,7 @@
     "verified": false
    },
    "status": "unverified_secondary",
-   "notes": "Different sources give under 2,000 and over 2,600; years and definitions may differ. The coordinator's '<2,000' needs a primary check against the Assurance Maladie annual report."
+   "notes": "NOT verifiable at source: Assurance Maladie reports are on www.assurance-maladie.ameli.fr (host not reachable; www.ameli.fr returned 403). 2024 figures come from a web-search summary of the 2024 annual report (published Nov 2025) and the 'L'Essentiel 2024' brochure; the numbers conflict with the 2023 '>2,600' figure and the definitions (with or without mesothelioma, CRRMP cases) are unclear. Do not use a France number on the hub until the report is read."
   },
   {
    "scope": "France",
@@ -334,6 +334,22 @@
    },
    "status": "unverified_secondary",
    "notes": "Germany is not in the Eurostat EU cancer total; use DGUV tables directly (BK 4104, 4105, 1301, 1318, etc.)."
+  },
+  {
+   "scope": "France",
+   "measure": "cases",
+   "value": "lung cancer of occupational origin 'probably between 2,500 and 5,000 a year' (asbestos 2,000-3,000); bladder cancer 600-1,000 a year in men; fewer than 10 bladder cancers compensated in 1999",
+   "year": "1999 data (published 2003)",
+   "what_it_covers": "Estimated occupational cancers in men in France, compared with cancers recognised by the general social-security scheme; authors conclude clear under-compensation",
+   "source": {
+    "citation": "Imbernon E. Estimation du nombre de cas de certains cancers attribuables a des facteurs professionnels en France. Sante publique France / InVS, 2003",
+    "url": "https://www.santepubliquefrance.fr/docs/rapportsynthese/estimation-du-nombre-de-cas-de-certains-cancers-attribuables-a-des-facteurs-professionnels-en-france",
+    "locator": "Summary page",
+    "quote": "Les cancers du poumon d'origine professionnelle sont vraisemblablement compris entre 2500 et 5000 annuellement",
+    "verified": true
+   },
+   "status": "outdated",
+   "notes": "Verified at source but 25 years old and men only; usable only as history."
   }
  ]
 }

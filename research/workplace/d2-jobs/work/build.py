@@ -34,6 +34,14 @@ def sector_hint(isic):
         if rows: out[s['id']]=[{"agent":a,"value":v} for a,v in rows[:6]]
     return out
 bad=re.compile(r'manager|supervisor|assessor|plant manager|topman|topwoman|mattock|repair and maintenance|operations manager|rad |rod |costruction|rebar|practitioner',re.I)
+CNO={
+"hairdresser":[{"code":"4-10-03-02","title":"美发师","source":"中国就业网 职业画像 (official), page dated 2022-04-15; code read on the page","url":"https://chinajob.mohrss.gov.cn/c/2022-04-15/347806.shtml","edition_note":"Page predates publication of the 2022 edition; code is the same in the 2022 edition per the national occupational standard (not read).","verified":True}],
+"cook-chef":[{"code":"4-03-02-01","title":"中式烹调师","source":"中国就业网 职业画像 (official), page dated 2022-06-08; code read on the page","url":"https://chinajob.mohrss.gov.cn/c/2022-06-08/352032.shtml","edition_note":"Official profile page; edition not stated on page; check against 2022 edition full text.","verified":True}],
+"textile-worker":[{"code":"6-05-01-03","title":"缝纫工","source":"中国就业网 职业画像 (official), page dated 2022-06-08; code read on the page","url":"https://chinajob.mohrss.gov.cn/c/2022-06-08/352031.shtml","edition_note":"Official profile page; edition not stated on page; check against 2022 edition full text.","verified":True}],
+"welder":[{"code":"6-18-02-04","title":"焊工","source":"national occupational standard 焊工 (2018 edition) as quoted by secondary websites; official page not read","url":None,"edition_note":"Code reported as the same in the 2022 edition by a secondary listing; unconfirmed.","verified":False}],
+"painter":[{"code":"6-18-03-03","title":"涂装工","source":"secondary web summary of the 2022 edition; official page not read","url":None,"edition_note":"unconfirmed","verified":False}],
+"beautician":[{"code":"4-10-03-01","title":"美容师","source":"national occupational standard 美容师 (报批稿) found by web search; not read","url":None,"edition_note":"unconfirmed","verified":False}],
+}
 items=[];problems=[]
 ESCO_SRC=lambda: {"citation":"ESCO v1 classification, European Commission (occupation pillar), REST API","url":"https://ec.europa.eu/esco/api/resource/occupation","locator":"preferredLabel, alternativeLabel, broaderIscoGroup of each listed uri","quote":None,"verified":True}
 for d in J:
@@ -52,8 +60,9 @@ for d in J:
         if c not in ISCO: problems.append((d['id'],'isco title missing',c))
         isco.append({"code":c,"title":ISCO.get(c,"")})
     cn=[]
-    for code,title in d['cn']:
+    for code,title in ([] if d['id'] in CNO else d['cn']):
         cn.append({"code":code or None,"title":title.split(' (')[0],"source":"职业分类大典 2022 (code from secondary web sources, not read)" if code else "title only; code not found","verified":False})
+    cn=CNO.get(d['id'],cn)
     ia=d['iarc']
     if ia:
         if ia[0] not in explorer: problems.append((d['id'],'explorer id',ia[0]))
@@ -63,18 +72,18 @@ for d in J:
     else: iarc={"evaluated":False,"agent":None,"group":None}
     srcs=[ESCO_SRC()]
     if ia and ia[0] in explorer: srcs.append({"citation":"IARC evaluation as recorded in the Cancer Evidence Explorer snapshot: "+ia[0]+", Vol. "+str(explorer[ia[0]].get('iarc_vol'))+" ("+str(explorer[ia[0]].get('iarc_year'))+")","url":explorer[ia[0]].get('evaluation_url'),"locator":"data/workplace/explorer_agents.json, agents[id]","quote":None,"verified":False})
-    srcs.append({"citation":"US BLS Standard Occupational Classification 2018","url":"https://www.bls.gov/soc/2018/","locator":"SOC codes entered from knowledge; BLS site blocked bot access (403) so titles and codes were not re-read","quote":None,"verified":False})
+    srcs.append({"citation":"O*NET-SOC 2019 taxonomy structure (lists SOC 2018 codes and titles), O*NET Resource Center","url":"https://www.onetcenter.org/taxonomy/2019/structure.html","locator":"all SOC codes and titles checked against the O*NET-SOC taxonomy structure page (SOC 2018 codes)","quote":None,"verified":True})
     tasks=[{"en":t.split(' / ')[0],"zh":t.split(' / ')[1]} for t in d['tasks']]
     notes={"main_tasks":tasks,"likely_agents_preliminary":d['agents'],
       "status":"Preliminary list for D3; agent and recognition statements come from background knowledge of IARC evaluations and are not yet source-checked."}
     if d['prod']: notes["product_terms_zh"]=d['prod']; notes["product_terms_note"]="Product terms, not job titles: workers search for them to describe solvent or material exposure; contents vary by product and batch."
     items.append({"id":d['id'],"name":{"en":d['en'],"zh":d['zh']},
       "synonyms":{"en":en,"zh":d['syn_zh']},"sector":d['sector'],
-      "isco08":isco,"esco":esco,"soc2018":[{"code":c,"title":t} for c,t in d['soc']],
+      "isco08":isco,"esco":esco,"soc2018":[{"code":c,"title":t,"verified":True} for c,t in d['soc']],
       "cn_occ":cn,"selection_reasons":sorted(set(r for r in d['reasons'] if r!='agency_or_subcontract')) + (["agency_or_subcontract"] if 'agency_or_subcontract' in d['reasons'] else []),
       "iarc_occupation":iarc,"agency_temp_relevant":bool(d['agency']),
       "sector_exposure":sector_hint(d['isic']),
       "sources":srcs,"notes":notes})
-out={"_about":"D2 job profiles for 'Work and cancer'. Made 2026-12-02 by research agent D2. ESCO ids, labels and ISCO groups read from the ESCO REST API; IARC groups checked against data/workplace/explorer_agents.json; SOC 2018 codes and many Chinese codes could not be re-read at source (see verified flags). Sector shares copied from exposure-atlas/data/sectors.json (sector-level, not job-level).","items":items}
+out={"_about":"D2 job profiles for 'Work and cancer'. Made 2026-12-02 by research agent D2. ESCO ids, labels and ISCO groups read from the ESCO REST API; IARC groups checked against data/workplace/explorer_agents.json; SOC 2018 codes and titles checked against the O*NET-SOC structure page; Chinese codes only verified where read on chinajob.mohrss.gov.cn (see verified flags). Sector shares copied from exposure-atlas/data/sectors.json (sector-level, not job-level).","items":items}
 json.dump(out,open('../jobs.json','w'),indent=1,ensure_ascii=False)
 print(len(items),"jobs");[print(p) for p in problems]

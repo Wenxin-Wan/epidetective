@@ -6,8 +6,8 @@ Made 2 December 2026 by research agent D2. File: `jobs.json` (50 profiles; schem
 - Start list of 49 candidates, revised: coal miner, cleaner, beautician/nail technician and glass/ceramics worker added (China coal, women's jobs, IARC art-glass evaluation); underground miner narrowed to metal and other non-coal mines; panel additions (machinist/grinder/maintenance, furniture sprayer and sander, shoe and bag gluing, electronics, textile) folded into existing profiles or kept as their own.
 - ESCO: preferred labels, URIs, alternative labels and ISCO groups read from the ESCO API (verified). English synonyms combine my own with ESCO alternative labels (managerial or odd labels filtered out).
 - ISCO-08 four-digit codes follow the ESCO hierarchy; titles of a few groups not returned by ESCO were entered from memory.
-- SOC 2018 codes were entered from knowledge. bls.gov returned HTTP 403 to curl, so none was re-read: all marked `verified: false`.
-- Chinese classification (2022 edition): the three official-looking PDFs and the MOHRSS pages were not reachable from this session. Only four codes were found through web search summaries (焊工 6-18-02-04, 美容师 4-10-03-01, 美发师 4-10-03-02, and 涂装工 6-18-03-03); all stay `verified: false`. Every other profile has the plain Chinese title and `code: null`. This is the main gap.
+- SOC 2018: every code and title was checked against the O*NET-SOC 2019 taxonomy structure page (www.onetcenter.org, SOC 2018 codes); `verified: true`. Three codes from the first draft were wrong or retired and were corrected (51-2028 to 51-2022, 47-5042 to 47-5049, 29-1228 to 29-1229 and 29-1249). The check confirms the code and title exist, not that a job is classified there; chimney sweep (37-2019) is the least certain mapping.
+- Chinese classification (2022 edition): the full catalogue text could not be read at an official source. chinajob.mohrss.gov.cn has only ten 职业画像 pages with codes. Codes read there (`verified: true`): 美发师 4-10-03-02, 中式烹调师 4-03-02-01, 缝纫工 6-05-01-03. Their pages date from April and June 2022, before the new edition was published, so each carries an `edition_note`. Three more codes remain `verified: false` (焊工 6-18-02-04, 涂装工 6-18-03-03, 美容师 4-10-03-01; from secondary sources). The other 44 profiles have a Chinese title and `code: null`. This is the main gap. Probing the site's undocumented data interface was blocked, so I did not pursue it.
 - IARC: `iarc_occupation.agent` and group were checked against `data/workplace/explorer_agents.json` (all matched). Where the explorer entry is an agent and not the job itself, `kind` says `agent_proxy`.
 - `sector_exposure` copies the WES (EU) and AWES (Australia) sector shares of 10% or more from `exposure-atlas/data/sectors.json`. They are sector-level, not job-level.
 - `notes.main_tasks` has 3 to 6 tasks in en and zh per job; `notes.likely_agents_preliminary` is for D3 and comes from background knowledge, not source-checked. `selection_reasons` such as `recognition_list` are likewise my expectation, to be confirmed by D6.
@@ -75,8 +75,8 @@ Made 2 December 2026 by research agent D2. File: `jobs.json` (50 profiles; schem
 - Nothing from the start list was dropped.
 
 ## Gaps and cautions
-- Chinese classification codes are almost all missing (see above). Needs a source on gov.cn or a reachable copy of the 2022 PDF; chinajob.mohrss.gov.cn, zhuanlan.zhihu.com and the PDF hosts are outside the session's allowed network domains.
-- SOC codes unverified; chimney sweep SOC mapping is uncertain.
+- Chinese classification codes: 3 verified, 3 unverified, 44 missing (see above). A reachable official copy of the 2022 大典 text (PDF) would close this.
+- SOC codes are verified as existing codes; the job-to-code mapping is my judgment.
 - Recognition-list membership and IARC agent lists are provisional until D3 and D6.
 - Cleaner, beautician and electronics profiles have weak or no direct IARC occupation link; the notes say so. They are in for numbers exposed, women's work and agency work.
 - `agency_temp_relevant` is true for 11 jobs (construction labour, asbestos/demolition, painter, welder, shipyard, battery recycling, furniture, shoe, textile, electronics, cleaner). Warehouse is not a profile.

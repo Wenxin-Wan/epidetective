@@ -1,86 +1,85 @@
 {
- "_about": "D5a limits, European Union. Made 2026-12-02 by research agent D5a. IMPORTANT: eur-lex.europa.eu returned a bot challenge and echa.europa.eu / data.consilium.europa.eu / legislation.gov.uk were blocked or unreachable from this session (WebFetch could not resolve them), so NO EU row was read from the legal text itself. Values come from (a) search-tool summaries that quote EUR-Lex/ECHA/IFA/EU-OSHA pages and (b) the agent's memory of Annex III for the rows marked 'written from memory'. Every EU row is therefore verified:false and must be checked against the ECHA table (https://echa.europa.eu/carcinogens-mutagens-oels) or the EUR-Lex consolidated text before publication. Sixth amendment: Directive (EU) 2026/2450 of 21 October 2026 (Council decision 19 Oct 2026; Parliament first reading 6 Oct 2026), published OJ 30 October 2026; EUR-Lex lists effect 19 November 2026; transposition 20 November 2028 (secondary source); adds cobalt, PAH mixtures (as BaP), 1,4-dioxane, isoprene to Annex III, welding fumes to Annex I, and a biological limit for 1,4-dioxane. Binding limits apply as 8-hour TWAs in the breathing zone; Member States may set stricter ones. Table is partial for non-explorer substances.",
+ "_about": "D5a limits, European Union, re-done 2026-12-02 from the legal texts read at the EU Publications Office (Cellar, publications.europa.eu, XHTML via the celex resource, redirects followed over https): consolidated Directive 2004/37/EC, version 02004L0037-20240408 (007.001, includes amendments to M7 = Directive (EU) 2024/869); Directive (EU) 2026/2450 (OJ 30.10.2026); Directive (EU) 2023/2668; Directive (EU) 2024/869. No consolidated version including 2026/2450 exists yet, so the 2026/2450 rows come from the amending act. eur-lex.europa.eu and echa.europa.eu were not reachable (bot challenge). Directive 2026/2450: of 21 October 2026, entry into force on the 20th day after publication on 30 October 2026 (= 19 November 2026, computed), transposition by 20 November 2028. All limits are 8-hour TWA in the breathing zone unless stated; Member States may be stricter. EU-OSHA/ECHA tables not used. Rows for non-explorer substances are partial (the annex has more, e.g. 1,2-epoxypropane, 2-nitropropane, epichlorohydrin, ethylene dibromide/dichloride, bromoethylene, mercury, solvents).",
  "items": [
   {
    "agent": "Wood dust",
    "explorer_match": "partial",
    "substance_in_source": "Hardwood dusts",
-   "cas": "-",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 2,
      "unit": "mg/m3",
      "fraction": "inhalable",
-     "note": "footnote: if hardwood dust is mixed with other wood dusts, the limit applies to all wood dust in the mixture"
+     "note": "footnote 8: if hardwood dusts are mixed with other wood dusts, the limit applies to all wood dusts in the mixture"
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Hardwood dusts",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
-   "transitional": "3 mg/m3 until 17 January 2023 (expired)",
+   "transitional": "Limit value 3 mg/m3 until 17 January 2023 (ended)",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Limit is for hardwood dusts only; IARC Group 1 covers wood dust (softwood evidence weaker). Also in Annex I. Values from search-tool summaries of EUR-Lex consolidated text 2018 and IFA; primary text not retrievable in this session."
+   "verified": true,
+   "notes": "Limit and Annex I item 5 are for hardwood dusts only; IARC Group 1 covers wood dust."
   },
   {
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
    "explorer_match": "exact",
    "substance_in_source": "Respirable crystalline silica dust",
-   "cas": "-",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.1,
      "unit": "mg/m3",
      "fraction": "respirable",
-     "note": ""
+     "note": "footnote 9"
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Respirable crystalline silica dust",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Applies to RCS generated by a work process (also Annex I). No transitional value listed in the 2018 text (per search summary)."
+   "verified": true,
+   "notes": "No transitional measure. Annex I item 6 covers RCS generated by a work process."
   },
   {
    "agent": "Chromium(VI) compounds",
    "explorer_match": "exact",
-   "substance_in_source": "Chromium VI compounds (as chromium)",
-   "cas": "-",
+   "substance_in_source": "Chromium (VI) compounds which are carcinogens within the meaning of point (i) of Article 2(a) (as chromium)",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.005,
      "unit": "mg/m3",
      "fraction": null,
-     "note": "as Cr"
+     "note": "as chromium"
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "Chromium VI compounds which are carcinogens",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Chromium (VI) compounds",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": "2025-01-18",
-   "transitional": "0.010 mg/m3 generally, and 0.025 mg/m3 for welding, plasma cutting or similar fume-generating processes, until 17 January 2025 (expired)",
+   "transitional": "0.010 mg/m3 until 17 January 2025; 0.025 mg/m3 for welding, plasma cutting or similar fume-generating processes until 17 January 2025 (both ended)",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Dates from search summary of the 2024 consolidated text."
+   "verified": true
   },
   {
    "agent": "Benzene",
@@ -97,19 +96,190 @@
     }
    ],
    "notations": [
-    "skin"
+    "Skin (footnote 10: substantial dermal contribution)"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2022/431)",
-    "row": "Benzene",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Benzene 200-753-7",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": "2026-04-05",
-   "transitional": "3.25 mg/m3 (1 ppm) until 5 April 2024; 1.65 mg/m3 (0.5 ppm) from 5 April 2024 until 5 April 2026 (both ended)",
+   "transitional": "1 ppm (3.25 mg/m3) until 5 April 2024; 0.5 ppm (1.65 mg/m3) from 5 April 2024 until 5 April 2026 (both ended)",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Transposition of 2022/431 was due 5 April 2024. Earlier limit was 3.25 mg/m3 (1 ppm)."
+   "verified": true
+  },
+  {
+   "agent": "Vinyl chloride",
+   "explorer_match": "exact",
+   "substance_in_source": "Vinyl chloride monomer",
+   "cas": "75-01-4",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 2.6,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "1 ppm"
+    }
+   ],
+   "notations": [],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Vinyl chloride monomer 200-831-0",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true,
+   "notes": "Corrects an earlier unverified figure of 7.77 mg/m3 (that was the pre-2017 value)."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "explorer_match": "exact",
+   "substance_in_source": "Ethylene oxide",
+   "cas": "75-21-8",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 1.8,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "1 ppm"
+    }
+   ],
+   "notations": [
+    "skin"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Ethylene oxide 200-849-9",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
+  },
+  {
+   "agent": "1,3-Butadiene",
+   "explorer_match": "exact",
+   "substance_in_source": "1,3-Butadiene",
+   "cas": "106-99-0",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 2.2,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "1 ppm"
+    }
+   ],
+   "notations": [],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "1,3-Butadiene 203-450-8",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
+  },
+  {
+   "agent": "Hydrazine",
+   "explorer_match": "exact",
+   "substance_in_source": "Hydrazine",
+   "cas": "302-01-2",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 0.013,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "0.01 ppm"
+    }
+   ],
+   "notations": [
+    "skin"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Hydrazine 206-114-9",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
+  },
+  {
+   "agent": "ortho-Toluidine",
+   "explorer_match": "exact",
+   "substance_in_source": "o-Toluidine",
+   "cas": "95-53-4",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 0.5,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "0.1 ppm"
+    }
+   ],
+   "notations": [
+    "skin"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "o-Toluidine 202-429-0",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
+  },
+  {
+   "agent": "Trichloroethylene",
+   "explorer_match": "exact",
+   "substance_in_source": "Trichloroethylene",
+   "cas": "79-01-6",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 54.7,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "10 ppm"
+    },
+    {
+     "kind": "STEL",
+     "value": 164.1,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": "30 ppm, 15 min"
+    }
+   ],
+   "notations": [
+    "skin"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Trichloroethylene 201-167-4",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
   },
   {
    "agent": "Acrylonitrile",
@@ -133,53 +303,54 @@
     }
    ],
    "notations": [
-    "skin"
+    "skin",
+    "dermal sensitisation"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/130 and 2022/431)",
-    "row": "Acrylonitrile",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Acrylonitrile 203-466-5",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": "2026-04-05",
-   "transitional": "a higher transitional value applied before 5 April 2026 (value not retrieved)",
+   "transitional": "The limit values shall apply from 5 April 2026 (no value applies before that in this row).",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Value from a secondary page flagged as unreliable by the search tool; verify against ECHA table."
+   "verified": true
   },
   {
    "agent": "Nickel compounds",
    "explorer_match": "exact",
-   "substance_in_source": "Nickel compounds (as nickel)",
-   "cas": "-",
+   "substance_in_source": "Nickel compounds",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.01,
      "unit": "mg/m3",
      "fraction": "respirable",
-     "note": ""
+     "note": "measured as nickel, applies from 18 Jan 2025"
     },
     {
      "kind": "8-h TWA",
      "value": 0.05,
      "unit": "mg/m3",
      "fraction": "inhalable",
-     "note": ""
+     "note": "measured as nickel, applies from 18 Jan 2025"
     }
    ],
-   "notations": [],
-   "legal_force": "binding (Annex III)",
+   "notations": [
+    "dermal and respiratory sensitisation"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2022/431)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Nickel compounds",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": "2025-01-18",
-   "transitional": "a higher transitional value applied until 17 January 2025 (value not retrieved)",
+   "transitional": "Until 18 January 2025 an inhalable limit of 0.1 mg/m3 applied.",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Values match the Commission's 2020 proposal; final adoption of the same numbers not confirmed in this session. Respiratory sensitisation notation not confirmed."
+   "verified": true
   },
   {
    "agent": "Formaldehyde",
@@ -205,370 +376,277 @@
    "notations": [
     "dermal sensitisation"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/983)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Formaldehyde 200-001-8",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
-   "applies_from": "2019-07-11",
-   "transitional": "0.62 mg/m3 (0.5 ppm) for the health care, funeral and embalming sectors until 11 July 2024 (expired)",
+   "applies_from": null,
+   "transitional": "0.62 mg/m3 (0.5 ppm) for health care, funeral and embalming sectors until 11 July 2024 (ended)",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Row text quoted by search tool from EUR-Lex 2019/983: 'Formaldehyde | 200-001-8 | 50-00-0 | 0,37 | 0,3 | ... | 0,74 | 0,6'."
+   "verified": true
   },
   {
    "agent": "Cadmium & cadmium compounds",
    "explorer_match": "exact",
    "substance_in_source": "Cadmium and its inorganic compounds",
-   "cas": "7440-43-9",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.001,
      "unit": "mg/m3",
-     "fraction": null,
-     "note": "fraction per Annex III footnote (not retrieved)"
+     "fraction": "inhalable",
+     "note": "footnote 11"
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/983)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Cadmium and its inorganic compounds",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
-   "transitional": "0.004 mg/m3 until 11 July 2027 (in force until then)",
+   "transitional": "0.004 mg/m3 until 11 July 2027 (inhalable; respirable fraction in Member States with a biomonitoring system with a biological limit not above 0.002 mg Cd/g creatinine). Still running on 2026-12-02.",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Fraction for the two values not confirmed; check ECHA table."
+   "verified": true
   },
   {
    "agent": "Beryllium & beryllium compounds",
    "explorer_match": "exact",
    "substance_in_source": "Beryllium and inorganic beryllium compounds",
-   "cas": "7440-41-7",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.0002,
      "unit": "mg/m3",
      "fraction": "inhalable",
-     "note": "fraction as I recall from the text, not confirmed"
+     "note": "footnote 11"
     }
    ],
-   "notations": [],
-   "legal_force": "binding (Annex III)",
+   "notations": [
+    "dermal and respiratory sensitisation"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/983)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Beryllium and inorganic beryllium compounds",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": "0.0006 mg/m3 until 11 July 2026 (ended)",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Skin/respiratory sensitisation notations were not confirmed."
+   "verified": true
   },
   {
    "agent": "Arsenic & inorganic arsenic compounds",
    "explorer_match": "exact",
-   "substance_in_source": "Arsenic acid and its salts, and inorganic arsenic compounds",
-   "cas": "-",
+   "substance_in_source": "Arsenic acid and its salts, as well as inorganic arsenic compounds",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.01,
      "unit": "mg/m3",
      "fraction": "inhalable",
-     "note": ""
+     "note": "footnote 11"
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/983)",
-    "row": "Arsenic acid and its salts, as well as inorganic arsenic compounds",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
-   },
-   "applies_from": "2023-07-11",
-   "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Search summary: for the copper smelting sector the limit enters into force on 11 July 2023; any earlier transitional value or other sector rule was not retrieved."
-  },
-  {
-   "agent": "Vinyl chloride",
-   "explorer_match": "exact",
-   "substance_in_source": "Vinyl chloride monomer",
-   "cas": "75-01-4",
-   "values": [
-    {
-     "kind": "8-h TWA",
-     "value": 7.77,
-     "unit": "mg/m3",
-     "fraction": null,
-     "note": "3 ppm"
-    }
-   ],
-   "notations": [],
-   "legal_force": "binding (Annex III)",
-   "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III",
-    "row": "Vinyl chloride monomer",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Arsenic acid and its salts...",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
-   "transitional": null,
+   "transitional": "For the copper smelting sector, the limit value shall apply from 11 July 2023.",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Unchanged since the original 2004 annex as far as known; value written from memory of the annex text, not confirmed in this session. ECHA table must be checked."
+   "verified": true
   },
   {
-   "agent": "Ethylene oxide",
+   "agent": "Lead compounds, inorganic",
    "explorer_match": "exact",
-   "substance_in_source": "Ethylene oxide",
-   "cas": "75-21-8",
+   "substance_in_source": "Lead and its inorganic compounds",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
-     "value": 1.8,
+     "value": 0.03,
      "unit": "mg/m3",
+     "fraction": "inhalable",
+     "note": "footnote 11"
+    },
+    {
+     "kind": "biological limit value",
+     "value": 30,
+     "unit": "ug Pb/100 ml blood",
      "fraction": null,
-     "note": "1 ppm"
+     "note": "Annex IIIa: until 31 Dec 2028"
+    },
+    {
+     "kind": "biological limit value",
+     "value": 15,
+     "unit": "ug Pb/100 ml blood",
+     "fraction": null,
+     "note": "Annex IIIa: from 1 Jan 2029"
     }
    ],
    "notations": [
-    "skin"
+    "non-threshold reprotoxic substance"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "Ethylene oxide",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1) and Annex IIIa (Directive (EU) 2024/869)",
+    "row": "Lead and its inorganic compounds",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
-   "applies_from": null,
+   "applies_from": "2026-04-09",
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Written from memory; not confirmed in this session."
+   "verified": true,
+   "notes": "Transposition of 2024/869 due 9 April 2026. Lead is in Annex III of 2004/37/EC (not in the Chemical Agents Directive annex, which 2024/869 now limits to diisocyanates). Medical surveillance if air lead above 0.015 mg/m3 (40-h TWA) or blood lead above 9 ug/100 ml."
   },
   {
-   "agent": "1,3-Butadiene",
+   "agent": "N,N-Dimethylformamide",
    "explorer_match": "exact",
-   "substance_in_source": "Buta-1,3-diene",
-   "cas": "106-99-0",
+   "substance_in_source": "N,N Dimethylformamide",
+   "cas": "68-12-2",
    "values": [
     {
      "kind": "8-h TWA",
-     "value": 2.2,
+     "value": 15,
      "unit": "mg/m3",
      "fraction": null,
-     "note": "1 ppm"
-    }
-   ],
-   "notations": [],
-   "legal_force": "binding (Annex III)",
-   "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "Buta-1,3-diene",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
-   },
-   "applies_from": null,
-   "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Written from memory; not confirmed in this session."
-  },
-  {
-   "agent": "Hydrazine",
-   "explorer_match": "exact",
-   "substance_in_source": "Hydrazine",
-   "cas": "302-01-2",
-   "values": [
-    {
-     "kind": "8-h TWA",
-     "value": 0.013,
-     "unit": "mg/m3",
-     "fraction": null,
-     "note": "0.01 ppm"
-    }
-   ],
-   "notations": [
-    "skin"
-   ],
-   "legal_force": "binding (Annex III)",
-   "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "Hydrazine",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
-   },
-   "applies_from": null,
-   "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Written from memory; not confirmed in this session."
-  },
-  {
-   "agent": "ortho-Toluidine",
-   "explorer_match": "exact",
-   "substance_in_source": "o-Toluidine",
-   "cas": "95-53-4",
-   "values": [
-    {
-     "kind": "8-h TWA",
-     "value": 0.5,
-     "unit": "mg/m3",
-     "fraction": null,
-     "note": "0.1 ppm"
-    }
-   ],
-   "notations": [
-    "skin"
-   ],
-   "legal_force": "binding (Annex III)",
-   "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "o-Toluidine",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
-   },
-   "applies_from": null,
-   "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Written from memory; not confirmed in this session."
-  },
-  {
-   "agent": "Trichloroethylene",
-   "explorer_match": "exact",
-   "substance_in_source": "Trichloroethylene",
-   "cas": "79-01-6",
-   "values": [
-    {
-     "kind": "8-h TWA",
-     "value": 54.7,
-     "unit": "mg/m3",
-     "fraction": null,
-     "note": "10 ppm"
+     "note": "5 ppm"
     },
     {
      "kind": "STEL",
-     "value": 164.1,
+     "value": 30,
      "unit": "mg/m3",
      "fraction": null,
-     "note": "30 ppm"
+     "note": "10 ppm"
     }
    ],
    "notations": [
     "skin"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "Trichloroethylene",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "N,N Dimethylformamide 200-679-5",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Written from memory; not confirmed in this session."
+   "verified": true,
+   "notes": "Reprotoxic substance added by Directive 2022/431; no transitional measure in the row. Corrects the earlier summary, which said there was no EU value."
   },
   {
    "agent": "Engine exhaust, diesel",
    "explorer_match": "exact",
    "substance_in_source": "Diesel engine exhaust emissions",
-   "cas": "-",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 0.05,
      "unit": "mg/m3",
      "fraction": "as elemental carbon",
-     "note": ""
+     "note": "footnote *1"
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/130)",
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "Diesel engine exhaust emissions",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": "2023-02-21",
-   "transitional": "for underground mining and tunnel construction the limit applies from 21 February 2026 (now in force); also Annex I",
+   "transitional": "For underground mining and tunnel construction the limit value shall apply from 21 February 2026 (now in force).",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Dates from search-tool summaries of IFA and DGUV."
+   "verified": true
   },
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "Cobalt and inorganic cobalt compounds",
-   "cas": "-",
-   "values": [
-    {
-     "kind": "8-h TWA",
-     "value": 0.01,
-     "unit": "mg/m3",
-     "fraction": "inhalable",
-     "note": ""
-    },
-    {
-     "kind": "8-h TWA",
-     "value": 0.0025,
-     "unit": "mg/m3",
-     "fraction": "respirable",
-     "note": ""
-    }
-   ],
+   "substance_in_source": "Mineral oils that have been used before in internal combustion engines to lubricate and cool the moving parts within the engine",
+   "cas": null,
+   "values": [],
    "notations": [
-    "dermal sensitisation",
-    "respiratory sensitisation"
+    "skin"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive (EU) 2026/2450, amending Annex III of 2004/37/EC",
-    "row": "Cobalt and inorganic cobalt compounds (footnotes 18, 19)",
-    "url": "https://eur-lex.europa.eu/eli/dir/2026/2450/oj/eng"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Used engine oils (notation only, no numeric value)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
-   "transitional": "0.02 mg/m3 (inhalable) and 0.0042 mg/m3 (respirable) until 20 November 2032",
+   "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
+   "verified": true,
    "related_agents": [
-    "Cobalt metal with tungsten carbide"
-   ],
-   "notes": "Fraction assignment from a search summary of the EUR-Lex annex row; one trade-press article swaps the fractions. Not mapped to the explorer agent (cobalt with tungsten carbide)."
+    "Mineral oils, untreated/mildly treated"
+   ]
   },
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "Polycyclic aromatic hydrocarbon mixtures (as benzo[a]pyrene)",
-   "cas": "-",
+   "substance_in_source": "Polycyclic aromatic hydrocarbons mixtures, particularly those containing benzo[a]pyrene",
+   "cas": null,
+   "values": [],
+   "notations": [],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "PAH mixtures: row has no numeric value in the 2024 consolidation",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true,
+   "related_agents": [
+    "Coke production",
+    "Coal-tar pitch",
+    "Coal-tar distillation",
+    "Soot (chimney sweeps)"
+   ],
+   "notes": "Value added by Directive (EU) 2026/2450 (next row)."
+  },
+  {
+   "agent": null,
+   "explorer_match": "none",
+   "substance_in_source": "Polycyclic aromatic hydrocarbons mixtures, particularly those containing benzo[a]pyrene, which are carcinogens, mutagens or reprotoxic substances",
+   "cas": null,
    "values": [
     {
      "kind": "8-h TWA",
      "value": 7e-05,
      "unit": "mg/m3",
-     "fraction": null,
-     "note": "0.07 ug/m3 as BaP"
+     "fraction": "measured as benzo[a]pyrene",
+     "note": "footnote 17"
     }
    ],
    "notations": [
-    "skin"
+    "Skin"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive (EU) 2026/2450, amending Annex III of 2004/37/EC",
-    "row": "PAH mixtures containing benzo[a]pyrene",
-    "url": "https://eur-lex.europa.eu/eli/dir/2026/2450/oj/eng"
+    "title": "Directive (EU) 2026/2450 of 21 October 2026, OJ L 30.10.2026 (Cellar cellar:5cc94331-d403-11f1-9458-01aa75ed71a1), Annex point 3(a)",
+    "row": "PAH mixtures",
+    "url": "https://publications.europa.eu/resource/celex/32026L2450"
    },
    "applies_from": null,
-   "transitional": "0.00014 mg/m3 until 20 November 2033 for listed sectors (coking plants, aluminium smelters, steelworks per press summaries)",
+   "transitional": "0.00014 mg/m3 until 20 November 2033, limited to: steel and iron foundries (incl. ferroalloy), aluminium manufacturers, carbon and graphite manufacturers, coking plants, coal tar distillation, refractory products manufacturers, train track welding, other non-ferrous metallurgical processes, metal casting",
    "last_checked": "2026-12-02",
-   "verified": false,
+   "verified": true,
    "related_agents": [
     "Coke production",
     "Coal-tar pitch",
@@ -577,12 +655,51 @@
     "Aluminium production",
     "Iron and steel founding"
    ],
-   "notes": "PAH mixtures are not an explorer agent; the limit is relevant to several Group 1 industries. Skin notation carried over from the 2019/130 annex wording as I read the search summary; confirm."
+   "notes": "Member States transpose by 20 November 2028."
   },
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "1,4-Dioxane",
+   "substance_in_source": "Cobalt and inorganic cobalt compounds",
+   "cas": null,
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 0.01,
+     "unit": "mg/m3",
+     "fraction": "inhalable",
+     "note": "measured as cobalt (footnote 18)"
+    },
+    {
+     "kind": "8-h TWA",
+     "value": 0.0025,
+     "unit": "mg/m3",
+     "fraction": "respirable",
+     "note": "measured as cobalt (footnote 19)"
+    }
+   ],
+   "notations": [
+    "dermal and respiratory sensitisation"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive (EU) 2026/2450 of 21 October 2026, OJ L 30.10.2026 (Cellar cellar:5cc94331-d403-11f1-9458-01aa75ed71a1), Annex point 3(c)",
+    "row": "Cobalt and inorganic cobalt compounds",
+    "url": "https://publications.europa.eu/resource/celex/32026L2450"
+   },
+   "applies_from": null,
+   "transitional": "0.02 mg/m3 (inhalable) and 0.0042 mg/m3 (respirable) until 20 November 2032",
+   "last_checked": "2026-12-02",
+   "verified": true,
+   "related_agents": [
+    "Cobalt metal with tungsten carbide"
+   ],
+   "notes": "Not mapped: the explorer agent is cobalt metal with tungsten carbide."
+  },
+  {
+   "agent": null,
+   "explorer_match": "none",
+   "substance_in_source": "1,4-dioxane",
    "cas": "123-91-1",
    "values": [
     {
@@ -604,21 +721,22 @@
      "value": 45,
      "unit": "mg HEAA/g creatinine",
      "fraction": null,
-     "note": "urine"
+     "note": "urine, end of exposure/shift, Annex IIIa point 2"
     }
    ],
-   "notations": [],
-   "legal_force": "binding (Annex III)",
+   "notations": [
+    "Skin"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive (EU) 2026/2450",
-    "row": "1,4-Dioxane",
-    "url": "https://eur-lex.europa.eu/eli/dir/2026/2450/oj/eng"
+    "title": "Directive (EU) 2026/2450 of 21 October 2026, OJ L 30.10.2026 (Cellar cellar:5cc94331-d403-11f1-9458-01aa75ed71a1), Annex point 3(c)",
+    "row": "1,4-dioxane 204-661-8",
+    "url": "https://publications.europa.eu/resource/celex/32026L2450"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "IARC Group 2B, not in the explorer."
+   "verified": true
   },
   {
    "agent": null,
@@ -635,17 +753,70 @@
     }
    ],
    "notations": [],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive (EU) 2026/2450",
-    "row": "Isoprene",
-    "url": "https://eur-lex.europa.eu/eli/dir/2026/2450/oj/eng"
+    "title": "Directive (EU) 2026/2450 of 21 October 2026, OJ L 30.10.2026 (Cellar cellar:5cc94331-d403-11f1-9458-01aa75ed71a1), Annex point 3(c)",
+    "row": "Isoprene 201-143-3",
+    "url": "https://publications.europa.eu/resource/celex/32026L2450"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Reported by trade-press summaries only; not in explorer."
+   "verified": true
+  },
+  {
+   "agent": null,
+   "explorer_match": "none",
+   "substance_in_source": "Mercury and divalent inorganic mercury compounds that fall within the scope of this Directive (measured as mercury)",
+   "cas": null,
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 0.02,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive (EU) 2026/2450 of 21 October 2026, OJ L 30.10.2026 (Cellar cellar:5cc94331-d403-11f1-9458-01aa75ed71a1), Annex point 3(b)",
+    "row": "Mercury row reworded",
+    "url": "https://publications.europa.eu/resource/celex/32026L2450"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
+  },
+  {
+   "agent": null,
+   "explorer_match": "none",
+   "substance_in_source": "4,4'-Methylenedianiline (MDA)",
+   "cas": "101-77-9",
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 0.08,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin"
+   ],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "4,4'-Methylenedianiline (MDA)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
   },
   {
    "agent": null,
@@ -664,51 +835,75 @@
    "notations": [
     "skin"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2019/130)",
-    "row": "Acrylamide 201-173-7",
-    "url": "https://eur-lex.europa.eu/eli/dir/2019/130/oj"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Acrylamide",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Row quoted by search tool from EUR-Lex 2019/130 ('201-173-7 | 79-06-1 | 0,1 ... skin'). IARC 2A but not in the explorer."
+   "verified": true
   },
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "4,4'-Methylenedianiline",
-   "cas": "101-77-9",
+   "substance_in_source": "4,4'-Methylene-bis(2-chloroaniline) (MOCA)",
+   "cas": "101-14-4",
    "values": [
     {
      "kind": "8-h TWA",
-     "value": 0.08,
+     "value": 0.01,
      "unit": "mg/m3",
      "fraction": null,
-     "note": "0.01 ppm"
+     "note": ""
     }
    ],
    "notations": [
     "skin"
    ],
-   "legal_force": "binding (Annex III)",
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex III (as amended by 2017/2398)",
-    "row": "4,4'-Methylenedianiline",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "4,4'-Methylene-bis(2-chloroaniline) (MOCA)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "From memory; not in explorer."
+   "verified": true
+  },
+  {
+   "agent": null,
+   "explorer_match": "none",
+   "substance_in_source": "Refractory ceramic fibres which are carcinogens within the meaning of point (i) of Article 2(a)",
+   "cas": null,
+   "values": [
+    {
+     "kind": "8-h TWA",
+     "value": 0.3,
+     "unit": "f/ml",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [],
+   "legal_force": "binding (Directive 2004/37/EC Annex III)",
+   "legal_source": {
+    "title": "Directive 2004/37/EC, Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "Refractory ceramic fibres",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
+   },
+   "applies_from": null,
+   "transitional": null,
+   "last_checked": "2026-12-02",
+   "verified": true
   },
   {
    "agent": "Asbestos (all forms)",
    "explorer_match": "exact",
-   "substance_in_source": "Asbestos",
+   "substance_in_source": "Asbestos (actinolite, amosite, anthophyllite, chrysotile, crocidolite, tremolite)",
    "cas": "1332-21-4",
    "values": [
     {
@@ -716,57 +911,35 @@
      "value": 0.01,
      "unit": "fibres/cm3",
      "fraction": null,
-     "note": ""
+     "note": "Art. 8(1): until 20 December 2029; fibres >5 um long, <3 um wide, ratio >3:1"
+    },
+    {
+     "kind": "8-h TWA",
+     "value": 0.01,
+     "unit": "fibres/cm3",
+     "fraction": null,
+     "note": "Art. 8(2)(a): from 21 December 2029, then fibres <0.2 um wide also counted (electron microscopy)"
+    },
+    {
+     "kind": "8-h TWA",
+     "value": 0.002,
+     "unit": "fibres/cm3",
+     "fraction": null,
+     "note": "Art. 8(2)(b): alternative from 21 December 2029"
     }
    ],
    "notations": [],
-   "legal_force": "binding (asbestos directive, not the CMR directive)",
+   "legal_force": "binding (asbestos directive; 2004/37/EC applies where more favourable, Art. 1(1))",
    "legal_source": {
-    "title": "Directive 2009/148/EC on exposure to asbestos at work, Art. 8, as amended by Directive (EU) 2023/2668",
-    "row": "Art. 8 limit value",
-    "url": "https://eur-lex.europa.eu/eli/dir/2023/2668/oj"
+    "title": "Directive 2009/148/EC, Art. 8, as replaced by Directive (EU) 2023/2668 of 22 November 2023",
+    "row": "Art. 8",
+    "url": "https://publications.europa.eu/resource/celex/32023L2668"
    },
    "applies_from": null,
-   "transitional": "in force since 21 Dec 2023; transposition due 21 Dec 2025; fibres <0.2 um must be counted (electron microscopy) after 21 Dec 2029, or a Member State may instead apply 0.002 fibres/cm3 without counting them",
+   "transitional": "Member States must apply by 21 December 2025; Art. 7(7) second subparagraph and Art. 8(2),(3) by 21 December 2029; until then fibre counting by PCM where possible. Member States choose at least one of the two limits in Art. 8(2).",
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Lowered from 0.1 to 0.01 f/cm3. Per EU-OSHA summary and search summaries; not read in the OJ text."
-  },
-  {
-   "agent": "Lead compounds, inorganic",
-   "explorer_match": "exact",
-   "substance_in_source": "Lead and its inorganic compounds",
-   "cas": "7439-92-1",
-   "values": [
-    {
-     "kind": "8-h TWA",
-     "value": 0.03,
-     "unit": "mg/m3",
-     "fraction": "inhalable",
-     "note": ""
-    },
-    {
-     "kind": "biological limit value",
-     "value": 15,
-     "unit": "ug Pb/100 ml blood",
-     "fraction": null,
-     "note": "from 1 Jan 2029; 30 ug/100 ml until 31 Dec 2028 per Irish HSA, EP press release gives 15 only: check"
-    }
-   ],
-   "notations": [
-    "reprotoxic"
-   ],
-   "legal_force": "binding (CAD 98/24/EC, not the CMR directive)",
-   "legal_source": {
-    "title": "Directive 98/24/EC (Chemical Agents Directive) as amended by Directive (EU) 2024/869",
-    "row": "Annex I binding OELV / Annex II BLV",
-    "url": "https://eur-lex.europa.eu/eli/dir/2024/869/oj"
-   },
-   "applies_from": "2026-04-09",
-   "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Previous OELV 0.15 mg/m3; previous BLV 70 ug/100 ml. Transposition due 9 April 2026 (EFTA record). 2024/869 also amends 2004/37/EC for reprotoxic lead."
+   "verified": true,
+   "notes": "The generic CAS 1332-21-4 is not in the directive; it lists the six fibre CAS numbers."
   },
   {
    "agent": "Auramine production",
@@ -775,18 +948,18 @@
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Manufacture of auramine",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "1. Manufacture of auramine",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false
+   "verified": true
   },
   {
    "agent": null,
@@ -795,18 +968,18 @@
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Work involving exposure to polycyclic aromatic hydrocarbons present in coal soot, coal tar or coal pitch",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "2. Work involving exposure to polycyclic aromatic hydrocarbons present in coal soot, coal tar or coal pitch",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
+   "verified": true,
    "related_agents": [
     "Coal-tar pitch",
     "Coal-tar distillation",
@@ -817,22 +990,22 @@
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "Work involving exposure to dusts, fumes and sprays produced during roasting and electro-refining of cupro-nickel mattes",
+   "substance_in_source": "Work involving exposure to dusts, fumes and sprays produced during the roasting and electro-refining of cupro-nickel mattes",
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Work involving exposure to dusts, fumes and sprays produced during roasting and electro-refining of cupro-nickel mattes",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "3. Work involving exposure to dusts, fumes and sprays produced during the roasting and electro-refining of cupro-nickel mattes",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
+   "verified": true,
    "related_agents": [
     "Nickel compounds"
    ]
@@ -840,22 +1013,22 @@
   {
    "agent": "Isopropyl alcohol manufacture (strong acids)",
    "explorer_match": "exact",
-   "substance_in_source": "Strong-acid process in the manufacture of isopropyl alcohol",
+   "substance_in_source": "Strong acid process in the manufacture of isopropyl alcohol",
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Strong-acid process in the manufacture of isopropyl alcohol",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "4. Strong acid process in the manufacture of isopropyl alcohol",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false
+   "verified": true
   },
   {
    "agent": "Wood dust",
@@ -864,18 +1037,18 @@
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Work involving exposure to hardwood dusts",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "5. Work involving exposure to hardwood dusts",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false
+   "verified": true
   },
   {
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
@@ -884,42 +1057,41 @@
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Work involving exposure to respirable crystalline silica dust generated by a work process",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "6. Work involving exposure to respirable crystalline silica dust generated by a work process",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false
+   "verified": true
   },
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "Work involving dermal exposure to mineral oils previously used in internal combustion engines (used engine oils)",
+   "substance_in_source": "Work involving dermal exposure to mineral oils that have been used before in internal combustion engines to lubricate and cool the moving parts within the engine",
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Work involving dermal exposure to mineral oils previously used in internal combustion engines (used engine oils)",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "7. Work involving dermal exposure to mineral oils that have been used before in internal combustion engines to lubricate and cool the moving parts within the engine",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
+   "verified": true,
    "related_agents": [
     "Mineral oils, untreated/mildly treated"
-   ],
-   "notes": "Entry attributed to 2019/130 by the Irish HSA consolidation."
+   ]
   },
   {
    "agent": "Engine exhaust, diesel",
@@ -928,40 +1100,39 @@
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Work involving exposure to diesel engine exhaust emissions",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC, Annex I, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "8. Work involving exposure to diesel engine exhaust emissions",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Attributed to 2019/130 by the HSA consolidation; limit value in Annex III (above)."
+   "verified": true
   },
   {
    "agent": "Welding fumes",
    "explorer_match": "exact",
-   "substance_in_source": "Welding fumes (work involving exposure to)",
+   "substance_in_source": "Work involving exposure to fumes from welding processes containing substances or mixtures which meet the criteria for classification as a category 1A or 1B carcinogen, mutagen or reproductive toxicant (Regulation (EC) No 1272/2008)",
    "cas": null,
    "values": [],
    "notations": [
-    "Annex I (processes/substances classified as carcinogenic)"
+    "Annex I"
    ],
-   "legal_force": "Annex I list: the directive's duties for carcinogens apply (substitution, exposure minimisation, health surveillance); no limit value in Annex I itself",
+   "legal_force": "Annex I: counts as a carcinogen/mutagen under Art. 2; the directive's duties apply; no limit value in Annex I itself",
    "legal_source": {
-    "title": "Directive 2004/37/EC, Annex I (List of substances, mixtures and processes)",
-    "row": "Welding fumes (work involving exposure to)",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive (EU) 2026/2450 of 21 October 2026, OJ L 30.10.2026 (Cellar cellar:5cc94331-d403-11f1-9458-01aa75ed71a1), Annex point (2)",
+    "row": "9. Work involving exposure to fumes from welding processes containing substances or mixtures which meet the criteria for classification as a category 1A or 1B carcinogen, mutagen or reproductive toxicant (Regulation (EC) No 1272/2008)",
+    "url": "https://publications.europa.eu/resource/celex/32026L2450"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Added by Directive (EU) 2026/2450 per search summaries; text says exposure to carcinogens released in welding must not exceed Annex III limits. No separate welding-fume limit value was set (trade press)."
+   "verified": true,
+   "notes": "Footnote: exposure shall not exceed the Annex III limit value of a carcinogen, mutagen or reprotoxic substance released during welding. Art. 18a(12): Commission to assess further limit values for substances in welding fumes. No separate welding-fume limit value."
   },
   {
    "agent": "Coke production",
@@ -970,36 +1141,36 @@
    "cas": null,
    "values": [],
    "notations": [],
-   "legal_force": "none found",
+   "legal_force": "no own entry",
    "legal_source": {
-    "title": "Directive 2004/37/EC Annex I (searched, not found as own entry)",
-    "row": "not found",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "title": "Directive 2004/37/EC Annex I and Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
+    "row": "not listed",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "The coordinator's task text listed coke production as an Annex I item; the search summaries list only the eight entries above (coal soot/tar/pitch PAH work is the closest). PAH mixtures limit (2026/2450) is relevant."
+   "verified": true,
+   "notes": "Annex I has no coke production item (items 1 to 8, plus 9 welding fumes since 2026). Coal soot/tar/pitch PAH work (item 2) and the PAH mixtures limit apply to coking plants."
   },
   {
    "agent": null,
    "explorer_match": "none",
-   "substance_in_source": "Dichloromethane, tetrachloroethylene, styrene, N,N-dimethylformamide, 1,1,1-trichloroethane etc.",
+   "substance_in_source": "Dichloromethane, tetrachloroethylene, styrene, 1,1,1-trichloroethane, 1,2-dichloropropane, pentachlorophenol",
    "cas": null,
    "values": [],
    "notations": [],
    "legal_force": "no Annex III value",
    "legal_source": {
-    "title": "Directive 2004/37/EC Annex III (not listed)",
+    "title": "Directive 2004/37/EC Annex III, Consolidated text 02004L0037-20240408 (version 007.001, Cellar cellar:b6405fae-280e-11ef-a195-01aa75ed71a1)",
     "row": "not listed",
-    "url": "https://eur-lex.europa.eu/eli/dir/2004/37"
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408"
    },
    "applies_from": null,
    "transitional": null,
    "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "None of these is in Annex III as far as the search summaries show. Some may have indicative OELVs under Directive 98/24/EC or national limits; not checked here."
+   "verified": true,
+   "notes": "Not in Annex III. Some may have indicative OELVs under Directive 98/24/EC or national limits; not checked."
   }
  ]
 }
