@@ -307,6 +307,17 @@ def build_burden(R, src, counts):
     return items, framing, framing_eu
 
 
+def worker_cancers(agent, concerns):
+    """The cancer sites of an agent that apply to this link: those of adult workers, or, where the
+    link concerns the worker's children, the childhood sites. Every page reads this one list."""
+    kids = concerns == "children"
+    out = {"est": [], "sus": []}
+    for c in agent.get("cancers") or []:
+        if c["cancer"].startswith("Childhood") == kids:
+            out["est" if c["evidence"] == "Sufficient" else "sus"].append(c["cancer"])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--publish", action="store_true", help="only links confirmed by verify/status.json")
@@ -334,6 +345,9 @@ def main():
         status = status["status"]
     sectors_cfg = jload(os.path.join(ROOT, "scripts", "workplace", "job_sectors.json"))["sectors"]
     sector_of = {j: s["id"] for s in sectors_cfg for j in s["jobs"]}
+
+    # the answer sentence of a job page, where it was written by hand (otherwise a rule writes it)
+    answers = {k: v for k, v in (jload(os.path.join(R, "answers.json")) or {}).items() if not k.startswith("_")}
 
     src = Sources()
     used = set()
@@ -389,6 +403,7 @@ def main():
             used.update(k for k in ks if k)
             link = {"agent": aid, "type": it.get("type"), "tier": it.get("tier"), "status": label,
                     "concerns": it.get("concerns"),
+                    "cancers": worker_cancers(agents_by_id[aid], it.get("concerns")),
                     "band": best, "prev": prev_out,
                     "period": it.get("period"), "tasks": tks,
                     "products": [bil(p_) for p_ in it.get("products") or []],
@@ -415,6 +430,7 @@ def main():
             "agency_temp": bool(jr.get("agency_temp_relevant")),
             "product_terms": {"en": notes.get("product_terms_en") or [], "zh": notes.get("product_terms_zh") or []},
             "tasks": tasks, "links": links, "controls": job_controls(R, jid, src, used),
+            "answer": answers.get(jid),
             "not_included": (d3 or {}).get("considered_not_included") or [],
             "iarc_notes": [{"evaluation": x.get("evaluation"), "group": x.get("group"),
                             "volume": x.get("volume"), "note": bil(x.get("note")),

@@ -52,6 +52,46 @@
    "for": {
     "agent": null,
     "agents": [
+     "Lead compounds, inorganic"
+    ],
+    "task": "solder"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Lead fume and dust should be controlled at the source, for example by local exhaust at the soldering station, before anyone relies on a respirator.",
+      "zh": "铅烟、铅尘应先从源头控制，例如在焊锡工位装局部排风；不能一上来就靠呼吸防护用品。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "No eating, drinking or smoking where lead solder is used. Wash your hands and face before you eat, drink or smoke.",
+      "zh": "用含铅焊料的地方不吃东西、不喝水、不吸烟。吃饭、喝水、吸烟前先洗手洗脸。"
+     },
+     {
+      "en": "Your employer should find out how much lead is in the air where lead solder is used and, where the level calls for it, offer blood lead tests at no cost to you.",
+      "zh": "用含铅焊料的地方，用人单位应查明空气中的铅有多少；达到规定水平的，应免费为劳动者检测血铅。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "US eCFR, 29 CFR 1910.1025 Lead (read 2 December 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+     "locator": "(d)(2) initial determination; (e)(1) engineering and work practice controls; (i)(1) and (i)(4)(iii) hygiene; (j)(1)(iii) and (j)(2)(i) medical surveillance and blood lead",
+     "quote": "wash their hands and face prior to eating, drinking, smoking or applying cosmetics",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Added in the editorial pass of 2 December 2026: the job page listed soldering with lead and gave no measure. Wording is ours; the duties are those of the US general-industry lead standard. No source was read for lead-free solder as a substitute, so none is given."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
      "Trichloroethylene",
      "Benzene",
      "Dichloromethane"
@@ -382,7 +422,14 @@
    "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
    "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
    "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1025 Lead (read 2 December 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+   "locator": "(d)(2) initial determination; (e)(1) engineering and work practice controls; (i)(1) and (i)(4)(iii) hygiene; (j)(1)(iii) and (j)(2)(i) medical surveillance and blood lead",
+   "quote": "wash their hands and face prior to eating, drinking, smoking or applying cosmetics",
+   "verified": true
   }
  ],
- "notes": "substitution_examples is empty: the only candidate (NIOSH 1993 evaluation of a citrus cleaner) concerned a metal-parts shop, not electronics, and the substitute caused skin problems, so it was not used. n-Hexane (washing solvent, not IARC-classified) is a main neurotoxic hazard in Chinese electronics; not in scope here."
+ "notes": "substitution_examples is empty: the only candidate (NIOSH 1993 evaluation of a citrus cleaner) concerned a metal-parts shop, not electronics, and the substitute caused skin problems, so it was not used. n-Hexane (washing solvent, not IARC-classified) is a main neurotoxic hazard in Chinese electronics; not in scope here. Editorial pass 2026-12-02 (prototype): measures for soldering added from 29 CFR 1910.1025 (read today); the arsenic task is now named 'making semiconductor wafers and chips' in both files."
 }

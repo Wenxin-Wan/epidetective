@@ -19,6 +19,8 @@ import json
 import os
 import re
 
+import pages_v2
+
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TPL = os.path.join(HERE, "templates")
 WLANGS = ("en", "zh")
@@ -581,10 +583,14 @@ Site.search_index = search_index
 def render_all(H, wp, wstr, main_d, lang, published):
     """[(path under the language root, html)] and the search index text."""
     site = Site(H, wp, wstr, main_d, lang, published)
-    pages = [site.hub_page()]
-    pages += [site.job_page(j) for j in wp["jobs"] if j["links"] or wp["meta"]["mode"] != "published"]
+    # the second design (pages_v2.py): the hub and the prototype jobs; the other jobs keep the first renderer
+    pages = [site.hub_page_v2()]
+    pages += [(site.job_page_v2(j) if j["id"] in pages_v2.NEW_JOBS else site.job_page(j))
+              for j in wp["jobs"] if j["links"] or wp["meta"]["mode"] != "published"]
     pages += [site.agent_page(a) for a in wp["agents"]]
     pages += [site.agents_page(), site.cancers_page(), site.clinician_page(), site.patients_page(), site.method_page()]
+    # the new job page must hold for all 50 jobs before it is rolled out: render each one and fail on any error
+    pages_v2.check_all(site, wp, os.environ.get("WORK_V2_REPORT"))
     return site, pages
 
 
@@ -616,7 +622,7 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
             "CANONICAL": H["abs_url"](lang, path),
             "WP_TITLE": site.esc(page["title"]), "WP_DESC": site.esc(page["desc"]),
             "WP_ROBOTS": "" if (published or page["class"] == "w-hub") else '<meta name="robots" content="noindex">',
-            "WP_CLASS": page["class"], "WP_ROOT": rr,
+            "WP_CLASS": page["class"] + ((" " + page["body_class"]) if page.get("body_class") else ""), "WP_ROOT": rr,
             "WP_DRAFT": site.draft_box(),
         })
         og = H["OG_IMAGES"]["work.html"]
@@ -641,7 +647,7 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
             main = fill(templates["work-hub.html"], ctx, "%s/work.html" % lang)
         else:
             ctx["WP_HERO"], ctx["WP_BODY"] = page["hero"], page["body"]
-            tpl = {"w-job": "work-job.html", "w-agent": "work-agent.html", "w-cancers": "work-cancers.html",
+            tpl = {"w-job": "work-job.html", "w-job2": "work-job.html", "w-agent": "work-agent.html", "w-cancers": "work-cancers.html",
                    "w-clin": "work-clinician.html", "w-agents": "work-agents.html", "w-patients": "work-patients.html", "w-method": "work-method.html"}[page["class"]]
             main = fill(templates[tpl], ctx, "%s/%s" % (lang, path))
         ctx["WP_MAIN"] = main
@@ -986,3 +992,4 @@ Site.det, Site.merged = det, merged
 Site.agent_card, Site.cancer_line, Site.band_chip, Site.cards = agent_card, cancer_line, band_chip, cards
 Site.job_page, Site.agent_page, Site.hub_page, Site.agents_page = job_page, agent_page, hub_page, agents_page
 Site.limits_table = limits_table
+pages_v2.attach(Site)

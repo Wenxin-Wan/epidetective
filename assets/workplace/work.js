@@ -52,21 +52,46 @@
     openFor(location.hash);
   }
 
-  /* ---------- hub search ---------- */
-  var box = $("#find.w-search");
+  /* ---------- job page: tap a cancer on the figure, see the agents it comes from ---------- */
+  var jtbl = $(".j2-tbl"), jfl = $(".j2-filter");
+  if (jtbl && jfl) {
+    var jrows = $$(".j2-row", jtbl), jlabels = $$("a.bf-l");
+    var showSite = function (site, name) {
+      jrows.forEach(function (r) { r.hidden = !!site && (" " + (r.getAttribute("data-sites") || "") + " ").indexOf(" " + site + " ") < 0; });
+      $$("tbody", jtbl).forEach(function (tb) { tb.hidden = !$$(".j2-row", tb).some(function (r) { return !r.hidden; }); });
+      jlabels.forEach(function (l) { l.classList.toggle("on", !!site && l.getAttribute("data-site") === site); });
+      jfl.hidden = !site;
+      if (site) $("span", jfl).textContent = jfl.getAttribute("data-t") + " " + name;
+    };
+    jlabels.forEach(function (l) {
+      l.addEventListener("click", function () { var t = $("text", l); showSite(l.getAttribute("data-site"), t ? t.textContent : ""); });
+    });
+    $(".j2-all", jfl).addEventListener("click", function () { showSite(""); });
+  }
+  var jts = $$("details.j2-t");
+  if (jts.length) {
+    var jsaved = [];
+    window.addEventListener("beforeprint", function () { jsaved = jts.map(function (d) { return d.open; }); jts.forEach(function (d) { d.open = true; }); });
+    window.addEventListener("afterprint", function () { jts.forEach(function (d, i) { d.open = jsaved[i]; }); });
+  }
+  $$(".j2-print").forEach(function (b) { b.hidden = false; b.addEventListener("click", function () { window.print(); }); });
+
+  /* ---------- hub: the search box filters the job index ---------- */
+  var box = $("#find.ix-search");
   if (box) {
-    var input = $("#wsearch", box), list = $("#wsearch-list", box), msg = $(".search-msg", box);
-    var data = null, loading = false, active = -1, root = box.getAttribute("data-root") || "";
-    function load(cb) {
+    var input = $("#wsearch", box), status = $(".ix-status"), data = null, loading = false;
+    var irows = $$(".ix-sec li"), isecs = $$(".ix-sec"), byHref = {};
+    irows.forEach(function (li) { byHref[$("a", li).getAttribute("href")] = li; });
+    var load = function (cb) {
       if (data) return cb();
       if (loading) return;
-      loading = true; msg.textContent = box.getAttribute("data-loading");
+      loading = true;
       fetch(box.getAttribute("data-index")).then(function (r) { return r.json(); }).then(function (d) {
         d.forEach(function (e) { e._n = norm(e.n); e._k = (e.k || []).map(norm); });
-        data = d; loading = false; msg.textContent = ""; cb();
-      }).catch(function () { loading = false; msg.textContent = ""; });
-    }
-    function score(e, toks) {
+        data = d; loading = false; cb();
+      }).catch(function () { loading = false; });
+    };
+    var score = function (e, toks) {
       var total = 0;
       for (var i = 0; i < toks.length; i++) {
         var t = toks[i], best = 99;
@@ -81,53 +106,45 @@
         total += best;
       }
       return total;
-    }
-    function hint(e, toks) {
+    };
+    var hint = function (e, toks) {
       for (var j = 0; j < e.k.length; j++) { var k = norm(e.k[j]); if (toks.every(function (t) { return k.indexOf(t) >= 0; }) && norm(e.n).indexOf(toks[0]) < 0) return e.k[j]; }
       return "";
-    }
-    function render(q) {
-      list.textContent = ""; active = -1;
-      var toks = norm(q).split(/\s+/).filter(Boolean);
-      if (!toks.length) { list.hidden = true; input.setAttribute("aria-expanded", "false"); msg.textContent = ""; return; }
-      var groups = { job: [], agent: [] };
-      data.forEach(function (e) { var s = score(e, toks); if (s >= 0) groups[e.t].push([s, e]); });
-      ["job", "agent"].forEach(function (g) { groups[g].sort(function (a, b) { return a[0] - b[0] || a[1].n.localeCompare(b[1].n); }); });
-      var any = false;
-      [["job", 8, "data-jobs"], ["agent", 5, "data-agents"]].forEach(function (g) {
-        var hits = groups[g[0]].slice(0, g[1]);
-        if (!hits.length) return;
-        any = true;
-        var h = el("li", null, box.getAttribute(g[2])); h.setAttribute("role", "presentation"); list.appendChild(h);
-        hits.forEach(function (h2) {
-          var e = h2[1], li = el("li"), a = el("a"); li.setAttribute("role", "presentation");
-          a.href = root + e.u; a.setAttribute("role", "option");
-          var left = el("span", null, e.n), hn = hint(e, toks);
-          a.appendChild(left);
-          var right = el("span", "rs", hn || e.s || ""); a.appendChild(right);
-          li.appendChild(a); list.appendChild(li);
-        });
+    };
+    var apply = function (q) {
+      var toks = norm(q).split(/\s+/).filter(Boolean), n = 0, agents = [];
+      status.textContent = "";
+      if (!toks.length) {
+        irows.forEach(function (li) { li.hidden = false; $(".ix-hint", li).textContent = ""; });
+        isecs.forEach(function (s2) { s2.hidden = false; });
+        return;
+      }
+      irows.forEach(function (li) { li.hidden = true; });
+      data.forEach(function (e) {
+        var sc = score(e, toks);
+        if (sc < 0) return;
+        if (e.t === "agent") { agents.push(e); return; }
+        var li = byHref[e.u];
+        if (li) { li.hidden = false; n++; $(".ix-hint", li).textContent = hint(e, toks); }
       });
-      list.hidden = !any; input.setAttribute("aria-expanded", any ? "true" : "false");
-      msg.textContent = any ? "" : box.getAttribute("data-none");
-    }
-    input.addEventListener("input", function () { load(function () { render(input.value); }); });
-    input.addEventListener("focus", function () { load(function () { if (input.value) render(input.value); }); });
+      isecs.forEach(function (s2) { s2.hidden = !$$("li", s2).some(function (li) { return !li.hidden; }); });
+      status.appendChild(document.createTextNode(n ? box.getAttribute("data-count").replace("{n}", n) : box.getAttribute("data-none")));
+      if (agents.length) {
+        status.appendChild(document.createTextNode(" · " + box.getAttribute("data-agents") + ":"));
+        agents.slice(0, 5).forEach(function (e) { var a = el("a", null, e.n); a.href = e.u; status.appendChild(a); });
+      }
+    };
+    input.addEventListener("input", function () { load(function () { apply(input.value); }); });
     $$(".search-chip", box).forEach(function (b) {
-      b.addEventListener("click", function () { input.value = b.getAttribute("data-q"); input.focus(); load(function () { render(input.value); }); });
+      b.addEventListener("click", function () { input.value = b.getAttribute("data-q"); input.focus(); load(function () { apply(input.value); }); });
     });
     input.addEventListener("keydown", function (ev) {
-      var links = $$("a", list);
-      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
-        if (!links.length) return; ev.preventDefault();
-        active = ev.key === "ArrowDown" ? Math.min(active + 1, links.length - 1) : Math.max(active - 1, 0);
-        links.forEach(function (a, i) { a.setAttribute("aria-selected", i === active ? "true" : "false"); });
-        links[active].scrollIntoView({ block: "nearest" });
-      } else if (ev.key === "Enter") {
-        var t = links[active >= 0 ? active : 0]; if (t) { ev.preventDefault(); window.location.href = t.href; }
-      } else if (ev.key === "Escape") { list.hidden = true; input.setAttribute("aria-expanded", "false"); }
+      if (ev.key === "Enter") {
+        var first = irows.filter(function (li) { return !li.hidden; })[0];
+        if (first && input.value.trim()) { ev.preventDefault(); window.location.href = $("a", first).href; }
+      } else if (ev.key === "Escape") { input.value = ""; if (data) apply(""); }
     });
-    document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) { list.hidden = true; input.setAttribute("aria-expanded", "false"); } });
+    if (input.value) load(function () { apply(input.value); });
   }
 
   /* ---------- the private list for the doctor ---------- */
