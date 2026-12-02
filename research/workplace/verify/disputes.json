@@ -3,54 +3,50 @@
  "items": [
   {
    "job": "aluminium-smelter",
-   "agent": "Aluminium production",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "aluminium-smelter",
    "agent": "Carbon electrode manufacture",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "iarc_occupation",
     "tier": "T1",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Note for the page text, not a correction: the Chinese study (excess lung cancer) pooled carbon electrode workers and aluminium pot-room workers, and IARC says the share due to electrode manufacture is questionable. Do not present it as electrode-only evidence.",
+    "V1: D3 cites Vol. 100F-22 'Section 1.3 (anode manufacturing)' for this link; the clearer source is Vol. 92 Section 5 (limited evidence, lung).",
+    "V2 type/tier: D3 T1 iarc_occupation, V2 T2 task_specific (IARC (Vol. 92, 2010) evaluated carbon electrode manufacture as an industry (Group 2A), but the smelter worker's job is aluminium production; anode/paste-plant work is one task area (Vol. 100F Table 1.2). T1 only holds for anode-plant staff; I would label it task_specific or keep T1 with that explanation.)"
    ]
   },
   {
    "job": "aluminium-smelter",
    "agent": "Coal-tar pitch",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Pitch exposure in anode making is documented (occurs: yes). But IARC's Group 1 evaluation of coal-tar pitch is 'as encountered in paving and roofing', not in aluminium production, so the cancer evidence the explorer attaches (lung sufficient, bladder limited) is paving and roofing evidence. Aluminium work was judged under the separate 'aluminium production' evaluation.",
+    "V1: Proposed fix: keep the link only as T2 exposure_sources with a page note that the cancer evidence for pitch comes from paving and roofing and the aluminium evidence is under 'Aluminium production'; or merge it into the first link. Do not describe the type as task_specific with the pitch evaluation's cancers as if evaluated for smelter workers.",
+    "V1: 'Handled hot' in the how sentence is not in the source (IARC only says the paste is added to the pots and bakes; PAH emissions are described at Section 1.3). Reword.",
+    "V2 type/tier: D3 T2 task_specific, V2 T2 exposure_sources (Pitch binder is the PAH source in every Soderberg and prebake smelter (Vol. 100F s.1.2-1.3, Table 1.1 CTPV); label difference only.)"
    ]
   },
   {
    "job": "aluminium-smelter",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: not_supported",
+    "V1: The only support is one word in a list of 'other potential exposures'. No measurement, no task, no statement about pot linings or insulation. 'Old pot linings and insulation could contain asbestos' is the D3 author's inference, not IARC's.",
+    "V1: Rests on a list entry, so under decisions-d3 item 8 it should be dropped. Proposed fix: drop the link (or, at most, move it to considered_not_included with the reason 'listed once in Vol. 100F-22 without data').",
+    "V2 doubts it: Vol. 100F aluminium s.1.3 lists asbestos only as a 'potential' exposure with no data; D3 already flags low confidence/mainly_past. I rate it borderline; acceptable only as low-confidence."
    ]
   },
   {
@@ -458,214 +454,6 @@
    ]
   },
   {
-   "job": "chemical-plant-operator",
-   "agent": "Vinyl chloride",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "1,3-Butadiene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Ethylene oxide",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Acrylonitrile",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Formaldehyde",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Styrene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Dichloromethane",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Trichloroethylene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Bis(chloromethyl)ether; chloromethyl methyl ether",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "ortho-Toluidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Benzidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "2-Naphthylamine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "4-Aminobiphenyl",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Acid mists, strong inorganic",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Isopropyl alcohol manufacture (strong acids)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
    "job": "chimney-sweep",
    "agent": "Soot (chimney sweeps)",
    "status": "disputed",
@@ -713,45 +501,6 @@
      "quote": "the largest exposed groups are carpenters, construction trades helpers and labourers, electricians, and janitors, caretakers and building superintendents",
      "opened": true
     }
-   ]
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Radon-222 & decay products",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
    ]
   },
   {
@@ -1064,136 +813,6 @@
    },
    "reasons": [
     "V1 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Textile manufacturing industry",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Auramine production",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Magenta production",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Benzidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "2-Naphthylamine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "4-Aminobiphenyl",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "ortho-Toluidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "4-Chloro-ortho-toluidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
    ]
   },
   {
@@ -1819,106 +1438,62 @@
   },
   {
    "job": "foundry-worker",
-   "agent": "Iron and steel founding",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "foundry-worker",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "foundry-worker",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "foundry-worker",
-   "agent": "Nickel compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "foundry-worker",
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: Supported. Organic binders since the late 1950s is stated in the Vol. 100F-34 summary of exposure.",
+    "V2 type/tier: D3 T2 task_specific, V2 T2/T3 task_specific (Vol. 100F Table 1.1 gives measurements (core makers 200 ug/m3 geometric mean, Westberg 2005); T2 via IARC exposure data is fine.)"
    ]
   },
   {
    "job": "foundry-worker",
    "agent": "Welding fumes",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Confirmed from full text: one sentence in Vol. 100F-34 says fettlers are exposed to fumes from welding and flame-cutting. No measurements and no foundry data in Vol. 118. 'Weld and flame-cut to repair and trim castings' adds 'repair', which IARC does not say.",
+    "V1: Proposed fix: keep as confidence low with the how sentence reworded to 'IARC notes fettlers are exposed to fumes from grinding, welding and flame-cutting', or drop (the T1 foundry link already covers it).",
+    "V2 doubts it: Occurrence is supported (Vol. 100F foundry s.1.2: fettling operations such as welding and flame cutting), but D3 cites only Vol. 118 s.6.1 (cancer in humans), which does not show foundry occurrence. Keep at low confidence but replace/add the Vol. 100F foundry locator as source."
    ]
   },
   {
    "job": "foundry-worker",
    "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Mainly_past is right (data 1922-1989). Low confidence is right; the 'cadmium oxide fume' wording comes from the copper-cadmium alloy workers' part of the same study, with foundry workers included.",
+    "V2 doubts it: Same Vol. 100F sentence ('cadmium in workers with non-ferrous metals'); not iron and steel founding. Low confidence appropriate, mainly_past ok."
    ]
   },
   {
    "job": "foundry-worker",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Supported by one 1989 UK blood study reported in Vol. 100F-34 (lead raised in all workers, low-alloy and stainless steel foundry). Period is given as past_and_current but the only data are from 1989; change to mainly_past.",
+    "V1: Keep at low confidence.",
+    "V2 doubts it: Supported only by one sentence on lead in dusts/blood lead of foundry workers (Vol. 100F foundry s.1.2); non-ferrous castings mainly. Low confidence appropriate; type exposure_sources is too generic - task_specific (non-ferrous/lead-containing castings)."
    ]
   },
   {
@@ -2140,185 +1715,77 @@
    ]
   },
   {
-   "job": "lab-technician",
-   "agent": "Formaldehyde",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "ortho-Toluidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "4-Chloro-ortho-toluidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "Trichloroethylene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
    "job": "machinist",
    "agent": "Mineral oils, untreated/mildly treated",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "machinist",
-   "agent": "Cobalt metal with tungsten carbide",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "machinist",
-   "agent": "Trichloroethylene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: Strongest link in this job: IARC names metal machining as an occupation with sufficient evidence for these oils. Could be considered T1-like; T2 is acceptable.",
+    "V2 type/tier: D3 T2 task_specific, past_and_current, V2 T2 exposure_sources, mainly_past (Vol. 100F says studied mineral oils in metalworking were 'likely to be highly treated' and the Group 1 evidence is scrotal cancer from untreated oils; current water-miscible/refined fluids are not the evaluated agent. I would set period mainly_past (or add a caveat); D3 uses past_and_current.)"
    ]
   },
   {
    "job": "machinist",
    "agent": "1,1,1-Trichloroethane",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Better support exists than D3 cites: Vol. 130 Section 1.4.4 lists 'metal-machining occupations' and 'mechanics and repairmen' among occupations with exposure, and names use as a coolant and lubricant in cutting oils (US EPA 1994). Add this locator. Mainly_past is right (pre-Montreal Protocol).",
+    "V2 doubts it: Source is Vol. 130 s.1.2.3 (uses); I could not open Vol. 130 here. Same general-use evidence as PCE/DCM which D3 excluded (inconsistent). 1,1,1-TCA is Group 2A, explorer includes it."
    ]
   },
   {
    "job": "machinist",
    "agent": "Benzene",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "machinist",
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "machinist",
-   "agent": "Nickel compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: not_supported",
+    "V1: The only source is a statement in the welding monograph about metal-cleaning solvents; it does not mention machinists or machining. No machinist exposure, no measurement.",
+    "V1: Proposed fix: drop the link (decisions-d3 item 8, low-confidence link not confirmed). Could go to considered_not_included.",
+    "V2 doubts it: Only a JEM co-exposure sentence on benzene in metal-cleaning solvents (Vol. 118 s.1.3.6), not machinist-specific. Weak; mainly_past/low, consider dropping."
    ]
   },
   {
    "job": "machinist",
    "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Low confidence is appropriate: occupation-level only; the how sentence ('cadmium-containing alloys and plated parts') is a reasonable reading of WES Table 40 but not a machinist measurement.",
+    "V2 doubts it: Only EU-OSHA WES task share ('machining of metal alloys 11%'); source supports a task, not a cadmium-specific exposure in machinists. Low confidence appropriate; consider dropping."
    ]
   },
   {
    "job": "machinist",
    "agent": "Welding fumes",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: not_supported",
+    "V1: No source places welding in the machinist's tasks. The 50%/44% figures are for mechanics and fitters, a different occupational group in Table 1.5 (D3's own note calls it a weak match). 'Maintenance staff weld repairs on machines' has no source.",
+    "V1: Proposed fix: drop the link (item 8).",
+    "V2 doubts it: Prevalence band 'some' (10-50%) is cited to Vol. 118 s.6.1, which is cancer evidence, not a prevalence figure; I found no job-level figure for machinists. Occurrence (maintenance repair welding) is plausible but needs a WES/CAREX figure; otherwise set not_quantified or drop."
    ]
   },
   {
@@ -2739,80 +2206,16 @@
   },
   {
    "job": "plastics-composites-worker",
-   "agent": "Styrene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Vinyl chloride",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Formaldehyde",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Dichloromethane",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
    "agent": "Acrylonitrile",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: The Vol 136 Q&A supports occupational exposure 'in the production of acrylonitrile and its use in polymer production' (mentions ABS), i.e. polymer plants. It does not describe moulders, laminators or fabricators. 'task_specific' is not supported for this job; propose dropping it here (the link belongs on chemical-plant-operator) or changing to exposure_sources T2 low with how limited to polymer production."
    ]
   },
   {
@@ -2950,41 +2353,16 @@
   },
   {
    "job": "quarry-worker",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "quarry-worker",
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "quarry-worker",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: WES gives only a sector figure (8.6% vs 1.7%, 'any level') and no circumstance for quarries; 'Some rock contains asbestos' is not in the source. Propose reword how to 'about 1 in 12 workers in the mining and quarrying sector surveyed were probably exposed; the source does not say how', or drop; T2 low is generous for a sector tick."
    ]
   },
   {
@@ -3168,132 +2546,44 @@
   },
   {
    "job": "rubber-worker",
-   "agent": "Rubber manufacturing industry",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "2-Naphthylamine",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
    "agent": "4-Aminobiphenyl",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "ortho-Toluidine",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "2-Mercaptobenzothiazole",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Source only says 4-aminobiphenyl 'has been used in the past as a rubber antioxidant' and that 'No exposure measurements are available'. No exposure of rubber workers is described, so T2 (exposure data) is not met. Proposed fix: drop, or downgrade to T3 with how reworded to 'historical use as antioxidant; no measurements'."
    ]
   },
   {
    "job": "rubber-worker",
    "agent": "Trichloroethylene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Section 1.3.5 only lists TCE and 1,1,1-trichloroethane among solvents quantified in 10 Dutch plants (late 1980s); no concentrations are given and no link to gluing or cleaning is made (the highest exposures were in 'pre-treating departments'). 'how' (parts glued or cleaned) is not in the source. Proposed fix: reword how to 'one of the solvents measured in Dutch plants in the late 1980s', downgrade to T3, or drop."
    ]
   },
   {
    "job": "rubber-worker",
    "agent": "1,1,1-Trichloroethane",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "Formaldehyde",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Same as trichloroethylene: named as a measured solvent only, no values, no task link, late-1980s Netherlands. The 'largely phased out' remark in notes is unsourced. Proposed fix: downgrade to T3 with reworded how, or drop."
    ]
   },
   {
@@ -3533,198 +2823,49 @@
    ]
   },
   {
-   "job": "underground-miner",
-   "agent": "Haematite mining (underground)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "underground-miner",
-   "agent": "Radon-222 & decay products",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "underground-miner",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "underground-miner",
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "underground-miner",
-   "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "underground-miner",
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "welder",
-   "agent": "Welding fumes",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
    "job": "welder",
    "agent": "UV emissions from welding",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "welder",
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "welder",
-   "agent": "Nickel compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "welder",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "welder",
-   "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "welder",
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: The notes-field remark that oxyfuel welding emits much less UV is supported (Vol. 118 1.3.5: 'UV radiation emissions from oxyfuel (gas) welding are generally much lower').",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2 task_specific (Arc UV exists only while arc welding; either label is defensible.)"
    ]
   },
   {
    "job": "welder",
    "agent": "Trichloroethylene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Confirmed from full text that IARC names TCE/chlorinated solvents for cleaning coated metal in tandem with welding. But the Working Group says it could not find TCE exposure levels for welders, the 10-20% figure covers chlorinated solvents in general across three occupations, and 'breakdown products near the arc' is IARC's hydrogen chloride and possibly phosgene (Burgess 1995), which is not TCE exposure as such.",
+    "V1: Proposed fix: keep as confidence low; state in the how sentence that this is a co-exposure noted by IARC with no measurements; fix the prevalence basis to say 'chlorinated solvents' not 'TCE'. Drop if the coordinator wants only measured links.",
+    "V2 doubts it: Not doubtful: Vol. 118 s.1.3.6 (and Vol. 106 s.1.2.2) support cleaning solvents used with welding. I missed it in my first pass. Evidence is qualitative (low confidence is right)."
    ]
   },
   {
    "job": "welder",
    "agent": "Benzene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: The two facts are confirmed, but the 11% (4% after 1980) is the share of job periods in any occupation with welding fumes that also had benzene, not welders. 'Cleaned with benzene-containing solvent before welding' joins two separate statements; IARC does not say welders used these solvents.",
+    "V1: Proposed fix: downgrade to confidence low and rewrite as 'In the past benzene was used in metal-cleaning solvents; in a Canadian job-exposure matrix about 4% of job periods with welding fumes after 1980 also involved benzene', or drop. Period mainly_past is right.",
+    "V2 doubts it: Only support is a JEM co-exposure figure (11% of CANJEM job periods with welding fumes also benzene-exposed, 4% after 1980; Vol. 118 s.1.3.6). It is real but weak and not welder-specific; low confidence is right. Keep only as mainly_past/low or drop."
    ]
   },
   {
