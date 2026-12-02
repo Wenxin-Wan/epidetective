@@ -1,0 +1,52 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/cook-chef.json. diff filled in after comparison.",
+ "job": "cook-chef",
+ "derived": [
+  {
+   "agent": "Frying, high-temperature emissions",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 95 (2010), Household use of solid fuels and high-temperature frying, Section 1.4",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Table 1.11",
+     "quote": "Airborne PM and PAH levels in kitchens significantly exceeded those in dining areas.",
+     "verified": true
+    },
+    {
+     "citation": "Urinary 1-hydroxypyrene and malondialdehyde in male workers in Chinese restaurants. Occup Environ Med 2008",
+     "url": "https://europepmc.org/article/PMC/PMC2602750",
+     "locator": "Abstract",
+     "quote": "Urinary 1-OHP levels were significantly associated with work in kitchens",
+     "verified": true
+    }
+   ],
+   "note": "Wok frying, deep frying, grilling. Vol. 95 says occupational exposure has not been characterised systematically."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 95 (2010), High-temperature frying, Table 1.11 (Vainiotalo & Matveinen 1993)",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Table 1.11",
+     "quote": "Formaldehyde: Highest concentrations in grill kitchens (0.24 and 0.75 mg/m3)",
+     "verified": true
+    }
+   ],
+   "note": "Aldehydes from heated fat; grilling."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": []
+ }
+}

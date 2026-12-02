@@ -151,6 +151,13 @@ a.chip:hover{border-color:var(--ink)}.chip.task{background:var(--paper-deep)}
 .print-src{display:none}
 @media (max-width:899px){.wp .w-hero .wrap{padding-block:18px 16px}.w-card{max-width:none}}
 
+.wp .chip{text-transform:none;letter-spacing:0;font-family:var(--serif);font-weight:400;font-size:.8rem}
+.wp .chip.badge{white-space:normal}
+.acards{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:1000px){.acards{grid-template-columns:repeat(2,minmax(0,1fr))}.wp .w-main{max-width:1180px}}
+.acard{margin:0;min-width:0}
+.ac-chips .chip.task{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w-tasks .chip{font-size:.76rem}
 /* ---------- print: a job sheet and the clinician card, two A4 pages at most ---------- */
 @media print{
   @page{size:A4;margin:11mm 12mm}

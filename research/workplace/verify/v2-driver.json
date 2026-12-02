@@ -1,0 +1,76 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/driver.json. diff filled in after comparison.",
+ "job": "driver",
+ "derived": [
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Summary of data (5.1)",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "5.1 Exposure data",
+     "quote": "professional drivers are exposed on average to lower levels of around 2 µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Summary of data (5.1)",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "5.2.1(b) bladder, lung studies",
+     "quote": "Significantly increased standardized incidence rates for urinary bladder cancer were found in two cohorts of bus drivers",
+     "verified": true
+    }
+   ],
+   "note": "Elemental-carbon levels: miners >100, diesel mechanics 20-40, professional drivers ~2 ug/m3. Vol. 105 ranks professional drivers highest for gasoline exhaust."
+  },
+  {
+   "agent": "Automotive gasoline",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(ii)",
+     "quote": "Gasoline tanker drivers are exposed to vapour released during the transfer of gasoline from tanker trucks to storage tanks",
+     "verified": true
+    }
+   ],
+   "note": "Only for fuel-tanker drivers (槽罐车) and refuelling; not for general truck or bus drivers."
+  },
+  {
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(b)(ii) and (a)(v)",
+     "quote": "road tanker drivers had high levels of exposure to many of the agents (benzene, 39.2 mg/m3 ...) for short periods of time (< 1 hour)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(v)",
+     "quote": "bus drivers in Genoa (20 µg/m3)",
+     "verified": true
+    }
+   ],
+   "note": "Short peaks for tanker drivers; traffic-related benzene for bus drivers."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": []
+ }
+}

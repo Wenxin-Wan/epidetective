@@ -33,5 +33,21 @@
   }
  ],
  "derivation_notes": "Single agent. Peters 2012 is CAREX-style estimate (about 1 in 10 Canadian workers, per CAREX page not independently opened).",
- "diff": null
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Glyphosate",
+    "why_doubtful": "Not outdoor work in the sun sense: grounds maintenance/herbicide use is plausible but I found no source for outdoor workers; D3 medium confidence. Suggest drop or add a groundskeeper-specific measurement."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Solar radiation",
+    "d3": "T2 exposure_sources",
+    "v2": "T2 exposure_sources",
+    "why": "Agreement. Note D3 prevalence 'most' is built from Australian agriculture (99%) and construction (86%) sector figures marked verified:false, while outdoor-worker is a cross-sector job; the Canadian CAREX estimate (about 1 in 10 workers) is a different quantity. Label as sector-level."
+   }
+  ]
+ }
 }

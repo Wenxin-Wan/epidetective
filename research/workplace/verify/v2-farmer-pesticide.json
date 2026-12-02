@@ -91,5 +91,69 @@
   }
  ],
  "derivation_notes": "Not derived: lindane, atrazine, DDT, arsenical pesticides, silica, organic dust (no measurement source opened). Glyphosate source is biomonitoring in 18 applicator samples (small). IARC Vol 53 text not readable (scan); Group 2A via secondary source.",
- "diff": null
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "DDT",
+    "why_doubtful": "Mainly past; no source of mine; D3 itself medium confidence."
+   },
+   {
+    "agent": "Dieldrin / aldrin",
+    "why_doubtful": "Mainly past; no source of mine."
+   },
+   {
+    "agent": "Lindane",
+    "why_doubtful": "Not sourced by me; farmer exposure of Group 1 lindane is mostly historical or seed/livestock use; check D3 source."
+   },
+   {
+    "agent": "Atrazine",
+    "why_doubtful": "No source of mine; AHS atrazine use needs source check."
+   },
+   {
+    "agent": "Alachlor",
+    "why_doubtful": "No source of mine."
+   },
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why_doubtful": "D3 low confidence, legacy; no source of mine. Suggest drop or mainly_past with citation."
+   },
+   {
+    "agent": "Benzene",
+    "why_doubtful": "D3 low confidence with prevalence band 'most'; no source of mine; a band 'most' for farmers needs a job-level or sector figure that is defensible. Suggest drop or lower band."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Glyphosate",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My evidence is biomonitoring of 18 US applicators; T2 plausible only with an AHS/survey source."
+   },
+   {
+    "agent": "Malathion",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My evidence is use frequency in AHS spouses (19.5% ever)."
+   },
+   {
+    "agent": "Diazinon",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "As above (10.3%)."
+   },
+   {
+    "agent": "Solar radiation",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 exposure_sources",
+    "why": "D3 uses sector figure AWES 99%; my source is Austrian dosimetry. D3 'most' band is sector-level, not farmer-specific; check labelling."
+   },
+   {
+    "agent": "Engine exhaust, diesel",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My Iowa black-carbon farmer study is task-based (tractor driving)."
+   }
+  ]
+ }
 }

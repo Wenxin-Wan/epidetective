@@ -46,5 +46,57 @@
   }
  ],
  "derivation_notes": "Not derived: formaldehyde (wood panels) and diesel exhaust: the diesel chipper study (PMID 24163210) found no measurable BTEX and very low PAH, so diesel is NOT supported by what I read. Creosote/other preservatives not sourced. PCP source is 1991 chlorophenolate mix (2,4,6-tri-, tetra-, pentachlorophenol): mainly_past.",
- "diff": null
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Benzene",
+    "why": "Chainsaw two-stroke exhaust: personal air sampling for BTEX and PAHs in forest operators",
+    "sources": [
+     {
+      "citation": "Neri et al. 2016, Determining exhaust fumes exposure in chainsaw operations, Environ Pollut",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27614911/",
+      "locator": "Abstract",
+      "quote": "inhalation exposure of forest operators to PAHs and BTEX (benzene, toluene, ethylbenzene and total xylenes) contained in the exhaust fumes released from chainsaws",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Creosotes",
+    "why_doubtful": "No source of mine; D3 medium."
+   },
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why_doubtful": "Chromated copper arsenate timber treatment: no source of mine; 'few' band needs figure."
+   },
+   {
+    "agent": "Formaldehyde",
+    "why_doubtful": "Wood-panel manufacture not sawmill/forestry; no source of mine; D3 medium."
+   },
+   {
+    "agent": "Mineral oils, untreated/mildly treated",
+    "why_doubtful": "D3 low confidence; no source of mine; suggest drop."
+   },
+   {
+    "agent": "Glyphosate",
+    "why_doubtful": "Forestry herbicide spraying: no source of mine; D3 medium."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Wood dust",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 exposure_sources",
+    "why": "Agreement; D3's WOODEX/EU-OSHA WES figures are stronger. Note the 'most' band for forestry mixes sawmill 76% (WOODEX) and forestry 33%/WES 52.7%; check consistency of band 'most' for a combined job."
+   },
+   {
+    "agent": "Pentachlorophenol",
+    "d3": "T2 task_specific",
+    "v2": "T3 task_specific",
+    "why": "Agreement; my source is 1991 chlorophenolate lumber treatment (past)."
+   }
+  ]
+ }
 }

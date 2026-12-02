@@ -76,5 +76,55 @@
   }
  ],
  "derivation_notes": "Not derived (no firefighter-specific source opened): asbestos, 1,3-butadiene, night shift work, PAH mixtures (no explorer id for PAHs).",
- "diff": null
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "1,3-Butadiene",
+    "why_doubtful": "Not found in any firefighter measurement source I opened; IARC Vol 132 Section 1 cited by D3 may support it, V1 to confirm."
+   },
+   {
+    "agent": "Asbestos (all forms)",
+    "why_doubtful": "Only a recommendation to study asbestos in fire investigators (PMC10074475) found; no measurement; D3 rests on IARC Vol 132 Section 1."
+   },
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "why_doubtful": "Only wildland-firefighter silica study surfaced in search (PMID 30407130, abstract title only); not opened. Medium confidence in D3."
+   },
+   {
+    "agent": "Night shift work",
+    "why_doubtful": "Shift work is real for firefighters, but I found no source linking firefighters to night work with IARC-relevant circadian disruption; D3 relies on IARC Vol 132 Section 1."
+   },
+   {
+    "agent": "Solar radiation",
+    "why_doubtful": "D3 itself rates low confidence; I found no source. Suggest drop unless wildland-specific measurement cited."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Benzene",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My source (Fent 2014) is a controlled-fire biomonitoring study (task-specific, T3). D3's T2 is acceptable only if IARC Vol 132 Section 1 gives exposure data."
+   },
+   {
+    "agent": "Formaldehyde",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My source is training-fire air sampling."
+   },
+   {
+    "agent": "Engine exhaust, diesel",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 exposure_sources",
+    "why": "Type agrees; tier differs by source (my fire-station PM study vs IARC chapter)."
+   },
+   {
+    "agent": "Perfluorooctanoic acid (PFOA)",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 exposure_sources",
+    "why": "Type agrees; my PFAS serum paper only reports PFAS generally (PFOA elevated in some departments, per its introduction citing earlier work)."
+   }
+  ]
+ }
 }

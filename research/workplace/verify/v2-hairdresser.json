@@ -1,0 +1,52 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/hairdresser.json. diff filled in after comparison.",
+ "job": "hairdresser",
+ "derived": [
+  {
+   "agent": "Hairdresser or barber (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), Occupational exposures of hairdressers and barbers and personal use of hair colourants, Sections 1.6 and 2.1",
+     "url": "https://publications.iarc.who.int/download/mono99-17.pdf",
+     "locator": "1.6.1, 2.1",
+     "quote": "In addition to hair dyes, hairdressers can be exposed to a wide variety of chemicals.",
+     "verified": true
+    }
+   ],
+   "note": "IARC Group 2A (Vol. 57, 1993; reaffirmed Vol. 99). Evidence strongest for bladder cancer in men; hair-dye ingredients were different before the 1980s."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Occupational Exposure of Hairdressers to Airborne Hazardous Chemicals: A Scoping Review. Int J Environ Res Public Health 2022",
+     "url": "https://europepmc.org/article/PMC/PMC8998463",
+     "locator": "Abstract, Conclusion",
+     "quote": "exposure to formaldehyde, ammonia, and TVOC exceeding OELs or guidance values for indoor air was observed",
+     "verified": true
+    },
+    {
+     "citation": "Beauty salon technicians' exposure to formaldehyde, benzene and acetaldehyde in Gonabad City. Sci Rep 2025",
+     "url": "https://europepmc.org/article/PMC/PMC12630886",
+     "locator": "Abstract",
+     "quote": "Indoor levels of formaldehyde, benzene and acetaldehyde were measured in 22 randomly selected beauty salons.",
+     "verified": true
+    }
+   ],
+   "note": "Keratin/smoothing treatments release formaldehyde; 8 of 23 salon-air studies measured it; levels vary widely."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": []
+ }
+}

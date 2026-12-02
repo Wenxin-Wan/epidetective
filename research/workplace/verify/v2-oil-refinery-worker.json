@@ -1,0 +1,212 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/oil-refinery-worker.json. diff filled in after comparison.",
+ "job": "oil-refinery-worker",
+ "derived": [
+  {
+   "agent": "Petroleum refining (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 1 and Table 5 (process units, materials and emissions)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "IARC evaluated the industry itself (Group 2A, Vol. 45); group as recorded in explorer snapshot."
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 7, personal 8-h TWA benzene, refinery jobs",
+     "quote": "Drumming of gasoline 27.2 mg/m3 (0-116); Production on-site 0.9 mg/m3 (0-23.8)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10 / 1.4.2(a)(v)",
+     "quote": "Other occupational exposures during petroleum refining include a large range of chemicals present in crude oil",
+     "verified": true
+    }
+   ],
+   "note": "Quantified by job in Vol. 45."
+  },
+  {
+   "agent": "Automotive gasoline",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5, 'Fuels (gasoline, diesel oil...)'; Table 7 drumming of gasoline",
+     "quote": "Fuel blending, storage, loading",
+     "verified": true
+    }
+   ],
+   "note": "Tasks: gasoline blending, storage, drumming/loading. Vol. 138 (2025) is the Group 1 evaluation."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section on asbestos, p. ~58",
+     "quote": "Asbestos has been used extensively in petroleum refineries, mainly as a thermal insulator",
+     "verified": true
+    }
+   ],
+   "note": "Pipe insulation, gaskets, valve seals; maintenance and turnaround work."
+  },
+  {
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5 'Nickel and nickel compounds'",
+     "quote": "Catalyst (isomerization, hydrotreating, hydrocracking, catalytic reforming), welding, cleaning residual fuel oils",
+     "verified": true
+    }
+   ],
+   "note": "Catalyst handling, welding, cleaning; listing of use, no measurements."
+  },
+  {
+   "agent": "Bitumens (oxidized, roofing)",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5 'Bitumen (asphalt) fumes'",
+     "quote": "Solvent deasphalting, tanker loading, tank cleaning",
+     "verified": true
+    }
+   ],
+   "note": "Which explorer entry (oxidized/roofing 2A vs hard/mastic 2B) fits refinery bitumen is unclear; flag for D3 to choose and justify."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5 'Silica, crystalline'",
+     "quote": "Abrasive blasting, demolition and rebuilding, cracking (catalyst)",
+     "verified": true
+    }
+   ],
+   "note": "Turnaround tasks only."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5 'Tetraethyllead and tetramethyllead'",
+     "quote": "Gasoline blending operations, gasoline storage tank cleaning",
+     "verified": true
+    }
+   ],
+   "note": "Leaded-gasoline era; organic lead, so the inorganic-lead explorer entry is only a loose fit."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, petroleum manufacturing column (JEM MatEmESp)",
+     "quote": "Arsenic 1 ... IARC (1989); JEMa (MatEmESp)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5",
+     "quote": "Arsenic compounds: Crude oil, gas scrubbing",
+     "verified": true
+    }
+   ],
+   "note": "Co-exposure from JEM and Vol. 45 materials table."
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, petroleum manufacturing column (JEM MatEmESp)",
+     "quote": "Methylene chloride 2A ... IARC (1989); JEMa (MatEmESp)",
+     "verified": true
+    }
+   ],
+   "note": "Single JEM-based listing; Vol. 45 Table 5 has 'Hydrocarbons, chlorinated' only generically."
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational exposures in petroleum refining",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5 'Mineral oils (e.g., lubricating oils)'",
+     "quote": "Oil and grease units",
+     "verified": true
+    }
+   ],
+   "note": "Lubricant-oil units only; modern base oils are severely treated, so relevance is mainly past."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": []
+ }
+}
