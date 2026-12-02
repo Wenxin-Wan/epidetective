@@ -1,0 +1,84 @@
+{
+ "_about": "V1 source check, verifier V1-energy-services, 2 December 2026. Every cited source was opened by the verifier (IARC PDFs and CAREX/WES pages read from the downloaded text; Europe PMC full text for the T3 measurement papers unless stated). doi.org is blocked in this session, so DOIs were resolved through Europe PMC. Chinese 'how' text compared with the English by the verifier. D3 files not edited.",
+ "job": "cook-chef",
+ "items": [
+  {
+   "job": "cook-chef",
+   "agent": "Frying, high-temperature emissions",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Neither occupational nor non-occupational exposure to emissions from cooking has been characterized systematically",
+     "locator": "Sect. 1.4; Table 1.11 (Finland, Norway, Shenzhen, Beijing, Taiwan, Korea)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Emissions from high-temperature frying are probably carcinogenic to humans (Group 2A).",
+     "locator": "Sect. 5 / evaluation (the D3 quote sits under the Table 1.11 locator but is from the evaluation)"
+    },
+    {
+     "url": "https://doi.org/10.1038/s41598-018-38082-5",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Street food cart workers had high personal exposure to aldehyde probably due to lack of effective exhaust systems.",
+     "locator": "PMC6367358: Kaohsiung, Taiwan, personal sampling in three kitchen types"
+    },
+    {
+     "url": "https://doi.org/10.1038/s41598-021-95038-y",
+     "opened": true,
+     "supports": "partly",
+     "quote": "The exposure, hazard and risk levels of the ultrafine particles were high.",
+     "locator": "PMC8329283: ultrafine particles in a Chinese restaurant (not PAH/aldehyde)"
+    }
+   ],
+   "issues": [
+    "Fix quote/locator pairing for the Group 2A quote. 'Chinese cafeteria kitchens' in the 2019 paper are in Taiwan (Kaohsiung), not mainland China; say so. OR 5.54 for professional cooks confirmed (Vol. 95)."
+   ]
+  },
+  {
+   "job": "cook-chef",
+   "agent": "Formaldehyde",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/formaldehyde/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "the largest groups of workers exposed to formaldehyde are cooks, motor vehicle assemblers, inspectors and testers",
+     "locator": "Occupational Exposures Overview; 117,000 confirmed"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The most prevalent compounds were formaldehyde (in all but four of the restaurants), acrolein, acetaldehyde and nonanal",
+     "locator": "Sect. 1.2 (Ho et al. 2006, 15 Hong Kong restaurants); Table 1.11 Finland grill kitchens 0.24 and 0.75 mg/m3"
+    }
+   ],
+   "issues": [
+    "Stronger than D3 states: Vol. 95 Table 1.11 and the 2019 Taiwan paper give measured formaldehyde in kitchens (personal means about 8-35 ug/m3); suggest confidence high and add those as sources. CAREX is a list of occupations, not measurement, so tier T2 relies on Vol. 95 data."
+   ]
+  }
+ ]
+}

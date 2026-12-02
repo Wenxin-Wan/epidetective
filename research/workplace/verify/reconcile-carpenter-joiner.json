@@ -1,0 +1,95 @@
+{
+ "_about": "Reconciler, batch construction, carpenter-joiner, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/carpenter-joiner.json, v1-carpenter-joiner.json, v2-carpenter-joiner.json.",
+ "job": "carpenter-joiner",
+ "items": [
+  {
+   "agent": "Carpentry and joinery",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1 past_and_current high"
+   ]
+  },
+  {
+   "agent": "Wood dust",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 current high"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: removed unsourced resin-bonded boards (V1); board-cutting task removed",
+    "confidence medium -> low (V2)",
+    "band some -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=no)",
+    "V2 derived blind: exposure_sources T2 past_and_current low",
+    "V2 extra_in_d3: Plausible and I derived it at low confidence; evidence is sector-level or past varnishing values.",
+    "Kept: V1 occurs=yes, so rule 1 does not apply despite V2's doubt"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "basis: removed unchecked AWES figure; WES sector band kept (carpenters the largest exposed group in CAREX Canada)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past medium"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band most -> not_quantified (V2: construction-sector figure overstates; carpenters not a core group)",
+    "confidence medium -> low (V2: IARC names silica only generally)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: IARC wood-dust text mentions silica only generally; Vol 100C Table 1.3 shows carpenters/painters below detection in an Ontario study. Band 'most' (construction sector) overstates. Suggest not_quantified/low.",
+    "Kept: V1 occurs=yes, so rule 1 does not apply despite V2's doubt"
+   ]
+  },
+  {
+   "agent": "Pentachlorophenol",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: One 1986 biomonitoring study in furniture joiners; period 'mainly_past' assumed; no source for carpenters in construction. Suggest drop or T3 low."
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=no, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Sector-level only; D3 notes joinery workshop carpenters have none. Suggest drop or not_quantified/low."
+   ]
+  }
+ ]
+}

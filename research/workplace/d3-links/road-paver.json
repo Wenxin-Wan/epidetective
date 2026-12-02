@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-road-paver.json): dropped, rescoped or re-banded links as recorded there.",
  "job": {
   "id": "road-paver",
   "name": {
@@ -44,7 +44,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "mainly_past",
    "tasks": [
@@ -101,16 +101,10 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "AWES 2011-12 (Australia), construction industry: 37% of respondents probably exposed to diesel exhaust. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Diesel engine exhaust 37% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -153,16 +147,10 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "exposure to RCS (57.5% vs 8.4%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -212,16 +200,10 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "basis": "AWES 2011-12 (Australia), construction industry: 86% of respondents probably exposed to solar UV. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -243,10 +225,10 @@
    ],
    "products": [],
    "how": {
-    "en": "Paving crews work in the open all day, often on a reflective road surface.",
-    "zh": "道路施工人员整天在露天作业,路面还会反光。"
+    "en": "Road paving is outdoor work, and CAREX Canada lists road building and maintenance among jobs with potential solar UV exposure.",
+    "zh": "筑路是户外作业;加拿大CAREX把道路建设和养护列为可能接触太阳紫外线的工作。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
@@ -271,18 +253,12 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "EU WES 2022-23: 19.1% of workers in specialised construction probably exposed to lead (any level). Sector figure.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "lead and inorganic compounds in specialised construction activities (19.1% vs 3.8%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
    },
-   "period": "mainly_past",
+   "period": "past_and_current",
    "tasks": [
     {
      "id": "milling",

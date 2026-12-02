@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-asbestos-demolition.json): dropped, rescoped or re-banded links as recorded there.",
  "job": {
   "id": "asbestos-demolition",
   "name": {
@@ -44,7 +44,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -193,30 +193,13 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "EU WES 2022-23: 19.1% of workers in specialised construction probably exposed to lead. Sector figure.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "lead and inorganic compounds in specialised construction activities (19.1% vs 3.8%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
    },
    "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "demolition",
-     "en": "demolition and breaking of walls and floors",
-     "zh": "拆墙破地"
-    },
-    {
-     "id": "cutting-boards",
-     "en": "cutting insulation boards and sheets",
-     "zh": "切割保温板、板材"
-    }
-   ],
+   "tasks": [],
    "products": [
     {
      "en": "old lead-based paint",
@@ -224,10 +207,10 @@
     }
    ],
    "how": {
-    "en": "Breaking out or burning off old lead paint, and cutting old lead pipework, put lead dust or fume in the air.",
-    "zh": "拆除、切割涂有旧含铅漆的构件和旧铅管,会产生含铅粉尘或烟。"
+    "en": "Stripping old paint that may contain lead puts lead dust in the air.",
+    "zh": "铲除或打磨可能含铅的旧油漆时,空气中会有铅尘。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
     {
      "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
@@ -248,7 +231,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "mainly_past",
    "tasks": [
@@ -265,8 +248,8 @@
     }
    ],
    "how": {
-    "en": "Removing old PCB-containing sealants and materials (abatement) can expose workers to PCBs.",
-    "zh": "清除含多氯联苯的旧密封胶等材料时,工人会接触多氯联苯。"
+    "en": "Removing old PCB-containing construction materials (abatement) can expose workers to PCBs.",
+    "zh": "拆除含多氯联苯的旧建筑材料(清除作业)时,工人可能接触多氯联苯。"
    },
    "confidence": "low",
    "sources": [
@@ -286,16 +269,10 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "AWES 2011-12 (Australia), construction industry: 37% of respondents probably exposed. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Diesel engine exhaust 37% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -326,47 +303,6 @@
     }
    ],
    "notes": ""
-  },
-  {
-   "job": "asbestos-demolition",
-   "agent": "Chromium(VI) compounds",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "No figure for this job or its sector in the sources read.",
-    "source": null,
-    "level": "job"
-   },
-   "period": "mainly_past",
-   "tasks": [
-    {
-     "id": "demolition",
-     "en": "demolition and breaking of walls and floors",
-     "zh": "拆墙破地"
-    }
-   ],
-   "products": [
-    {
-     "en": "chromate paint on old structures",
-     "zh": "旧构件上的铬酸盐漆"
-    }
-   ],
-   "how": {
-    "en": "Removing old chromate paint with abrasive blasting or burning releases chromium(VI).",
-    "zh": "喷砂或烧除旧的铬酸盐漆层会释放六价铬。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
-     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
-     "locator": "Section 1.5.2",
-     "quote": "chromate-paint removal with abrasive blasting",
-     "verified": true
-    }
-   ],
-   "notes": ""
   }
  ],
  "considered_not_included": [
@@ -385,6 +321,10 @@
   {
    "agent": "Benzo[a]pyrene / coal tar",
    "reason": "Removal of tar-containing roofing is covered under the roofer job."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "V1: occurs only 'partly' (NIOSH sampled chromate-paint removal by blasting; nothing links it to demolition, 'burning' not in source); V2 doubtful."
   }
  ]
 }

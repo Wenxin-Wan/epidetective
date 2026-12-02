@@ -1,0 +1,593 @@
+{
+ "_about": "Research agent D4-health-outdoor, 2 December 2026. Controls per task, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Entries marked verified:false rest on common practice or sources that could not be read in this session.",
+ "job": "firefighter",
+ "job_name": {
+  "en": "Firefighter",
+  "zh": "消防员"
+ },
+ "top3": [
+  {
+   "en": "Your employer should run a contamination-control routine: rinse and bag dirty gear at the scene, keep clean and dirty areas apart, clean gear and gloves after every fire.",
+   "zh": "用人单位应落实污染控制流程：现场冲洗并袋装脏装备，清洁区与污染区分开，每次火灾后清洗装备和手套。",
+   "level": "administrative",
+   "source": {
+    "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+    "url": "https://doi.org/10.1080/15459624.2022.2100406",
+    "locator": "Abstract only (Europe PMC); full text not reached",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Foam: the EU restricts PFAS in firefighting foams; ask which foam your service uses and when the fluorine-free one arrives.",
+   "zh": "泡沫：欧盟已限制消防泡沫中的PFAS；可询问本单位用哪种泡沫、何时改用无氟泡沫。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "Commission Regulation (EU) 2025/1988 amending Annex XVII to REACH (PFAS in firefighting foams), EU Publications Office",
+    "url": "https://publications.europa.eu/resource/celex/32025R1988",
+    "locator": "Annex, entry 82, para 1; recital 19 (non-fluorine alternatives)",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "The station bay should have exhaust capture for engines, and living quarters should be kept separate from it.",
+   "zh": "车库应有发动机排气捕集，生活区与车库要隔开。",
+   "level": "engineering",
+   "source": {
+    "citation": "NIOSH Health Hazard Evaluation Report 2023-0099-3430, Evaluation of diesel exhaust control methods at a fire station",
+    "url": "https://stacks.cdc.gov/view/cdc/258737",
+    "locator": "Not read: host blocked in this session; known only from a search snippet",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "1,3-Butadiene",
+     "Formaldehyde",
+     "Firefighter (occupational)"
+    ],
+    "task": "structural-fire-attack"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Little can be eliminated at the fire itself; the review notes that elimination and substitution are the least developed controls in the fire service.",
+      "zh": "火场本身几乎无法消除危害；综述指出消防业在消除、替代这一层措施上研究最少。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use engineering controls where they exist (for example fixed or portable ventilation of the fire building) to limit smoke on the fire ground.",
+      "zh": "有条件时用工程措施（如对着火建筑通风）减少火场烟气。",
+      "verified": false,
+      "note": "Named in general terms only; abstract of Horn 2022 does not list items."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do gross decontamination at the scene: rinse gear, wipe skin, bag dirty gear and do not take it into the cab or the station.",
+      "zh": "在现场做初步洗消：冲洗装备、擦拭皮肤，脏装备装袋，不带进驾驶室和消防站。"
+     },
+     {
+      "en": "Keep clean and dirty zones in the station and store dirty gear apart from clean gear; clean gloves and gear after every fire.",
+      "zh": "站内划分清洁区和污染区，污染装备与干净装备分开存放；每次火灾后清洗手套和装备。"
+     },
+     {
+      "en": "Skin removal of soot is incomplete with wipes alone (40-90% reported), so shower soon after the fire.",
+      "zh": "仅用湿巾擦拭清除不彻底，所以火灾后尽快淋浴。",
+      "verified": false,
+      "note": "The 40-90% wipe figure came from a search snippet of a review; shower timing not found in a read source."
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear breathing apparatus (SCBA) from entry until the air is clear, including during overhaul; skin is the harder route to block.",
+      "zh": "从进入火场到空气清洁为止（含火场清理阶段）都要佩戴空气呼吸器；皮肤接触更难阻挡。",
+      "verified": false,
+      "note": "Common practice; the sources read did not state it. NIOSH firefighter pages were blocked (403)."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+     "url": "https://doi.org/10.1080/15459624.2022.2100406",
+     "locator": "Abstract only (Europe PMC); full text not reached",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Wolffe TAM et al. Contamination of UK firefighters' personal protective equipment and workplaces. Sci Rep 2023;13:65",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832125/",
+     "locator": "Abstract and Conclusions: survey of 10,649 firefighters on cleaning and storage of PPE; clean/dirty zoning in stations",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Review: Exposure to PAHs during firefighting activities (skin levels, bioavailability, health risks), PMC9565977",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565977/",
+     "locator": "Conclusions: dermal exposure data limited; decontamination of skin and PPE named as preventive measures",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Formaldehyde",
+     "1,3-Butadiene",
+     "Asbestos (all forms)"
+    ],
+    "task": "overhaul-salvage"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Wet down debris before moving it to keep dust and soot down, and treat old roofing, insulation and ceiling material as possible asbestos until checked.",
+      "zh": "清理前先把残渣喷湿以压住灰尘和烟尘；旧屋顶、保温和天花材料在查明前按可能含石棉处理。",
+      "verified": false,
+      "note": "Common practice; no source read in this session."
+     },
+     {
+      "en": "Do gross decontamination at the scene: rinse gear, wipe skin, bag dirty gear and do not take it into the cab or the station.",
+      "zh": "在现场做初步洗消：冲洗装备、擦拭皮肤，脏装备装袋，不带进驾驶室和消防站。"
+     },
+     {
+      "en": "Skin removal of soot is incomplete with wipes alone (40-90% reported), so shower soon after the fire.",
+      "zh": "仅用湿巾擦拭清除不彻底，所以火灾后尽快淋浴。",
+      "verified": false,
+      "note": "The 40-90% wipe figure came from a search snippet of a review; shower timing not found in a read source."
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear breathing apparatus (SCBA) from entry until the air is clear, including during overhaul; skin is the harder route to block.",
+      "zh": "从进入火场到空气清洁为止（含火场清理阶段）都要佩戴空气呼吸器；皮肤接触更难阻挡。",
+      "verified": false,
+      "note": "Common practice; the sources read did not state it. NIOSH firefighter pages were blocked (403)."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+     "url": "https://doi.org/10.1080/15459624.2022.2100406",
+     "locator": "Abstract only (Europe PMC); full text not reached",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Wolffe TAM et al. Contamination of UK firefighters' personal protective equipment and workplaces. Sci Rep 2023;13:65",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832125/",
+     "locator": "Abstract and Conclusions: survey of 10,649 firefighters on cleaning and storage of PPE; clean/dirty zoning in stations",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Review: Exposure to PAHs during firefighting activities (skin levels, bioavailability, health risks), PMC9565977",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565977/",
+     "locator": "Conclusions: dermal exposure data limited; decontamination of skin and PPE named as preventive measures",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "1,3-Butadiene",
+     "Formaldehyde",
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Solar radiation"
+    ],
+    "task": "wildland-fire"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Rotate crews out of heavy smoke, schedule rest and wash soot off skin after each shift; use shade and skin cover against the sun.",
+      "zh": "轮换人员离开浓烟区，安排休息，每班后清洗皮肤上的烟尘；用遮阴和覆盖皮肤的衣物防晒。",
+      "verified": false,
+      "note": "Common practice; wildland sources not read."
+     },
+     {
+      "en": "Employers should assess sun exposure of outdoor work and plan work away from midday sun where possible.",
+      "zh": "用人单位应评估户外作业的日晒并尽量把作业安排在避开正午的时段。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Use the respirator suited to the smoke and dust and the sun-protective clothing the employer provides.",
+      "zh": "使用适合烟尘和粉尘的呼吸防护和用人单位配发的防晒服装。",
+      "verified": false,
+      "note": "Type of respirator for wildland smoke not verified."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+     "url": "https://doi.org/10.1080/15459624.2022.2100406",
+     "locator": "Abstract only (Europe PMC); full text not reached",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Wolffe TAM et al. Contamination of UK firefighters' personal protective equipment and workplaces. Sci Rep 2023;13:65",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832125/",
+     "locator": "Abstract and Conclusions: survey of 10,649 firefighters on cleaning and storage of PPE; clean/dirty zoning in stations",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Review: Exposure to PAHs during firefighting activities (skin levels, bioavailability, health risks), PMC9565977",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565977/",
+     "locator": "Conclusions: dermal exposure data limited; decontamination of skin and PPE named as preventive measures",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "OSHwiki (EU-OSHA), Occupational exposure to natural UVR and prevention",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/occupational-exposure-natural-uvr-and-prevention",
+     "locator": "'Additional protective measures' list",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Perfluorooctanoic acid (PFOA)"
+    ],
+    "task": "vehicle-hazmat"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use fluorine-free firefighting foam: the EU has restricted PFAS in firefighting foams, and its assessors found non-fluorine foams available for most uses.",
+      "zh": "使用不含氟的灭火泡沫：欧盟已限制消防泡沫中的全氟和多氟烷基物质（PFAS），评估认为多数用途已有非氟替代品。"
+     }
+    ],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Identify the product from the placard or safety data sheet first, and keep crews upwind and out of the plume.",
+      "zh": "先通过标识牌或安全技术说明书确认物质，人员站在上风向、避开烟羽。",
+      "verified": false,
+      "note": "Common practice; no source read."
+     },
+     {
+      "en": "Do gross decontamination at the scene: rinse gear, wipe skin, bag dirty gear and do not take it into the cab or the station.",
+      "zh": "在现场做初步洗消：冲洗装备、擦拭皮肤，脏装备装袋，不带进驾驶室和消防站。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear the breathing apparatus and chemical protection the hazard calls for.",
+      "zh": "按危害要求穿戴空气呼吸器和化学防护服。",
+      "verified": false,
+      "note": "Common practice; no source read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+     "url": "https://doi.org/10.1080/15459624.2022.2100406",
+     "locator": "Abstract only (Europe PMC); full text not reached",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Wolffe TAM et al. Contamination of UK firefighters' personal protective equipment and workplaces. Sci Rep 2023;13:65",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832125/",
+     "locator": "Abstract and Conclusions: survey of 10,649 firefighters on cleaning and storage of PPE; clean/dirty zoning in stations",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Review: Exposure to PAHs during firefighting activities (skin levels, bioavailability, health risks), PMC9565977",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565977/",
+     "locator": "Conclusions: dermal exposure data limited; decontamination of skin and PPE named as preventive measures",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Commission Regulation (EU) 2025/1988 amending Annex XVII to REACH (PFAS in firefighting foams), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32025R1988",
+     "locator": "Annex, entry 82, para 1; recital 19 (non-fluorine alternatives)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Perfluorooctanoic acid (PFOA)",
+     "Engine exhaust, diesel"
+    ],
+    "task": "cleaning-gear-station"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Replace PFAS-containing foam stocks with fluorine-free foam as the EU restriction phases in.",
+      "zh": "随着欧盟限制逐步生效，用无氟泡沫替换含PFAS的泡沫库存。"
+     }
+    ],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Keep clean and dirty zones in the station and store dirty gear apart from clean gear; clean gloves and gear after every fire.",
+      "zh": "站内划分清洁区和污染区，污染装备与干净装备分开存放；每次火灾后清洗手套和装备。"
+     },
+     {
+      "en": "Handle contaminated gear as dirty: wear gloves when cleaning and launder it separately; many UK firefighters never clean gloves.",
+      "zh": "把污染装备按脏物处理：清洗时戴手套、单独洗涤；英国调查中不少消防员从不清洗手套。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+     "url": "https://doi.org/10.1080/15459624.2022.2100406",
+     "locator": "Abstract only (Europe PMC); full text not reached",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Wolffe TAM et al. Contamination of UK firefighters' personal protective equipment and workplaces. Sci Rep 2023;13:65",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832125/",
+     "locator": "Abstract and Conclusions: survey of 10,649 firefighters on cleaning and storage of PPE; clean/dirty zoning in stations",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Review: Exposure to PAHs during firefighting activities (skin levels, bioavailability, health risks), PMC9565977",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565977/",
+     "locator": "Conclusions: dermal exposure data limited; decontamination of skin and PPE named as preventive measures",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Commission Regulation (EU) 2025/1988 amending Annex XVII to REACH (PFAS in firefighting foams), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32025R1988",
+     "locator": "Annex, entry 82, para 1; recital 19 (non-fluorine alternatives)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Night shift work"
+    ],
+    "task": "station-shifts"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Remove engines running indoors where possible: start and move vehicles outside the bay.",
+      "zh": "尽量不在室内让发动机运转：车辆在车库外启动和移动。",
+      "verified": false,
+      "note": "Common practice; no source read."
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Fit exhaust capture at the tailpipe or other ventilation in the apparatus bay and keep living quarters separate from it. NIOSH station studies found capture systems sometimes missed exhaust, so check them.",
+      "zh": "在车库装排气尾管捕集或通风，并把生活区与车库隔开。NIOSH对消防站的调查发现捕集系统有时漏捕，要定期检查。",
+      "verified": false,
+      "note": "From search snippets of NIOSH HHE reports; the reports could not be opened."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Plan 24-hour shifts with enough rest between them; the night-work measures (forward rotation, few consecutive nights, health checks) apply.",
+      "zh": "24小时班之间要保证足够休息；夜班措施（顺向轮换、连续夜班少、健康检查）同样适用。"
+     },
+     {
+      "en": "Offer health checks for night workers before they start and at regular intervals, with transfer to day work if health problems arise.",
+      "zh": "夜班人员上岗前和定期做健康检查，出现相关健康问题时尽可能调到日班。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Health Hazard Evaluation Report 2023-0099-3430, Evaluation of diesel exhaust control methods at a fire station",
+     "url": "https://stacks.cdc.gov/view/cdc/258737",
+     "locator": "Not read: host blocked in this session; known only from a search snippet",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "OSHwiki (EU-OSHA), The effects of shift work on health",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/effects-shift-work-health",
+     "locator": "'Tips for employers' list",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2003/88/EC - working time (summary page)",
+     "url": "https://osha.europa.eu/en/legislation/directives/directive-2003-88-ec",
+     "locator": "Night work paragraphs (summary of the Directive; article numbers not shown on page)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Fluorine-free firefighting foam instead of PFAS foam (EU restriction on PFAS in foams, entry 82; assessors found non-fluorine foams available for most but not all uses).",
+   "zh": "用无氟消防泡沫代替含PFAS泡沫（欧盟REACH附件XVII第82项；评估认为多数但非全部用途已有非氟替代品）。",
+   "source": {
+    "citation": "Commission Regulation (EU) 2025/1988 amending Annex XVII to REACH (PFAS in firefighting foams), EU Publications Office",
+    "url": "https://publications.europa.eu/resource/celex/32025R1988",
+    "locator": "Annex, entry 82, para 1; recital 19 (non-fluorine alternatives)",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA",
+   "title": "Occupational Safety and Health Administration",
+   "url": "https://www.osha.gov/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国家疾控中心职业卫生所",
+   "title": "中华人民共和国职业病防治法全文",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "Directive 2004/37/EC obliges the employer to replace, use closed systems where possible and keep exposure as low as technically possible, with information, training and health surveillance (Arts 4, 5, 11, 14), but only for the carcinogens and processes it covers (Annex I and substances classified as category 1A/1B), not for every IARC agent; fire smoke as such is not listed in Annex I. The Working Time Directive entitles night workers to free health assessments (Directive 2003/88/EC).",
+   "zh": "指令2004/37/EC要求雇主替代、尽可能密闭、把接触降到技术上可达到的最低，并提供信息培训和健康监护（第4、5、11、14条），但只适用于其覆盖的致癌物和工艺（附件I及分类为1A/1B类的物质），并非所有IARC致癌物；火场烟气本身不在附件I中。工作时间指令（2003/88/EC）规定夜班工人有权接受免费健康评估。"
+  },
+  "us": {
+   "en": "Under the general duty clause the employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1); text not read in this session). OSHA's bloodborne and hazard-communication standards apply to some fire-service tasks; no firefighter-specific cancer standard was found.",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款；本次未读原文）。部分消防任务适用OSHA的血源性病原体和危害告知标准；未找到针对消防员癌症的专门标准。"
+  },
+  "cn": {
+   "en": "The employer carries responsibility for occupational disease prevention and must provide effective protective facilities and suitable personal protective equipment, replace hazardous technology or materials step by step, train workers and pay for occupational health examinations (Occupational Diseases Law, Arts 5, 22, 23, 34, 35; Workplace Occupational Health Provisions, NHC Order No. 5, Art. 4). Not checked: whether the national fire and rescue service staff are covered in the same way as other employees.",
+   "zh": "用人单位对本单位产生的职业病危害承担责任，必须采用有效的职业病防护设施并为劳动者提供防护用品，逐步替代危害严重的技术、工艺、设备、材料，对劳动者培训，并承担职业健康检查费用（《职业病防治法》第五、二十二、二十三、三十四、三十五条；《工作场所职业卫生管理规定》第四条）。未核实：国家综合性消防救援队伍人员是否与其他劳动者同样适用上述规定。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Horn GP, Fent KW, Kerber S, Smith DL. Hierarchy of contamination control in the fire service. J Occup Environ Hyg 2022",
+   "url": "https://doi.org/10.1080/15459624.2022.2100406",
+   "locator": "Abstract only (Europe PMC); full text not reached",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Wolffe TAM et al. Contamination of UK firefighters' personal protective equipment and workplaces. Sci Rep 2023;13:65",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9832125/",
+   "locator": "Abstract and Conclusions: survey of 10,649 firefighters on cleaning and storage of PPE; clean/dirty zoning in stations",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Review: Exposure to PAHs during firefighting activities (skin levels, bioavailability, health risks), PMC9565977",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9565977/",
+   "locator": "Conclusions: dermal exposure data limited; decontamination of skin and PPE named as preventive measures",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "OSHwiki (EU-OSHA), Occupational exposure to natural UVR and prevention",
+   "url": "https://oshwiki.osha.europa.eu/en/themes/occupational-exposure-natural-uvr-and-prevention",
+   "locator": "'Additional protective measures' list",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Commission Regulation (EU) 2025/1988 amending Annex XVII to REACH (PFAS in firefighting foams), EU Publications Office",
+   "url": "https://publications.europa.eu/resource/celex/32025R1988",
+   "locator": "Annex, entry 82, para 1; recital 19 (non-fluorine alternatives)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH Health Hazard Evaluation Report 2023-0099-3430, Evaluation of diesel exhaust control methods at a fire station",
+   "url": "https://stacks.cdc.gov/view/cdc/258737",
+   "locator": "Not read: host blocked in this session; known only from a search snippet",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "OSHwiki (EU-OSHA), The effects of shift work on health",
+   "url": "https://oshwiki.osha.europa.eu/en/themes/effects-shift-work-health",
+   "locator": "'Tips for employers' list",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2003/88/EC - working time (summary page)",
+   "url": "https://osha.europa.eu/en/legislation/directives/directive-2003-88-ec",
+   "locator": "Night work paragraphs (summary of the Directive; article numbers not shown on page)",
+   "quote": null,
+   "verified": true
+  }
+ ],
+ "notes": "Weakest job for sources: NIOSH firefighter pages and stacks.cdc.gov were blocked (403). Horn 2022 read at abstract level only (Europe PMC full text returned 500). Entries flagged verified:false are common practice. No Chinese-language source on firefighter contamination control was found. Solar radiation link is low confidence in D3; the sun entry is kept only because EU-OSHA covers outdoor work in general."
+}

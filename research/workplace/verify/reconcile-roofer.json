@@ -1,0 +1,96 @@
+{
+ "_about": "Reconciler, batch construction, roofer, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/roofer.json, v1-roofer.json, v2-roofer.json.",
+ "job": "roofer",
+ "items": [
+  {
+   "agent": "Bitumens (oxidized, roofing)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1 current high"
+   ]
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1 mainly_past high"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how rewritten: removed unsourced 'removing or cutting old asbestos roof sheets' mechanism (V1)",
+    "type task_specific -> exposure_sources (V2); tasks cleared",
+    "band few -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=no)",
+    "V2 derived blind: exposure_sources T2 mainly_past medium",
+    "V2 type_or_tier: Minor: depends whether old-roof tear-off is treated as a task."
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 current low",
+    "V2 extra_in_d3: Sector-level only (construction); plausible but no roofer-specific source; keep at low confidence or not_quantified."
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how rewritten: removed unsourced tile and sheet cutting (V1)",
+    "type task_specific -> exposure_sources, confidence medium -> low (V2: named in passing); tasks cleared",
+    "band most -> not_quantified (WES sector band, roofers not a core group)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=yes, how=no)",
+    "V2 derived blind: exposure_sources T2 past_and_current low",
+    "V2 type_or_tier: Vol 100F only names silica for roofers in passing; 'most' is the construction-sector WES figure and overstates."
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how rewritten: removed unsourced rooftop equipment and generators (V1); tasks cleared",
+    "band some -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 past_and_current low"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (WES sector band, roofers not a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Only an EU WES sector figure (specialised construction); no IARC/CAREX source names roofers for lead. Suggest drop.",
+    "Kept: V1 occurs=yes; WES Table 46 names a roofing circumstance (handling lead flashing), so rule 1 does not apply despite V2's doubt"
+   ]
+  }
+ ]
+}

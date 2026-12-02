@@ -1,0 +1,83 @@
+{
+ "_about": "Reconciler, batch construction, asbestos-demolition, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/asbestos-demolition.json, v1-asbestos-demolition.json, v2-asbestos-demolition.json.",
+ "job": "asbestos-demolition",
+ "items": [
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T2 past_and_current high",
+    "V2 type_or_tier: Minor: stripping/lagging/demolition are tasks; either type is defensible."
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: task_specific T3 current high",
+    "V2 type_or_tier: Agree T2: measurements (demolition GM 1.1 mg/m3) are IARC Monograph exposure data. Not a disagreement.",
+    "Band kept: IARC Vol. 100C Tables 1.2/1.3 name demolition among core silica-exposed construction work (judgement; flagged for the owner)"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how narrowed to stripping old paint; zh aligned (V1)",
+    "confidence medium -> low (V2); tasks cleared",
+    "band some -> not_quantified (WES sector band, not a core group)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=yes, how=no)",
+    "V2 derived blind: task_specific T3 past_and_current low"
+   ]
+  },
+  {
+   "agent": "Polychlorinated biphenyls",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: 'sealants' replaced by 'construction materials' as in IARC Vol. 107 (V1)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: IARC Vol 107 says abatement in construction; no worker prevalence and I could not confirm it; V1 should open Vol 107. Keep only at low confidence.",
+    "Kept: V1 occurs=yes; V2 doubt only that it could not confirm Vol. 107"
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 current low",
+    "V2 extra_in_d3: Agree plausible but weak (sector figure only); I also derived it at low confidence."
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Single mention of chromate-paint removal with blasting (Vol 100C); no figure; mainly past. Marginal, low confidence."
+   ]
+  }
+ ]
+}

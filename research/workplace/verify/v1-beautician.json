@@ -1,0 +1,86 @@
+{
+ "_about": "V1 source check, verifier V1-energy-services, 2 December 2026. Every cited source was opened by the verifier (IARC PDFs and CAREX/WES pages read from the downloaded text; Europe PMC full text for the T3 measurement papers unless stated). doi.org is blocked in this session, so DOIs were resolved through Europe PMC. Chinese 'how' text compared with the English by the verifier. D3 files not edited.",
+ "job": "beautician",
+ "items": [
+  {
+   "job": "beautician",
+   "agent": "Benzene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://doi.org/10.1016/j.heliyon.2023.e18195",
+     "opened": true,
+     "supports": "yes",
+     "quote": "mean concentrations of ... benzene (10.58 +/- 9.62 ug/m3) ... lower than the permissible exposure limits suggested by NIOSH",
+     "locator": "Tehran 2023 full text (PMC10375791): 49 nail salons, NIOSH 1501, technicians' breathing zone"
+    },
+    {
+     "url": "https://doi.org/10.1038/s41598-024-74857-9",
+     "opened": true,
+     "supports": "partly",
+     "quote": "mean concentrations of benzene (20.62 ug/m3)",
+     "locator": "Lahijan 2024 full text (PMC11464874): 15 mixed beauty salons, 15-30 min area samples; indoor/outdoor ratio 3.04"
+    },
+    {
+     "url": "https://doi.org/10.1038/s41598-025-24246-7",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Formaldehyde, benzene and acetaldehyde air levels ... ranged from 1.02 to 41.4, 1.96 to 43.66, and 41.71 to 79.41",
+     "locator": "Gonabad 2025 full text (PMC12630886): 22 mixed salons, 8-h centre-of-room samples, units ug/m3"
+    }
+   ],
+   "issues": [
+    "Confirmed from full text: benzene was measured in nail and beauty salons in Iran. Caveats: Lahijan and Gonabad are mixed-service salons with area samples (Lahijan short-term); only Tehran is personal breathing-zone for nail technicians; levels are below NIOSH limits. Lahijan's indoor/outdoor ratio of 3.04 suggests indoor sources, so D3's 'probably solvent products and outdoor air' is fair but unproven.",
+    "Per decision 9 the link may be shown at T3 low confidence with these caveats; prevalence basis should also cite Gonabad (1.96-43.66 ug/m3)."
+   ]
+  },
+  {
+   "job": "beautician",
+   "agent": "Formaldehyde",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://doi.org/10.1038/s41598-025-24246-7",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Formaldehyde in indoor air of all the salons were within the WHO guideline of 100",
+     "locator": "Gonabad full text: units are ug/m3 (mean 22.92); mixed salons"
+    },
+    {
+     "url": "https://doi.org/10.1155/2020/8875167",
+     "opened": true,
+     "supports": "partly",
+     "quote": "The mean levels of formaldehyde concentrations ranged from 88.67 to 170.67 ug/m3",
+     "locator": "Kumasi full text: salons mostly with hairdressers; area samples"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/formaldehyde/",
+     "opened": true,
+     "supports": "no",
+     "quote": "Nail hardeners < 5%",
+     "locator": "Regulations table (permitted content, not exposure)"
+    }
+   ],
+   "issues": [
+    "Gonabad units are confirmed as ug/m3, so the prevalence basis can drop the 'units lost' remark. But all Gonabad values were within the WHO guideline, and Kumasi's salons are predominantly hairdressers, so neither shows formaldehyde exposure specific to beauticians or nail technicians.",
+    "Remove the CAREX Canada regulations line as a source (not exposure). Keep, if at all, at T3 low confidence with 'in beauty salons generally'; the 'how' claim about nail hardeners releasing formaldehyde has no source in the opened papers (Kumasi intro says nail hardeners contain formaldehyde)."
+   ]
+  }
+ ]
+}

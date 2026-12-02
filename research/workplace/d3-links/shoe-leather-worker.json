@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'Shoe, bag and leather worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share in manufacture of leather and related products: 81.2% of 338 workers (sector level, any agent).",
+ "_about": "D3 job x agent links for 'Shoe, bag and leather worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share in manufacture of leather and related products: 81.2% of 338 workers (sector level, any agent). Reconciled 2 December 2026 (V1 + V2, BRIEF-RECONCILE rules); links marked added_from_v2 await their own V1 check.",
  "job": "shoe-leather-worker",
  "tasks": [
   {
@@ -32,8 +32,8 @@
   {
    "job": "shoe-leather-worker",
    "agent": "Leather dust",
-   "type": "exposure_sources",
-   "tier": "T2",
+   "type": "iarc_occupation",
+   "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
     "level": null,
@@ -89,7 +89,7 @@
      "verified": true
     }
    ],
-   "notes": "IARC evaluated 'boot and shoe manufacture and repair' (nasal adenocarcinoma) in Vol. 25/Suppl. 7; not an explorer agent, see iarc_notes. Measured dust 0.12-0.91 mg/m3 in Polish shoe factories (Vol. 100C)."
+   "notes": "IARC evaluated 'boot and shoe manufacture and repair' (nasal adenocarcinoma) in Vol. 25/Suppl. 7; not an explorer agent, see iarc_notes. Measured dust 0.12-0.91 mg/m3 in Polish shoe factories (Vol. 100C). Re-typed T1 iarc_occupation: IARC evaluated boot and shoe manufacture and repair itself (Vol. 100C Section 2), as V2 proposed."
   },
   {
    "job": "shoe-leather-worker",
@@ -141,56 +141,23 @@
      "locator": "Results: main sectors include leather/fur/feather, shoe, computer/electronic",
      "quote": "In the 1980s. benzene-induced leukemia (BIL) mainly occurred in shoemaking and painting industries.",
      "verified": true
-    }
-   ],
-   "notes": "Vol. 100C: Chinese toluene-based adhesives historically contained about 10-30% benzene as impurity; 65% of 1979-2001 shoe-making measurements exceeded the Chinese limit. Recent: maximum 3.41 and 5.7 mg/m3 in footwear plants (T3). Benzene-leukaemia in Chinese shoe industry persists in 2005-2019 surveillance. Italy banned benzene 1965."
-  },
-  {
-   "job": "shoe-leather-worker",
-   "agent": "Formaldehyde",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "CAREX EU: 9000 footwear and 6000 leather-product workers exposed above background; no share given.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [
+    },
     {
-     "en": "tanning and dyeing hides",
-     "zh": "鞣制染色"
-    }
-   ],
-   "products": [
-    {
-     "en": "leather finishing and tanning chemicals",
-     "zh": "皮革整理、鞣制化学品"
-    }
-   ],
-   "how": {
-    "en": "Formaldehyde may be released in tanning and finishing departments of leather work.",
-    "zh": "皮革鞣制和整理车间可能接触甲醛。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
-     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
-     "locator": "Section 1.3, Table 1.1 (CAREX, EU)",
-     "quote": "Manufacture of furniture and fixtures, except primarily of metal: 179000 workers (largest industry in the table)",
+     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005, China industry data)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "locator": "Table 1.4",
+     "quote": "Shoes manufacturing, leather 70 sets, 12197 samples, median 50.4 mg/m3",
      "verified": true
     },
     {
-     "citation": "IARC Monographs Vol. 100C (2012), Leather dust",
-     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
-     "locator": "Sections 1.4.2 and 1.4.4 (footwear industry)",
-     "quote": "In the repair shops, the recorded concentration of inhaled dust fraction was in the range of 0.5 mg/m3",
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures",
+     "quote": "printers, rubber workers, shoemakers, laboratory technicians",
      "verified": true
     }
    ],
-   "notes": "Weak: Vol. 100C only says formaldehyde exposure 'may also occur' in tanning finishing (citing Vol. 25); CAREX EU numbers are small. Review before publication."
+   "notes": "Vol. 100C: Chinese toluene-based adhesives historically contained about 10-30% benzene as impurity; 65% of 1979-2001 shoe-making measurements exceeded the Chinese limit. Recent: maximum 3.41 and 5.7 mg/m3 in footwear plants (T3). Benzene-leukaemia in Chinese shoe industry persists in 2005-2019 surveillance. Italy banned benzene 1965. V2 added Vol. 100F Table 1.4 (shoes manufacturing, leather 50.4 mg/m3 median; leather products 124.8) and the CAREX Canada listing of shoemakers; not yet seen by V1."
   },
   {
    "job": "shoe-leather-worker",
@@ -206,8 +173,8 @@
    "period": "past_and_current",
    "tasks": [
     {
-     "en": "applying adhesives and primers to uppers and soles",
-     "zh": "刷胶、处理剂涂刷"
+     "en": "cleaning and degreasing",
+     "zh": "清洗、除油"
     }
    ],
    "products": [
@@ -217,8 +184,8 @@
     }
    ],
    "how": {
-    "en": "Trichloroethylene was measured in Chinese footwear factories, where it is used in cleaning and glue-related solvents.",
-    "zh": "中国制鞋厂有测到三氯乙烯，用于清洗和胶水类溶剂。"
+    "en": "Trichloroethylene was measured in Chinese footwear factories, at low levels compared with electronics and metal degreasing.",
+    "zh": "中国制鞋厂有测到三氯乙烯，但水平低于电子和金属除油行业。"
    },
    "confidence": "low",
    "sources": [
@@ -228,9 +195,47 @@
      "locator": "Abstract and Table 3 (ISCO-88)",
      "quote": "More than half of the measurements were derived from 4 industries, including “manufacture of footwear” (29%), “manufacture of electronic components and boards” (17%)",
      "verified": true
+    },
+    {
+     "citation": "Nie J et al. 2025 (China TCE overview), Table 2 (ISCO-88)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "locator": "Table 2: shoe-makers and related workers (7442), task-based mean 2.2 mg/m3 (214 measurements); electronic-equipment assemblers 171.8 mg/m3",
+     "quote": null,
+     "verified": true
     }
    ],
-   "notes": "29% of the 12,412 Chinese TCE measurements came from footwear manufacture, but the pooled mean for shoe-makers (ISCO 7442) was low (about 2 mg/m3 task-based) compared with electronics and metal degreasing; job-level link is weak."
+   "notes": "Share of measurements is not prevalence. Footwear was 29% of 12,412 Chinese TCE measurements but the pooled shoe-maker mean was low (2.2 mg/m3 task-based). 'Glue-related' use and the adhesive task were removed because the paper does not state them (V1)."
+  },
+  {
+   "job": "shoe-leather-worker",
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Full-shift dichloromethane exposure above 100 mg/m3 was thought to have occurred in certain jobs in the footwear industry (a 1999 IARC statement); the jobs are not named.",
+    "zh": "IARC（1999年）认为制鞋业某些岗位的二氯甲烷全班接触浓度可能超过100 mg/m3；未指明具体岗位。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Section 1.3.2",
+     "quote": "Full-shift exposures to dichloromethane at concentrations exceeding 100 mg/m3 were thought to have occurred ... in certain jobs in the ... footwear industries",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2 (rule 5): historical, not measured in this job. Needs its own V1 check.",
+   "added_from_v2": true
   }
  ],
  "iarc_notes": [
@@ -251,7 +256,7 @@
      "verified": true
     }
    ],
-   "verified_group": "Group number from Suppl. 7 not re-read in this pass"
+   "verified_group": "Group 1 is not shown in the Vol. 100C text read by V1, and the Suppl7-163.pdf file read has no boot and shoe entry. The Suppl. 7 'Boot and shoe manufacture and repair' entry must be cited before the group number is published (open question)."
   }
  ],
  "considered_not_included": [
@@ -278,6 +283,10 @@
   {
    "agent": "Night shift work",
    "reason": "No job-specific source found."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "Dropped after V1: rests on one 1981 sentence ('may also occur' in leather tanning finishing, Vol. 100C 1.4.4(b)) and CAREX EU sector headcounts (9000 footwear, 6000 leather); the two quotes cited were about furniture and leather dust. Tanning and dyeing hides is not a shoe worker's task."
   }
  ]
 }

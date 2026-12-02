@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-carpenter-joiner.json): dropped, rescoped or re-banded links as recorded there.",
  "job": {
   "id": "carpenter-joiner",
   "name": {
@@ -44,7 +44,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -197,24 +197,13 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "AWES 2011-12 (Australia), construction industry: 15% of respondents probably exposed to formaldehyde. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Formaldehyde 15% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
-    {
-     "id": "cut-boards",
-     "en": "cutting wood-based boards (MDF, particleboard, plywood)",
-     "zh": "切割密度板、刨花板、胶合板"
-    },
     {
      "id": "glue-fix",
      "en": "gluing, varnishing and fixing",
@@ -237,10 +226,10 @@
     }
    ],
    "how": {
-    "en": "Resin-bonded wood boards and some floor varnishes release formaldehyde when cut, sanded or applied.",
-    "zh": "用树脂胶的板材,以及某些地板清漆,在锯切、打磨、涂刷时会释放甲醛。"
+    "en": "Some floor varnishes used by carpenters and joiners may release formaldehyde; the highest values IARC cites were measured in the past during varnishing.",
+    "zh": "木工和细木工使用的部分地板清漆可能释放甲醛;IARC引用的最高值是过去涂刷清漆时测得的。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
@@ -266,7 +255,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "few",
-    "basis": "EU WES 2022-23: 6.7% of civil-engineering workers probably exposed to asbestos; AWES construction 4%. Sector figures.",
+    "basis": "EU WES 2022-23: 6.7% of civil-engineering workers probably exposed (any level). Sector figure, not carpenters only; CAREX Canada ranks carpenters first among exposed groups.",
     "source": {
      "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
@@ -319,16 +308,10 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "exposure to RCS (57.5% vs 8.4%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -348,7 +331,7 @@
     "en": "Drilling or cutting into concrete and masonry while fixing frames and fittings makes silica dust.",
     "zh": "安装框架、配件时在混凝土、砖墙上钻孔、切割会产生含二氧化硅的粉尘。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
@@ -366,96 +349,6 @@
     }
    ],
    "notes": "Sector figure, not carpenter-specific."
-  },
-  {
-   "job": "carpenter-joiner",
-   "agent": "Pentachlorophenol",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "No figure for this job or its sector in the sources read.",
-    "source": null,
-    "level": "job"
-   },
-   "period": "mainly_past",
-   "tasks": [
-    {
-     "id": "treated-wood",
-     "en": "working with preserved or treated wood",
-     "zh": "处理或使用防腐木"
-    }
-   ],
-   "products": [
-    {
-     "en": "pentachlorophenol-treated wood and wood preservatives",
-     "zh": "五氯酚处理的木材、木材防腐剂"
-    }
-   ],
-   "how": {
-    "en": "Handling wood treated with pentachlorophenol preservatives can lead to uptake through the skin and air; IARC lists it among exposures of wood workers.",
-    "zh": "接触用五氯酚处理的防腐木,可经皮肤和空气吸收。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 117 (2018), Pentachlorophenol",
-     "url": "https://publications.iarc.who.int/download/117-008-Pentachlorophenol.pdf",
-     "locator": "Section 1.4, Table 1.2 (biomonitoring) (Furniture joiners 61, mean plasma 0.2 mmol/L (Jones et al. 1986); transcribed from table/rows, not a verbatim quote)",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "One 1986 biomonitoring study in furniture joiners; period assumed past as PCP use has fallen (not sourced here). Group 1 (NHL, myeloma)."
-  },
-  {
-   "job": "carpenter-joiner",
-   "agent": "Solar radiation",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "most",
-    "basis": "AWES 2011-12 (Australia), construction industry: 86% of respondents probably exposed to solar UV. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "id": "install",
-     "en": "installing flooring and cabinets on site",
-     "zh": "铺地板、装柜"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Construction carpenters work outdoors on frames, roofs and decking.",
-    "zh": "工地木工做框架、屋架、露台时在户外干活,会受日晒。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
-     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
-     "locator": "Section 1 (exposure)",
-     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
-     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
-     "locator": "Table 1.3 (Spee et al. 2007) (working outdoors 2.2 (mg/m3 wood dust, carpenters on building projects); transcribed from table/rows, not a verbatim quote)",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "Sector-level only; joinery workshop carpenters have none."
   }
  ],
  "considered_not_included": [
@@ -478,6 +371,14 @@
   {
    "agent": "Leather dust",
    "reason": "Not relevant."
+  },
+  {
+   "agent": "Pentachlorophenol",
+   "reason": "V1: occurs only 'partly'; the only evidence is one 1986 biomonitoring row for furniture joiners, not building carpenters; V2 doubtful, suggests drop."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "V1: occurs only 'partly'; no source gives carpenters' solar exposure (the Spee row is wood dust outdoors); V2 doubtful; workshop carpenters have none."
   }
  ]
 }

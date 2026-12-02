@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'Cleaner and janitor'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. No IARC-evaluated link. WES any-carcinogen share: services to buildings and landscape activities 48.1% (sector, any agent; mostly sun and diesel, not cleaning).",
+ "_about": "D3 job x agent links for 'Cleaner and janitor'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. No IARC-evaluated link. WES any-carcinogen share: services to buildings and landscape activities 48.1% (sector, any agent; mostly sun and diesel, not cleaning). Reconciled 2 December 2026: no links, by coordinator decision (asbestos stays in considered_not_included).",
  "job": "cleaner",
  "tasks": [
   {
@@ -33,7 +33,7 @@
  "considered_not_included": [
   {
    "agent": "Asbestos (all forms)",
-   "reason": "Dropped by coordinator: only a CAREX Canada expert estimate for 'janitors, caretakers and building superintendents', no task named, may not apply to cleaners (19,000 workers; https://www.carexcanada.ca/profile/asbestos-occupational-exposures/)."
+   "reason": "Dropped by coordinator: only a CAREX Canada expert estimate for 'janitors, caretakers and building superintendents', no task named, may not apply to cleaners (19,000 workers; https://www.carexcanada.ca/profile/asbestos-occupational-exposures/). V2 re-found it (CAREX Canada, janitors, caretakers and building superintendents, T2 by schemas.md); V1 confirmed the source. Not added: coordinator decision."
   },
   {
    "agent": "Night shift work",

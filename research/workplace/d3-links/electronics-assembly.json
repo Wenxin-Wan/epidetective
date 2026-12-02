@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'Electronics assembly and semiconductor worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of computer, electronic and optical products 30.7% (n=97), sector level; European, not Chinese conditions.",
+ "_about": "D3 job x agent links for 'Electronics assembly and semiconductor worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of computer, electronic and optical products 30.7% (n=97), sector level; European, not Chinese conditions. Reconciled 2 December 2026 (V1 + V2, BRIEF-RECONCILE rules); links marked added_from_v2 await their own V1 check.",
  "job": "electronics-assembly",
  "tasks": [
   {
@@ -69,25 +69,25 @@
     {
      "citation": "Nie J et al. Overview of historical occupational exposure to trichloroethylene in China. Ann Work Expo Health 2025",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
-     "locator": "Abstract and Table 3 (ISCO-88)",
-     "quote": "More than half of the measurements were derived from 4 industries, including “manufacture of footwear” (29%), “manufacture of electronic components and boards” (17%)",
+     "locator": "Table 2 (ISCO-88): electronic-equipment assemblers (8283), task-based mean 171.8 mg/m3 (201 measurements), full-shift 127.5 mg/m3 (640); abstract names electronic components and boards (17%)",
+     "quote": null,
      "verified": true
     },
     {
      "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Table 1.6 (China, circuit boards)",
      "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
-     "locator": "Table 1.6 (China, Lan et al. 2010: degreasing in metal manufacturing, optical lenses, circuit boards)",
+     "locator": "Table 1.6 (table content: China, Lan et al. 2010, degreasing in metal manufacturing, optical lenses, circuit boards)",
      "quote": null,
      "verified": true
     }
    ],
-   "notes": "China, ISCO 8283: pooled mean 171.8 mg/m3 task-based and 127.5 mg/m3 full-shift across years (very wide ranges); TCE use in electronics cleaning 'consistently high over decades' (JEM paper, PMC13738068). 17% of Chinese measurements are from electronic components and boards."
+   "notes": "China, ISCO 8283: pooled mean 171.8 mg/m3 task-based and 127.5 mg/m3 full-shift across years (very wide ranges); TCE use in electronics cleaning 'consistently high over decades'. 17% of Chinese measurements are from electronic components and boards."
   },
   {
    "job": "electronics-assembly",
    "agent": "Benzene",
    "type": "exposure_sources",
-   "tier": "T3",
+   "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
     "level": null,
@@ -95,28 +95,21 @@
     "source": null
    },
    "period": "past_and_current",
-   "tasks": [
-    {
-     "en": "cleaning boards with solvent",
-     "zh": "洗板水清洗电路板"
-    },
-    {
-     "en": "dispensing glue and potting",
-     "zh": "点胶灌封"
-    }
-   ],
-   "products": [
-    {
-     "en": "thinners, board-cleaning solvents and adhesives",
-     "zh": "天那水、洗板水、胶水"
-    }
-   ],
+   "tasks": [],
+   "products": [],
    "how": {
-    "en": "Benzene can be a component or contaminant of cleaning solvents, thinners and glues used on electronics lines.",
-    "zh": "洗板水、天那水、胶水中可能含有苯，流水线上清洗、点胶时会吸入。"
+    "en": "Benzene was measured in Chinese electronics plants and benzene-induced leukaemia cases are reported in the industry; the sources do not say which products or tasks release it.",
+    "zh": "中国电子厂有测到苯，该行业也有苯所致白血病病例报告；来源未说明来自哪些产品或工序。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005, China industry data)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "locator": "Table 1.4",
+     "quote": "Electronic devices manufacturing 6 sets, 1930 samples, median 98.7 mg/m3",
+     "verified": true
+    },
     {
      "citation": "Li J et al. Industry Distribution Characteristics of Benzene-Induced Leukemia, 7 PLADs, China, 2005-2019. China CDC Wkly 2022",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081900/",
@@ -127,56 +120,16 @@
     {
      "citation": "Occupational health risk assessment of workplace solvents and noise in the electronics industry (10 Chinese enterprises). Front Public Health 2023",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
-     "locator": "Abstract; Table 6",
-     "quote": "Hazards with concentrations exceeding the Chinese occupational exposure limits (OELs) were methylene chloride, 1,2-dichloroethane, and noise",
+     "locator": "Table 6: benzene present in 5 of 10 electronics plants (A, B, H, I, J), always below 10% of the Chinese limit",
+     "quote": null,
      "verified": true
     }
    ],
-   "notes": "Evidence is indirect: 62 benzene-induced leukaemia cases (8.9% of 699, 7 provinces 2005-2019) were in computer/electronic manufacturing, rising from 2.9% to 11.9% of cases between 2005-08 and 2017-19; in a 10-plant measurement study benzene was detected at <10% of the Chinese limit in 2 plants. Disease surveillance counts diagnosed cases, not exposure prevalence."
+   "notes": "IARC Vol. 100F Table 1.4 (China, data 1960-2003): electronic devices manufacturing median 98.7 mg/m3, miscellaneous electronic parts 33.6 mg/m3. Recent 10-plant survey: benzene in 5 plants, below 10% of the limit (not 2, as D3 said). 62 benzene-induced leukaemia cases (8.9% of 699) were in computer/electronics manufacturing; surveillance counts are not exposure data. Product and task claims removed (V1). The Table 1.4 source was added by V2 and has not been read by V1."
   },
   {
    "job": "electronics-assembly",
    "agent": "Dichloromethane",
-   "type": "exposure_sources",
-   "tier": "T3",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "No figure for this job or sector was found in the sources read.",
-    "source": null
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "en": "cleaning boards with solvent",
-     "zh": "洗板水清洗电路板"
-    }
-   ],
-   "products": [
-    {
-     "en": "degreasing and cleaning solvents",
-     "zh": "除油、清洗溶剂"
-    }
-   ],
-   "how": {
-    "en": "Dichloromethane (methylene chloride) cleaning solvents were above the Chinese exposure limit in some electronics plants.",
-    "zh": "部分电子厂的二氯甲烷（清洗溶剂）浓度超过了中国职业接触限值。"
-   },
-   "confidence": "medium",
-   "sources": [
-    {
-     "citation": "Occupational health risk assessment of workplace solvents and noise in the electronics industry (10 Chinese enterprises). Front Public Health 2023",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
-     "locator": "Abstract; Table 6",
-     "quote": "Hazards with concentrations exceeding the Chinese occupational exposure limits (OELs) were methylene chloride, 1,2-dichloroethane, and noise",
-     "verified": true
-    }
-   ],
-   "notes": "Measured in 10 Chinese electronics enterprises; DCM above the OEL in at least one plant (enterprise D). Small sample."
-  },
-  {
-   "job": "electronics-assembly",
-   "agent": "Arsenic & inorganic arsenic compounds",
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
@@ -185,11 +138,58 @@
     "basis": "No figure for this job or sector was found in the sources read.",
     "source": null
    },
-   "period": "current",
+   "period": "past_and_current",
    "tasks": [
     {
-     "en": "wafer fabrication wet processes",
-     "zh": "晶圆湿法工艺"
+     "en": "producing circuit boards and stripping photoresist",
+     "zh": "电路板生产、光刻胶剥离"
+    }
+   ],
+   "products": [
+    {
+     "en": "cleaning and stripping solvents",
+     "zh": "清洗、剥离溶剂"
+    }
+   ],
+   "how": {
+    "en": "Dichloromethane was above the Chinese exposure limit in one of ten electronics plants surveyed, and IARC lists its use in circuit-board production and photoresist stripping.",
+    "zh": "在所调查的10家中国电子厂中，有1家二氯甲烷浓度超过中国职业接触限值；IARC 指出二氯甲烷用于电路板生产和光刻胶剥离。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Occupational health risk assessment of workplace solvents and noise in the electronics industry (10 Chinese enterprises). Front Public Health 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
+     "locator": "Results, Tables 6-7: methylene chloride above the OEL in enterprise D (8 h TWA 331.84 mg/m3); present below 10% of the OEL in two more plants",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Section 1.2.1(d)",
+     "quote": "used in the electronics industry in the production of circuit boards and as a stripper for photoresists",
+     "verified": true
+    }
+   ],
+   "notes": "One small study (2021-22 sampling), one plant of ten above the limit. Use as board-cleaning solvent is not stated by the paper; the use statement is Vol. 110 Section 1.2.1(d) (V2), which also says use is declining. Vol. 110 source added by V2, not read by V1."
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "semiconductor and electronics manufacturing",
+     "zh": "半导体和电子产品制造"
     }
    ],
    "products": [
@@ -199,27 +199,99 @@
     }
    ],
    "how": {
-    "en": "Gallium arsenide and arsine are widely used in semiconductor production, so workers in compound-semiconductor fabrication can be exposed.",
-    "zh": "砷化镓和砷化氢广泛用于半导体生产，化合物半导体制造工人可能接触。"
+    "en": "IARC lists the electronics industry, including semiconductor manufacturing, among industries where workers are or were exposed to arsenic; gallium arsenide and arsine are widely used in it.",
+    "zh": "IARC 将电子工业（包括半导体制造）列为工人现在或过去接触砷的行业；砷化镓和砷化氢在该行业广泛使用。"
    },
    "confidence": "low",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 100C (2012), Arsenic and inorganic arsenic compounds",
      "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
-     "locator": "Section 1.3 (uses and occupational settings)",
+     "locator": "Section 1.3 (uses)",
      "quote": "Gallium arsenide and arsine are widely used in the semiconductor and electronics industries.",
      "verified": true
     },
     {
      "citation": "IARC Monographs Vol. 100C (2012), Arsenic and inorganic arsenic compounds",
      "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
-     "locator": "Section 1.4 (occupational exposure)",
+     "locator": "Section 1.5.2 (occupational exposure)",
      "quote": "Other industries or industrial activities where workers are or were exposed to arsenic include: ... glass-manufacturing, and the electronics industry.",
      "verified": true
     }
    ],
-   "notes": "IARC names the electronics industry as a setting of arsenic exposure but gives no job-level data or prevalence; limited evidence is for lung, skin, bladder (sufficient) etc. Review before publication."
+   "notes": "One-line sector statement in Vol. 100C 1.5.2 ('are or were exposed'); no levels, tasks or numbers; IARC states only the uses of gallium arsenide and arsine. Concerns fabrication more than assembly (V2)."
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "soldering circuit boards",
+     "zh": "电路板焊锡"
+    }
+   ],
+   "products": [
+    {
+     "en": "lead-containing solder",
+     "zh": "含铅焊料"
+    }
+   ],
+   "how": {
+    "en": "Printed circuit assemblies are soldered with lead-containing solder, and blood lead was measured in women soldering in an electronics plant.",
+    "zh": "电路板组件用含铅焊料焊接，一家电子厂焊接女工的血铅有检测记录。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Section 1.3.1(b) Solders; Section 1.4.3(e) soldering in an electronics plant (Makino 1994)",
+     "quote": "Printed circuit assemblies can be soldered by passing them across a standing wave of continuously-circulating molten solder",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2 (rule 5): lead-free solder reduces current exposure (V2). Needs its own V1 check.",
+   "added_from_v2": true
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "IARC lists electrical equipment and component manufacture among industries where workers are exposed to cadmium; no task or level is given.",
+    "zh": "IARC 将电气设备及元件制造列为接触镉的行业；未给出工序或浓度。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-8.pdf",
+     "locator": "Section 1.5.2",
+     "quote": "other electrical equipment and component manufacture",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2 (rule 5, industry list only): wording is 'electrical equipment and component manufacture', broader than electronics assembly; V1 should decide. Needs its own V1 check.",
+   "added_from_v2": true
   }
  ],
  "iarc_notes": [],
@@ -227,10 +299,6 @@
   {
    "agent": "Night shift work",
    "reason": "Assembly-line night shifts (D2 lead): no electronics-specific prevalence source found; K-CAREX has matrices but could not be queried."
-  },
-  {
-   "agent": "Lead compounds, inorganic",
-   "reason": "Solder lead (D2 lead): Vol. 87 exposure section not read; lead-free solder now common; no job data."
   },
   {
    "agent": "Ethylene oxide",

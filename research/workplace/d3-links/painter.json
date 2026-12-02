@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-painter.json): dropped, rescoped or re-banded links as recorded there.",
  "job": {
   "id": "painter",
   "name": {
@@ -44,7 +44,7 @@
     "band": "not_quantified",
     "basis": "IARC gives no share of painters exposed; it evaluates the occupation as a whole.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -120,7 +120,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -164,16 +164,10 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "few",
-    "basis": "AWES 2011-12 (Australia), construction industry: 4% of respondents probably exposed to asbestos; EU WES 2022-23 gives 6.7% for civil engineering. Sector figures, not painters only.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Asbestos 4% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "Construction-sector figures exist (EU WES 2022-23: 6.7% in civil engineering; AWES: 4%), but painters are not a core exposed group for asbestos and the AWES paper could not be checked. No band shown.",
+    "source": null,
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -221,7 +215,7 @@
     {
      "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
      "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
-     "locator": "Section 1.4 / Williams et al. 2007b summary",
+     "locator": "Section 1.5 (Williams et al. 2007a, refinery study)",
      "quote": "insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers, and maintenance workers",
      "verified": true
     }
@@ -234,16 +228,10 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure; painters' own share not reported.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "exposure to RCS (57.5% vs 8.4%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "EU WES 2022-23 gives 57.5% for construction as a whole, but painters are not a core exposed group for silica and the figure overstates what is known for painters. No band shown.",
+    "source": null,
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -296,7 +284,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -341,16 +329,10 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "AWES 2011-12 (Australia), construction industry: 14% of respondents probably exposed to benzene. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Benzene 14% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
    },
    "period": "mainly_past",
    "tasks": [
@@ -400,16 +382,10 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "EU WES 2022-23: 21.4% of workers in construction of buildings and specialised construction probably exposed to hexavalent chromium (any level). Sector figure.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "hexavalent chromium (21.4% vs 4.7%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -440,7 +416,7 @@
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter (earlier evaluations Vol. 47, 1989; Vol. 98, 2010)",
      "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
      "locator": "Section 1.1.4 (corrosion inhibitors)",
-     "quote": "Some zinc chromates are still essential for the protection of aluminium on aircraft.",
+     "quote": "Red lead and chromate-containing pigments are both chemically and electrochemically active.",
      "verified": true
     },
     {
@@ -459,16 +435,10 @@
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "EU WES 2022-23: 19.1% of workers in specialised construction probably exposed to lead (any level). Sector figure.",
-    "source": {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section on sector differences, paragraph before Table 50",
-     "quote": "lead and inorganic compounds in specialised construction activities (19.1% vs 3.8%)",
-     "verified": true
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -525,7 +495,7 @@
     "band": "not_quantified",
     "basis": "No figure for this job or its sector in the sources read.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -547,8 +517,8 @@
     }
    ],
    "how": {
-    "en": "Some paint removers and degreasers contained trichloroethylene, and industrial painters and coaters are among the largest exposed groups.",
-    "zh": "有些脱漆剂、除油剂含三氯乙烯,工业涂装工是接触人数最多的工种之一。"
+    "en": "Some paint removers and degreasers contained trichloroethylene; CAREX Canada names industrial painters and coaters, not decorators, among the largest exposed groups.",
+    "zh": "有些脱漆剂和脱脂剂含三氯乙烯;加拿大CAREX列出的主要接触人群是工业涂装工和涂层工,而不是装修油漆工。"
    },
    "confidence": "low",
    "sources": [
@@ -567,32 +537,21 @@
      "verified": true
     }
    ],
-   "notes": "Mostly industrial coating and metal finishing; construction painters less documented."
+   "notes": "Mostly industrial coating and metal finishing; construction painters less documented. Reconciliation: scoped to industrial painting and coating; not shown as a decorator exposure."
   },
   {
    "job": "painter",
-   "agent": "Formaldehyde",
+   "agent": "Coal-tar pitch",
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "basis": "AWES 2011-12 (Australia), construction industry: 15% of respondents probably exposed to formaldehyde. Sector figure.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Formaldehyde 15% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
+    "band": "not_quantified",
+    "basis": "No figure for painters in the sources read.",
+    "source": null,
+    "level": null
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [
-    {
-     "id": "brush-roller",
-     "en": "brush and roller painting indoors",
-     "zh": "室内刷漆、滚涂"
-    },
     {
      "id": "spray",
      "en": "spray painting in a booth or on site",
@@ -601,87 +560,32 @@
    ],
    "products": [
     {
-     "en": "amino-resin varnishes and some water-based paints (biocide)",
-     "zh": "氨基树脂清漆、部分水性漆(防腐剂)"
+     "en": "coal-tar paints and enamels",
+     "zh": "煤焦油漆、煤焦油瓷漆"
     }
    ],
    "how": {
-    "en": "Some varnishes and water-based paints contain or release formaldehyde.",
-    "zh": "有些清漆和水性漆含甲醛或会释放甲醛。"
+    "en": "Painters who used coal-tar paints, for example in a Korean shipyard, were exposed to polycyclic aromatic hydrocarbons.",
+    "zh": "使用煤焦油漆的油漆工(例如韩国一家造船厂)会接触多环芳烃。"
    },
    "confidence": "low",
    "sources": [
     {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter (earlier evaluations Vol. 47, 1989; Vol. 98, 2010)",
-     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
-     "locator": "Table 1.1 (Formaldehyde)",
-     "quote": "Amino resin varnishes, biocide (water-based paints)",
-     "verified": true
-    },
-    {
-     "citation": "CAREX Canada, Formaldehyde: occupational exposures",
-     "url": "https://www.carexcanada.ca/profile/formaldehyde-occupational-exposures/",
-     "locator": "Occupational exposures",
-     "quote": "Therefore, painters, manual labourers working at dryers, and maintenance workers can also be exposed.",
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Section 1.4.1 (coal-tar paints)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 144-145",
+     "quote": "In a shipyard in the Republic of Korea, painters using coal-tar paints were exposed to concentrations of total polycyclic aromatic hydrocarbons",
      "verified": true
     }
    ],
-   "notes": "Table-level documentation only."
-  },
-  {
-   "job": "painter",
-   "agent": "Solar radiation",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "most",
-    "basis": "AWES 2011-12 (Australia), construction industry: 86% of respondents probably exposed to solar UV. Sector figure; interior painters have little.",
-    "source": {
-     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
-     "quote": null,
-     "verified": false
-    },
-    "level": "sector"
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "id": "exterior-old-buildings",
-     "en": "exterior painting and work in old buildings or on demolition sites",
-     "zh": "外墙、户外和旧建筑、拆除现场刷漆"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Painting house exteriors, fences or bridges means hours in the sun.",
-    "zh": "刷外墙、围栏、桥梁等户外作业,要长时间在太阳下晒。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
-     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
-     "locator": "Section 1.3 (exposure)",
-     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
-     "verified": true
-    },
-    {
-     "citation": "CAREX Canada, Solar UV radiation profile",
-     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
-     "locator": "Quick summary / occupational exposures",
-     "quote": "The largest occupational groups exposed are construction trades helpers and labourers",
-     "verified": true
-    }
-   ],
-   "notes": "Sector-level and outdoor-work-level evidence only; no figure for painters. Task added to D2's list."
+   "notes": "Niche task (coal-tar paints and enamels, e.g. shipyards, pipeline coating); added from V2, tier assigned T2 because the measurement sits in an IARC Monograph exposure section; awaits its own V1 check. IARC evaluated coal-tar pitch itself as Group 1.",
+   "added_from_v2": true
   }
  ],
  "considered_not_included": [
   {
    "agent": "Cadmium & cadmium compounds",
-   "reason": "Appears only as a pigment in IARC Table 1.1; no exposure data for painters."
+   "reason": "Pigment in IARC Vol. 98 Table 1.1; the only measurement (nd-5.7 ug/m3, Vol. 98 Section 1.4.1) comes from a Thai vehicle-body painting study, a neighbouring job (decision 7), and V2 rated it marginal."
   },
   {
    "agent": "Polychlorinated biphenyls",
@@ -704,10 +608,6 @@
    "reason": "Solvent in Table 1.1 only."
   },
   {
-   "agent": "Coal-tar pitch",
-   "reason": "Waterproof coatings for ships and tanks (Table 1.1) only."
-  },
-  {
    "agent": "Engine exhaust, diesel",
    "reason": "No source linking painters specifically."
   },
@@ -718,6 +618,14 @@
   {
    "agent": "Night shift work",
    "reason": "No source."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "V1: occurs only 'partly' (CAREX sentence is about furniture manufacture; IARC Table 1.1 only lists amino resin varnishes and biocide); V2 doubtful, suggests drop. No source gives painters' exposure."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "V1: occurs only 'partly'; no source names painters (IARC 100D and CAREX speak of outdoor workers and labourers in general); V2 doubtful. Interior painters have little sun exposure."
   }
  ]
 }

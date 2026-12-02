@@ -1,0 +1,111 @@
+{
+ "_about": "Reconcile record for printer, 2 December 2026, reconciler for batch manufacturing; applies V1 (v1-printer.json) and V2 (v2-printer.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop, pending_v1 for add.",
+ "job": "printer",
+ "items": [
+  {
+   "agent": "Printing processes",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "added Section 5.5 evaluation as locator/quote"
+   ],
+   "basis": [
+    "V1: supported; add Section 5.5",
+    "V2: agrees (T1)"
+   ]
+  },
+  {
+   "agent": "1,2-Dichloropropane",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: agrees"
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "locator 'Table 1.x' -> Tables 1.2 and 1.3"
+   ],
+   "basis": [
+    "V1: supported; locator fix",
+    "V2: agrees"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how softened (en, zh): cleaning/degreasing inference removed",
+    "Vol. 106 degreasing-industries quote replaced by the Table 1.6 printing row"
+   ],
+   "basis": [
+    "V1: supported; how partly, quote did not name printing",
+    "V2: agrees (T2)"
+   ]
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "confidence medium -> low",
+    "how: caveat that the oils may not be untreated/mildly treated (en, zh)",
+    "added Vol. 100F newspaper pressmen measurements (0.3-3 mg/m3)"
+   ],
+   "basis": [
+    "V1: partly supported; type_tier no (nothing shows the oils qualify)",
+    "V2: agrees (T2)"
+   ]
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, T2, low, added_from_v2"
+   ],
+   "basis": [
+    "V2: CAREX Canada profile names printing press operators"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, T2, low, added_from_v2; removed from considered_not_included"
+   ],
+   "basis": [
+    "V2: Vol. 100F Table 1.4 printing industry; CAREX Canada 'printers'"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, T2, low, mainly_past, added_from_v2; removed from considered_not_included"
+   ],
+   "basis": [
+    "V2: Vol. 87 Section 1.4.3 newspaper printers"
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, T2, low, added_from_v2"
+   ],
+   "basis": [
+    "V2: Vol. 100C 1.5.2 industry list names printing"
+   ]
+  }
+ ]
+}

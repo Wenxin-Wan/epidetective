@@ -1,0 +1,57 @@
+{
+ "_about": "Reconciler, batch construction, electrician, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/electrician.json, v1-electrician.json, v2-electrician.json.",
+ "job": "electrician",
+ "items": [
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "basis: removed unchecked AWES figure; WES sector band kept (electricians named a core group by CAREX Canada)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past high"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Electricians not named in IARC or CAREX silica rankings (D3 admits this); link is by task plus construction-sector WES figure; band 'most' overstates. Suggest drop or not_quantified/low."
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=no)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Sector figure only; D3 admits solder is now lead-free in new work; Vol 87 describes solder in electronics assembly, not electricians. Suggest drop."
+   ]
+  },
+  {
+   "agent": "Polychlorinated biphenyls",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: IARC names transformer repair, not electricians; weak task link, no figure. Suggest drop."
+   ]
+  }
+ ]
+}

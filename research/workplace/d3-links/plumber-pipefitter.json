@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-plumber-pipefitter.json): dropped, rescoped or re-banded links as recorded there.",
  "job": {
   "id": "plumber-pipefitter",
   "name": {
@@ -42,7 +42,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "few",
-    "basis": "EU WES 2022-23: 6.7% of civil-engineering workers probably exposed to asbestos; AWES construction 4%. Sector figures.",
+    "basis": "EU WES 2022-23: 6.7% of civil-engineering workers probably exposed (any level). Sector figure, not plumbers only; CAREX Canada and IARC Vol. 100C name plumbers and pipefitters as exposed groups.",
     "source": {
      "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
@@ -119,18 +119,7 @@
     "level": "sector"
    },
    "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "solder-weld",
-     "en": "soldering, brazing and welding joints",
-     "zh": "钎焊、焊接管道"
-    },
-    {
-     "id": "cut-thread",
-     "en": "cutting and threading pipes",
-     "zh": "切割套丝管道"
-    }
-   ],
+   "tasks": [],
    "products": [
     {
      "en": "lead pipes",
@@ -142,10 +131,10 @@
     }
    ],
    "how": {
-    "en": "Plumbing work with lead pipes and lead solder exposes workers to lead dust and fume.",
-    "zh": "接旧铅管、用含铅焊锡做管道接头时会接触铅尘和铅烟。"
+    "en": "Plumbers are among the larger groups exposed to lead: the EU survey lists doing plumbing work as a lead circumstance, and CAREX Canada counts about 26,000 exposed plumbers.",
+    "zh": "水暖工是接触铅人数较多的群体:欧盟调查把从事管道安装工作列为接触铅的情形之一,加拿大CAREX估计约有26,000名水暖工接触铅。"
    },
-   "confidence": "high",
+   "confidence": "medium",
    "sources": [
     {
      "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
@@ -179,7 +168,7 @@
      "quote": null,
      "verified": true
     },
-    "level": "job"
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -196,30 +185,16 @@
     }
    ],
    "how": {
-    "en": "Welding or brazing pipe joints puts metal fume into the air breathed.",
-    "zh": "焊接、钎焊管道接头时会吸入金属烟尘。"
+    "en": "IARC counts plumbers among job titles that may involve welding tasks, so plumbers who weld or braze pipe joints breathe metal fume; how often plumbers weld is not clear.",
+    "zh": "IARC把水暖工列为可能涉及焊接作业的工种;焊接或钎焊管道接头的水暖工会吸入金属烟尘,但水暖工焊接的频繁程度并不明确。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 118 (2018), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1",
      "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
      "locator": "Section 1.1.5",
      "quote": "job titles judged by study authors to involve welding tasks, for example plumbers and sheet metal workers",
-     "verified": true
-    },
-    {
-     "citation": "CAREX Canada, Welding fumes profile",
-     "url": "https://www.carexcanada.ca/profile/welding-fumes/",
-     "locator": "Occupational exposures",
-     "quote": "The largest occupational groups exposed to welding fumes are welders and related machine operators, construction trades helpers and labourers",
-     "verified": true
-    },
-    {
-     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Table 46 (Welding, cutting or brazing brass or bronze, lead or lead alloys: 10% of lead-exposed workers; transcribed from table/rows, not a verbatim quote)",
-     "quote": null,
      "verified": true
     }
    ],

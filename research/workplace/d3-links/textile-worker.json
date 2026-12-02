@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'Textile and garment worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of textiles 35.2% (n=216); wearing apparel 10.0% (n=191), sector level, any agent.",
+ "_about": "D3 job x agent links for 'Textile and garment worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of textiles 35.2% (n=216); wearing apparel 10.0% (n=191), sector level, any agent. Reconciled 2 December 2026 (V1 + V2, BRIEF-RECONCILE rules); links marked added_from_v2 await their own V1 check.",
  "job": "textile-worker",
  "tasks": [
   {
@@ -65,12 +65,26 @@
     {
      "citation": "IARC Monographs Vol. 48 (1990), Exposures in the textile manufacturing industry",
      "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
-     "locator": "Sections 1 and 2 (exposures in dyeing, finishing, spinning)",
+     "locator": "Section 4.5 Evaluation",
+     "quote": "Working in the textile manufacturing industry entails exposures that are possibly carcinogenic to humans (Group 2B).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Exposures in the textile manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Section 4.5 Evaluation",
+     "quote": "limited evidence ... based mainly on findings of bladder cancer among dyers ... and of cancer of the nasal cavity among weavers",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Exposures in the textile manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Section 1.1 (scope of the industry)",
      "quote": "Textile manufacture includes spinning, weaving, knitting, dyeing and finishing of all types of natural and synthetic fibres.",
      "verified": true
     }
    ],
-   "notes": "Evaluation from Vol. 48 (1990) as held by the explorer."
+   "notes": "Evaluation from Vol. 48 (1990) Section 4.5. Scope is textile mills (spinning, weaving, knitting, dyeing, finishing); garment sewing is not named in the evaluation. Asbestos textiles and mule spinning with mineral oils are excluded from it (the mineral-oil link is kept separate)."
   },
   {
    "job": "textile-worker",
@@ -86,8 +100,8 @@
    "period": "past_and_current",
    "tasks": [
     {
-     "en": "sewing and finishing",
-     "zh": "缝制整理"
+     "en": "finishing textiles with resin finishing agents",
+     "zh": "织物树脂整理"
     }
    ],
    "products": [
@@ -97,8 +111,8 @@
     }
    ],
    "how": {
-    "en": "Formaldehyde is released from finishing resins applied to fabric and from finished fabric in garment work.",
-    "zh": "织物整理用的树脂和成品布料会释放甲醛，整理和成衣车间工人会接触。"
+    "en": "Formaldehyde exposure is common in textile finishing, where resin finishing agents release it.",
+    "zh": "织物整理工序中常见甲醛接触，整理用的树脂会释放甲醛。"
    },
    "confidence": "medium",
    "sources": [
@@ -112,19 +126,19 @@
     {
      "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
      "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
-     "locator": "Section 1.3, Table 1.1 (CAREX, EU)",
-     "quote": "Manufacture of furniture and fixtures, except primarily of metal: 179000 workers (largest industry in the table)",
+     "locator": "Section 1.3, Table 1.1 (CAREX EU): manufacture of wearing apparel 94000; manufacture of textiles 37000 (sector headcounts)",
+     "quote": null,
      "verified": true
     },
     {
      "citation": "Nie J et al. Overview of historical formaldehyde occupational exposure in China. Ann Work Expo Health 2025",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550362/",
-     "locator": "Abstract; Table 2 (ISCO-88 job titles)",
-     "quote": "The majority of measurements (19%) were from the industry “Manufacture of veneer sheets and wood-based panels”",
+     "locator": "ISCO-88 job table: fibre-preparing, spinning and winding-machine operators 0.95 mg/m3 (69); textile, fur and leather products machine operators 0.42 mg/m3 (196)",
+     "quote": null,
      "verified": true
     }
    ],
-   "notes": "Vol. 48: about 2000 US finishing employees; Finnish and US finishing plants 0.7-1.2 ppm. China: textile/fur/leather machine operators pooled mean 0.42 mg/m3 (196 measurements); fibre-preparing and spinning operators 0.95 mg/m3 (69)."
+   "notes": "Sewing and 'finished fabric in garment work' removed: only a CAREX EU sector headcount (wearing apparel 94000), no task-level source (V1). Vol. 48: about 2000 US finishing employees; Finnish and US finishing plants 0.7-1.2 ppm. China: pooled means as in the Nie 2025 rows cited."
   },
   {
    "job": "textile-worker",
@@ -137,7 +151,7 @@
     "basis": "No figure for this job or sector was found in the sources read.",
     "source": null
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [
     {
      "en": "dyeing and printing",
@@ -166,19 +180,19 @@
     {
      "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
      "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
-     "locator": "Section 1.2.2 (use) and 1.3 (occupational exposure)",
-     "quote": "Trichloroethylene has been used in degreasing operations in five main industrial groups: furniture and fixtures, fabricated metal products, electric and electronic equipment",
+     "locator": "Section 1.2.2(ii) Textile industry",
+     "quote": "In the textile industry, trichloroethylene has been used as a carrier solvent for spotting fluids and as a solvent in dyeing and finishing",
      "verified": true
     },
     {
      "citation": "Nie J et al. Overview of historical occupational exposure to trichloroethylene in China. Ann Work Expo Health 2025",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
-     "locator": "Abstract and Table 3 (ISCO-88)",
-     "quote": "More than half of the measurements were derived from 4 industries, including “manufacture of footwear” (29%), “manufacture of electronic components and boards” (17%)",
+     "locator": "Table 2: bleaching-, dyeing- and cleaning-machine operators (8264), task-based mean 720.7 mg/m3, 28 measurements",
+     "quote": null,
      "verified": true
     }
    ],
-   "notes": "Vol. 48: about 2200 US workers potentially exposed (1972-74), breathing-zone mean 0.38 ppm during dye weighing. China: bleaching-, dyeing- and cleaning-machine operators pooled task mean 720.7 mg/m3 but from only 28 measurements."
+   "notes": "Vol. 48: about 2200 US workers potentially exposed (1972-74), breathing-zone mean 0.38 ppm during dye weighing. China: bleaching-, dyeing- and cleaning-machine operators pooled task mean 720.7 mg/m3 but from only 28 measurements. Period changed to mainly_past: all quantitative support is 1972-74 US data and 28 Chinese measurements (V1)."
   },
   {
    "job": "textile-worker",

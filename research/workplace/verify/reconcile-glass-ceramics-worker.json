@@ -1,0 +1,92 @@
+{
+ "_about": "Reconcile record for glass-ceramics-worker, 2 December 2026, reconciler for batch manufacturing; applies V1 (v1-glass-ceramics-worker.json) and V2 (v2-glass-ceramics-worker.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop, pending_v1 for add.",
+ "job": "glass-ceramics-worker",
+ "items": [
+  {
+   "agent": "Art glass / glass containers / pressed ware manufacture",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "sources replaced by Section 4.4 and 4.2 (evaluation); the cited metals sentence did not support the evaluation"
+   ],
+   "basis": [
+    "V1: supported; wrong citation",
+    "V2: agrees (T1)"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "locators set to Section 1.5.2 Tables 1.2 and 1.3; data row cited for source 2"
+   ],
+   "basis": [
+    "V1: supported; quote null",
+    "V2: agrees (T2)"
+   ]
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "locators corrected (Vol. 58 1.2.3; Vol. 100C 1.5.2); measured 2-11 ug/m3 added as source"
+   ],
+   "basis": [
+    "V1: supported; wrong locators, measurements not quoted",
+    "V2: agrees (T2)"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported by measurements",
+    "V2: agrees"
+   ]
+  },
+  {
+   "agent": "Trivalent antimony",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "confidence low -> medium",
+    "added Vol. 58 1.3.3 antimony measurements; fining-agent quote corrected"
+   ],
+   "basis": [
+    "V1: supported, stronger than D3 shows",
+    "V2: agrees (T2, period mainly past not adopted: V1 left period unchanged)"
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "removed 'glazes' and the glazing task (en, zh); task now batch mixing",
+    "added colouring-agents source"
+   ],
+   "basis": [
+    "V1: partly supported; glazing unsupported, keep low",
+    "V2: agrees (T2, low)"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "task furnace melting and forming -> maintenance/repair/insulation",
+    "how rewritten (en, zh) to say production workers were probably not the most exposed",
+    "confidence medium -> low"
+   ],
+   "basis": [
+    "V1: partly supported; production-worker wording overstates",
+    "V2: keep, supports as historical"
+   ]
+  }
+ ]
+}

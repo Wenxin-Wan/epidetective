@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'Furniture maker, wood-machinist, furniture sprayer and sander'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share in manufacture of furniture: 87.0% of 245 workers (sector level, any agent).",
+ "_about": "D3 job x agent links for 'Furniture maker, wood-machinist, furniture sprayer and sander'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share in manufacture of furniture: 87.0% of 245 workers (sector level, any agent). Reconciled 2 December 2026 (V1 + V2, BRIEF-RECONCILE rules); links marked added_from_v2 await their own V1 check.",
  "job": "furniture-woodworker",
  "tasks": [
   {
@@ -37,8 +37,8 @@
   {
    "job": "furniture-woodworker",
    "agent": "Wood dust",
-   "type": "exposure_sources",
-   "tier": "T2",
+   "type": "iarc_occupation",
+   "tier": "T1",
    "prevalence": {
     "band": "most",
     "level": "sector",
@@ -46,7 +46,7 @@
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Wood dust; Kauppinen et al. 2006 (WOODEX)",
      "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
-     "locator": "Table 1.2: manufacture of furniture, 1.2 million employed, 713000 exposed, 59%",
+     "locator": "Section 1.2.1, Table 1.2: manufacture of furniture, 1.2 million employed, 713000 exposed, 59%",
      "quote": null,
      "verified": true
     },
@@ -78,8 +78,15 @@
     {
      "citation": "IARC Monographs Vol. 62 and 100C (2012), Wood dust",
      "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
-     "locator": "Section 1.2, Table 1.2 (WOODEX) and 1.2.2",
+     "locator": "Section 1.2.1, Table 1.2 (WOODEX)",
      "quote": "The highest exposure levels were estimated to occur in the construction sector and furniture industry.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust, furniture and cabinet-making industry",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Section 2.7",
+     "quote": "new studies and pooled analyses have strengthened the association between working in this industry and sino-nasal and nasopharyngeal cancers",
      "verified": true
     },
     {
@@ -90,7 +97,7 @@
      "verified": true
     }
    ],
-   "notes": "IARC evaluated 'Furniture and cabinet-making' itself (Group 1, Suppl. 7); that evaluation is not an explorer agent and is recorded in iarc_notes. WOODEX 59% is a sector figure."
+   "notes": "IARC evaluated 'Furniture and cabinet-making' itself (Group 1; Suppl. 7, re-assessed in Vol. 100C Section 2.7), so the link is T1 iarc_occupation (V2 proposal, V1 confirmed the section); the evaluation is also recorded in iarc_notes. WOODEX 59% is a sector figure."
   },
   {
    "job": "furniture-woodworker",
@@ -112,10 +119,6 @@
     {
      "en": "gluing and assembly",
      "zh": "涂胶组装"
-    },
-    {
-     "en": "cutting and edge-banding boards",
-     "zh": "开料封边"
     }
    ],
    "products": [
@@ -129,16 +132,16 @@
     }
    ],
    "how": {
-    "en": "Formaldehyde is released from varnishes, resin glues and board materials when they are mixed, applied, dried, heated or cut.",
-    "zh": "清漆、树脂胶和人造板在调配、涂刷、烘干、热压或切割时会释放甲醛。"
+    "en": "Formaldehyde is released from varnishes, resin glues and board materials when they are mixed, applied, dried or heated.",
+    "zh": "清漆、树脂胶和人造板在调配、涂刷、烘干或热压时会释放甲醛。"
    },
    "confidence": "high",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
      "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
-     "locator": "Section 1.3, Table 1.1 (CAREX, EU)",
-     "quote": "Manufacture of furniture and fixtures, except primarily of metal: 179000 workers (largest industry in the table)",
+     "locator": "Section 1.3, Table 1.1 (CAREX EU): manufacture of furniture and fixtures, 179000 workers (first row; paraphrase of table row, not a sentence)",
+     "quote": null,
      "verified": true
     },
     {
@@ -158,12 +161,84 @@
     {
      "citation": "Nie J et al. Overview of historical formaldehyde occupational exposure in China. Ann Work Expo Health 2025",
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550362/",
-     "locator": "Abstract; Table 2 (ISCO-88 job titles)",
-     "quote": "The majority of measurements (19%) were from the industry “Manufacture of veneer sheets and wood-based panels”",
+     "locator": "ISCO-88 job table: wood-products machine operators, pooled mean 0.33 mg/m3 (560 measurements)",
+     "quote": null,
      "verified": true
     }
    ],
-   "notes": "China: wood-products machine operators pooled mean 0.33 mg/m3 (560 measurements); 'Manufacture of veneer sheets and wood-based panels' pooled task-based mean 0.69 mg/m3. Past levels (varnishing) were higher."
+   "notes": "China: wood-products machine operators pooled mean 0.33 mg/m3 (560 measurements); 'Manufacture of veneer sheets and wood-based panels' pooled task-based mean 0.69 mg/m3. Past levels (varnishing) were higher. Cutting boards removed as a release task: not stated in the sources (V1). The Nie 2025 source supports Chinese wood-products figures only."
+  },
+  {
+   "job": "furniture-woodworker",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Benzene was measured in the air of Chinese furniture factories (8 data sets, 618 samples, median 39.3 mg/m3); the source does not say which products or tasks released it.",
+    "zh": "中国家具制造厂空气中测到苯（8组数据、618个样本，中位数39.3 mg/m3）；来源未说明来自哪些产品或工序。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005, China industry data)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "locator": "Table 1.4",
+     "quote": "Furniture manufacturing 8 sets, 618 samples, median 39.3 mg/m3",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2 (rule 5): IARC Vol. 100F Table 1.4 names furniture manufacturing. Data span 1960-2003 in China. D3 had left benzene out for lack of a furniture-specific source; this table is one. Needs its own V1 check.",
+   "added_from_v2": true
+  },
+  {
+   "job": "furniture-woodworker",
+   "agent": "Dichloromethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "stripping paint and varnish from furniture",
+     "zh": "家具除漆、去清漆"
+    }
+   ],
+   "products": [
+    {
+     "en": "paint and varnish strippers",
+     "zh": "脱漆剂"
+    }
+   ],
+   "how": {
+    "en": "Furniture strippers who dip and rinse pieces in dichloromethane-based strippers breathe the vapour (39-332 ppm measured in the USA).",
+    "zh": "用二氯甲烷类脱漆剂浸泡、冲洗家具的工人会吸入蒸气（美国测得39-332 ppm）。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Table 1.2",
+     "quote": "Furniture stripping (USA) Stripping and rinsing using tank 39-332 ppm",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2 (rule 5): applies to stripping and refinishing only, not to general furniture manufacture. V2 notes the EU has banned DCM paint strippers for consumers and professionals. Needs its own V1 check.",
+   "added_from_v2": true
   }
  ],
  "iarc_notes": [
@@ -196,14 +271,6 @@
  ],
  "considered_not_included": [
   {
-   "agent": "Benzene",
-   "reason": "Thinners and glues containing benzene are reported in Chinese furniture work, but no furniture-specific measurement or surveillance source was reached; Chinese benzene-leukaemia surveillance lists shoe, leather, electronics, general equipment, not furniture."
-  },
-  {
-   "agent": "Dichloromethane",
-   "reason": "Paint strippers (D2 lead): no furniture-specific exposure source read."
-  },
-  {
    "agent": "Trichloroethylene",
    "reason": "Vol. 106 lists furniture and fixtures among degreasing industries, but this refers to metal-part degreasing; no data for wood furniture."
   },
@@ -212,16 +279,16 @@
    "reason": "Silica in fillers (D2 lead): no source."
   },
   {
-   "agent": "Painter (occupational)",
-   "reason": "Furniture spraying is not the IARC-evaluated painters (mainly building, construction); no link made."
-  },
-  {
    "agent": "Toluene, xylene (thinners)",
    "reason": "Not IARC Group 1/2A/2B in the explorer."
   },
   {
    "agent": "Carpentry and joinery",
    "reason": "IARC evaluation belongs to the carpenter-joiner job (decisions-d3 item 7); cross-reference placed on task cut-edgeband."
+  },
+  {
+   "agent": "Painter (occupational)",
+   "reason": "Furniture spraying is not the IARC-evaluated painters (mainly building, construction); no link made. V2 (Vol. 98 mentions furniture coatings) called it borderline; decisions-d3 item 7 applies: cross-reference to the painter page, not the evaluation."
   }
  ]
 }

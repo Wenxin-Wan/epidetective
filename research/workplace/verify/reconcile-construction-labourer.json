@@ -1,0 +1,120 @@
+{
+ "_about": "Reconciler, batch construction, construction-labourer, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/construction-labourer.json, v1-construction-labourer.json, v2-construction-labourer.json.",
+ "job": "construction-labourer",
+ "items": [
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 current high"
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: removed unsourced 'reflective concrete' (V1)",
+    "band most -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 current high"
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 current medium"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "basis: removed unchecked AWES figure; WES sector band kept (labourers named a core group by CAREX Canada)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past medium"
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (WES sentence ambiguous on sub-sector; labourers not named a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Plausible (cement impurity per IARC Vol 100C, WES 21.4% sector) but I had no job-level source of my own; V1 should check the WES sector wording applies to labourers."
+   ]
+  },
+  {
+   "agent": "Wood dust",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 current low",
+    "V2 type_or_tier: Agree; sector-level (WOODEX construction 9%)."
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Only an EU WES sector figure (specialised construction); no job-level source. Suggest drop."
+   ]
+  },
+  {
+   "agent": "Welding fumes",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how reworded to what CAREX states; removed 'work beside welders' inference (V1)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: CAREX Canada list wording only; no figure, D3 itself 'not quantified', low confidence; IARC Vol 118 Table 1.5 gives building workers 28-37% of job periods, which is broad. Suggest drop or keep low.",
+    "Kept: V1 occurs=yes (CAREX names labourers), so rule 1 does not apply despite V2's doubt"
+   ]
+  },
+  {
+   "agent": "Creosotes",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: replaced unsourced 'sleepers and posts' with CAREX's rail track, fence and bridge construction (V1)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: CAREX Canada list wording only, no share; weak. Suggest drop or keep low.",
+    "Kept: V1 occurs=yes (CAREX lists labourers first), so rule 1 does not apply despite V2's doubt"
+   ]
+  }
+ ]
+}
