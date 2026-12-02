@@ -1,0 +1,292 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "radiation-worker",
+ "job_note": "'Radiation worker' covers several sub-jobs; medical radiation workers are outside this job's scope (WES: medical X-ray work is the largest exposure circumstance, 23% of exposed workers).",
+ "tasks": [
+  {
+   "id": "reactor-operation-maintenance",
+   "en": "reactor operation and maintenance",
+   "zh": "反应堆运行检修"
+  },
+  {
+   "id": "radiation-monitoring",
+   "en": "radiation monitoring",
+   "zh": "辐射监测"
+  },
+  {
+   "id": "outage-controlled-areas",
+   "en": "outage work in controlled areas",
+   "zh": "大修控制区作业"
+  },
+  {
+   "id": "gamma-radiography",
+   "en": "industrial gamma radiography",
+   "zh": "工业伽马探伤"
+  },
+  {
+   "id": "uranium-mining-milling",
+   "en": "uranium mining and milling",
+   "zh": "铀矿开采水冶"
+  },
+  {
+   "id": "fuel-cycle-plutonium",
+   "en": "nuclear fuel cycle and plutonium handling (added by D3)",
+   "zh": "核燃料循环与钚处理（D3 补充）"
+  }
+ ],
+ "items": [
+  {
+   "job": "radiation-worker",
+   "agent": "X- and gamma-radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Not a share. IARC Vol. 100D Table 1.3 (UNSCEAR 2000): about 800 000 monitored workers in the nuclear fuel cycle (average annual effective dose 1.8 mSv) and 700 000 in industrial uses (0.5 mSv). EU-OSHA WES 2022-23: 2.5% of all workers probably exposed to ionising radiation in the last working week, in all jobs.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: X- and gamma-radiation and neutron radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Section 1.3.1(vii) Occupational exposures, Table 1.3",
+     "quote": null,
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "nuclear and radiation industries (all jobs)"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "reactor-operation-maintenance",
+     "en": "reactor operation and maintenance",
+     "zh": "反应堆运行检修"
+    },
+    {
+     "id": "radiation-monitoring",
+     "en": "radiation monitoring",
+     "zh": "辐射监测"
+    },
+    {
+     "id": "outage-controlled-areas",
+     "en": "outage work in controlled areas",
+     "zh": "大修控制区作业"
+    },
+    {
+     "id": "gamma-radiography",
+     "en": "industrial gamma radiography",
+     "zh": "工业伽马探伤"
+    }
+   ],
+   "products": [
+    {
+     "en": "sealed gamma sources for radiography; reactor and fuel-cycle plant",
+     "zh": "探伤用密封伽马源；反应堆和核燃料循环设施"
+    }
+   ],
+   "how": {
+    "en": "External radiation from the reactor, fuel and sealed sources reaches workers in controlled areas, mostly at low individually monitored doses; industrial radiography can give higher doses.",
+    "zh": "反应堆、燃料和探伤用放射源发出的射线照到控制区里的工作人员身上，剂量一般较低并有个人剂量监测；工业探伤的剂量可能更高。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: X- and gamma-radiation and neutron radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Section 1.3.1(vii) Occupational exposures and Table 1.3",
+     "quote": "Occupational exposure to radiation occurs during nuclear power production and fuel recycling, military activities, industrial operations, flying and medical procedures",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: X- and gamma-radiation and neutron radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Section 2.4.1 IARC 15-country study of nuclear industry workers",
+     "quote": "407391 nuclear industry workers who were individually monitored for external irradiation (primarily γ-rays)",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.3 Ionising radiation, Table 5 (e.g. 6% of exposed workers use mobile X-ray or gammagraphy equipment for quality assurance; 4% work in nuclear energy/waste management)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Ionizing radiation profile",
+     "url": "https://www.carexcanada.ca/profile/ionizing_radiation/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "Occupational exposure to ionizing radiation may also occur in the military, in research laboratories, in other industries using radiography",
+     "verified": true
+    }
+   ],
+   "notes": "Mean annual occupational dose fell from 1.9 mSv (1975-79) to 0.6 mSv (1990-94) (Vol. 100D). Group 1; sufficient evidence for many cancers. Doses in the early decades of the nuclear industry were higher than today. Chinese data not checked."
+  },
+  {
+   "job": "radiation-worker",
+   "agent": "Radon-222 & decay products",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Not quantified here. Vol. 100D Table 1.3: 'above-ground workplaces (radon)' about 1.25 million monitored workers, average dose 4.8 mSv/yr (UNSCEAR 2000), across all jobs; uranium mining is among the most exposed.",
+    "source": null,
+    "level": "sector",
+    "setting": "nuclear and radiation industries (all jobs)"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "uranium-mining-milling",
+     "en": "uranium mining and milling",
+     "zh": "铀矿开采水冶"
+    }
+   ],
+   "products": [
+    {
+     "en": "uranium ore and mine air",
+     "zh": "铀矿石和矿井空气"
+    }
+   ],
+   "how": {
+    "en": "Radon gas and its decay products build up in underground uranium mines and are breathed in; levels in past decades were much higher than today.",
+    "zh": "铀矿井下氡气及其衰变产物浓度高，被吸入肺里；过去几十年的浓度比现在高得多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: Radon, plutonium, uranium and other radionuclides",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Section 2.1 Radon; 2.1.1 Occupational studies of underground miners",
+     "quote": "derived largely from cohort studies of underground miners that had been exposed to high levels of radon in the past",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Radon profile",
+     "url": "https://www.carexcanada.ca/profile/radon/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The highest exposed workers are those involved in underground mining, especially for uranium.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: X- and gamma-radiation and neutron radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Table 1.3 (mining other than coal 2.7 mSv/yr; above-ground workplaces radon 4.8 mSv/yr)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Applies to uranium mining and milling (task in D2). Other radiation-worker jobs have radon only in basements and some workplaces; not job specific."
+  },
+  {
+   "job": "radiation-worker",
+   "agent": "Uranium, mixture of isotopes",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share reported.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "uranium-mining-milling",
+     "en": "uranium mining and milling",
+     "zh": "铀矿开采水冶"
+    },
+    {
+     "id": "fuel-cycle-plutonium",
+     "en": "nuclear fuel cycle and plutonium handling (added by D3)",
+     "zh": "核燃料循环与钚处理（D3 补充）"
+    }
+   ],
+   "products": [
+    {
+     "en": "uranium ore dust, yellowcake, enrichment and fuel fabrication materials",
+     "zh": "铀矿尘、黄饼、浓缩和燃料制造材料"
+    }
+   ],
+   "how": {
+    "en": "Workers who mine, mill, purify or fabricate uranium can breathe or swallow uranium dust.",
+    "zh": "开采、水冶、提纯、加工铀的工人会吸入或吞进含铀的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: Radon, plutonium, uranium and other radionuclides",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Section 2.2.4 Uranium",
+     "quote": "Occupational exposure to natural uranium happens in the civil nuclear industry and the atomic weapons industry",
+     "verified": true
+    }
+   ],
+   "notes": "Group 1 on the basis of limited evidence for lung cancer plus radiation mechanisms (per explorer); evidence of cancer in uranium workers is mixed (Vol. 100D)."
+  },
+  {
+   "job": "radiation-worker",
+   "agent": "Plutonium",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share reported; exposure limited to workers processing plutonium.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "fuel-cycle-plutonium",
+     "en": "nuclear fuel cycle and plutonium handling (added by D3)",
+     "zh": "核燃料循环与钚处理（D3 补充）"
+    }
+   ],
+   "products": [
+    {
+     "en": "plutonium oxide and mixed-oxide fuel material",
+     "zh": "氧化钚和混合氧化物燃料"
+    }
+   ],
+   "how": {
+    "en": "Workers who handle plutonium in fuel reprocessing or weapons production can inhale plutonium particles or get them into wounds.",
+    "zh": "后处理或核武器生产中接触钚的工人会吸入钚微粒，伤口也可能进入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: Radon, plutonium, uranium and other radionuclides",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Section 2.2.3 Plutonium",
+     "quote": "Most of the exposure to plutonium is among workers involved in chemical or mechanical processing of plutonium",
+     "verified": true
+    }
+   ],
+   "notes": "Evidence base is the Mayak cohort (Russian Federation), with exposures since the 1940s that were far higher than in current practice. Not relevant to most reactor operators."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Thorium-232 & decay products",
+   "reason": "Group 1 mainly from Thorotrast (medical); occupational studies of thorium workers (USA, Chinese rare-earth/thorium mines) are inconsistent and confounded by silica (Vol. 100D)."
+  },
+  {
+   "agent": "Radium-224/226/228 & decay products",
+   "reason": "Historical (dial painters, medical); no current exposure data for this job."
+  },
+  {
+   "agent": "Fission products, incl. strontium-90",
+   "reason": "Exposure through fallout and accidents; not documented as routine occupational exposure in the sources read."
+  },
+  {
+   "agent": "Radioiodines, incl. iodine-131; Phosphorus-32",
+   "reason": "Medical/laboratory use; exposed workers are medical and research staff, not reactor or radiography workers."
+  },
+  {
+   "agent": "X- and gamma-radiation (in utero)",
+   "reason": "Concerns the child of an exposed worker; not a worker link."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "Outage and plant operation are shift work, but no source on night work in radiation workers found."
+  }
+ ]
+}

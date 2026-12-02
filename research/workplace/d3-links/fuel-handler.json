@@ -1,0 +1,260 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "fuel-handler",
+ "job_note": "Vapour recovery lowers exposure markedly; Chinese station data not verified in this pass.",
+ "tasks": [
+  {
+   "id": "refuelling",
+   "en": "refuelling vehicles",
+   "zh": "给车辆加油"
+  },
+  {
+   "id": "tanker-unloading",
+   "en": "unloading tanker into storage",
+   "zh": "卸油入罐"
+  },
+  {
+   "id": "tank-dipping-sampling",
+   "en": "tank dipping and sampling",
+   "zh": "量油取样"
+  },
+  {
+   "id": "depot-loading",
+   "en": "loading at depot",
+   "zh": "油库装车"
+  },
+  {
+   "id": "spill-cleanup",
+   "en": "cleaning spills",
+   "zh": "清理溢油"
+  }
+ ],
+ "items": [
+  {
+   "job": "fuel-handler",
+   "agent": "Automotive gasoline",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Vol. 138: attendants' exposure to gasoline vapour 2.2-12.2 mg/m3 with vapour recovery and 1.3-50.5 mg/m3 without (Concawe 2002).",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "refuelling",
+     "en": "refuelling vehicles",
+     "zh": "给车辆加油"
+    },
+    {
+     "id": "tanker-unloading",
+     "en": "unloading tanker into storage",
+     "zh": "卸油入罐"
+    },
+    {
+     "id": "tank-dipping-sampling",
+     "en": "tank dipping and sampling",
+     "zh": "量油取样"
+    },
+    {
+     "id": "depot-loading",
+     "en": "loading at depot",
+     "zh": "油库装车"
+    },
+    {
+     "id": "spill-cleanup",
+     "en": "cleaning spills",
+     "zh": "清理溢油"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol (gasoline)",
+     "zh": "汽油"
+    }
+   ],
+   "how": {
+    "en": "Vapour comes out of the tank filler at the nozzle, and from storage tanks when they are opened, dipped or filled from the tanker, plus spills and leaks.",
+    "zh": "加油时油气从油箱口冒出来，打开油罐量油、卸油入罐时也会跑油气，还有洒漏的汽油。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(i) Service station attendants; (iii) Gasoline tank inspectors",
+     "quote": "Service station attendants are exposed to gasoline vapour released during fuelling and to spills and leaks when handling fuel pumps",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Gasoline profile",
+     "url": "https://www.carexcanada.ca/profile/gasoline/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "Service station attendants in particular are exposed to higher levels of gasoline than the general public.",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 138 (2025): gasoline is Group 1 (acute myeloid leukaemia and bladder: sufficient). Vapour recovery systems (stage I at tank filling, stage II at the nozzle) lower exposure; they are not in place everywhere (Vol. 138 mentions informal and full-service stations in LMICs). Only limited systematic data."
+  },
+  {
+   "job": "fuel-handler",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Circumstance shares only: among EU workers exposed to benzene, 36% were fuelling a vehicle with petrol, 9% worked in a full-service petrol station and 4% in a self-service one (WES 2022-23, Table 20). These are shares of exposed workers, not shares of fuel handlers.",
+    "source": {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1, Table 20",
+     "quote": null,
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "retail fuel"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "refuelling",
+     "en": "refuelling vehicles",
+     "zh": "给车辆加油"
+    },
+    {
+     "id": "tanker-unloading",
+     "en": "unloading tanker into storage",
+     "zh": "卸油入罐"
+    },
+    {
+     "id": "tank-dipping-sampling",
+     "en": "tank dipping and sampling",
+     "zh": "量油取样"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol (gasoline)",
+     "zh": "汽油"
+    }
+   ],
+   "how": {
+    "en": "Benzene is a component of petrol vapour, so attendants breathe it while fuelling and when tanks are opened or filled.",
+    "zh": "汽油油气里含苯，加油、开罐量油、卸油时都会吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(i) and Section 1.4.2(b)",
+     "quote": "service station attendants (mean, 61 μg/m3)",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1 Benzene, Table 20: 'Working in a full-service petrol station' 9% of exposed workers",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "gas station employees were also identified as exposed",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 138 reports service-station benzene from 0.3 to 428 μg/m3 depending on region and conditions; Milan attendants 70 μg/m3 (Farmer 2005); traffic police 22-25 μg/m3. Benzene content of gasoline is regulated, which lowers exposure compared with the 2-6% by volume of the 1970s-1990s in the Nordic countries."
+  },
+  {
+   "job": "fuel-handler",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Circumstance shares only: among EU workers exposed to diesel exhaust, 6% worked in a full-service petrol station and 3% in a self-service one (WES 2022-23, Table 7); shares of exposed workers, not of fuel handlers.",
+    "source": {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.2, Table 7",
+     "quote": null,
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "retail fuel"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "refuelling",
+     "en": "refuelling vehicles",
+     "zh": "给车辆加油"
+    },
+    {
+     "id": "tanker-unloading",
+     "en": "unloading tanker into storage",
+     "zh": "卸油入罐"
+    }
+   ],
+   "products": [
+    {
+     "en": "diesel and petrol engine exhaust from waiting vehicles and tankers",
+     "zh": "排队车辆和油罐车的尾气"
+    }
+   ],
+   "how": {
+    "en": "Attendants work among running vehicles and tankers and breathe their exhaust, especially at busy forecourts and depots.",
+    "zh": "加油站和油库里车辆、油罐车来来往往，工人一直在尾气里。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.2 Occupational exposure to diesel engine exhaust emissions, Table 7",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10: engine exhaust emissions recorded as co-exposure of service station attendants and gasoline tanker drivers",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Co-exposure, not the main exposure of the job (Vol. 138 notes that attendants have traffic-pollution exposure similar to other outdoor workers near traffic)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "1,3-Butadiene",
+   "reason": "No data for fuel handlers in Vol. 138's occupational section."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Vol. 138 Table 1.10 flags historical lead exposure from leaded gasoline, but that was tetraethyl lead (an organic compound); not the explorer's inorganic lead agent."
+  },
+  {
+   "agent": "Dichloromethane / 1,1,1-Trichloroethane",
+   "reason": "No fuel-handler specific source."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "24-hour stations and depots exist, but no source documenting night work among fuel handlers was found; expert judgement only."
+  },
+  {
+   "agent": "Gasoline engine exhaust (not in explorer, Group 2B) and PAHs (not in explorer)",
+   "reason": "Vol. 105 ranks service station attendants among on-road gasoline-exhaust exposed groups; not explorer agents; listed in summary."
+  },
+  {
+   "agent": "1,2-Dibromoethane (not in explorer, Group 2A)",
+   "reason": "Vol. 45 reports ~40 ug/m3 8-h TWA for service station attendants (leaded petrol era, 1977 NIOSH data); historical; not an explorer agent."
+  }
+ ]
+}

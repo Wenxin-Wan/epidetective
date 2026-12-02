@@ -1,0 +1,363 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "dry-cleaner",
+ "job_note": "Chinese dry-cleaning solvent mix (PCE vs petroleum solvents) not verified; D2 mentions 干洗剂/四氯乙烯/石油溶剂 as product terms.",
+ "tasks": [
+  {
+   "id": "load-unload-machines",
+   "en": "loading and unloading dry-cleaning machines",
+   "zh": "干洗机装卸衣物"
+  },
+  {
+   "id": "spot-removal",
+   "en": "spot removal with solvents",
+   "zh": "溶剂去渍"
+  },
+  {
+   "id": "pressing-finishing",
+   "en": "pressing and finishing",
+   "zh": "熨烫整理"
+  },
+  {
+   "id": "maintenance-filter-changes",
+   "en": "machine maintenance and filter changes",
+   "zh": "设备维护换滤芯"
+  },
+  {
+   "id": "industrial-laundering",
+   "en": "industrial laundering of hospital linen",
+   "zh": "医院布草洗涤"
+  }
+ ],
+ "items": [
+  {
+   "job": "dry-cleaner",
+   "agent": "Dry cleaning",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Not applicable; evaluation of the industry's exposures.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [
+    {
+     "en": "dry-cleaning solvents (tetrachloroethylene, petroleum solvents), spotting agents",
+     "zh": "干洗溶剂（四氯乙烯、石油溶剂）、去渍剂"
+    }
+   ],
+   "how": {
+    "en": "Dry cleaners breathe solvent vapour from machines, from damp garments and when spotting stains.",
+    "zh": "干洗店工人会吸入干洗机、刚洗完的衣物和去渍时散发的溶剂蒸气。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 63 (1995), Dry Cleaning, Some Chlorinated Solvents and Other Industrial Chemicals: Dry cleaning",
+     "url": "https://publications.iarc.who.int/download/mono63-5.pdf",
+     "locator": "Section 4.4 Evaluation",
+     "quote": "There is limited evidence in humans for the carcinogenicity of occupational exposures in dry cleaning.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs List of Classifications (Dry cleaning, occupational exposures in: Group 2B, Vol. 63, 1995)",
+     "url": "https://monographs.iarc.who.int/wp-content/uploads/2019/02/List_of_Classifications.pdf",
+     "locator": "list row for dry cleaning",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Group 2B (possibly carcinogenic): limited evidence (oesophagus, bladder per explorer). Vol. 63 (1995) is old; solvent mix and machines changed (closed 'dry-to-dry' machines). Vol. 63 text is OCR and prints 'Croup 2B'."
+  },
+  {
+   "job": "dry-cleaner",
+   "agent": "Tetrachloroethylene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "Share of dry-cleaning businesses using it, not of workers: about 70% of US dry-cleaners in 2007, two thirds in Denmark and 90% in France (Vol. 106). Workers in those shops are exposed through machine tasks.",
+    "source": {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Tetrachloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-002_new.pdf",
+     "locator": "Section 1.2 Use, dry-cleaning industry",
+     "quote": "In 2007, tetrachloroethylene was used by about 70% of dry-cleaners in the USA",
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "dry cleaning and laundries"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "load-unload-machines",
+     "en": "loading and unloading dry-cleaning machines",
+     "zh": "干洗机装卸衣物"
+    },
+    {
+     "id": "spot-removal",
+     "en": "spot removal with solvents",
+     "zh": "溶剂去渍"
+    },
+    {
+     "id": "maintenance-filter-changes",
+     "en": "machine maintenance and filter changes",
+     "zh": "设备维护换滤芯"
+    },
+    {
+     "id": "pressing-finishing",
+     "en": "pressing and finishing",
+     "zh": "熨烫整理"
+    }
+   ],
+   "products": [
+    {
+     "en": "perchloroethylene (PCE) dry-cleaning solvent",
+     "zh": "干洗溶剂四氯乙烯（全氯乙烯）"
+    }
+   ],
+   "how": {
+    "en": "Vapour escapes when the machine door is opened, when wet garments are moved, during filter and still maintenance and from leaks.",
+    "zh": "开干洗机门、搬还没干透的衣物、换滤芯清蒸馏器、设备漏气时，四氯乙烯蒸气会散出来。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Tetrachloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-002_new.pdf",
+     "locator": "Section 1.3.3 Occupational exposure",
+     "quote": "Most exposures occurred in dry-cleaning shops",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Tetrachloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-002_new.pdf",
+     "locator": "Section 1.3.3 Occupational exposure, Table 1.4 and text",
+     "quote": "Gold et al. (2008) reported average personal exposures of 59 ppm for dry-cleaning workers in the USA in 1936–2001",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Tetrachloroethylene profile",
+     "url": "https://www.carexcanada.ca/profile/tetrachloroethylene/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational groups exposed to tetrachloroethylene include dry cleaning, laundry and related occupations",
+     "verified": true
+    }
+   ],
+   "notes": "Personal exposures in Nordic dry cleaning fell from a median of about 20 ppm (mid-1970s) to about 3 ppm (2000) (Vol. 106); recent studies in Egypt and Iran still show about 100 ppm. Group 2A (bladder limited). Many shops use PCE in newer closed machines; the band describes the solvent in shops only."
+  },
+  {
+   "job": "dry-cleaner",
+   "agent": "Trichloroethylene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "EU-OSHA WES 2022-23: among EU workers exposed to trichloroethylene, 17% were transferring dry-cleaned clothing, 14% pressing, 11% transferring chemicals from tank to machine, 5% cleaning equipment, all with trichloroethylene as the dry-cleaning chemical (shares of exposed workers, Table 22).",
+    "source": {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.2, Table 22",
+     "quote": null,
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "dry cleaning and laundries"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "load-unload-machines",
+     "en": "loading and unloading dry-cleaning machines",
+     "zh": "干洗机装卸衣物"
+    },
+    {
+     "id": "pressing-finishing",
+     "en": "pressing and finishing",
+     "zh": "熨烫整理"
+    },
+    {
+     "id": "spot-removal",
+     "en": "spot removal with solvents",
+     "zh": "溶剂去渍"
+    },
+    {
+     "id": "maintenance-filter-changes",
+     "en": "machine maintenance and filter changes",
+     "zh": "设备维护换滤芯"
+    }
+   ],
+   "products": [
+    {
+     "en": "spotting agents and some dry-cleaning solvents containing trichloroethylene",
+     "zh": "含三氯乙烯的去渍剂和部分干洗溶剂"
+    }
+   ],
+   "how": {
+    "en": "Trichloroethylene was replaced as a main dry-cleaning solvent in the mid-1950s but is still found in spotting agents and some shops.",
+    "zh": "三氯乙烯上世纪50年代中期起不再作为干洗主溶剂，但仍出现在去渍剂和个别店里。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2 Use, dry-cleaning industry",
+     "quote": "Trichloroethylene is still used in spotting agents to remove spots before cleaning the garments in the dry-cleaning machine",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.2 Trichloroethylene, Table 22",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.3.3 Occupational exposure (CAREX Canada 2012: only ~200 workers still exposed in dry cleaning in Canada)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Group 1 (kidney sufficient). Shrinking, but still found in the EU WES. WES categories are about workers doing dry-cleaning tasks with trichloroethylene."
+  },
+  {
+   "job": "dry-cleaner",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "WES 2022-23: among EU workers exposed to benzene, 3% used solvent cleaners to clean stains from fabrics and 3% used petroleum-distillate solvents for dry cleaning (shares of exposed workers, Table 20).",
+    "source": null,
+    "level": "sector",
+    "setting": "dry cleaning and laundries"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "spot-removal",
+     "en": "spot removal with solvents",
+     "zh": "溶剂去渍"
+    },
+    {
+     "id": "load-unload-machines",
+     "en": "loading and unloading dry-cleaning machines",
+     "zh": "干洗机装卸衣物"
+    }
+   ],
+   "products": [
+    {
+     "en": "petroleum-distillate (hydrocarbon) dry-cleaning solvents; benzene-based cleaners in the early 1900s",
+     "zh": "石油馏分（烃类）干洗溶剂；早年的苯类清洗剂"
+    }
+   ],
+   "how": {
+    "en": "Benzene can be present in petroleum-based cleaning solvents; early dry cleaning used benzene itself.",
+    "zh": "石油系干洗溶剂里可能含苯；早期干洗还直接用过苯。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1 Benzene, Table 20 (stain cleaners 3%; hydrocarbon dry cleaners 3%)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 63 (1995), Dry Cleaning, Some Chlorinated Solvents and Other Industrial Chemicals: Dry cleaning",
+     "url": "https://publications.iarc.who.int/download/mono63-5.pdf",
+     "locator": "Section 1.1 Historical overview",
+     "quote": "benzene (see IARC, 1987a), benzine (light petroleum naphtha), benzoline",
+     "verified": true
+    }
+   ],
+   "notes": "Low confidence: WES infers benzene from the type of solvent, no measurement in dry cleaners. Historic benzene use is mainly past."
+  },
+  {
+   "job": "dry-cleaner",
+   "agent": "1,1,1-Trichloroethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Vol. 63: 5% of Japanese dry-cleaning machines (1,800) used it in 1989; <1% in a US survey.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "load-unload-machines",
+     "en": "loading and unloading dry-cleaning machines",
+     "zh": "干洗机装卸衣物"
+    },
+    {
+     "id": "spot-removal",
+     "en": "spot removal with solvents",
+     "zh": "溶剂去渍"
+    }
+   ],
+   "products": [
+    {
+     "en": "solvent in some dry-cleaning machines and spotting fluids (pre-phase-out)",
+     "zh": "部分干洗机和去渍液用的溶剂（淘汰前）"
+    }
+   ],
+   "how": {
+    "en": "A minor dry-cleaning solvent and spotting fluid until the ozone-layer phase-out.",
+    "zh": "臭氧层公约淘汰前，是一种次要的干洗溶剂和去渍液。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 63 (1995), Dry Cleaning, Some Chlorinated Solvents and Other Industrial Chemicals: Dry cleaning",
+     "url": "https://publications.iarc.who.int/download/mono63-5.pdf",
+     "locator": "Section 1.2 (use in dry cleaning by country)",
+     "quote": "5% (1800) use 1,1,1 -trichloroethane",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane (Monograph 1)",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.4.4 Occupational exposure (downstream products incl. textile spotting fluid)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Group 2A (Vol. 130, 2021). Mainly past."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Carbon tetrachloride (not in explorer, Group 2B)",
+   "reason": "First chlorinated dry-cleaning solvent (Vol. 63) but replaced decades ago; not an explorer agent."
+  },
+  {
+   "agent": "Petroleum solvents (Stoddard solvent) (not in explorer)",
+   "reason": "Main dry-cleaning solvent in some countries (70% of machines in Japan in 1989); not an IARC carcinogen agent in explorer."
+  },
+  {
+   "agent": "Dichloromethane",
+   "reason": "No dry-cleaning specific source."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "No dry-cleaning source found."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "No source."
+  },
+  {
+   "agent": "Industrial laundering of hospital linen",
+   "reason": "No carcinogen data found for this task."
+  }
+ ]
+}

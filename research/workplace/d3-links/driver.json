@@ -1,0 +1,290 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "driver",
+ "job_note": "D2 'driver' covers mixed vehicle types; diesel exposure differs between heavy trucks, buses, taxis and vans.",
+ "tasks": [
+  {
+   "id": "long-distance-driving",
+   "en": "long-distance driving",
+   "zh": "长途驾驶"
+  },
+  {
+   "id": "night-driving",
+   "en": "night driving shifts",
+   "zh": "夜班驾驶"
+  },
+  {
+   "id": "loading-unloading",
+   "en": "loading and unloading",
+   "zh": "装卸货"
+  },
+  {
+   "id": "depot-refuelling",
+   "en": "depot work and refuelling",
+   "zh": "场站作业加油"
+  },
+  {
+   "id": "urban-delivery",
+   "en": "urban delivery in traffic",
+   "zh": "市区配送"
+  }
+ ],
+ "items": [
+  {
+   "job": "driver",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No job-level share. CAREX Canada: about 966 000 Canadians exposed to diesel exhaust at work, truck transportation and transit/ground passenger transport the largest industries. WES 2022-23: 71% of EU workers exposed to diesel exhaust were driving, maintaining or travelling in diesel vehicles (share of exposed workers).",
+    "source": {
+     "citation": "CAREX Canada, Diesel Engine Exhaust profile",
+     "url": "https://www.carexcanada.ca/profile/diesel_engine_exhaust/",
+     "locator": "Occupational Exposures Overview",
+     "quote": null,
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "road transport"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "long-distance-driving",
+     "en": "long-distance driving",
+     "zh": "长途驾驶"
+    },
+    {
+     "id": "loading-unloading",
+     "en": "loading and unloading",
+     "zh": "装卸货"
+    },
+    {
+     "id": "depot-refuelling",
+     "en": "depot work and refuelling",
+     "zh": "场站作业加油"
+    },
+    {
+     "id": "urban-delivery",
+     "en": "urban delivery in traffic",
+     "zh": "市区配送"
+    }
+   ],
+   "products": [
+    {
+     "en": "diesel and petrol engine exhaust; exhaust in depots and loading areas",
+     "zh": "柴油车和汽油车尾气；场站和装卸区的尾气"
+    }
+   ],
+   "how": {
+    "en": "Drivers breathe exhaust from their own and surrounding vehicles, most strongly in depots, loading yards and heavy traffic.",
+    "zh": "司机呼吸的是自己和周围车辆的尾气，在场站、装卸区和堵车路段最重。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Diesel Engine Exhaust profile",
+     "url": "https://www.carexcanada.ca/profile/diesel_engine_exhaust/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational groups exposed are transport truck drivers, bus drivers, subway operators and other transit operators",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2012; publ. 2014), Diesel and Gasoline Engine Exhausts and Some Nitroarenes, sections 5-6",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5 exposure summary; Section 5 cancer in humans (cohorts of truck, bus and taxi drivers, railroad workers)",
+     "quote": "professional drivers are exposed on average to lower levels of around 2 µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.2, Table 7",
+     "quote": "The main exposure circumstance is driving, maintaining or travelling in diesel-powered vehicles as 71% of workers exposed to DEE were doing this task.",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 105: professional drivers have lower average elemental carbon (about 2 µg/m3) than miners (>100) or diesel mechanics (20-40), but occupational cohorts including heavy-duty, bus and taxi drivers contributed to the Group 1 evaluation (lung; limited for bladder). Levels vary widely within job title. Truck emission standards change exposure over time."
+  },
+  {
+   "job": "driver",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No job-level share. CAREX Canada: about 360 000 Canadians exposed, mostly at low level, many via motor-vehicle exhaust. WES 2022-23: 3% of exposed EU workers drive a petrol vehicle inside a building and 30% work in an area with petrol vehicles running (shares of exposed workers).",
+    "source": {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview",
+     "quote": null,
+     "verified": true
+    },
+    "level": "sector",
+    "setting": "road transport"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "urban-delivery",
+     "en": "urban delivery in traffic",
+     "zh": "市区配送"
+    },
+    {
+     "id": "depot-refuelling",
+     "en": "depot work and refuelling",
+     "zh": "场站作业加油"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol vehicle exhaust and petrol vapour",
+     "zh": "汽油车尾气和油气"
+    }
+   ],
+   "how": {
+    "en": "Benzene is in petrol vapour and exhaust; delivery, courier and taxi drivers breathe it in traffic and when refuelling.",
+    "zh": "汽油油气和尾气里有苯；送货、快递、出租车司机在路上和加油时会吸入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "Many workers are exposed to benzene via inhalation of motor vehicle exhaust.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview (occupations at risk)",
+     "quote": "Occupations at risk of benzene exposure include automotive service technicians and mechanics, delivery and courier drivers, taxi and limousine drivers",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1, Table 20",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 138: bus drivers in Genoa 20 µg/m3 vs referents 8 µg/m3 (Farmer 2005), so well below service-station levels. Low-level exposure."
+  },
+  {
+   "job": "driver",
+   "agent": "Automotive gasoline",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share reported; applies to fuel tanker drivers only.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "loading-unloading",
+     "en": "loading and unloading",
+     "zh": "装卸货"
+    },
+    {
+     "id": "depot-refuelling",
+     "en": "depot work and refuelling",
+     "zh": "场站作业加油"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol (gasoline) carried by road tanker",
+     "zh": "油罐车运输的汽油"
+    }
+   ],
+   "how": {
+    "en": "Tanker drivers breathe vapour when they connect hoses and transfer petrol from the tanker to storage tanks.",
+    "zh": "油罐车司机接油管、往油库或加油站油罐卸油时会吸入油气。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(ii) Gasoline tanker drivers",
+     "quote": "Gasoline tanker drivers are exposed to vapour released during the transfer of gasoline from tanker trucks to storage tanks.",
+     "verified": true
+    }
+   ],
+   "notes": "Only for fuel tanker drivers (a sub-group of the driver job). Vol. 138: tanker drivers studied by Lovreglio 2010 had higher BTEX exposure than service-station attendants; closed systems with vapour recovery couplers are now the norm in many countries."
+  },
+  {
+   "job": "driver",
+   "agent": "Night shift work",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "IARC Q&A names transportation among sectors with higher percentages of night-shift workers, no figure for drivers.",
+    "source": null,
+    "level": "sector",
+    "setting": "road transport"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "night-driving",
+     "en": "night driving shifts",
+     "zh": "夜班驾驶"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Some drivers work at night or on rotating shifts, which disturbs the body's day-night rhythm.",
+    "zh": "有的司机跑夜班或倒班，打乱了正常的作息节律。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2019), Questions and Answers on night shift work",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2019/07/QA_Monographs_Volume124.pdf",
+     "locator": "Introduction paragraph on who works night shifts",
+     "quote": "Higher percentages of night shift workers are seen in the manufacturing, medical, retail, service (including information technology), and transportation sectors.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work: 6. Evaluation and rationale",
+     "url": "https://publications.iarc.who.int/download/124-12-Section6.pdf",
+     "locator": "Section 6.4 Overall evaluation",
+     "quote": "Night shift work is probably carcinogenic to humans (Group 2A).",
+     "verified": true
+    }
+   ],
+   "notes": "Sector-level statement only; IARC rated the evidence limited (breast, prostate, colon, rectum). A job-level source on night driving (e.g. Eurofound European Working Conditions Survey by occupation) was not retrieved in this pass; should be added before publication."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Outdoor air pollution / Outdoor air pollution, particulate matter",
+   "reason": "General-population agent; the work-specific part for drivers is already covered by engine exhaust."
+  },
+  {
+   "agent": "Tobacco smoke, secondhand",
+   "reason": "IARC Vol. 100E gives workplace prevalence in general only; no driver-specific figure."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "Drivers' sun exposure through windows or outdoors not documented in sources read."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Brake dust exposure applies to mechanics, not drivers."
+  },
+  {
+   "agent": "Gasoline engine exhaust (not in explorer, Group 2B)",
+   "reason": "Vol. 105 ranks professional drivers first in on-road gasoline exhaust exposure ('professional drivers > border inspectors > tollbooth workers > car mechanics > service station attendants'); not an explorer agent; listed in summary."
+  }
+ ]
+}

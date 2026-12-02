@@ -1,0 +1,81 @@
+from common import *
+JOB="foundry-worker"
+T={"moulding-coremaking":("making moulds and cores with sand and binders","造型制芯（砂、树脂黏结剂）"),
+"melting-pouring":("melting and pouring metal","熔炼浇注"),
+"shakeout-fettling":("shake-out and fettling castings","落砂清砂、打磨铸件"),
+"grinding-shotblasting":("finishing by grinding and shot blasting","打磨、抛丸"),
+"furnace-relining":("furnace and ladle relining","炉衬、浇包修砌")}
+NQ="not_quantified"; items=[]
+items.append(link(JOB,T,"Iron and steel founding","iarc_occupation","T1",NQ,
+ "No share given; IARC evaluated the industry itself.",
+ S("f34","Section 5 Evaluation","Occupational exposures during iron and steel founding are carcinogenic to humans (Group 1)"),
+ "past_and_current",list(T),
+ [("foundry sand, coal dust and organic resin binders","铸造用砂、煤粉和有机树脂黏结剂")],
+ "Foundry work mixes dust, fumes, binder vapours and combustion products, from moulding through pouring to cleaning castings.",
+ "铸造从造型、浇注到清砂，空气中同时有粉尘、烟尘、黏结剂蒸气和燃烧产物。",
+ "high",
+ [S("f34","Section 5 Evaluation","Occupational exposures during iron and steel founding cause cancer of the lung"),
+  S("f34","Section 1.2 Human exposures, Table 1.1 (includes a study in Taiwan, China)",None)],
+ "Cancer: lung. Includes Chinese (Taiwan) exposure data in Table 1.1."))
+items.append(link(JOB,T,"Silica dust, crystalline (quartz/cristobalite)","exposure_sources","T2",NQ,
+ "IARC Vol. 100F: 'nearly all production workers' in iron and steel foundries are exposed (qualitative statement, no percentage).",
+ S("f34","Section 1.2.1 Respirable dust and respirable quartz","Nearly all production workers in iron and steel foundries are exposed to silica dust"),
+ "past_and_current",["moulding-coremaking","shakeout-fettling","grinding-shotblasting","furnace-relining"],
+ [("foundry moulding sand","铸造型砂"),("refractory linings","耐火炉衬")],
+ "Moulding sand and refractory linings are broken up during shake-out, fettling, blasting and furnace repair, making fine silica dust.",
+ "落砂、清砂、抛丸和修炉时，型砂和耐火炉衬被打碎，产生细小的硅尘。",
+ "high",
+ [S("f34","Section 1.2.1","the ‘furnace and ladle repair workers’ and fettlers"),
+  S("c14","Section 1.4 occupational exposure","foundry processes, such as casting, furnace installation and repair"),
+  S("x_si","Exposure overview",None)],"") )
+items.append(link(JOB,T,"Formaldehyde","task_specific","T2",NQ,
+ "No share given.",S("f34","Section 1.2.3 Binder compounds","core-makers had higher average exposure to formaldehyde"),
+ "past_and_current",["moulding-coremaking","melting-pouring"],
+ [("phenol-formaldehyde, furan and urea-formaldehyde resin binders for cores and moulds","酚醛、呋喃、脲醛树脂黏结剂")],
+ "Resin binders in cores and moulds give off formaldehyde when they are mixed, cured and when hot metal is poured.",
+ "芯和型里的树脂黏结剂在混制、硬化和浇注受热时会放出甲醛。",
+ "medium",
+ [S("f34","Section 1.2.3 Binder compounds","furan and phenolic resins may emit formalde"),
+  S("f34","Table 1.1 (core makers, formaldehyde)",None)],
+ "Organic binders in use since the late 1950s."))
+items.append(link(JOB,T,"Nickel compounds","task_specific","T2",NQ,"No share given.",
+ S("f34","Section 1.1","fettlers) are exposed to airborne chromium and nickel compounds"),
+ "past_and_current",["shakeout-fettling","grinding-shotblasting"],
+ [("stainless and alloy steel castings","不锈钢、合金钢铸件")],
+ "Fettlers who grind, cut and weld alloy-steel castings breathe nickel-containing fume and dust.",
+ "清理合金钢、不锈钢铸件时打磨、切割、焊补，会吸入含镍的烟尘和粉尘。",
+ "medium",[S("f34","Section 1.2.5 Metals","fettlers are exposed to metal fumes and dusts from grinding, welding and flame-cutting operations")],"Steel foundries."))
+items.append(link(JOB,T,"Chromium(VI) compounds","task_specific","T2",NQ,"No share given.",
+ S("c9","Section 1.4 chemical and physical properties / sources","it can be generated and given off during casting, welding, and cutting operations"),
+ "past_and_current",["melting-pouring","shakeout-fettling"],
+ [("stainless and chromium alloy steel","不锈钢、铬合金钢")],
+ "Melting chromium steel and cutting or welding castings makes chromium VI in the fume.",
+ "熔炼铬合金钢，以及切割、焊补铸件时会产生六价铬烟尘。",
+ "medium",[S("f34","Section 1.1","airborne chromium and nickel compounds"),
+  S("c9","Section 1.4 occupational exposure","alkaline chromates during steel smelting and welding")],
+ "IARC Vol. 100F names chromium and nickel compounds for fettlers without specifying valence; Vol. 100C gives Cr(VI) in casting."))
+items.append(link(JOB,T,"Welding fumes","task_specific","T2",NQ,"No share given.",
+ S("f34","Section 1.2.5 Metals","fettlers are exposed to metal fumes and dusts from grinding, welding and flame-cutting operations"),
+ "past_and_current",["shakeout-fettling"],[("welding rods used for casting repair","铸件补焊焊条")],
+ "Fettlers weld and flame-cut to repair and trim castings.",
+ "清理铸件的工人要补焊、气割，吸入焊接烟尘。","low",
+ [S("v118eval","Section 6.1","Welding fumes cause cancer of the lung")],"Only a sentence in Vol. 100F; no measurements for foundry welding."))
+items.append(link(JOB,T,"Cadmium & cadmium compounds","task_specific","T2",NQ,"No share given.",
+ S("c8","Section 1.4 (c) Cadmium alloy production","521 iron and brass foundry workers in England and Wales"),
+ "mainly_past",["melting-pouring"],[("non-ferrous (brass, copper-cadmium) alloys","有色合金（黄铜、铜镉合金）")],
+ "Melting non-ferrous alloys can give cadmium oxide fume.",
+ "熔炼有色合金时可能产生氧化镉烟。","low",
+ [S("f34","Section 1.2.5 Metals","cadmium in workers with non-ferrous metals and lead in all workers")],"Historic UK data, non-ferrous foundries."))
+items.append(link(JOB,T,"Lead compounds, inorganic","exposure_sources","T2",NQ,"No share given.",
+ S("f34","Section 1.2.5 Metals","lead in all workers"),
+ "past_and_current",["melting-pouring","shakeout-fettling"],[],
+ "Lead-containing dust was found in foundries, raising blood lead in steel and non-ferrous foundry workers.",
+ "铸造车间粉尘中含铅，使钢铁和有色铸造工人血铅升高。","low",
+ [S("f34","Section 1.2.5 Metals","The only elements that showed significantly elevated levels in whole blood were cadmium in workers with non-ferrous metals")],
+ "UK study dated 1989; stomach cancer link is limited."))
+cons=[
+ {"agent":"Benzo[a]pyrene (not in explorer)","reason":"PAHs in foundry sand and binders (Vol. 100F-34 1.2.4) are covered by the T1 foundry link; benzo[a]pyrene itself is not an explorer agent. Listed in batch summary."},
+ {"agent":"Asbestos (all forms)","reason":"Furnace linings historically, but no foundry source found in IARC 100C asbestos chapter or CAREX."},
+ {"agent":"Furfuryl alcohol and isocyanates (not in explorer)","reason":"Binder emissions (Vol. 100F-34 1.2.3); not explorer agents."},
+ {"agent":"Engine exhaust, diesel","reason":"Only generic sector figures."}]
+write_job(JOB,ABOUT%JOB,{"en":"Foundry worker","zh":"铸造工"},T,items,cons)

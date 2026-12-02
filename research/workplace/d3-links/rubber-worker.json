@@ -1,0 +1,491 @@
+{
+ "_about": "D3 job x agent links for 'rubber-worker'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "job": "rubber-worker",
+ "job_name": "Rubber worker",
+ "tasks": [
+  {
+   "id": "mixing-milling",
+   "en": "mixing and milling rubber and chemicals",
+   "zh": "炼胶配料"
+  },
+  {
+   "id": "calendering-extruding",
+   "en": "calendering and extruding",
+   "zh": "压延压出"
+  },
+  {
+   "id": "building-curing",
+   "en": "tyre building and curing (vulcanising)",
+   "zh": "轮胎成型硫化"
+  },
+  {
+   "id": "solvent-gluing",
+   "en": "solvent gluing and component assembly",
+   "zh": "涂胶"
+  },
+  {
+   "id": "repair-retreading",
+   "en": "tyre repair and retreading",
+   "zh": "补胎翻新"
+  }
+ ],
+ "items": [
+  {
+   "job": "rubber-worker",
+   "agent": "Rubber manufacturing industry",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "mixing-milling",
+     "en": "mixing and milling rubber and chemicals",
+     "zh": "炼胶配料"
+    },
+    {
+     "id": "calendering-extruding",
+     "en": "calendering and extruding",
+     "zh": "压延压出"
+    },
+    {
+     "id": "building-curing",
+     "en": "tyre building and curing (vulcanising)",
+     "zh": "轮胎成型硫化"
+    },
+    {
+     "id": "solvent-gluing",
+     "en": "solvent gluing and component assembly",
+     "zh": "涂胶"
+    },
+    {
+     "id": "repair-retreading",
+     "en": "tyre repair and retreading",
+     "zh": "补胎翻新"
+    }
+   ],
+   "products": [
+    {
+     "en": "rubber compounding chemicals (accelerators, antioxidants, fillers)",
+     "zh": "橡胶配合剂（促进剂、防老剂、填料）"
+    },
+    {
+     "en": "solvent-based cements and bonding agents",
+     "zh": "溶剂型胶水、粘合剂"
+    }
+   ],
+   "how": {
+    "en": "You breathe dust from rubber chemicals when mixing, fumes from hot rubber at milling, extruding and curing, and solvent vapour when parts are glued.",
+    "zh": "炼胶配料时会吸入橡胶助剂粉尘，压延、压出、硫化时接触受热橡胶的烟气，涂胶成型时吸入溶剂蒸气。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3 Human exposure; Section 5 Evaluation",
+     "quote": "Occupational exposures in the rubber-manufacturing industry are carcinogenic to humans (Group 1).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 36 (rubber)",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Sections 1.1.1-1.1.6",
+     "quote": "At this stage, solvents are frequently used, with the possibility of inhalation of solvent vapours",
+     "verified": true
+    }
+   ],
+   "notes": "IARC evaluated the whole industry; exposures have fallen over time but IARC says recent cytogenetic studies 'continue to raise concerns'. Hardly any current exposure data from Asia were available to the Working Group (Section 1.3.1). EU-OSHA WES: 78.5% of workers in manufacture of rubber and plastic products probably exposed to at least one of 24 cancer risk factors (sector, any factor, not agent-specific)."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "solvent-gluing",
+     "en": "solvent gluing and component assembly",
+     "zh": "涂胶"
+    },
+    {
+     "id": "repair-retreading",
+     "en": "tyre repair and retreading",
+     "zh": "补胎翻新"
+    }
+   ],
+   "products": [
+    {
+     "en": "solvent-based cements and cleaners",
+     "zh": "溶剂型胶水、清洗剂"
+    }
+   ],
+   "how": {
+    "en": "Solvents used for gluing and assembly can contain benzene, which you breathe or absorb through the skin.",
+    "zh": "涂胶、粘合用的溶剂里可能含苯，通过呼吸或皮肤进入身体。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 24 (Benzene)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "solvents in the rubber, paint (including paint applications) and parts-manufacturing industries",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 36 (rubber)",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.4/2.2 (historically well known associations)",
+     "quote": "benzene and leukaemia",
+     "verified": true
+    }
+   ],
+   "notes": "Current benzene content of rubber solvents is not documented in the sources read; leukaemia excess in rubber workers was attributed to solvents, particularly benzene, in older studies."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "2-Naphthylamine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "mixing-milling",
+     "en": "mixing and milling rubber and chemicals",
+     "zh": "炼胶配料"
+    }
+   ],
+   "products": [
+    {
+     "en": "certain rubber chemicals (antioxidants) contaminated with 2-naphthylamine",
+     "zh": "含2-萘胺杂质的某些橡胶助剂"
+    }
+   ],
+   "how": {
+    "en": "Some older rubber chemicals contained 2-naphthylamine as an impurity.",
+    "zh": "过去有些橡胶助剂含有2-萘胺杂质。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 10 (2-Naphthylamine)",
+     "url": "https://publications.iarc.who.int/download/mono100F-10_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "products containing 2-naphthylamine as a contaminant, such as certain rubber chemicals",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 36 (rubber)",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.4",
+     "quote": "2-naphthylamine and bladder cancer",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "4-Aminobiphenyl",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "mixing-milling",
+     "en": "mixing and milling rubber and chemicals",
+     "zh": "炼胶配料"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "It was used in the past as a rubber antioxidant.",
+    "zh": "过去曾用作橡胶防老剂。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 6 (4-Aminobiphenyl)",
+     "url": "https://publications.iarc.who.int/download/mono100F-6_new.pdf",
+     "locator": "Sections 1.2 and 1.3.1",
+     "quote": "4-Aminobiphenyl has been used in the past as a rubber antioxidant",
+     "verified": true
+    }
+   ],
+   "notes": "IARC: no exposure measurements available for these situations."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "ortho-Toluidine",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "mixing-milling",
+     "en": "mixing and milling rubber and chemicals",
+     "zh": "炼胶配料"
+    },
+    {
+     "id": "building-curing",
+     "en": "tyre building and curing (vulcanising)",
+     "zh": "轮胎成型硫化"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Rubber antioxidants and vulcanising can release o-toluidine; workers near curing breathe it or absorb it through skin.",
+    "zh": "生产橡胶防老剂和硫化橡胶制品时会释放邻甲苯胺，硫化工段的工人可通过呼吸和皮肤接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 11 (o-Toluidine)",
+     "url": "https://publications.iarc.who.int/download/mono100F-11_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "plants producing rubber antioxidants or vulcanising rubber articles ranged up to several hundred µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.7, Table 36",
+     "quote": "Working in the vulcanisation or curing area (in rubber, rubber goods, plastic or resin manufacture) 17% of those exposed",
+     "verified": true
+    }
+   ],
+   "notes": "WES figure is a share of exposed workers, not of rubber workers."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "2-Mercaptobenzothiazole",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "mixing-milling",
+     "en": "mixing and milling rubber and chemicals",
+     "zh": "炼胶配料"
+    },
+    {
+     "id": "calendering-extruding",
+     "en": "calendering and extruding",
+     "zh": "压延压出"
+    },
+    {
+     "id": "building-curing",
+     "en": "tyre building and curing (vulcanising)",
+     "zh": "轮胎成型硫化"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "This vulcanisation accelerator is handled as dust in compounding and can be absorbed through the skin before curing.",
+    "zh": "这种硫化促进剂在配料时有粉尘，硫化前接触生胶时可经皮肤吸收。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 115 (2018), 2-Mercaptobenzothiazole",
+     "url": "https://publications.iarc.who.int/download/115-008-2MBT.pdf",
+     "locator": "Section 1.4.3 (Working Group note)",
+     "quote": "skin contact with expressed 2-mercaptobenzothiazole and absorption would be higher in jobs before curing (green rubber), such as milling, calendaring, and tyre building",
+     "verified": true
+    }
+   ],
+   "notes": "Measured exposures are from 2-MBT production plants; for rubber users the link rests on the Working Group's reasoning. Limited evidence (bladder)."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "solvent-gluing",
+     "en": "solvent gluing and component assembly",
+     "zh": "涂胶"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Chlorinated solvents were measured in rubber plants where parts were glued or cleaned.",
+    "zh": "橡胶厂胶粘、清洗工序曾测到含氯溶剂。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 36 (rubber)",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3.5",
+     "quote": "chlorinated hydrocarbons (trichloroethylene and 1,1,1-trichloroethane)",
+     "verified": true
+    }
+   ],
+   "notes": "Dutch plants, late 1980s; current use not documented."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "1,1,1-Trichloroethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "solvent-gluing",
+     "en": "solvent gluing and component assembly",
+     "zh": "涂胶"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Chlorinated solvents were measured in rubber plants where parts were glued or cleaned.",
+    "zh": "橡胶厂胶粘、清洗工序曾测到含氯溶剂。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 36 (rubber)",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3.5",
+     "quote": "chlorinated hydrocarbons (trichloroethylene and 1,1,1-trichloroethane)",
+     "verified": true
+    }
+   ],
+   "notes": "Dutch plants, late 1980s; a solvent largely phased out afterwards (not sourced here)."
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Formaldehyde is released at lower levels during rubber manufacture.",
+    "zh": "橡胶生产中会有较低浓度的甲醛释放。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 29 (Formaldehyde)",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.3.2",
+     "quote": "Lower concentrations have usually been encountered during the manufacture of man-made vitreous fibres, abrasives and rubber",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "In a German rubber cohort, high asbestos exposure (and talc dust) was linked to lung cancer.",
+    "zh": "德国橡胶业队列研究发现高石棉接触（及滑石粉）与肺癌有关。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 36 (rubber)",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 2.4",
+     "quote": "an increased risk for lung cancer in association with high exposure levels for asbestos was observed",
+     "verified": true
+    }
+   ],
+   "notes": "Semiquantitative exposure estimates (Straif et al. 2000); source of asbestos in plants not described."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "1,3-Butadiene",
+   "reason": "IARC Vol 100F: butadiene is not usually detectable in workplace air when finished rubber and plastic products are made (it matters in monomer/SBR production, see chemical-plant-operator); CAREX nevertheless lists about 7,100 EU rubber-product workers, so the point is conflicting."
+  },
+  {
+   "agent": "Styrene",
+   "reason": "Documented for styrene-butadiene polymer production, not for tyre or goods manufacturing."
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "reason": "Mineral oils are named as softeners but the degree of refining is not stated."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Lead oxide is a vulcanisation activator, but no exposure data found for rubber workers."
+  },
+  {
+   "agent": "Carbon black, N-nitrosamines, PAHs, talc",
+   "reason": "Not in the explorer (see summary)."
+  }
+ ]
+}

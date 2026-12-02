@@ -1,0 +1,542 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "job": {
+  "id": "firefighter",
+  "name": {
+   "en": "Firefighter",
+   "zh": "消防员"
+  }
+ },
+ "tasks": [
+  {
+   "id": "structural-fire-attack",
+   "en": "structural fire attack",
+   "zh": "建筑火灾扑救"
+  },
+  {
+   "id": "overhaul-salvage",
+   "en": "overhaul and salvage",
+   "zh": "火场清理"
+  },
+  {
+   "id": "wildland-fire",
+   "en": "wildland fire fighting",
+   "zh": "森林灭火"
+  },
+  {
+   "id": "vehicle-hazmat",
+   "en": "vehicle fires and hazmat response",
+   "zh": "车辆火灾、危化品处置"
+  },
+  {
+   "id": "cleaning-gear-station",
+   "en": "cleaning contaminated gear and station",
+   "zh": "清洗污染装备和消防站"
+  },
+  {
+   "id": "station-shifts",
+   "en": "station duty and 24-hour shifts",
+   "zh": "站内值守、24小时轮班"
+  }
+ ],
+ "items": [
+  {
+   "job": "firefighter",
+   "agent": "Firefighter (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC evaluated the occupation itself; no share of firefighters is needed or given.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "IARC concluded that the work of firefighting itself causes cancer, from the mix of fire smoke, fire-ground dust and other exposures.",
+    "zh": "国际癌症研究机构认定，消防员这份工作本身（火场烟气、粉尘等多种接触叠加）可以致癌。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 6 (Evaluation)",
+     "url": "https://publications.iarc.who.int/download/C06-Section_6-132.pdf",
+     "locator": "Section 6.4 Overall evaluation",
+     "quote": "Occupational exposure as a firefighter is carcinogenic to humans (Group 1).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.1 Definition of the agent",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "IARC Group 1 (Vol. 132, 2023): sufficient evidence for mesothelioma and bladder cancer; limited for colon, prostate, testis, melanoma, NHL."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC gives measurements in fire effluents and firefighter biomonitoring, no share of firefighters.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "structural-fire-attack",
+     "en": "structural fire attack",
+     "zh": "建筑火灾扑救"
+    },
+    {
+     "id": "overhaul-salvage",
+     "en": "overhaul and salvage",
+     "zh": "火场清理"
+    },
+    {
+     "id": "vehicle-hazmat",
+     "en": "vehicle fires and hazmat response",
+     "zh": "车辆火灾、危化品处置"
+    }
+   ],
+   "products": [
+    {
+     "en": "fire smoke from burning building contents and vehicles",
+     "zh": "建筑物内物品、车辆燃烧产生的烟气"
+    }
+   ],
+   "how": {
+    "en": "Benzene is released in almost all fires and firefighters breathe it, or take it up through skin, at the fire scene.",
+    "zh": "几乎所有火场都会产生苯，消防员在火场中吸入或经皮肤接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.4.1 (structure fires) and Section 1.3.1",
+     "quote": "benzene (up to 101.1 mg/m3), acrolein (up to 60.6 mg/m3), and formaldehyde (up to 35.2 mg/m3) were reported during training exercises",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.3.1 Composition of fire smoke",
+     "quote": "benzene and 1,3-butadiene), oxygenated organic compounds (e.g. formaldehyde, acetaldehyde, and acrolein), PAHs, and soot particles are found in almost all fires",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "firefighter",
+   "agent": "1,3-Butadiene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "WES shows frontline firefighting is the main circumstance of exposure, but gives no share of firefighters.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "structural-fire-attack",
+     "en": "structural fire attack",
+     "zh": "建筑火灾扑救"
+    },
+    {
+     "id": "overhaul-salvage",
+     "en": "overhaul and salvage",
+     "zh": "火场清理"
+    },
+    {
+     "id": "wildland-fire",
+     "en": "wildland fire fighting",
+     "zh": "森林灭火"
+    }
+   ],
+   "products": [
+    {
+     "en": "fire smoke",
+     "zh": "火场烟气"
+    }
+   ],
+   "how": {
+    "en": "1,3-Butadiene is formed in fires and is breathed in during firefighting.",
+    "zh": "1,3-丁二烯在火灾中产生，消防员灭火时会吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.3.1 Composition of fire smoke",
+     "quote": "benzene and 1,3-butadiene), oxygenated organic compounds (e.g. formaldehyde, acetaldehyde, and acrolein), PAHs, and soot particles are found in almost all fires",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.1, Table 24",
+     "quote": "frontline firefighting with more than half of those exposed to 1,3-butadiene performing this task (51% of those exposed)",
+     "verified": true
+    }
+   ],
+   "notes": "WES 51% is the share of exposed workers who did frontline firefighting, not the share of firefighters exposed."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "structural-fire-attack",
+     "en": "structural fire attack",
+     "zh": "建筑火灾扑救"
+    },
+    {
+     "id": "overhaul-salvage",
+     "en": "overhaul and salvage",
+     "zh": "火场清理"
+    },
+    {
+     "id": "wildland-fire",
+     "en": "wildland fire fighting",
+     "zh": "森林灭火"
+    }
+   ],
+   "products": [
+    {
+     "en": "fire smoke",
+     "zh": "火场烟气"
+    }
+   ],
+   "how": {
+    "en": "Formaldehyde is a combustion product of wood, plastics and furnishings and is breathed in at fires.",
+    "zh": "木材、塑料、家具燃烧会产生甲醛，消防员在火场吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.4.1 (structure fires)",
+     "quote": "benzene (up to 101.1 mg/m3), acrolein (up to 60.6 mg/m3), and formaldehyde (up to 35.2 mg/m3) were reported during training exercises",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.6 Formaldehyde, Table 34",
+     "quote": "using two-part glue or plastic resin wood glue, and frontline firefighting, respectively",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "firefighter",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "overhaul-salvage",
+     "en": "overhaul and salvage",
+     "zh": "火场清理"
+    }
+   ],
+   "products": [
+    {
+     "en": "older building materials such as roofing, insulation and ceiling products",
+     "zh": "老旧建筑的屋面、保温、天花板材料"
+    }
+   ],
+   "how": {
+    "en": "Pulling down walls and ceilings of older buildings during overhaul can release asbestos fibres.",
+    "zh": "清理火场、拆除旧建筑墙面天花板时，可能扬起石棉纤维。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.5.1(a) Asbestos and other minerals and fibres",
+     "quote": "asbestos fibres were detected in 15 of 46 air samples",
+     "verified": true
+    }
+   ],
+   "notes": "Measured in one overhaul study (Arizona); fibres were not found in all samples."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "station-shifts",
+     "en": "station duty and 24-hour shifts",
+     "zh": "站内值守、24小时轮班"
+    },
+    {
+     "id": "cleaning-gear-station",
+     "en": "cleaning contaminated gear and station",
+     "zh": "清洗污染装备和消防站"
+    }
+   ],
+   "products": [
+    {
+     "en": "diesel fire engines and equipment in the apparatus bay",
+     "zh": "消防车和柴油设备"
+    }
+   ],
+   "how": {
+    "en": "Diesel fire engines running in or near the station bay fill the air with exhaust that firefighters breathe.",
+    "zh": "消防车在车库内或站内发动、停放时，废气被消防员吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.1",
+     "quote": "Most fire departments have diesel-fuelled vehicles and equipment, so firefighters can also be exposed to diesel engine exhaust",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.2.4",
+     "quote": "Fire stations in low- and middle-income countries are unlikely to have these systems",
+     "verified": true
+    }
+   ],
+   "notes": "Exhaust capture systems from the 1980s and particle filters since the mid-2000s lowered exposure where installed."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Perfluorooctanoic acid (PFOA)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "vehicle-hazmat",
+     "en": "vehicle fires and hazmat response",
+     "zh": "车辆火灾、危化品处置"
+    },
+    {
+     "id": "cleaning-gear-station",
+     "en": "cleaning contaminated gear and station",
+     "zh": "清洗污染装备和消防站"
+    }
+   ],
+   "products": [
+    {
+     "en": "aqueous film-forming foam (AFFF)",
+     "zh": "水成膜泡沫灭火剂"
+    },
+    {
+     "en": "water- and stain-repellent protective clothing",
+     "zh": "防水防污处理的防护服"
+    }
+   ],
+   "how": {
+    "en": "Fire-fighting foam, treated protective clothing and station dust can contain PFAS, which firefighters take in through skin and by swallowing dust.",
+    "zh": "灭火泡沫、经处理的防护服和站内灰尘可能含全氟化合物，消防员经皮肤和吞入灰尘接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.5.1(b) Per- and polyfluoroalkyl substances",
+     "quote": "For many firefighters, AFFF may be the most significant source of exposure to PFAS",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Table 1.24 (biomarkers, serum PFOA in firefighters)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "PFAS exposure is documented as a class; serum PFOA is reported in Table 1.24, but individual products vary."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "wildland-fire",
+     "en": "wildland fire fighting",
+     "zh": "森林灭火"
+    }
+   ],
+   "products": [
+    {
+     "en": "soil and ash dust at wildland fires",
+     "zh": "林火现场的土壤和灰尘"
+    }
+   ],
+   "how": {
+    "en": "Wildland crews breathe quartz dust from soil and ash while digging firebreaks and in smoke.",
+    "zh": "森林灭火时，开设防火带和烟尘中会吸入含石英的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.5.1(a)",
+     "quote": "respirable quartz at concentrations that frequently exceeded the Occupational Safety and Health Administration (OSHA) permissible exposure limit",
+     "verified": true
+    }
+   ],
+   "notes": "The Working Group noted little silica literature for municipal firefighters."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Night shift work",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "station-shifts",
+     "en": "station duty and 24-hour shifts",
+     "zh": "站内值守、24小时轮班"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Firefighters work 24- or 48-hour shifts and night shifts, so they work through the night.",
+    "zh": "消防员实行24小时或48小时值班，需要夜间工作。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.5.2(a) Shift work",
+     "quote": "Municipal firefighters may work 10-hour day shifts and 14-hour night shifts, 24-hour shifts or 48-hour shifts; thus, firefighters are exposed to night shift work.",
+     "verified": true
+    }
+   ],
+   "notes": "No standard shift pattern; IARC Group 2A (Vol. 124)."
+  },
+  {
+   "job": "firefighter",
+   "agent": "Solar radiation",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "wildland-fire",
+     "en": "wildland fire fighting",
+     "zh": "森林灭火"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Wildland and outdoor work means working in direct sun.",
+    "zh": "森林灭火等户外作业会受到日晒。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "locator": "Section 1.1",
+     "quote": "ultraviolet (UV) radiation from working outdoors",
+     "verified": true
+    }
+   ],
+   "notes": "IARC only lists UV from outdoor work as a non-chemical hazard; no measurements in firefighters read."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Polycyclic aromatic hydrocarbons (benzo[a]pyrene etc.)",
+   "reason": "Central to Vol. 132 but not in the explorer; listed in summary."
+  },
+  {
+   "agent": "Polychlorinated biphenyls; 2,3,7,8-TCDD (dioxin)",
+   "reason": "Vol. 132 documents PCDD/F formation in fires as a class; TCDD and PCBs specifically not measured in firefighters in the text read."
+  },
+  {
+   "agent": "Arsenic; cadmium; lead compounds; chromium(VI); nickel; trichloroethylene",
+   "reason": "In Vol. 132 Table 1.1 as potential exposures, but no firefighter exposure data read for each."
+  },
+  {
+   "agent": "Hepatitis B/C, HIV-1",
+   "reason": "Listed as infectious agents encountered by firefighters; no exposure data read."
+  },
+  {
+   "agent": "Ethylene oxide, styrene, 1,1,1-trichloroethane, tetrachloroethylene, dichloromethane",
+   "reason": "Only in the Table 1.1 list of IARC-evaluated agents potentially present; no data read."
+  }
+ ],
+ "iarc_notes": []
+}

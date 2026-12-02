@@ -61,7 +61,11 @@ for version 1: leave the link out and list it in `notes` of the summary instead.
 `prevalence.band`: "most" (>50% of workers in the job), "some" (10–50%), "few" (<10%),
 only when a source gives a figure; otherwise "not_quantified".
 
-## D4 `d4-controls/controls.json` (`items` keyed by agent or task)
+## D4 `d4-controls/<job-id>.json` (one file per job; `top3` + `items` keyed by agent or task)
+`top3`: the three measures that matter most in this job, employer duties first, each
+`{"en": "…", "zh": "…", "level": "eliminate_substitute|engineering|administrative|ppe", "source": SOURCE}`.
+`rights` (optional): `{"eu": {"en","zh"}, "us": {...}, "cn": {...}}`: the employer's legal
+duty in one plain sentence per jurisdiction with the legal reference (quote the law; no advice).
 ```json
 {"for": {"agent": "Crystalline silica", "task": null},
  "hierarchy": {
