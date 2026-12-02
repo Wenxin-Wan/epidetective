@@ -123,8 +123,7 @@
     "agent": null,
     "agents": [
      "Trichloroethylene",
-     "1,1,1-Trichloroethane",
-     "Benzene"
+     "1,1,1-Trichloroethane"
     ],
     "task": "solvent-cleaning",
     "task_en": "cleaning parts with solvent",
@@ -307,8 +306,7 @@
    "for": {
     "agent": null,
     "agents": [
-     "Mineral oils, untreated/mildly treated",
-     "Welding fumes"
+     "Mineral oils, untreated/mildly treated"
     ],
     "task": "machine-maintenance",
     "task_en": "machine maintenance, oil changes and repair welding",
@@ -455,17 +453,26 @@
  ],
  "rights": {
   "eu": {
-   "en": "Directive 2004/37/EC applies to the carcinogens and processes it covers (classified carcinogens and the processes in its Annex I), not to every IARC agent; for those, the employer must replace the carcinogen where technically possible (Art. 4), otherwise use a closed system where possible or reduce exposure as low as technically possible (Art. 5), train workers (Art. 11) and provide health surveillance (Art. 14).",
-   "zh": "欧盟第2004/37/EC号指令适用于它所涵盖的致癌物和工艺（已分类的致癌物及附件一所列工艺），并非所有IARC致癌物；对这些物质，雇主在技术上可行时必须替代（第4条），否则尽可能封闭使用，或把接触降到技术上可行的最低水平（第5条），并培训工人（第11条）、提供健康监护（第14条）。",
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
    "sources": [
     {
-     "citation": "Directive 2004/37/EC of the European Parliament and of the Council of 29 April 2004 (original OJ L 158 text, read via EU Publications Office; later amendments to limit values and Annex I not read)",
-     "url": "https://publications.europa.eu/resource/celex/32004L0037",
-     "locator": "Art. 2 (definitions), Art. 4, Art. 5(1)-(5), Art. 11, Art. 14, Annex I",
-     "quote": "reduce the use of a carcinogen or mutagen at the place of work, in particular by replacing it, in so far as is technically possible",
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
      "verified": true
     }
-   ]
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
   },
   "us": {
    "en": "The US OSH Act general duty clause applies and 29 CFR 1910.1200 requires safety data sheets and training on hazardous chemicals; 29 CFR 1910.134 requires engineering controls first and a respirator programme with fit testing when respirators are used.",
@@ -496,7 +503,7 @@
   },
   "cn": {
    "en": "Under China's Provisions on Occupational Health Management in Workplaces (NHC Order No. 5, in force 1 Feb 2021), the employer must give pre-job and regular occupational-health training (Art. 10), provide protective equipment that meets national standards and not pay cash instead (Art. 16), test hazard factors at set intervals and show workers the results (Art. 20), give job-start, in-service and leaving health checks at its own cost (Art. 30), and give you a copy of your health-monitoring file when you leave (Art. 31); it should also give priority to technology and materials that replace hazardous ones (Art. 27).",
-   "zh": "按《工作场所职业卫生管理规定》（国家卫生健康委令第5号，2021年2月1日施行），用人单位应当组织上岗前和在岗期间的职业卫生培训（第十条）；提供符合国家标准的职业病防护用品，不得发钱代替（第十六条）；按规定周期检测职业病危害因素并向劳动者公布结果（第二十条）；组织上岗前、在岗期间、离岗时的职业健康检查，费用由用人单位承担（第三十条）；劳动者离开时可免费索取职业健康监护档案复印件（第三十一条）；并应优先采用能替代有害技术、材料的新技术、新材料（第二十七条）。上位法为《职业病防治法》（本次未读全文，不引条号）。",
+   "zh": "按《工作场所职业卫生管理规定》（国家卫生健康委令第5号，2021年2月1日施行），用人单位应当组织上岗前和在岗期间的职业卫生培训（第十条）；提供符合国家标准的职业病防护用品，不得发钱代替（第十六条）；按规定周期检测职业病危害因素并向劳动者公布结果（第二十条）；组织上岗前、在岗期间、离岗时的职业健康检查，费用由用人单位承担（第三十条）；劳动者离开时可免费索取职业健康监护档案复印件（第三十一条）；并应优先采用能替代有害技术、材料的新技术、新材料（第二十七条）。上位法为《职业病防治法》（2018年修正文本）（本次未读全文，不引条号）。",
    "sources": [
     {
      "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
@@ -506,7 +513,7 @@
      "verified": true
     },
     {
-     "citation": "《中华人民共和国职业病防治法》(2018年修正)，本次未读到全文；仅作为上位法引用，不引用条号",
+     "citation": "《中华人民共和国职业病防治法》（2018年修正文本）(2018年修正)，本次未读到全文；仅作为上位法引用，不引用条号",
      "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
      "locator": "全文（未读）",
      "quote": null,

@@ -186,8 +186,7 @@
     "agents": [
      "Silica dust, crystalline (quartz/cristobalite)",
      "Asbestos (all forms)",
-     "Chromium(VI) compounds",
-     "Lead compounds, inorganic"
+     "Chromium(VI) compounds"
     ],
     "task": "cut-drill",
     "task_en": "cutting and drilling concrete and bricks",
@@ -389,7 +388,6 @@
    "for": {
     "agent": null,
     "agents": [
-     "Wood dust",
      "Welding fumes",
      "Creosotes"
     ],
@@ -495,8 +493,6 @@
     "agents": [
      "Silica dust, crystalline (quartz/cristobalite)",
      "Asbestos (all forms)",
-     "Wood dust",
-     "Lead compounds, inorganic",
      "Welding fumes",
      "Creosotes"
     ],
@@ -935,16 +931,41 @@
  ],
  "rights": {
   "eu": {
-   "en": "Directive 2004/37/EC covers carcinogens classified 1A or 1B and the processes in its Annex I (including hardwood dust, respirable crystalline silica from work processes, diesel exhaust, and coal tar or pitch PAHs), not every IARC agent; for those, Art. 4 requires replacement where technically possible, Art. 5 a closed system where possible, otherwise exposure as low as technically possible, and Art. 14 health surveillance. For asbestos, Directive 2009/148/EC also requires identifying asbestos before work, a plan of work, training, health assessment and exposure records.",
-   "zh": "欧盟指令2004/37/EC适用于分类为1A、1B类的致癌物和附件一所列的工艺(含硬木粉尘、作业过程产生的可吸入结晶二氧化硅粉尘、柴油机尾气、煤烟煤焦油沥青中的多环芳烃)，并非所有IARC致癌物；对这些，第4条要求技术可行时替代，第5条要求尽可能封闭使用，否则把接触降到技术上可行的最低水平，第14条要求健康监护。 对石棉，指令2009/148/EC还要求作业前查明石棉、制定作业方案、培训、健康评估和保存接触记录。"
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies. Asbestos work also falls under Directive 2009/148/EC (as amended by 2023/2668): exposure must be reduced to a minimum (Art. 6) and asbestos must be identified before demolition or maintenance (Art. 11).",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。石棉作业另受第2009/148/EC号指令（经第(EU)2023/2668号指令修订）约束：接触须降到最低（第6条），拆除或维修前须查明是否存在石棉（第11条）。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2009/148/EC on asbestos at work, as amended by Directive (EU) 2023/2668",
+     "url": "https://publications.europa.eu/resource/celex/32009L0148",
+     "locator": "Arts 6 and 11",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
   },
   "us": {
    "en": "Under the OSH Act the employer must keep the workplace free of recognised hazards likely to cause death or serious harm (Section 5(a)(1), general duty clause); for this job the construction standards 29 CFR 1926.1153 (silica), 29 CFR 1926.1101 (asbestos), 29 CFR 1926.62 (lead), 29 CFR 1926.1126 (chromium VI) set specific duties.",
    "zh": "依据美国《职业安全与健康法》，雇主须使工作场所没有可能造成死亡或严重伤害的已知危害(第5条(a)(1)，一般责任条款)；本工种适用的建筑业标准有：29 CFR 1926.1153 (silica)、29 CFR 1926.1101 (asbestos)、29 CFR 1926.62 (lead)、29 CFR 1926.1126 (chromium VI)。"
   },
   "cn": {
-   "en": "Under the Law on Prevention and Control of Occupational Diseases and the NHC Provisions on Occupational Health Management at Workplaces (Order No. 5, Art. 4 and Art. 27), the employer is the responsible party for preventing occupational disease and should prefer new technology and materials that replace hazardous ones.",
-   "zh": "依据《中华人民共和国职业病防治法》和《工作场所职业卫生管理规定》(国家卫生健康委员会令第5号)第四条、第二十七条，用人单位是职业病防治的责任主体，应当优先采用有利于防治职业病危害的新技术、新材料，逐步替代有危害的技术和材料。"
+   "en": "Under the Law on Prevention and Control of Occupational Diseases (2018 text) and the NHC Provisions on Occupational Health Management at Workplaces (Order No. 5, Art. 4 and Art. 27), the employer is the responsible party for preventing occupational disease and should prefer new technology and materials that replace hazardous ones.",
+   "zh": "依据《中华人民共和国职业病防治法》（2018年修正文本）和《工作场所职业卫生管理规定》(国家卫生健康委员会令第5号)第四条、第二十七条，用人单位是职业病防治的责任主体，应当优先采用有利于防治职业病危害的新技术、新材料，逐步替代有危害的技术和材料。"
   },
   "sources": [
    {
@@ -1026,7 +1047,7 @@
    }
   ],
   "us_scope_note": "Construction standards 29 CFR 1926.1153, 1926.1101, 1926.62 and 1926.1126 apply to this job; there is no OSHA standard for solar radiation or diesel exhaust, so only the general duty clause applies.",
-  "notes": "EU articles 2, 4, 5, 14 and Annex I were read in the consolidated text (Publications Office). The US general duty clause and the Chinese Law on Prevention and Control of Occupational Diseases were not read in the original text (OSHA site and law hosts not reachable); no article numbers are cited for the Chinese law. The NHC Provisions articles (4, 27) were read on gov.cn."
+  "notes": "EU articles 2, 4, 5, 14 and Annex I were read in the consolidated text (Publications Office). The US general duty clause and the Chinese Law on Prevention and Control of Occupational Diseases (2018 text) were not read in the original text (OSHA site and law hosts not reachable); no article numbers are cited for the Chinese law. The NHC Provisions articles (4, 27) were read on gov.cn."
  },
  "sources": [
   {

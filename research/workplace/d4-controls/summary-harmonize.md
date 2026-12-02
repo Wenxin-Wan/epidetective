@@ -1,0 +1,54 @@
+# D4 harmonisation (scripts/workplace/harmonize_d4.py)
+
+| Job | agents pruned | items dropped | EU variants |
+|---|---|---|---|
+| aluminium-smelter | 1 | 1 | - |
+| asbestos-demolition | 1 | 0 | asbestos |
+| battery-worker | 1 | 0 | - |
+| beautician | 0 | 0 | - |
+| car-mechanic | 4 | 0 | asbestos |
+| carpenter-joiner | 2 | 0 | asbestos |
+| chemical-plant-operator | 2 | 0 | - |
+| chimney-sweep | 0 | 0 | - |
+| cleaner | 0 | 0 | - |
+| coal-miner | 0 | 0 | - |
+| coke-steel-worker | 2 | 1 | - |
+| construction-labourer | 4 | 0 | asbestos |
+| cook-chef | 0 | 0 | - |
+| driver | 1 | 1 | - |
+| dry-cleaner | 2 | 0 | - |
+| dye-pigment-worker | 0 | 0 | - |
+| electrician | 3 | 1 | asbestos |
+| electronics-assembly | 0 | 0 | - |
+| electroplater | 1 | 1 | - |
+| farmer-pesticide | 3 | 0 | - |
+| firefighter | 1 | 0 | asbestos |
+| forestry-sawmill | 4 | 1 | - |
+| foundry-worker | 0 | 0 | - |
+| fuel-handler | 0 | 0 | - |
+| furniture-woodworker | 0 | 0 | - |
+| glass-ceramics-worker | 0 | 0 | asbestos |
+| hairdresser | 0 | 0 | - |
+| healthcare-bloodborne | 0 | 0 | - |
+| lab-technician | 2 | 0 | - |
+| machinist | 2 | 0 | - |
+| night-shift-nurse | 0 | 0 | - |
+| oil-refinery-worker | 0 | 0 | asbestos |
+| oncology-pharmacy-staff | 30 | 0 | - |
+| outdoor-worker | 0 | 0 | - |
+| painter | 3 | 0 | asbestos |
+| plastics-composites-worker | 1 | 0 | - |
+| plumber-pipefitter | 0 | 0 | asbestos |
+| printer | 0 | 0 | - |
+| quarry-worker | 0 | 0 | - |
+| radiation-worker | 0 | 0 | radiation |
+| radiology-staff | 1 | 1 | radiation |
+| road-paver | 0 | 0 | - |
+| roofer | 1 | 0 | asbestos |
+| rubber-worker | 1 | 0 | - |
+| shipyard-worker | 1 | 0 | asbestos |
+| shoe-leather-worker | 1 | 1 | - |
+| stone-worker | 0 | 0 | - |
+| textile-worker | 0 | 0 | - |
+| underground-miner | 0 | 0 | radiation |
+| welder | 1 | 0 | asbestos |

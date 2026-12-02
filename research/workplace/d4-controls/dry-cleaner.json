@@ -54,7 +54,6 @@
     "agents": [
      "Tetrachloroethylene",
      "Trichloroethylene",
-     "Benzene",
      "1,1,1-Trichloroethane"
     ],
     "task": "load-unload-machines"
@@ -110,7 +109,6 @@
     "agents": [
      "Tetrachloroethylene",
      "Trichloroethylene",
-     "Benzene",
      "1,1,1-Trichloroethane"
     ],
     "task": "spot-removal"
@@ -327,16 +325,34 @@
  ],
  "rights": {
   "eu": {
-   "en": "For the carcinogens and processes the Directive covers (those listed in its Annex I and substances classified as category 1A or 1B carcinogens), the employer must reduce use and replace them where technically possible, use a closed system where possible, otherwise keep exposure as low as technically possible, and give information and training; Member States must arrange health surveillance (Directive 2004/37/EC, Arts 2, 4, 5, 11, 14). Trichloroethylene has a binding EU limit of 10 ppm (54.7 mg/m3) over 8 hours and benzene 0.2 ppm from April 2026 (Annex III).",
-   "zh": "对该指令所涵盖的致癌物和工艺（附件一所列，以及分类为1A或1B类的致癌物），用人单位须减少使用并在技术上可行时替代，尽可能采用密闭系统，否则把接触降到技术上可达到的最低水平，并提供信息和培训；成员国须安排健康监护（指令 2004/37/EC 第2、4、5、11、14条）。它并非涵盖IARC的所有因子。三氯乙烯在欧盟有约束力的8小时限值为10 ppm（54.7 mg/m3）；苯自2026年4月起为0.2 ppm（附件三）。"
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
   },
   "us": {
    "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). US EPA rule (Dec 2024) phases out perchloroethylene dry cleaning in stages up to 2034; the rule was opened for reconsideration in July 2025, so check its current status.",
    "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。美国EPA 2024年12月的规则分阶段淘汰四氯乙烯干洗，至2034年止；该规则2025年7月已启动复议，请核对现状。"
   },
   "cn": {
-   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases.",
-   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。"
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
   }
  },
  "sources": [
@@ -383,7 +399,7 @@
    "verified": true
   },
   {
-   "citation": "《中华人民共和国职业病防治法》",
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
    "url": "https://www.npc.gov.cn/",
    "locator": "全文未能读取(法条编号未引用)",
    "quote": null,

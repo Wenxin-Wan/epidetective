@@ -355,56 +355,6 @@
      "verified": true
     }
    ]
-  },
-  {
-   "for": {
-    "agent": null,
-    "agents": [
-     "Radioiodines, incl. iodine-131"
-    ],
-    "task": "nuclear-medicine"
-   },
-   "hierarchy": {
-    "eliminate_substitute": [],
-    "engineering": [
-     {
-      "en": "Prepare radioactive drugs in a shielded, ventilated cabinet or isolator in a controlled area.",
-      "zh": "在控制区的屏蔽通风柜或隔离器中配制放射性药物。",
-      "verified": false,
-      "note": "Common practice; not stated in the sources read."
-     }
-    ],
-    "administrative": [
-     {
-      "en": "Individual monitoring, area monitoring and contamination checks; the employer classifies workers and arranges medical surveillance.",
-      "zh": "个人监测、场所监测和污染检查；用人单位对工作人员分类并安排医学监护。"
-     }
-    ],
-    "ppe": [
-     {
-      "en": "Gloves, gown and tongs or handling tools keep material off skin; they do not stop gamma radiation.",
-      "zh": "手套、隔离衣和夹持工具防止沾污皮肤；挡不住伽马射线。",
-      "verified": false,
-      "note": "Common practice; not stated in the sources read."
-     }
-    ]
-   },
-   "sources": [
-    {
-     "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
-     "url": "https://publications.europa.eu/resource/celex/32013L0059",
-     "locator": "Arts 5, 9, 38, 41, 44, 45",
-     "quote": null,
-     "verified": true
-    },
-    {
-     "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
-     "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
-     "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
-     "quote": null,
-     "verified": true
-    }
-   ]
   }
  ],
  "substitution_examples": [],
@@ -484,16 +434,41 @@
  ],
  "rights": {
   "eu": {
-   "en": "Directive 2013/59/Euratom sets justification, optimisation and dose limitation as principles (Art. 5), an effective-dose limit of 20 mSv a year for occupational exposure (Art. 9), individual monitoring of category A workers (Art. 41) and medical surveillance (Art. 45). Directive 2004/37/EC applies only to the carcinogens it covers.",
-   "zh": "指令2013/59/Euratom规定正当化、最优化和剂量限制三原则（第5条）、职业照射年有效剂量限值20 mSv（第9条）、A类工作人员个人监测（第41条）和医学监护（第45条）。指令2004/37/EC只适用于其覆盖的致癌物。"
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies. Ionising radiation falls under Directive 2013/59/Euratom: doses must be kept as low as reasonably achievable (Art. 5), and the dose limit for workers is 20 mSv in a single year (Art. 9(2); a higher value can be authorised in special circumstances).",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。电离辐射另受第2013/59/Euratom号指令约束：剂量须保持在可合理达到的最低水平（第5条），工作人员剂量限值为每年20毫希沃特（第9(2)条；特殊情况下可批准更高数值）。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards)",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5 and 9(2)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
   },
   "us": {
    "en": "OSHA's ionizing radiation standard (29 CFR 1910.1096) sets dose limits for restricted areas, but employers regulated by the Nuclear Regulatory Commission or by certain states follow other rules (1910.1096(i)(1)); many hospital X-ray settings are governed by state rules (not read). Under the general duty clause the employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1); text not read in this session).",
    "zh": "OSHA电离辐射标准（29 CFR 1910.1096）规定了限制区的剂量限值，但受美国核管会或部分州监管的雇主适用其他规则（1910.1096(i)(1)）；许多医院X射线场所由州规定管理（未读）。雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款；本次未读原文）。"
   },
   "cn": {
-   "en": "The employer must provide protective equipment and alarms in radiation workplaces and make sure exposed workers wear personal dosimeters (Occupational Diseases Law, Art. 25); signs, interlocks and alarms are required at radiation sites (Workplace Provisions, Art. 17) and health examinations follow the radiation worker rules (Art. 30).",
-   "zh": "放射工作场所用人单位必须配置防护设备和报警装置，并保证接触放射线的工作人员佩戴个人剂量计（《职业病防治法》第二十五条）；放射场所须设放射性标志、联锁和报警（《工作场所职业卫生管理规定》第十七条），健康检查按放射工作人员规定进行（第三十条）。"
+   "en": "The employer must provide protective equipment and alarms in radiation workplaces and make sure exposed workers wear personal dosimeters (Occupational Diseases Law (2018 text), Art. 25); signs, interlocks and alarms are required at radiation sites (Workplace Provisions, Art. 17) and health examinations follow the radiation worker rules (Art. 30).",
+   "zh": "放射工作场所用人单位必须配置防护设备和报警装置，并保证接触放射线的工作人员佩戴个人剂量计（《职业病防治法》（2018年修正文本）第二十五条）；放射场所须设放射性标志、联锁和报警（《工作场所职业卫生管理规定》第十七条），健康检查按放射工作人员规定进行（第三十条）。"
   }
  },
  "sources": [

@@ -329,6 +329,9 @@ def main():
 
     jobs_raw = load_jobs(R)
     status = (jload(os.path.join(R, "verify", "status.json")) or {})
+    # merge_verification.py writes {"_about", "counts", "status": {"<job>|<agent>": ...}}
+    if isinstance(status.get("status"), dict):
+        status = status["status"]
     sectors_cfg = jload(os.path.join(ROOT, "scripts", "workplace", "job_sectors.json"))["sectors"]
     sector_of = {j: s["id"] for s in sectors_cfg for j in s["jobs"]}
 
