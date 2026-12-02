@@ -26,7 +26,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RESERVED = {"cancers", "clinician", "patients", "method", "agent", "index"}
+RESERVED = {"cancers", "clinician", "patients", "method", "agents", "agent", "index"}
 MAX_AGE_DAYS = 366
 
 
@@ -81,8 +81,8 @@ def main():
             for prev in (prevs if isinstance(prevs, list) else [prevs]):
                 if prev.get("band") in ("most", "some", "few") and not (prev.get("source") or {}).get("url"):
                     err("%s: prevalence band without a source" % tag)
-                if prev.get("level") not in ("job", "sector"):
-                    err("%s: prevalence needs level job|sector" % tag)
+                if prev.get("band") in ("most", "some", "few") and prev.get("level") not in ("job", "sector"):
+                    err("%s: a quantified prevalence band needs level job|sector" % tag)
             how = it.get("how") or {}
             if not (how.get("en") and how.get("zh")):
                 err("%s: 'how' needs en and zh" % tag)

@@ -296,7 +296,15 @@ def build_burden(R, src, counts):
             best = int(y.group(1))
             framing = {"deaths": int(m.group(1).replace(",", "")), "year": int(y.group(1)),
                        "covers": it["covers"], "src": it["src"], "status": it["status"]}
-    return items, framing
+    # EU figure for the hub: EU-OSHA's own wording, "more than 100,000" deaths a year
+    framing_eu = None
+    for it in items:
+        m = re.match(r"^more than ([\d,]+)", it["value"])
+        if it["scope"] == "EU" and it["measure"] == "deaths per year" and m:
+            framing_eu = {"deaths": int(m.group(1).replace(",", "")), "covers": it["covers"], "src": it["src"],
+                          "year": it["year"]}
+            break
+    return items, framing, framing_eu
 
 
 def main():
@@ -416,7 +424,7 @@ def main():
     limits_by_agent = build_limits(R, agents_by_id, src, counts)
     limits_by_agent = {a: v for a, v in limits_by_agent.items() if a in links_by_agent}  # linked agents only
     recognition, rec_by_agent = build_recognition(R, agents_by_id, src, counts)
-    burden, framing = build_burden(R, src, counts)
+    burden, framing, framing_eu = build_burden(R, src, counts)
 
     # sources used by limits, recognition and burden
     for ents in limits_by_agent.values():
@@ -464,6 +472,8 @@ def main():
         b["src"] = n(b["src"]) if b.get("src") else None
     if framing:
         framing["src"] = n(framing["src"])
+    if framing_eu:
+        framing_eu["src"] = n(framing_eu["src"])
 
     # agents: only those linked to at least one job
     agents = []
@@ -516,7 +526,7 @@ def main():
                     for s in sectors_cfg],
         "jobs": jobs, "agents": agents, "cancers": cancers, "cancer_names": cancer_names,
         "recognition": recognition,
-        "burden": burden, "framing": framing, "sources": sources,
+        "burden": burden, "framing": framing, "framing_eu": framing_eu, "sources": sources,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
