@@ -2,17 +2,16 @@
 
 Jobs: furniture-woodworker, shoe-leather-worker, textile-worker, electronics-assembly, printer, chimney-sweep, cleaner, glass-ceramics-worker. D3 files edited in place; records in `verify/reconcile-<job>.json`; non-added candidates in `verify/candidates-manufacturing.md`. Nothing committed.
 
-## Counts (items include the 3 iarc_notes that V1 checked)
+## Counts (records in reconcile-<job>.json; the 3 iarc_notes that V1 checked are included)
 | Action | Count |
 |---|---|
-| keep | 9 |
-| fix | 22 |
+| keep | 8 |
+| fix | 21 |
 | drop | 1 |
-| add | 11 |
+| add | 9 |
+Total 39 records.
 
-Links per job after reconcile: furniture 4 (2 added), shoe-leather 4 (1 dropped, 1 added), textile 5, electronics 6 (3 added), printer 9 (4 added), chimney-sweep 1, cleaner 0, glass-ceramics 7. Total 36 links, 10 of them `added_from_v2` pending their own V1 check (11 add items: 2+1+3+4 = 10 links; counted per record below).
-
-Correction: add records are 10 (furniture 2, shoe 1, electronics 3, printer 4), not 11; keep/fix/drop/add records total 42 across the 7 jobs with links.
+Links per job after reconcile: furniture 4 (2 added), shoe-leather 4 (1 dropped, 1 added), textile 5, electronics 6 (2 added), printer 9 (4 added), chimney-sweep 1, cleaner 0, glass-ceramics 7. Total 36 links, 9 of them `added_from_v2` and pending their own V1 check.
 
 ## Dropped
 - shoe-leather-worker / Formaldehyde: V1 not_supported (one 1981 "may also occur" sentence plus CAREX EU headcounts; cited quotes were about other things). Moved to considered_not_included.
@@ -27,8 +26,7 @@ Correction: add records are 10 (furniture 2, shoe 1, electronics 3, printer 4), 
 - Shoe TCE: "glue-related" and adhesive task removed. Not dropped: V2 doubted it, but V1's occurs check is a plain yes.
 
 ## Additions (all `added_from_v2`, pending V1)
-Furniture: benzene (Vol. 100F Table 1.4), dichloromethane (Vol. 110 Table 1.2, stripping). Shoe: dichloromethane (Vol. 110 1.3.2, mainly_past). Electronics: lead (Vol. 87, soldering), cadmium (Vol. 100C 1.5.2). Printer: tetrachloroethylene (CAREX Canada), benzene (Vol. 100F Table 1.4, CAREX Canada), lead (Vol. 87 1.4.3, mainly_past), chromium(VI) (Vol. 100C 1.5.2). Electronics also: see the Fix list (benzene already existed).
-Rule 5 was applied to every V2 candidate backed by an IARC exposure table or CAREX Canada profile that V2 recommended or marked optional; those V2 labelled "no change recommended" are in the candidates file.
+Furniture: benzene (Vol. 100F Table 1.4), dichloromethane (Vol. 110 Table 1.2, stripping). Shoe: dichloromethane (Vol. 110 1.3.2, mainly_past). Electronics: lead (Vol. 87, soldering), cadmium (Vol. 100C 1.5.2). Printer: tetrachloroethylene (CAREX Canada), benzene (Vol. 100F Table 1.4, CAREX Canada), lead (Vol. 87 1.4.3, mainly_past), chromium(VI) (Vol. 100C 1.5.2). Rule 5 was applied to every V2 candidate backed by an IARC exposure table or CAREX Canada profile that V2 recommended or marked optional; those V2 labelled "no change recommended" are in the candidates file.
 
 ## Prevalence
 No AWES or WES band existed in this batch except furniture wood dust (WOODEX sector band "most", level sector, an IARC table, kept). All other prevalence objects are not_quantified with level null; every object carries `level`.

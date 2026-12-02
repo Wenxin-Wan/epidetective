@@ -447,7 +447,8 @@ def patients_page(self):
         for l in sorted([l for l in j["links"] if l.get("concerns") != "children"], key=self.rank):
             a = self.agents[l["agent"]]
             ags.append([self.nm(a["name"]), self.d[self.H["GROUP_KEY"][a["group"]]] + " (" + self.H["group_code"](self.d, a["group"]) + ")", self.agent_url(a)])
-        blob[j["id"]] = {"n": self.nm(j["name"]), "a": ags, "u": self.job_url(j["id"])}
+        names = [j["name"].get("en"), j["name"].get("zh")] + j["synonyms"].get("en", []) + j["synonyms"].get("zh", []) + j["esco"]
+        blob[j["id"]] = {"n": self.nm(j["name"]), "a": ags, "u": self.job_url(j["id"]), "s": sorted({x for x in names if x})}
     jobs_json = json.dumps(blob, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     strings = {k[3:]: v for k, v in self.w.items() if k.startswith("pl_")}
     str_json = json.dumps(strings, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -466,7 +467,7 @@ def patients_page(self):
     tool = ('<section class="w-sec" id="list"><h2>%s</h2><div id="pl-app" data-lang="%s"><noscript><p class="w-placeholder">%s</p></noscript>%s'
             '<div id="pl-print"><div class="pl-head"><p class="ph-t">%s</p><p class="sub">%s</p></div><ol id="pl-items"></ol><p id="pl-empty" class="sub">%s</p></div>'
             '<div class="pl-actions"><button class="btn btn-solid" type="button" id="pl-printbtn">%s</button> <button class="btn btn-ghost" type="button" id="pl-clear">%s</button>'
-            '<label class="pl-keep"><input type="checkbox" id="pl-keep" checked> %s</label></div><p class="privacy" id="pl-privacy">%s</p></div>'
+            '<label class="pl-keep"><input type="checkbox" id="pl-keep"> %s</label></div><p class="privacy" id="pl-privacy">%s</p></div>'
             '<script type="application/json" id="pl-jobs-data">%s</script><script type="application/json" id="pl-str">%s</script></section>' % (
                 T("pat_h_tool"), self.lang, T("pl_nojs"), form, T("pat_print_title"), T("pat_print_sub"), T("pl_empty"),
                 T("pl_print"), T("pl_clear"), T("pl_keep"), T("pat_privacy"), jobs_json, str_json))
@@ -571,6 +572,7 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
     """Every workplace page of one language, composed in the shell:
     [(relative path under the language's root, html text)], plus the search index
     as the last item with its site-root path."""
+    H = dict(H, WORK_TOC=shared["WORK_TOC"], WORK_SECTORS=shared["WORK_SECTORS"])
     site, pages = render_all(H, wp, wstr, main_d, lang, published)
     d = main_d[lang]
     out = []

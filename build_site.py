@@ -1156,7 +1156,8 @@ def main():
                   "GROUP_KEY": GROUP_KEY, "LIST_SEP": LIST_SEP, "TITLE_SEP": TITLE_SEP, "abs_url": abs_url,
                   "tool_link": tool_link, "PERSON_ID": PERSON_ID, "OG_IMAGES": OG_IMAGES, "OG_BASE": OG_BASE,
                   "OG_W": OG_W, "OG_H": OG_H, "OG_TYPE": OG_TYPE, "OG_LOCALE": OG_LOCALE,
-                  "PREVENTION_PATH": PREVENTION_PATH, "mailto_report": mailto_report}
+                  "PREVENTION_PATH": PREVENTION_PATH, "mailto_report": mailto_report,
+                  "rec9": work["ecac5_rec9"]}
     for l in WORKPLACE_LANGS:        # clean slate: a job that left the data must not leave a page behind
         shutil.rmtree(os.path.join(HERE if l == "en" else os.path.join(HERE, l), "work"), ignore_errors=True)
 

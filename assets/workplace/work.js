@@ -37,6 +37,21 @@
     });
   }
 
+  /* ---------- collapsible sections: open in the HTML, closed on a phone, open to print ---------- */
+  var dets = $$("details.w-det");
+  if (dets.length) {
+    var narrow = window.matchMedia("(max-width: 899px)").matches, saved = [];
+    if (narrow) dets.forEach(function (d) { d.open = false; });
+    window.addEventListener("beforeprint", function () {
+      saved = dets.map(function (d) { return d.open; });
+      dets.forEach(function (d) { d.open = d.id !== "sources"; });
+    });
+    window.addEventListener("afterprint", function () { dets.forEach(function (d, i) { d.open = saved[i]; }); });
+    function openFor(h) { var t = h && document.getElementById(h.slice(1)); var d = t && t.closest && t.closest("details"); if (d) d.open = true; }
+    window.addEventListener("hashchange", function () { openFor(location.hash); });
+    openFor(location.hash);
+  }
+
   /* ---------- hub search ---------- */
   var box = $("#find.w-search");
   if (box) {
@@ -119,10 +134,10 @@
   var app = $("#pl-app");
   if (app) {
     var JOBS = JSON.parse($("#pl-jobs-data").textContent), STR = JSON.parse($("#pl-str").textContent);
-    var byName = {}; Object.keys(JOBS).forEach(function (id) { byName[norm(JOBS[id].n)] = id; });
+    var byName = {}; Object.keys(JOBS).forEach(function (id) { byName[norm(JOBS[id].n)] = id; (JOBS[id].s || []).forEach(function (x) { if (!byName[norm(x)]) byName[norm(x)] = id; }); });
     var LK = "ed_work_list", KK = "ed_work_keep", items = [];
     var form = $("#pl-form"), olist = $("#pl-items"), empty = $("#pl-empty"), keep = $("#pl-keep"), nojs = $("noscript", app);
-    keep.checked = LS.get(KK) !== "0";
+    keep.checked = LS.get(KK) === "1";
     if (keep.checked) { try { items = JSON.parse(LS.get(LK) || "[]"); if (!Array.isArray(items)) items = []; } catch (e) { items = []; } }
     function save() { if (keep.checked) LS.set(LK, JSON.stringify(items)); else LS.del(LK); }
     function line(parent, label, text) { if (!text) return; var p = el("p", "sub"); p.appendChild(el("span", "k", label + " ")); p.appendChild(document.createTextNode(text)); parent.appendChild(p); }
@@ -147,7 +162,7 @@
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var f = form.elements, name = f.job.value.trim(); if (!name) return;
-      items.push({ job: name, id: byName[norm(name)] || null, from: f.from.value.trim(), to: f.to.value.trim(), tasks: f.tasks.value.trim(), products: f.products.value.trim(), prot: f.prot.value.trim() });
+      items.push({ job: name, id: byName[norm(name).trim()] || null, from: f.from.value.trim(), to: f.to.value.trim(), tasks: f.tasks.value.trim(), products: f.products.value.trim(), prot: f.prot.value.trim() });
       save(); draw(); form.reset(); f.job.focus();
     });
     olist.addEventListener("click", function (ev) { var b = ev.target.closest(".pl-rm"); if (b) { items.splice(+b.getAttribute("data-i"), 1); save(); draw(); } });
