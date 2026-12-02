@@ -44,7 +44,7 @@
     if (narrow) dets.forEach(function (d) { d.open = false; });
     window.addEventListener("beforeprint", function () {
       saved = dets.map(function (d) { return d.open; });
-      dets.forEach(function (d) { d.open = d.id !== "sources"; });
+      dets.forEach(function (d) { var sec = d.closest("section"); d.open = !(sec && sec.id === "sources"); });
     });
     window.addEventListener("afterprint", function () { dets.forEach(function (d, i) { d.open = saved[i]; }); });
     function openFor(h) { var t = h && document.getElementById(h.slice(1)); var d = t && t.closest && t.closest("details"); if (d) d.open = true; }

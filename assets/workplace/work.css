@@ -135,7 +135,7 @@ html[lang="zh"] .wp .w-hero h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
 .ac-how{margin:4px 0 0;font-size:.92rem;line-height:1.45;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ac-chips{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px}
 .chip{display:inline-block;padding:1px 9px;border:1px solid var(--rule);font-size:.8rem;line-height:1.5;text-decoration:none;background:var(--paper);color:var(--ink-soft)}
-a.chip:hover{border-color:var(--ink)}.chip.task{background:var(--paper-deep)}
+a.chip:hover{border-color:var(--ink)}.chip.task{background:var(--paper-deep);white-space:normal;max-width:100%;overflow-wrap:anywhere}
 .chip.badge{border-style:solid}
 .ac-ev{margin-top:6px}.ac-ev summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:.88rem;color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:3px}
 .ac-ev p{margin:4px 0;font-size:.9rem}
@@ -159,7 +159,7 @@ a.chip:hover{border-color:var(--ink)}.chip.task{background:var(--paper-deep)}
 .ac-chips .chip.task{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .w-tasks .chip{font-size:.76rem}
 /* ---------- print: a job sheet and the clinician card, two A4 pages at most ---------- */
-@media print{
+@media print{details.ac-ev:not([open]){display:none!important}
   @page{size:A4;margin:11mm 12mm}
   .skip,.top,.foot,.langs,.jur-switch,.crumb,.w-otherlangs,.w-search,.w-explorer,.pl-form,#pl-form,.pl-actions,.doors,.w-draft,.no-print,.tool-hero .lede,.w-hero .w-card .label,.hazard+.w-sec .sub{display:none!important}
   .tool-hero,.tool-hero .wrap{padding:0!important;border:0!important;background:none!important}.tool-hero::before{display:none}
