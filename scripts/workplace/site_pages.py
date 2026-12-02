@@ -847,6 +847,7 @@ def hub_page(self):
 def search_index(self):
     """assets/workplace/search-<lang>.json: names, synonyms, tasks, products and agents of both languages."""
     wp = self.wp
+    self.depth = 0
     sec_name = {j: self.nm(s["name"]) for s in wp["sectors"] for j in s["jobs"]}
     out = []
     for j in wp["jobs"]:
@@ -880,3 +881,65 @@ def render_all(H, wp, wstr, main_d, lang, published):
     pages += [site.agent_page(a) for a in wp["agents"]]
     pages += [site.cancers_page(), site.clinician_page(), site.patients_page(), site.method_page()]
     return site, pages
+
+
+def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
+    """Every workplace page of one language, composed in the shell:
+    [(relative path under the language's root, html text)], plus the search index
+    as the last item with its site-root path."""
+    site, pages = render_all(H, wp, wstr, main_d, lang, published)
+    d = main_d[lang]
+    out = []
+    fill = H["fill"]
+    for page in pages:
+        # the page's depth is where it lives, whatever state the last render left behind
+        path = page["path"]
+        site.depth = path.count("/")
+        ctx = dict(d)
+        ctx.update(shared)
+        for k, v in site.w.items():
+            ctx["w_" + k] = v
+        rr, sp = site.rr, site.sp
+        ctx.update({
+            "LANG": lang, "DIR": d.get("lang_dir", "ltr"), "PREFIX": sp,
+            "URL_HOME": rr + "index.html", "URL_GAMES": rr + "games.html", "URL_BLOG": rr + "blog.html",
+            "URL_ABOUT": rr + "about.html", "URL_HWC": rr + "how-we-check.html", "URL_READING": rr + "reading.html",
+            "URL_WORK": rr + "work.html", "URL_METHOD": site.wurl("method.html"),
+            "URL_PREVENTION": sp + H["PREVENTION_PATH"] + ("" if lang == "en" else "?lang=" + lang),
+            "URL_TOOL": H["tool_link"]("cancer", None, None, lang), "URL_TOOL2": H["tool_link"]("chronic", None, None, lang),
+            "CANONICAL": H["abs_url"](lang, path),
+            "WP_TITLE": site.esc(page["title"]), "WP_DESC": site.esc(page["desc"]),
+            "WP_ROBOTS": "" if published else '<meta name="robots" content="noindex">',
+            "WP_CLASS": page["class"], "WP_ROOT": rr,
+            "WP_DRAFT": site.draft_box(),
+        })
+        og = H["OG_IMAGES"]["work.html"]
+        ctx["OG_IMAGE"] = H["OG_BASE"] + og["file"]
+        ctx["OG_IMAGE_ALT"] = site.esc(og["alt"][lang])
+        ctx["OG_IMAGE_W"], ctx["OG_IMAGE_H"], ctx["OG_IMAGE_TYPE"] = H["OG_W"], H["OG_H"], H["OG_TYPE"]
+        ctx["OG_LOCALE"] = H["OG_LOCALE"][lang]
+        alts = ['<link rel="alternate" hreflang="%s" href="%s">' % (o, H["abs_url"](o, path)) for o in WLANGS]
+        alts.append('<link rel="alternate" hreflang="x-default" href="%s">' % H["abs_url"]("en", path))
+        ctx["HREFLANG"] = "\n".join(alts)
+        sw = []
+        for o in WLANGS:
+            label = main_d[o]["lang_name"]
+            sw.append('<span class="lang-cur" aria-current="true">%s</span>' % label if o == lang else
+                      '<a href="%s" hreflang="%s">%s</a>' % (site.other(o, path), o, label))
+        ctx["LANGSWITCH"] = "".join(sw)
+        ctx["WP_OTHERLANGS"] = " &middot; ".join(
+            '<a href="%s" hreflang="%s" lang="%s">%s</a>' % (site.other(o, "work.html"), o, o, main_d[o]["lang_name"]) for o in ("fr", "es", "ru"))
+        ctx["WP_JSONLD"] = ('<script type="application/ld+json">\n%s\n</script>' % json.dumps(page["ld"], ensure_ascii=False, indent=2).replace("</", "<\\/")) if page.get("ld") else ""
+        if page["class"] == "w-hub":
+            ctx.update(page["extra"])
+            main = fill(templates["work-hub.html"], ctx, "%s/work.html" % lang)
+        else:
+            ctx["WP_HERO"], ctx["WP_BODY"] = page["hero"], page["body"]
+            tpl = {"w-job": "work-job.html", "w-agent": "work-agent.html", "w-cancers": "work-cancers.html",
+                   "w-clin": "work-clinician.html", "w-patients": "work-patients.html", "w-method": "work-method.html"}[page["class"]]
+            main = fill(templates[tpl], ctx, "%s/%s" % (lang, path))
+        ctx["WP_MAIN"] = main
+        out.append((path, fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))))
+    if site.missing:
+        raise SystemExit("workplace strings missing in %s: %s" % (lang, sorted(site.missing)))
+    return out, site.search_index()
