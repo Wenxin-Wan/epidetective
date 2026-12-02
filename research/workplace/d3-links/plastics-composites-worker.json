@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'plastics-composites-worker'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "_about": "D3 job x agent links for 'plastics-composites-worker'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-plastics-composites-worker.json.",
  "job": "plastics-composites-worker",
  "job_name": "Plastics and composites worker",
  "tasks": [
@@ -37,7 +37,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -90,7 +90,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -131,7 +131,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -161,16 +161,16 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
-   "period": "mainly_past",
+   "period": "past_and_current",
    "tasks": [],
    "products": [],
    "how": {
-    "en": "Dichloromethane was measured at very high levels in plastics and synthetic-fibre manufacture in the 1980s-90s.",
-    "zh": "20世纪八九十年代塑料、合成纤维生产中曾测到很高浓度的二氯甲烷。"
+    "en": "Dichloromethane was measured at very high levels in plastics and synthetic-fibre manufacture in the 1980s-90s, and at about 8 ppm (8-hour average) when mixing and heating ingredients in polyurethane manufacture.",
+    "zh": "20世纪八九十年代塑料、合成纤维生产中曾测到很高浓度的二氯甲烷；聚氨酯生产中混合、加热原料时测得约8 ppm（8小时平均）。"
    },
    "confidence": "low",
    "sources": [
@@ -180,45 +180,16 @@
      "locator": "Section 1.4",
      "quote": "exceeding 1000 mg/m3 were recorded in paint stripping, in the printing industry, and in the manufacture of plastics and synthetic fibres",
      "verified": true
-    }
-   ],
-   "notes": "Manufacture of plastics, not necessarily moulding or composites; present-day use not documented."
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Acrylonitrile",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure for this job in the sources read.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [
+    },
     {
-     "id": "pvc-polymerisation",
-     "en": "polymerisation plant work (PVC)",
-     "zh": "聚合生产"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Acrylonitrile is present where acrylic and ABS-type plastics are polymerised.",
-    "zh": "丙烯腈聚合（如ABS类塑料）装置有接触。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 136 (2024), Q&A",
-     "url": "https://www.iarc.who.int/wp-content/uploads/2024/07/QA-Mono-Vol136.pdf",
-     "locator": "Q&A 2",
-     "quote": "Occupational exposure may occur in the production of acrylonitrile and its use in polymer production.",
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Polyurethane manufacture",
      "verified": true
     }
    ],
-   "notes": "Polymer production; moulding of finished plastic not documented."
+   "notes": "Manufacture of plastics and polyurethane, not necessarily moulding or composites. The polyurethane measurement (Fairfax & Porter 2006, Vol 110 Table 1.2) comes from V2 and has not had a V1 check. Confidence stays low."
   },
   {
    "job": "plastics-composites-worker",
@@ -227,7 +198,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -248,7 +219,43 @@
      "verified": true
     }
    ],
-   "notes": "Source does not say which period or compounds."
+   "notes": "Source names PVC compounding in a list of occupations with highest potential exposure; it gives no period or compounds. V2 doubted the link (cadmium PVC stabilisers largely phased out); kept at low confidence."
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "N,N-Dimethylformamide",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [
+    {
+     "en": "polyurethane and synthetic leather",
+     "zh": "聚氨酯、合成革"
+    }
+   ],
+   "how": {
+    "en": "DMF was measured in the air of polyurethane production, with a mean of 11.9 mg/m3 in a Chinese plant.",
+    "zh": "在聚氨酯生产的空气中测到二甲基甲酰胺，中国一家工厂平均为11.9 mg/m3。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
+     "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Polyurethane production",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2; awaiting its own V1 check. Measurement dates from 1992 (Cai 1992, per V2), so the period is mainly_past until a recent measurement is found. Production plants, not all foam makers.",
+   "added_from_v2": true
   }
  ],
  "considered_not_included": [
@@ -271,6 +278,10 @@
   {
    "agent": "Benzene",
    "reason": "No plastics-specific source."
+  },
+  {
+   "agent": "Acrylonitrile",
+   "reason": "Dropped at reconciliation: The Vol. 136 sources cover production of acrylonitrile and of polymers; the only measurement in plastics fabrication (ABS plastic moulding, 12 Italian factories) found acrylonitrile non-detectable (< 0.01 mg/m3). Polymer-plant exposure belongs on chemical-plant-operator."
   }
  ],
  "iarc_notes": []

@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'underground-miner'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "_about": "D3 job x agent links for 'underground-miner'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-underground-miner.json.",
  "job": "underground-miner",
  "job_name": "Underground miner",
  "tasks": [
@@ -37,7 +37,7 @@
    "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -93,7 +93,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -131,7 +131,7 @@
    "prevalence": {
     "band": "most",
     "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 97.1% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to respirable crystalline silica in the last working week, any level.",
+    "basis": "EU-OSHA WES 2022-23, sector 'mining of metal ores or other mining and quarrying' (n=158): 97.1% of surveyed workers probably exposed to respirable crystalline silica in the last working week, any level. The WES sector group is 'mining of metal ores or other mining and quarrying' (n=158: 39 metal ore mining, 119 other mining and quarrying), so most respondents were quarry workers and the figure is not specific to underground work.",
     "source": {
      "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
@@ -165,7 +165,7 @@
      "verified": true
     }
    ],
-   "notes": "Chinese gold mine, Jiangxi (Tse 2007), estimated; tin mine silica collinear with arsenic."
+   "notes": "Chinese gold mine, Jiangxi (Tse 2007), estimated; tin mine silica collinear with arsenic. The WES band is a sector figure and is not underground-specific."
   },
   {
    "job": "underground-miner",
@@ -175,7 +175,7 @@
    "prevalence": {
     "band": "most",
     "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 97.5% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to diesel engine exhaust in the last working week, any level.",
+    "basis": "EU-OSHA WES 2022-23, sector 'mining of metal ores or other mining and quarrying' (n=158): 97.5% of surveyed workers probably exposed to diesel engine exhaust in the last working week, any level. The WES sector group is 'mining of metal ores or other mining and quarrying' (n=158: 39 metal ore mining, 119 other mining and quarrying), so most respondents were quarry workers and the figure is not specific to underground work.",
     "source": {
      "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
@@ -202,7 +202,7 @@
      "verified": true
     }
    ],
-   "notes": "Only mines using diesel equipment."
+   "notes": "Only mines using diesel equipment. The WES band is a sector figure and is not underground-specific."
   },
   {
    "job": "underground-miner",
@@ -210,24 +210,17 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "some",
-    "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 13.1% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to arsenic in the last working week, any level.",
-    "source": {
-     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
-     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
-     "verified": true
-    },
-    "setting": "mining of metal ores or other mining and quarrying"
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read. The WES sector figure for arsenic (13.1% in mining of metal ores or other mining and quarrying, n=158, mostly quarry workers) is not used: underground miners are not a core exposed group for arsenic in that sector.",
+    "source": null
    },
    "period": "past_and_current",
    "tasks": [],
    "products": [],
    "how": {
-    "en": "Some ores (e.g. copper, gold) contain arsenic.",
-    "zh": "部分矿石（如铜、金）含砷。"
+    "en": "Copper and gold mining is a documented circumstance of arsenic exposure (6% of exposed workers in the EU survey).",
+    "zh": "铜矿、金矿开采是欧盟调查中记录的砷接触情形之一（占接触者的6%）。"
    },
    "confidence": "medium",
    "sources": [
@@ -239,44 +232,7 @@
      "verified": true
     }
    ],
-   "notes": ""
-  },
-  {
-   "job": "underground-miner",
-   "agent": "Asbestos (all forms)",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "few",
-    "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 8.6% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to asbestos in the last working week, any level.",
-    "source": {
-     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
-     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
-     "verified": true
-    },
-    "setting": "mining of metal ores or other mining and quarrying"
-   },
-   "period": "past_and_current",
-   "tasks": [],
-   "products": [],
-   "how": {
-    "en": "A minority of mining workers are probably exposed to asbestos, source not specified.",
-    "zh": "少数矿工可能接触石棉，来源未明。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 4.1",
-     "quote": "asbestos (8.6% vs 1.7%)",
-     "verified": true
-    }
-   ],
-   "notes": "Circumstance not documented for mining."
+   "notes": "WES 6% is a share of arsenic-exposed workers, not of miners."
   }
  ],
  "considered_not_included": [
@@ -291,6 +247,10 @@
   {
    "agent": "Industrial chemicals",
    "reason": "WES: mining workers not exposed to industrial chemicals."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Dropped at reconciliation: Rests only on the WES sector figure (8.6% of workers in mining of metal ores or other mining and quarrying, n=158, mostly quarry workers; 'any level'); no source names underground mining or a circumstance of asbestos exposure there. Inference from the sector alone."
   }
  ],
  "iarc_notes": []

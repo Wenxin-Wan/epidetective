@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'coal-miner'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "_about": "D3 job x agent links for 'coal-miner'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-coal-miner.json.",
  "job": "coal-miner",
  "job_name": "Coal miner",
  "tasks": [
@@ -33,11 +33,11 @@
   {
    "job": "coal-miner",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "type": "task_specific",
+   "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -76,67 +76,7 @@
      "verified": true
     }
    ],
-   "notes": "China: 10,072 new silicosis cases among coal workers in 2016. WES had too few coal miners."
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Engine exhaust, diesel",
-   "type": "exposure_sources",
-   "tier": "T3",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure for this job in the sources read.",
-    "source": null
-   },
-   "period": "current",
-   "tasks": [],
-   "products": [],
-   "how": {
-    "en": "Diesel machines in some underground coal mines.",
-    "zh": "部分井下煤矿使用柴油设备。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Elemental carbon vs DPM in US metal/nonmetal and Australian coal mines. J Occup Environ Hyg 2015",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487601/",
-     "locator": "Abstract",
-     "quote": "A strong correlation between TC and EC was also found in nine underground coal mines in Australia.",
-     "verified": true
-    }
-   ],
-   "notes": "No Chinese coal mine data found."
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Radon-222 & decay products",
-   "type": "exposure_sources",
-   "tier": "T3",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure for this job in the sources read.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [],
-   "products": [],
-   "how": {
-    "en": "Some coal mines have high radon.",
-    "zh": "个别煤矿氡浓度高。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Radon in a Brazilian underground coal mine. Radiat Environ Biophys 2006",
-     "url": "https://doi.org/10.1007/s00411-006-0046-3",
-     "locator": "Abstract",
-     "quote": "A high statistically significant SMR for lung cancer mortality was observed only in the underground miners",
-     "verified": true
-    }
-   ],
-   "notes": "Single mine."
+   "notes": "China reported 10,072 new silicosis cases in 2016 across all industries (the paper's Table 1 is a national figure and does not split by industry, so these were not all coal workers). WES had too few coal miners. Task examples (cutting or drilling rock) come from the cited review, not from a per-task measurement."
   }
  ],
  "considered_not_included": [
@@ -147,6 +87,14 @@
   {
    "agent": "Arsenic",
    "reason": "Domestic coal burning, not mining."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "Dropped at reconciliation: Source is an Australian method study (2015) that sampled diesel particulate in nine underground coal mines; it gives no exposure levels or share of mines using diesel equipment and nothing on Chinese mines."
+  },
+  {
+   "agent": "Radon-222 & decay products",
+   "reason": "Dropped at reconciliation: Single Brazilian underground coal mine (Figueira) with unusually high radon; abstract only, full text unreachable; not representative of coal mining."
   }
  ],
  "iarc_notes": [

@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'quarry-worker'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "_about": "D3 job x agent links for 'quarry-worker'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-quarry-worker.json.",
  "job": "quarry-worker",
  "job_name": "Quarry worker",
  "tasks": [
@@ -33,12 +33,12 @@
   {
    "job": "quarry-worker",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "type": "task_specific",
+   "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "most",
     "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 97.1% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to respirable crystalline silica in the last working week, any level.",
+    "basis": "EU-OSHA WES 2022-23, sector 'mining of metal ores or other mining and quarrying' (n=158; 39 metal ore, 119 other mining and quarrying): 97.1% of surveyed workers probably exposed to respirable crystalline silica in the last working week, any level. Most respondents were quarry workers, so the figure suits this job, but it is a sector figure.",
     "source": {
      "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
@@ -103,50 +103,7 @@
    "prevalence": {
     "band": "most",
     "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 97.5% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to diesel engine exhaust in the last working week, any level.",
-    "source": {
-     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
-     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
-     "verified": true
-    },
-    "setting": "mining of metal ores or other mining and quarrying"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "load-haul",
-     "en": "loading and hauling",
-     "zh": "装载运输"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Diesel loaders and trucks in the pit.",
-    "zh": "采场柴油装载、运输车辆尾气。"
-   },
-   "confidence": "medium",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 105 (2014), Diesel exhaust",
-     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
-     "locator": "Section 5.1",
-     "quote": "Exposure to diesel engine exhaust occurs in many different occupational settings, including the mining, railroad",
-     "verified": true
-    }
-   ],
-   "notes": "Surface miners were the low-exposure group in US studies."
-  },
-  {
-   "job": "quarry-worker",
-   "agent": "Asbestos (all forms)",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "few",
-    "level": "sector",
-    "basis": "EU-OSHA WES 2022-23: 8.6% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to asbestos in the last working week, any level.",
+    "basis": "EU-OSHA WES 2022-23, sector 'mining of metal ores or other mining and quarrying' (n=158; 39 metal ore, 119 other mining and quarrying): 97.5% of surveyed workers probably exposed to diesel engine exhaust in the last working week, any level. Most respondents were quarry workers, but it is a sector figure.",
     "source": {
      "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
@@ -160,20 +117,51 @@
    "tasks": [],
    "products": [],
    "how": {
-    "en": "Some rock contains asbestos.",
-    "zh": "部分岩石含石棉。"
+    "en": "Nearly all surveyed workers in the mining and quarrying sector were probably exposed to diesel exhaust; the sources do not name the quarry tasks.",
+    "zh": "在采矿和采石行业的受访者中，几乎所有人都可能接触柴油机尾气；来源未指明采石场的具体岗位。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel exhaust",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "Exposure to diesel engine exhaust occurs in many different occupational settings, including the mining, railroad",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Vol 105 names mining but not quarries, and surface miners were the low-exposure group in US studies; the link rests on the WES sector figure."
+  },
+  {
+   "job": "quarry-worker",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "CAREX Canada lists open-pit mining among outdoor job categories with potential exposure to solar ultraviolet radiation.",
+    "zh": "加拿大CAREX将露天采矿列为可能接触太阳紫外线辐射的户外工作类别之一。"
    },
    "confidence": "low",
    "sources": [
     {
-     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 4.1",
-     "quote": "asbestos (8.6% vs 1.7%)",
+     "citation": "CAREX Canada, Solar UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Occupational exposures overview",
+     "quote": "Other job categories with a potential for exposure to solar UVR include logging, fishing, open-pit mining",
      "verified": true
     }
    ],
-   "notes": ""
+   "notes": "Added from V2; awaiting its own V1 check. Qualitative only; applies to surface (open-pit) quarry work. Cross-reference: outdoor-worker.",
+   "added_from_v2": true
   }
  ],
  "considered_not_included": [
@@ -188,6 +176,10 @@
   {
    "agent": "Radon",
    "reason": "Granite quarry radon unsourced."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Dropped at reconciliation: Rests only on the WES sector figure (8.6% 'any level') and a NIOSH estimate for 'some mineral commodities'; 'Some rock contains asbestos' is not in the source and no circumstance is given for quarries."
   }
  ],
  "iarc_notes": []

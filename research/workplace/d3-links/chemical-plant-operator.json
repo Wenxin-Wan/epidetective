@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'chemical-plant-operator'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "_about": "D3 job x agent links for 'chemical-plant-operator'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-chemical-plant-operator.json.",
  "job": "chemical-plant-operator",
  "job_name": "Chemical plant operator",
  "tasks": [
@@ -37,7 +37,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -79,7 +79,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -116,7 +116,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -169,7 +169,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -208,23 +208,41 @@
   {
    "job": "chemical-plant-operator",
    "agent": "Acrylonitrile",
-   "type": "exposure_sources",
+   "type": "task_specific",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
    "period": "past_and_current",
-   "tasks": [],
+   "tasks": [
+    {
+     "id": "cleaning-reactors",
+     "en": "cleaning reactors and filters",
+     "zh": "清釜清滤"
+    },
+    {
+     "id": "tank-loading",
+     "en": "tank and tanker loading",
+     "zh": "储罐槽车装卸"
+    }
+   ],
    "products": [],
    "how": {
-    "en": "You can be exposed where acrylonitrile is made or turned into plastics, fibres and rubber.",
-    "zh": "在生产丙烯腈或用其聚合生产塑料、纤维、合成橡胶的装置可能接触。"
+    "en": "Exposure peaks in manual reactor cleaning and in loading or unloading acrylonitrile; levels are lowest in resin and chemical production.",
+    "zh": "人工清釜和装卸丙烯腈时接触最高；树脂和化学品生产中最低。"
    },
    "confidence": "medium",
    "sources": [
+    {
+     "citation": "IARC Monographs Vol. 136 (2024), Acrylonitrile",
+     "url": "https://publications.iarc.who.int/download/C02-Mono02-Acrylonitrile-136.pdf",
+     "locator": "Section 1.3 (exposure data), occupational exposure by industry; PDF p.22",
+     "quote": "workers performing manual tasks that involve handling large quantities of acrylonitrile have the highest exposures",
+     "verified": true
+    },
     {
      "citation": "IARC Monographs Vol. 136 (2024), Q&A, Talc and acrylonitrile",
      "url": "https://www.iarc.who.int/wp-content/uploads/2024/07/QA-Mono-Vol136.pdf",
@@ -233,7 +251,7 @@
      "verified": true
     }
    ],
-   "notes": "Only the Q&A summary was read; the full Vol 136 monograph exposure section is not yet checked."
+   "notes": "Monograph text read by the reconciler (V2 source): unloading/loading about 71.6 mg/m3 and manual reactor cleaning about 20-65 mg/m3 (Cicolella 1981, pre-2000); chemical-production averages 0.2 mg/m3 and levels after about 2000 mostly not above 0.5 mg/m3. The Vol 136 Q&A is kept as a second source."
   },
   {
    "job": "chemical-plant-operator",
@@ -242,7 +260,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -272,7 +290,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -302,16 +320,16 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [],
    "products": [],
    "how": {
-    "en": "Dichloromethane is a process solvent in plastics and pharmaceutical manufacture.",
-    "zh": "二氯甲烷是塑料、制药生产中的工艺溶剂。"
+    "en": "Dichloromethane exposure was documented in certain jobs in the pharmaceutical and plastics industries, mostly in the 1980s-90s.",
+    "zh": "20世纪八九十年代，制药和塑料行业的某些岗位有二氯甲烷接触的记录。"
    },
    "confidence": "medium",
    "sources": [
@@ -323,7 +341,7 @@
      "verified": true
     }
    ],
-   "notes": "Quantitative data are from the 1980s-90s; IARC names certain jobs in pharmaceutical and plastic industries."
+   "notes": "Quantitative data are from the 1980s-90s; the source does not describe a chemical-plant process role."
   },
   {
    "job": "chemical-plant-operator",
@@ -332,7 +350,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -362,7 +380,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -392,7 +410,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -424,42 +442,12 @@
   },
   {
    "job": "chemical-plant-operator",
-   "agent": "Benzidine",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure for this job in the sources read.",
-    "source": null
-   },
-   "period": "mainly_past",
-   "tasks": [],
-   "products": [],
-   "how": {
-    "en": "Exposure occurred mainly where this aromatic amine was produced and made into dyes; production is now mostly stopped or closed.",
-    "zh": "主要发生在该芳香胺及染料的生产中；现多已停产或在密闭系统内生产。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), chapter 7 (Benzidine)",
-     "url": "https://publications.iarc.who.int/download/mono100F-7_new.pdf",
-     "locator": "Section 1.3.1; Table 1.1",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "Dye-intermediate production. Benzidine may be made only for captive use in closed systems (IARC)."
-  },
-  {
-   "job": "chemical-plant-operator",
    "agent": "2-Naphthylamine",
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -489,7 +477,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -519,7 +507,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -549,7 +537,7 @@
    "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No figure for this job in the sources read.",
     "source": null
    },
@@ -582,6 +570,42 @@
     }
    ],
    "notes": "No exposure measurements in IARC; how widely the strong-acid process is still used is not documented in the source."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "4-Chloro-ortho-toluidine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [
+    {
+     "en": "dyes and organic colorants (via 4-chloro-o-toluidine)",
+     "zh": "染料和有机着色剂"
+    }
+   ],
+   "how": {
+    "en": "Exposure occurs mainly among workers who produce 4-chloro-o-toluidine or use it to make organic colorants.",
+    "zh": "接触主要见于生产4-氯邻甲苯胺或用其生产有机着色剂的工人。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
+     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+     "locator": "Exposure data; PDF p.21",
+     "quote": "Occupational exposures to 4-chloro-ortho-toluidine occur predominantly among workers involved in its production or use in the manufacture of organic colorants",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2; awaiting its own V1 check. Plant-type specific (dye and pigment intermediates). Exposure reported mainly in the past; also on dye-pigment-worker and lab-technician.",
+   "added_from_v2": true
   }
  ],
  "considered_not_included": [
@@ -608,6 +632,10 @@
   {
    "agent": "Diesel exhaust",
    "reason": "No source for tank farm or loading work."
+  },
+  {
+   "agent": "Benzidine",
+   "reason": "Dropped at reconciliation: The cited CAREX table (Vol. 100F ch. 7, Table 1.1) lists no chemical manufacturing (textiles, education, research, medical only), and the link had no quote; the only manufacture-related text (Section 2) is a cohort of benzidine manufacturers (epidemiology, not exposure data). Benzidine production is prohibited in the EU and many countries."
   }
  ],
  "iarc_notes": []

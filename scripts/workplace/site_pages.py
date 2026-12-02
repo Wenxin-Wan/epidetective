@@ -826,7 +826,8 @@ def job_page(self, j):
     for jur in JURS:
         r = rights.get(jur)
         rsecs.append('<div class="jur-sec" data-jur="%s"><h3>%s: %s</h3><p>%s</p><p class="sub">%s</p></div>' % (
-            jur, T("jur_" + jur), T("h_rights"), esc(self.nm(r)) if r else T("rights_placeholder"), T("retaliation_" + jur)))
+            jur, T("jur_" + jur), T("h_rights"), esc(self.nm(r)) if r else T("rights_placeholder"),
+            T("retaliation_" + jur) + ((" " + T("help_cn_hotline")) if jur == "cn" else "")))
     rsecs.append('<div class="jur-sec" data-jur="other"><h3>%s</h3><p>%s</p></div>' % (T("jur_other"), T("jur_other_text")))
     out.append(self.det("questions", T("h_questions"), '<p>%s</p><ol class="w-q">%s</ol><p class="jur-prompt no-print" hidden>%s <a href="#limits">%s</a></p><div class="no-print">%s</div>' % (
         T("q_intro"), "".join("<li>%s</li>" % T("q%d" % i) for i in range(1, 7)), T("jur_prompt_rights"), T("jur_prompt_link"), "".join(rsecs))))
