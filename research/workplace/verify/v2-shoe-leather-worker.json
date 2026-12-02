@@ -1,0 +1,109 @@
+{
+ "_about": "V2 blind re-derivation for shoe-leather-worker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "job": "shoe-leather-worker",
+ "derived": [
+  {
+   "agent": "Leather dust",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Leather dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "locator": "Sect. 1.4 Occupational exposure",
+     "quote": "Shoe repairers are exposed to the dusts generated during scouring",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Leather dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "locator": "Sect. 1.4.1",
+     "quote": "leather used in shoe manufacture may come from the corium part of hide skin processed during tanning",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005 China industry data)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "locator": "Table 1.4",
+     "quote": "Shoes manufacturing, leather 70 sets, 12197 samples, median 50.4 mg/m3",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005 China industry data)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "locator": "Table 1.4",
+     "quote": "Leather products 18 sets, median 124.8 mg/m3",
+     "opened": true
+    },
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures",
+     "quote": "printers, rubber workers, shoemakers, laboratory technicians",
+     "opened": true
+    }
+   ],
+   "why": "Solvent-based adhesives/primers; strongest data from China, period mostly 1960-2003."
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Sect. 1.3.2",
+     "quote": "Full-shift exposures to dichloromethane at concentrations exceeding 100 mg/m3 were thought to have occurred ... in certain jobs in the ... footwear industries",
+     "opened": true
+    }
+   ],
+   "why": "Historical (IARC 1999 cited)."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29.pdf",
+     "locator": "Sect. 1.4, Table 1.1 (EU workers exposed above background)",
+     "quote": "Manufacture of footwear 9000",
+     "opened": true
+    }
+   ],
+   "why": "Low numbers; weak link."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9.pdf",
+     "locator": "Sect. 1.5.2",
+     "quote": "tanning agents",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Leather dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "locator": "Sect. 1.3",
+     "quote": "35% (n = 15) contained chromium (VI) at levels above the detection limit",
+     "opened": true
+    }
+   ],
+   "why": "Tanning task (ISCO 7535) only; low confidence for shoe assembly."
+  }
+ ],
+ "diff": null
+}

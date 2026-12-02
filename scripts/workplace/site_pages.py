@@ -445,6 +445,17 @@ def _links(self, j, typ):
     return sorted([l for l in j["links"] if l["type"] == typ], key=self.rank)
 
 
+def classify(self, html):
+    """Column classes on table cells (by their label), so print can drop columns."""
+    T = self.T
+    for key, cls in (("th_how", "c-how"), ("th_common", "c-common"), ("th_period", "c-when"), ("th_sources", "c-src"),
+                     ("th_year", "c-year"), ("th_source", "c-source"), ("th_checked", "c-checked")):
+        lab = self.esc(T(key))
+        html = html.replace('data-label="%s"' % lab, 'data-label="%s" class="%s"' % (lab, cls))
+        html = html.replace('<th scope="col">%s</th>' % T(key), '<th scope="col" class="%s">%s</th>' % (cls, T(key)))
+    return html
+
+
 def job_page(self, j):
     self.depth, self.src_used = 1, []
     T, esc = self.T, self.esc
@@ -551,7 +562,7 @@ def job_page(self, j):
         T("h_absence"), T("absence_1"), T("absence_2"), ("<li>%s</li>" % T("absence_agency")) if j["agency_temp"] else ""))
     out.append('<section class="w-sec" id="sources"><h2>%s</h2>%s{{SOURCES}}%s</section>' % (
         T("h_sources"), "", self.cite_block(self.nm(j["name"]) + " · " + T("nav_work"), path)))
-    body = "".join(out)
+    body = classify(self, "".join(out))
     body = body.replace("{{SOURCES}}", self.sources_html(agent_ids + [l["agent"] for l in j["links"] if l["agent"] not in agent_ids]))
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": self.nm(j["name"]) + " · " + T("nav_work"),
           "url": self.H["abs_url"](self.lang, path), "inLanguage": self.lang,
@@ -613,7 +624,7 @@ def agent_page(self, a):
           "url": self.H["abs_url"](self.lang, path), "inLanguage": self.lang, "isAccessibleForFree": True,
           "author": {"@id": self.H["PERSON_ID"]}}
     return {"path": path, "title": self.nm(a["name"]) + self.H["TITLE_SEP"].get(self.lang, " · ") + T("nav_work") + " · EpiDetective",
-            "desc": T("agent_desc", agent=self.nm(a["name"])), "hero": hero, "body": "".join(out), "ld": ld, "class": "w-agent"}
+            "desc": T("agent_desc", agent=self.nm(a["name"])), "hero": hero, "body": classify(self, "".join(out)), "ld": ld, "class": "w-agent"}
 
 
 def cancers_page(self):
@@ -660,8 +671,8 @@ def clinician_page(self):
         jobs = sorted({jl["job"] for x in c["agents"] if x["ev"] == "est" for jl in self.agents[x["id"]]["jobs"]})
         rows.append('<tr><th scope="row" data-label="%s">%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td></tr>' % (
             esc(T("th_cancer")), self.cname(c["id"]), esc(T("th_est_agents")), self.sep().join(self.aname(a) for a in ests),
-            esc(T("th_typical_jobs")), self.sep().join('<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in jobs[:8])
-            + (" " + T("and_more") if len(jobs) > 8 else "")))
+            esc(T("th_typical_jobs")), self.sep().join('<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in jobs[:5])
+            + (" " + T("and_more") if len(jobs) > 5 else "")))
     hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s</p>%s</div></section>' % (
         self.rr + "index.html", self.hub(), T("nav_work"), T("clin_h1"), T("clin_lede"), self.draft_box()))
     body = (self.printhead(T("clin_h1"), path)

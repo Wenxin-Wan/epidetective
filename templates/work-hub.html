@@ -1,0 +1,54 @@
+<!-- Work and cancer hub (en, zh). Fragments come from scripts/workplace/site_pages.py (hub_page);
+     the old sector tables, recommendation 9 and the other chronic risks stay below, rendered by
+     build_site.py as before. fr/es/ru keep templates/work.html with the notice. -->
+<section class="tool-hero plain w-hero w-hub-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="{{URL_HOME}}">EpiDetective</a> &middot; <span>{{nav_work}}</span></div>
+    <h1>{{w_hub_h1}}</h1>
+    <p class="lede">{{w_hub_purpose}}</p>
+    <p class="lede work-note">{{w_personal_line}}</p>
+    {{WP_DRAFT}}
+    {{WP_SEARCH}}
+  </div>
+</section>
+
+<div class="wrap w-main">
+{{WP_HUB_BODY}}
+  {{WP_FRAMING}}
+  {{WP_HAZARD}}
+</div>
+
+<div class="wrap work">
+  <h2 class="hub-h2" id="by-agent-iarc">{{w_hub_h_iarc}}</h2>
+  <p class="lede">{{work_lede}}</p>
+  <nav class="work-toc" aria-labelledby="work-toc-h">
+    <div class="label" id="work-toc-h">{{work_toc}}</div>
+    {{WORK_TOC}}
+  </nav>
+{{WORK_SECTORS}}
+  <div class="work-find" id="find-explorer">
+    <p>{{work_find}}</p>
+    <p><a class="btn btn-ghost" href="{{URL_TOOL}}">{{inst_t1_name}} &rarr;</a></p>
+  </div>
+</div>
+
+<section class="sec wrap" id="what-you-can-do">
+  <div class="sec-head">
+    <div class="label">{{work_ecac_label}}</div>
+    <h2>{{work_ecac_h2}}</h2>
+  </div>
+  {{WORK_REC9}}
+</section>
+
+<section class="sec wrap" id="beyond-cancer">
+  <div class="sec-head">
+    <div class="label">{{work_beyond_label}}</div>
+    <h2>{{work_beyond_h2}}</h2>
+  </div>
+  <p class="lede">{{work_beyond_p}}</p>
+  {{WORK_CHRONIC}}
+  <div class="inst-actions" style="margin-top:26px">
+    <a class="btn btn-ghost" href="{{URL_TOOL2}}">{{inst_t2_name}} &rarr;</a>
+    <a class="btn btn-ghost" href="{{URL_READING}}#labels">{{work_beyond_lbl}}</a>
+  </div>
+</section>

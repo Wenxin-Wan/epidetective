@@ -421,6 +421,13 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
   .ts-wide .ts-start{grid-column:1;grid-row:3}
   .ts-wide .ts-acts{grid-column:2;grid-row:3;align-self:end}
 }
+/* Work and cancer: a slim sheet across both columns, the name and question on the left, the action on the right */
+@media (min-width:900px){
+  .tool-sheet.ts-work{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;column-gap:clamp(28px,3.4vw,52px);align-items:center}
+  .ts-work .ts-acts{justify-self:start;align-self:center;margin-top:0}
+}
+.ts-work .ts-name h3{font-size:clamp(1.5rem,2vw,1.9rem)}
 /* the globe fills its square; no sepia over the atlas's own colours */
 .ts-inset-atlas{background-size:94%;filter:none}
 .ts-head{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,9vw,150px);gap:24px;align-items:start}

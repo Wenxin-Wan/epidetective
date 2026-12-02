@@ -276,7 +276,7 @@ SUBST = {
    ("The EU limits the solvent (VOC) content of decorative paints, with lower limits for water-based products.",
     "欧盟限制装饰涂料的溶剂(VOC)含量，水性产品的限值更低。", "VOC2004")],
  "roofer": [
-   ("Fume-suppressing asphalt instead of ordinary hot asphalt. NIOSH field studies on kettles are summarised in its 2007 publication on kettle fume; the 2022 toolbox talk tells workers to ask for it.",
+   ("Fume-suppressing asphalt instead of ordinary hot asphalt. The NIOSH 2022 toolbox talk tells workers to ask for it.",
     "用低烟(抑烟)沥青代替普通热沥青。NIOSH 2022年的班前会材料告诉工人要提出这一要求。", "KETTLE")],
  "asbestos-demolition": [
    ("Asbestos-free insulation for new work: in the EU the manufacture and processing of asbestos products is prohibited.",
@@ -402,11 +402,22 @@ EXTRA_LINKS = {
 }
 
 # ---------------------------------------------------------------- rights
+US_SCOPE = {
+ "painter": "29 CFR 1926.62 (lead) and 1926.1126 (chromium VI) apply to construction work; shop or factory painting falls under general-industry standards, not read here.",
+ "roofer": "29 CFR 1926.1101 (asbestos) has its own provisions for roofing; there is no specific OSHA standard for asphalt fume in roofing, so the general duty clause applies (the NIOSH toolbox talk cites 1926.59 and Section 5(a)(1)).",
+ "asbestos-demolition": "29 CFR 1926.1101 covers construction, demolition and removal; asbestos in general-industry or shipyard work has separate standards, not read here.",
+ "stone-worker": "29 CFR 1926.1153 covers construction work such as on-site countertop installation; countertop fabrication shops are likely under the general-industry silica standard (29 CFR 1910.1053), which was not read here.",
+ "construction-labourer": "Construction standards 29 CFR 1926.1153, 1926.1101, 1926.62 and 1926.1126 apply to this job; there is no OSHA standard for solar radiation or diesel exhaust, so only the general duty clause applies.",
+ "electrician": "Construction standards apply on building sites; maintenance in plants falls under general-industry standards, not read here.",
+ "plumber-pipefitter": "Construction standards apply on building sites; service work in occupied buildings may fall under other standards, not read here.",
+ "carpenter-joiner": "No OSHA standard sets a wood dust or formaldehyde duty for construction carpentry in this research; the silica and asbestos construction standards apply where those dusts arise. Formaldehyde has a construction standard (29 CFR 1926.1148), not read here.",
+ "road-paver": "No OSHA standard covers asphalt fume, solar radiation or diesel exhaust in paving, so the general duty clause applies; 29 CFR 1926.1153 covers silica from milling.",
+}
 def rights(job, agents):
     a = set(agents)
-    eu_en = ("Under Directive 2004/37/EC (Arts. 4-5) the employer must replace a carcinogen where technically possible, otherwise use a closed system, and keep exposure as low as technically possible; "
-             "workers must be informed and trained.")
-    eu_zh = "依据欧盟指令2004/37/EC(第4至5条)，用人单位在技术可行时应替代致癌物，否则使用封闭系统，并把接触降到技术上可行的最低水平；还应告知并培训劳动者。"
+    eu_en = ("Directive 2004/37/EC covers carcinogens classified 1A or 1B and the processes in its Annex I (including hardwood dust, respirable crystalline silica from work processes, diesel exhaust, and coal tar or pitch PAHs), not every IARC agent; "
+             "for those, Art. 4 requires replacement where technically possible, Art. 5 a closed system where possible, otherwise exposure as low as technically possible, and Art. 14 health surveillance.")
+    eu_zh = "欧盟指令2004/37/EC适用于分类为1A、1B类的致癌物和附件一所列的工艺(含硬木粉尘、作业过程产生的可吸入结晶二氧化硅粉尘、柴油机尾气、煤烟煤焦油沥青中的多环芳烃)，并非所有IARC致癌物；对这些，第4条要求技术可行时替代，第5条要求尽可能封闭使用，否则把接触降到技术上可行的最低水平，第14条要求健康监护。"
     if "Asbestos (all forms)" in a:
         eu_en += " For asbestos, Directive 2009/148/EC also requires identifying asbestos before work, a plan of work, training, health assessment and exposure records."
         eu_zh += " 对石棉，指令2009/148/EC还要求作业前查明石棉、制定作业方案、培训、健康评估和保存接触记录。"
@@ -425,7 +436,7 @@ def rights(job, agents):
              "the employer is the responsible party for preventing occupational disease and should prefer new technology and materials that replace hazardous ones.")
     cn_zh = ("依据《中华人民共和国职业病防治法》和《工作场所职业卫生管理规定》(国家卫生健康委员会令第5号)第四条、第二十七条，"
              "用人单位是职业病防治的责任主体，应当优先采用有利于防治职业病危害的新技术、新材料，逐步替代有危害的技术和材料。")
-    srcs = [src("EU_CMR"), src("GDC"), src("CN_RULE"), src("CN_RULE_27"), src("CN_LAW")]
+    srcs = [src("DIR37"), src("EU_CMR"), src("GDC"), src("CN_RULE"), src("CN_RULE_27"), src("CN_LAW")]
     if "Asbestos (all forms)" in a: srcs.insert(1, src("EU_ASB"))
     for k in ("SIL_CFR", ) if "Silica dust, crystalline (quartz/cristobalite)" in a else (): srcs.append(src(k))
     if "Asbestos (all forms)" in a: srcs.append(src("ASB_CFR"))
@@ -433,7 +444,7 @@ def rights(job, agents):
     if "Chromium(VI) compounds" in a: srcs.append(src("CR6_CFR"))
     return {"eu": {"en": eu_en, "zh": eu_zh}, "us": {"en": us_en, "zh": us_zh}, "cn": {"en": cn_en, "zh": cn_zh},
             "sources": srcs,
-            "notes": "EU article numbers (Arts. 4-5) were confirmed only from a search summary; the EU-OSHA summary page was read in full. The US general duty clause and the Chinese Law on Prevention and Control of Occupational Diseases were not read in the original text (OSHA site and law hosts not reachable); no article numbers are cited for the Chinese law. The NHC Provisions articles (4, 27) were read on gov.cn."}
+            "us_scope_note": US_SCOPE.get(job, ""), "notes": "EU articles 2, 4, 5, 14 and Annex I were read in the consolidated text (Publications Office). The US general duty clause and the Chinese Law on Prevention and Control of Occupational Diseases were not read in the original text (OSHA site and law hosts not reachable); no article numbers are cited for the Chinese law. The NHC Provisions articles (4, 27) were read on gov.cn."}
 
 JOBNAME = {}
 
@@ -459,7 +470,9 @@ def build(job):
                 seen.add(k); measures.append(m)
         for ag in ags:
             for code in AGENT_CODE[ag]:
-                for m in B[code]: add(m)
+                for m in B[code]:
+                    if job == 'asbestos-demolition' and 'REACH47' in m['src']: continue
+                    add(m)
         for m in X[job].get(t["id"], []): add(m)
         # respirator note when any dust/vapour/fume agent present
         if any(AGENT_CODE[a] and AGENT_CODE[a][0] not in ("solar",) for a in ags) and not any(m["level"] == PP and "respirator" in m["en"].lower() for m in measures):
@@ -473,7 +486,7 @@ def build(job):
         if not hier[ES]:
             pass
         items.append({
-          "for": {"agent": "; ".join(ags), "task": t["en"], "task_zh": t["zh"], "task_id": t["id"]},
+          "for": {"agent": None, "agents": ags, "task": t["id"], "task_en": t["en"], "task_zh": t["zh"]},
           "hierarchy": hier,
           "sources": list(srcs.values()),
         })

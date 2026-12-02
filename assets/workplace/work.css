@@ -1,0 +1,133 @@
+/* Work and cancer (job pages, agent pages, hub extras, clinician card, patients, method).
+   Loaded only by the workplace pages, after site.css; uses its tokens. Mobile first. */
+.wp .w-main{max-width:1100px;padding-block:clamp(24px,4vw,48px) clamp(56px,7vw,96px)}
+.wp .w-hero .wrap{padding-block:clamp(36px,6vh,72px) clamp(24px,4vh,44px)}
+.wp .w-hero h1{max-width:26ch}
+html[lang="zh"] .wp{font-size:1.0625rem}
+@media (min-width:700px){html[lang="zh"] .wp{font-size:1.125rem}}
+.wp .w-sec{margin-top:clamp(36px,5vw,60px)}
+.wp .w-sec h2{font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.2;margin-bottom:14px}
+html[lang="zh"] .wp .w-sec h2{font-size:clamp(1.3rem,2vw,1.6rem)}
+.wp h3{margin:22px 0 8px}
+.wp h4{font-size:1rem;font-weight:600;margin:16px 0 6px}
+.wp .sub,.wp .def{color:var(--ink-soft);font-size:.92rem;line-height:1.5}
+.wp .k{font-weight:600;color:var(--ink-faint);font-size:.85em}
+.wp a{text-underline-offset:3px;text-decoration-color:var(--brown)}
+.wp .w-placeholder{padding:14px 16px;border:1px dashed var(--brown);background:var(--paper-deep);color:var(--ink-soft);margin:10px 0}
+.wp .w-draft{margin:16px 0 0;padding:10px 14px;border-inline-start:4px solid var(--sage);background:var(--paper-deep);font-size:.95rem;max-width:62ch}
+/* hazard box */
+.hazard{margin:clamp(20px,3vw,32px) 0;padding:16px 20px;border:1px solid var(--ink);background:var(--paper-hi)}
+.hazard p{margin:0 0 .6em;max-width:70ch}.hazard p:last-child{margin:0}
+/* summary card (screenshot friendly) */
+.w-card{margin-top:24px;max-width:520px;padding:18px 20px;background:var(--paper-hi);border:1px solid var(--ink);box-shadow:5px 5px 0 var(--rule)}
+.w-card .label{margin:0 0 4px}.wc-job{font-size:1.45rem;font-weight:600;line-height:1.2;margin:0 0 10px}
+.wc-n{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}.wc-n b{font-size:1.3rem;margin-inline-end:4px}
+.wc-top{margin:4px 0 12px;padding-inline-start:1.3em}.wc-top li{margin:2px 0}
+.wc-foot{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--ink-faint)}
+/* tables: stacked cards on phones */
+.wtable{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.wtable caption{text-align:start;font-weight:600;padding:8px 0;color:var(--ink)}
+.wtable th,.wtable td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.wtable thead th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);border-bottom:1px solid var(--ink)}
+html[lang="zh"] .wtable thead th{letter-spacing:0;font-size:.82rem}
+.wtable tbody th{font-weight:600}
+.wtable td p{margin:0 0 .4em}.wtable ul{margin:0;padding-inline-start:1.1em}
+.wtable .sub{font-size:.85rem}
+.w-tbl{margin-top:14px;border-top:1px solid var(--ink)}
+@media (min-width:761px){.w-tbl{overflow-x:auto}.wtable{min-width:760px}.wtable.compact{min-width:0}}
+@media (max-width:760px){
+  .wtable,.wtable tbody,.wtable tr,.wtable th,.wtable td{display:block;width:100%}
+  .wtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wtable tr{padding:10px 0;border-bottom:1px solid var(--ink)}
+  .wtable th,.wtable td{border:0;padding:4px 0}
+  .wtable td[data-label]::before,.wtable th[data-label]+td::before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+  html[lang="zh"] .wtable td[data-label]::before{letter-spacing:0;font-size:.8rem}
+  .wtable th[data-label]::before{content:none}
+}
+.ev-est{color:var(--madder)}.ev-sus{color:var(--sage)}
+.badge{display:inline-block;padding:1px 8px;border:1px solid var(--rule);font-size:.8rem;white-space:nowrap}
+.p-mainly_past{background:var(--paper-deep)}.st-disputed{border-color:var(--sage);color:var(--sage)}.st-children{border-color:var(--water-ink);color:var(--water-deep)}
+.tier{display:inline-block;min-width:2.2em;text-align:center;padding:1px 6px;border:1px solid var(--ink);font-weight:600;font-size:.85rem;cursor:help;text-decoration:none}
+.t-t1{background:var(--ink);color:var(--paper)}.t-t2{background:var(--paper-deep)}
+.band-where{color:var(--ink-faint);font-size:.85em}
+.cites{white-space:nowrap}.cite-n{font-size:.78rem;vertical-align:super;margin-inline-start:2px;padding:0 2px}
+.vol{display:block;font-size:.8rem;color:var(--ink-faint)}
+.iarc-notes{margin:12px 0;padding-inline-start:1.2em}.iarc-notes li{margin:8px 0;max-width:70ch}
+.measures{padding-inline-start:1.4em}.measures li{margin:8px 0;max-width:68ch}
+.w-more{margin:12px 0}.w-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.linkouts{padding-inline-start:1.2em}
+.w-tasks{padding-inline-start:1.2em}.w-tasks li{margin:6px 0}
+.w-q{padding-inline-start:1.4em}.w-q li{margin:8px 0;max-width:70ch}
+.w-steps{padding-inline-start:1.4em}.w-steps li{margin:8px 0;max-width:70ch}
+.w-steps.big li{margin:12px 0;font-size:1.05rem}
+.w-sources{padding-inline-start:1.6em;font-size:.9rem}.w-sources li{margin:6px 0;overflow-wrap:anywhere}.w-sources .quote{color:var(--ink-soft)}
+.iarc-evals{font-size:.9rem;padding-inline-start:1.2em}
+.cite-block{margin-top:22px;padding:12px 14px;background:var(--paper-deep);font-size:.9rem;overflow-wrap:anywhere}
+/* jurisdiction switch */
+.jur-switch{margin:10px 0 18px}.jur-switch fieldset{border:0;margin:0;padding:0}.jur-switch legend{font-weight:600;padding:0;margin-bottom:6px}
+.jur-switch label{display:inline-flex;align-items:center;min-height:44px;margin:0 8px 6px 0;padding:0 14px;border:1px solid var(--ink);cursor:pointer;background:var(--paper-hi)}
+.jur-switch input{position:absolute;opacity:0;width:1px;height:1px}
+.jur-switch input:checked+span{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.jur-switch label:has(input:checked){background:var(--ink);color:var(--paper)}
+.jur-switch label:has(input:focus-visible){outline:2px solid var(--water-ink);outline-offset:3px}
+.jur-switch .jur-hint{margin:2px 0 0}
+.jur-prompt{padding:14px 16px;border:1px dashed var(--brown);background:var(--paper-deep)}
+.jur-sec[hidden]{display:none}
+/* hub */
+.doors{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:700px){.doors{grid-template-columns:repeat(2,1fr)}}@media (min-width:1000px){.doors{grid-template-columns:repeat(4,1fr)}}
+.door{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px;border:1px solid var(--ink);background:var(--paper-hi);text-decoration:none}
+.door:hover{background:var(--paper-deep)}.door .dn{font-weight:600;font-size:1.1rem}.door .dt{color:var(--ink-soft);font-size:.92rem}
+.hub-sec{margin:18px 0}.hub-jobs{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.hub-jobs a{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1px solid var(--rule);background:var(--paper-hi);text-decoration:none}
+.hub-jobs a:hover{border-color:var(--ink)}
+.hub-frame{margin:28px 0;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink-soft);max-width:70ch}
+.hub-h2{margin:clamp(40px,6vw,72px) 0 12px;font-size:var(--f-h2)}
+.w-search{margin-top:24px;max-width:720px}.w-search .search-box{position:relative;margin-top:6px}
+.w-search input[type=search]{width:100%;min-height:52px;padding:10px 14px;font:inherit;font-size:1.1rem;border:1px solid var(--ink);background:var(--paper-hi);border-radius:0}
+.w-results{position:absolute;z-index:30;inset-inline:0;top:100%;margin:0;padding:0;list-style:none;background:var(--paper-hi);border:1px solid var(--ink);border-top:0;max-height:60vh;overflow:auto;box-shadow:0 18px 40px -22px rgba(34,36,31,.4)}
+.w-results li[role=presentation]{padding:6px 14px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;background:var(--paper-deep)}
+.w-results a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;padding:8px 14px;text-decoration:none}
+.w-results a:hover,.w-results a[aria-selected=true]{background:var(--paper-deep)}.w-results .rs{color:var(--ink-faint);font-size:.82rem}
+.w-search .search-chip{font:inherit;cursor:pointer;background:none;border:1px solid var(--rule);padding:4px 12px;min-height:36px;margin:2px}
+.w-search .search-chip:hover{border-color:var(--ink)}
+.w-otherlangs{font-size:.85rem;color:var(--ink-faint);margin:12px 0}.w-otherlangs a{margin-inline-end:8px}
+.w-explorer{margin-top:28px}
+/* patients */
+.notbox{margin:20px 0;padding:16px 20px;border:2px solid var(--ink);background:var(--paper-hi)}.notbox h2{font-size:1.2rem;margin:0 0 8px}.notbox ul{margin:0;padding-inline-start:1.2em}
+.pl-form{margin:12px 0 24px;max-width:640px}.pl-row{margin-bottom:12px}.pl-row.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pl-form label{display:block;font-weight:600;margin-bottom:4px}
+.pl-form input,.pl-form textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--ink);background:var(--paper-hi);border-radius:0;min-height:44px}
+#pl-items{padding-inline-start:1.3em}#pl-items li{margin:14px 0;padding:12px 14px;border:1px solid var(--rule);background:var(--paper-hi);break-inside:avoid}
+#pl-items .pl-agents{margin:6px 0 0;padding-inline-start:1.1em;font-size:.92rem}
+.pl-head .ph-t{font-weight:600;font-size:1.2rem;margin:0}
+.pl-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}.pl-keep{font-size:.9rem}
+.privacy{margin:10px 0 0;padding:10px 14px;border-inline-start:4px solid var(--water-ink);background:var(--paper-deep);max-width:68ch;font-size:.95rem}
+.pl-rm{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;color:var(--ink-soft);min-height:36px}
+.work-notice{font-size:.96rem}
+.print-head{display:none}
+.hub-h2+.lede{margin-top:6px}
+/* ---------- print: one A4 sheet for a job page and the clinician card ---------- */
+@media print{
+  @page{size:A4;margin:11mm 12mm}
+  .skip,.top,.foot,.langs,.jur-switch,.crumb,.w-hero,.w-otherlangs,.w-search,.w-more summary,.w-explorer,#pl-form,.pl-form,.pl-actions,.doors,.w-draft,.tool-hero{display:none!important}
+  body.wp{background:#fff;color:#000;font-size:8.6pt;line-height:1.28}
+  .wp .w-main{max-width:none;padding:0}
+  .print-head{display:block;margin-bottom:5pt;padding-bottom:4pt;border-bottom:1pt solid #000}.print-head p{margin:0;font-size:7.5pt}.print-head .ph-t{font-size:13pt;font-weight:600}
+  .wp .w-sec{margin-top:6pt;break-inside:avoid-page}.wp .w-sec h2{font-size:10pt;margin:0 0 2pt}.wp h3{font-size:9pt;margin:4pt 0 1pt}
+  .hazard{margin:4pt 0;padding:4pt 6pt;border:.8pt solid #000}.hazard p{font-size:8pt}
+  .w-tbl{overflow:visible;margin-top:3pt}.wtable{min-width:0!important;font-size:7pt;line-height:1.15}.wtable th,.wtable td{padding:2pt 3pt}
+  /* on paper, what carries the job sheet: hazard, agents, protection, limits, questions, short sources */
+  #tasks,#past,#absence,#recognition,.iarc-evals,.w-card,.def,#block-a .sub,#block-b .sub,#block-c .sub,.w-sources .quote,.wtable td p.sub,.hub-frame{display:none!important}
+  .w-job #sources h3{font-size:8pt;margin:2pt 0}.w-sources{font-size:6.6pt;columns:2;padding-inline-start:12pt}
+  .w-job .w-q{font-size:8pt}.w-job .w-q li{margin:1pt 0}.w-job #questions h3{display:none}
+  .c-how,.c-common,.c-when,.c-src,.c-year,.c-source,.c-checked,.limits .sub,.limits .vol,.cites{display:none!important}
+  .w-clin .wtable .c-how{display:none}
+  a{text-decoration:none;color:#000}
+  .tier,.badge{border:.5pt solid #000;background:none!important;color:#000!important;font-size:7pt}
+  .w-clin .wtable{font-size:7.6pt}.w-clin .w-q{font-size:9pt}
+  .w-patients .w-sec:not(#list){display:none}.w-patients .notbox,.w-patients .hazard{display:none}
+  .w-patients #list h2{display:none}.w-patients .print-head{display:block}
+  #pl-items li{border:.6pt solid #000;padding:4pt 6pt;margin:5pt 0}.privacy{border:.6pt solid #000;background:none}
+  .cite-block{background:none;border-top:.5pt solid #000;padding:3pt 0;font-size:7pt}
+}

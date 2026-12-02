@@ -1,0 +1,206 @@
+{
+ "_about": "V1 source check by verification agent V1-manufacturing, 2 December 2026. All cited sources were opened and read in full text (IARC PDFs from publications.iarc.who.int, EU-OSHA WES PDF, CAREX Canada pages, PMC full text). D3 file checked as it stood at 12:00 on 2 December 2026. Textile-worker: 3 supported, 2 partly (formaldehyde, TCE).",
+ "job": "textile-worker",
+ "items": [
+  {
+   "job": "textile-worker",
+   "agent": "Textile manufacturing industry",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Working in the textile manufacturing industry entails exposures that are possibly carcinogenic to humans (Group 2B).",
+     "locator": "Section 4.5 Evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "limited evidence ... based mainly on findings of bladder cancer among dyers ... and of cancer of the nasal cavity among weavers",
+     "locator": "Section 4.5 Evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Textile manufacture includes spinning, weaving, knitting, dyeing and finishing of all types of natural and synthetic fibres.",
+     "locator": "Section 1.1"
+    }
+   ],
+   "issues": [
+    "Group 2B and limited evidence for bladder and nasal cavity confirmed, but the locator and quote in the D3 file point to Section 1.1 and 'Sections 1 and 2' (description of the industry), not Section 4.5 where the evaluation is. Add Section 4.5 as locator.",
+    "The evaluation excludes asbestos textiles and mule spinning with mineral oils (footnote 1); the 'how' sentence does not say so and the mineral-oil link is correctly kept separate. Garment sewing is not named in the Vol. 48 evaluation (textile manufacture only); keep the T1 link scoped to textile mills, not to garment makers."
+   ]
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Formaldehyde",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Exposure to formaldehyde (see IARC, 1982, 1987b) is common in the finishing process. About 2000 employees were estimated to be exposed ... in US ...",
+     "locator": "Section 2.4"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Manufacture of wearing apparel, except footwear 94000; Manufacture of textiles 37000",
+     "locator": "Section 1.3, Table 1.1"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550362/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Fibre-preparing, spinning- and winding-machine operators 0.95 (69); textile-, fur- and leather-products machine operators 0.42 mg/m3 (196)",
+     "locator": "ISCO-88 job table"
+    }
+   ],
+   "issues": [
+    "Finishing (resin finishing agents that release formaldehyde) is confirmed by Vol. 48. The 'sewing' task and 'finished fabric in garment work' are only backed by the CAREX EU sector headcount for wearing apparel (94000), not by any task-level source. Suggest: keep task as 'finishing' (and optionally 'garment manufacture' with CAREX sector wording), drop 'sewing'.",
+    "The third cited quote (veneer and wood-based panels 19%) is about wood panels, not textiles; cite the 826/8261 rows instead. Numbers in notes (0.42 mg/m3, n=196; 0.95, n=69) match Nie 2025."
+   ]
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Trichloroethylene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "About 2200 workers were estimated to be potentially exposed to trichloroethylene in the US textile manufacturing industry in 1972-74",
+     "locator": "Section 2.3(b)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Trichloroethylene: dye carrier ingredient, scouring",
+     "locator": "Table of chemicals used in textile processes (Section 2)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In the textile industry, trichloroethylene has been used as a carrier solvent for spotting fluids and as a solvent in dyeing and finishing",
+     "locator": "Section 1.2.2(ii) Textile industry"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Bleaching-, dyeing-, and cleaning-machine operators (8264): task-based mean 720.7 mg/m3, 28 measurements",
+     "locator": "Table 2"
+    }
+   ],
+   "issues": [
+    "Confirmed from full text (Vol. 48 and Vol. 106), so the low-confidence link is a real, documented exposure; dye weighing mean 0.38 ppm (2.04 mg/m3) was measured at two US mills.",
+    "Period: all quantitative support is 1972-74 US data and the 28 Chinese measurements; Vol. 106 says 'has been used'. Propose period 'mainly_past', not 'past_and_current'.",
+    "The cited quote for source 3 (footwear 29%) says nothing about textiles; cite the 8264 row. Keep confidence low (n=28, no prevalence)."
+   ]
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Benzidine",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Over 500 workers were estimated to be potentially exposed to benzidine-derived dyes in the USA textile dyeing and finishing industry in 1972-74",
+     "locator": "Section 2.3(a)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "four of ten dyers potentially exposed to benzidine-derived dyes had benzidine ... or monoacetylbenzidine ... in their urine",
+     "locator": "Section 2.3(a)"
+    }
+   ],
+   "issues": [
+    "Fully supported; period mainly_past is correct (US production fell in the 1970s per Vol. 48). Note 5 of 20 UK dye weighers also had benzidine in urine (confirmed).",
+    "Explorer agent 'Benzidine' is a Group 1 agent; Vol. 48 describes benzidine-based dyes. Wording in 'how' ('benzidine-based dyes') is accurate."
+   ]
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Such occupations include metalworking, printing-press operating, and cotton- and jute-spinning",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Workers in the cotton industry have been exposed to mineral lubricants used in the spindles during the operation called 'mule spinning'",
+     "locator": "Section 1.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "mineral oils ... used in occupations such as mule-spinning, metal machining and jute-processing are carcinogenic",
+     "locator": "Section 2 (cancer in humans)"
+    }
+   ],
+   "issues": [
+    "Vol. 48 also says mule spinning was discontinued in Italy in 1965 and 'may still be done elsewhere'; mainly_past is right. 'Splashed' (skin) is an inference from IARC text on dermal exposure and scrotal cancer, acceptable."
+   ]
+  }
+ ]
+}

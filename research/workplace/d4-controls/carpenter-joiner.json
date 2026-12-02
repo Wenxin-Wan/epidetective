@@ -1,0 +1,785 @@
+{
+ "_about": "D4 controls for job 'carpenter-joiner', written 2 Dec 2026 by research agent D4-construction from the D3 file of the same job. Summaries are in the agent's own words. Hierarchy of controls per NIOSH; employer duties first. Each measure carries sources in `sources` of its item; `verified` is true only where the source page or legal text was read in this session.",
+ "job": "carpenter-joiner",
+ "top3": [
+  {
+   "en": "Extraction at the tool or machine, connected to a vacuum or collector, for sawing, planing and sanding.",
+   "zh": "锯、刨、打磨时，工具或机器上要有抽尘，接到吸尘器或集尘器。",
+   "level": "engineering",
+   "source": {
+    "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Automated Routers and Large Diameter Disc Sanders (workshop machines, not site tools)",
+    "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail49.html",
+    "locator": "Description of control (local exhaust at the source)",
+    "quote": "the wood dust is controlled by a local exhaust system located at the router head",
+    "verified": true
+   }
+  },
+  {
+   "en": "Choose low-formaldehyde boards, glues and varnishes where the job allows.",
+   "zh": "条件允许时选低甲醛释放的板材、胶和清漆。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+    "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+    "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+    "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+    "verified": true
+   }
+  },
+  {
+   "en": "Clean with a vacuum or wet methods, not by blowing dust off with compressed air.",
+   "zh": "用吸尘器或湿法清洁，不要用压缩空气吹灰。",
+   "level": "administrative",
+   "source": {
+    "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+    "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+    "locator": "6.4.5 清洁",
+    "quote": "清洁作业禁止使用高压吹扫，宜采取湿式清洁等措施",
+    "verified": true
+   }
+  }
+ ],
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Carpentry and joinery",
+     "Wood dust"
+    ],
+    "task": "saw-plane-sand",
+    "task_en": "sawing, planing and sanding wood",
+    "task_zh": "锯、刨、打磨木材"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use tools with dust extraction connected to a vacuum or collector; in a workshop, extraction at each machine.",
+      "zh": "用带吸尘接口的工具，接上吸尘器或集尘器；在车间里，每台机器都装抽尘。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean with a vacuum or wet methods. Do not blow dust off with compressed air.",
+      "zh": "用吸尘器或湿法清洁，不要用压缩空气吹灰。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A respirator is the last layer, after the steps above. It must be the right type for the hazard, fitted to your face (fit test) and you need training. An ordinary dust mask does not stop vapours.",
+      "zh": "呼吸防护用品是最后一道防线，要在上面各项措施之后才用。必须选对类型、做适合性检验(戴得严)并经过培训。普通防尘口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Automated Routers and Large Diameter Disc Sanders (workshop machines, not site tools)",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail49.html",
+     "locator": "Description of control (local exhaust at the source)",
+     "quote": "the wood dust is controlled by a local exhaust system located at the router head",
+     "verified": true
+    },
+    {
+     "citation": "OSHA, Wood Dust - Possible Solutions / eTool: local exhaust ventilation and aspirated sanders",
+     "url": "https://www.osha.gov/etools/sawmills/plant-wide-hazards/health-hazards/wood-dust",
+     "locator": "Health hazards: wood dust",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "6.4.5 清洁",
+     "quote": "清洁作业禁止使用高压吹扫，宜采取湿式清洁等措施",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA OSHwiki, Respirable Crystalline Silica",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica",
+     "locator": "Controls: local ventilation; tools and cleaning methods; personal respiratory protection",
+     "quote": "All respirator wearers should have a \"fit test\" to ensure the mask they are being asked to wear is suitable",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "附录C 表C.1, C.2(b) (个体防护用品选用)",
+     "quote": "需要同时防护粉尘、有毒气体或蒸气的，可选择隔绝式或过滤式呼吸防护用品",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Carpentry and joinery",
+     "Wood dust",
+     "Formaldehyde"
+    ],
+    "task": "cut-boards",
+    "task_en": "cutting wood-based boards (MDF, particleboard, plywood)",
+    "task_zh": "切割密度板、刨花板、胶合板"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose boards, glues and varnishes with low formaldehyde emission. In the EU, furniture and wood-based articles have an emission limit of 0.062 mg/m3 from 6 August 2026.",
+      "zh": "选甲醛释放量低的板材、胶和清漆。欧盟自2026年8月6日起，对家具和木质品的甲醛释放设了0.062毫克/立方米的上限。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use tools with dust extraction connected to a vacuum or collector; in a workshop, extraction at each machine.",
+      "zh": "用带吸尘接口的工具，接上吸尘器或集尘器；在车间里，每台机器都装抽尘。"
+     },
+     {
+      "en": "Bring in fresh air and take vapour away from where you breathe; work with windows open or extraction on.",
+      "zh": "引入新鲜空气，把蒸气从呼吸的位置带走；开窗或开抽风。"
+     },
+     {
+      "en": "Cut boards with a saw connected to extraction, ideally outdoors or in a space with air extraction, and sweep nothing dry.",
+      "zh": "切板材用接了抽尘的锯，最好在室外或有抽风的地方，不要干扫。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean with a vacuum or wet methods. Do not blow dust off with compressed air.",
+      "zh": "用吸尘器或湿法清洁，不要用压缩空气吹灰。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A respirator is the last layer, after the steps above. It must be the right type for the hazard, fitted to your face (fit test) and you need training. An ordinary dust mask does not stop vapours.",
+      "zh": "呼吸防护用品是最后一道防线，要在上面各项措施之后才用。必须选对类型、做适合性检验(戴得严)并经过培训。普通防尘口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Automated Routers and Large Diameter Disc Sanders (workshop machines, not site tools)",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail49.html",
+     "locator": "Description of control (local exhaust at the source)",
+     "quote": "the wood dust is controlled by a local exhaust system located at the router head",
+     "verified": true
+    },
+    {
+     "citation": "OSHA, Wood Dust - Possible Solutions / eTool: local exhaust ventilation and aspirated sanders",
+     "url": "https://www.osha.gov/etools/sawmills/plant-wide-hazards/health-hazards/wood-dust",
+     "locator": "Health hazards: wood dust",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "6.4.5 清洁",
+     "quote": "清洁作业禁止使用高压吹扫，宜采取湿式清洁等措施",
+     "verified": true
+    },
+    {
+     "citation": "Commission Regulation (EU) 2023/1464 (formaldehyde emission limits for furniture and wood-based articles, 0.062 mg/m3, applies from 6 Aug 2026)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/1464/oj/eng",
+     "locator": "Annex XVII, new formaldehyde entry",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA OSHwiki, Respirable Crystalline Silica",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica",
+     "locator": "Controls: local ventilation; tools and cleaning methods; personal respiratory protection",
+     "quote": "All respirator wearers should have a \"fit test\" to ensure the mask they are being asked to wear is suitable",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "附录C 表C.1, C.2(b) (个体防护用品选用)",
+     "quote": "需要同时防护粉尘、有毒气体或蒸气的，可选择隔绝式或过滤式呼吸防护用品",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Carpentry and joinery",
+     "Formaldehyde"
+    ],
+    "task": "glue-fix",
+    "task_en": "gluing, varnishing and fixing",
+    "task_zh": "涂胶、刷清漆、安装"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose boards, glues and varnishes with low formaldehyde emission. In the EU, furniture and wood-based articles have an emission limit of 0.062 mg/m3 from 6 August 2026.",
+      "zh": "选甲醛释放量低的板材、胶和清漆。欧盟自2026年8月6日起，对家具和木质品的甲醛释放设了0.062毫克/立方米的上限。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Bring in fresh air and take vapour away from where you breathe; work with windows open or extraction on.",
+      "zh": "引入新鲜空气，把蒸气从呼吸的位置带走；开窗或开抽风。"
+     }
+    ],
+    "administrative": [],
+    "ppe": [
+     {
+      "en": "A respirator is the last layer, after the steps above. It must be the right type for the hazard, fitted to your face (fit test) and you need training. An ordinary dust mask does not stop vapours.",
+      "zh": "呼吸防护用品是最后一道防线，要在上面各项措施之后才用。必须选对类型、做适合性检验(戴得严)并经过培训。普通防尘口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Commission Regulation (EU) 2023/1464 (formaldehyde emission limits for furniture and wood-based articles, 0.062 mg/m3, applies from 6 Aug 2026)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/1464/oj/eng",
+     "locator": "Annex XVII, new formaldehyde entry",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA OSHwiki, Respirable Crystalline Silica",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica",
+     "locator": "Controls: local ventilation; tools and cleaning methods; personal respiratory protection",
+     "quote": "All respirator wearers should have a \"fit test\" to ensure the mask they are being asked to wear is suitable",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "附录C 表C.1, C.2(b) (个体防护用品选用)",
+     "quote": "需要同时防护粉尘、有毒气体或蒸气的，可选择隔绝式或过滤式呼吸防护用品",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Carpentry and joinery",
+     "Wood dust",
+     "Formaldehyde",
+     "Asbestos (all forms)",
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Solar radiation"
+    ],
+    "task": "install",
+    "task_en": "installing flooring and cabinets on site",
+    "task_zh": "铺地板、装柜"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose boards, glues and varnishes with low formaldehyde emission. In the EU, furniture and wood-based articles have an emission limit of 0.062 mg/m3 from 6 August 2026.",
+      "zh": "选甲醛释放量低的板材、胶和清漆。欧盟自2026年8月6日起，对家具和木质品的甲醛释放设了0.062毫克/立方米的上限。"
+     },
+     {
+      "en": "Leave asbestos materials undisturbed unless the job needs them removed. If they must be removed, only trained teams (with a permit where the law requires one) do it.",
+      "zh": "含石棉材料能不动就不动；必须拆除时，只能由受过培训的队伍(法律要求许可的须持许可)去做。"
+     },
+     {
+      "en": "Where there is a choice, use materials with little or no crystalline silica.",
+      "zh": "有选择时，用二氧化硅含量很低或不含的材料。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use tools with dust extraction connected to a vacuum or collector; in a workshop, extraction at each machine.",
+      "zh": "用带吸尘接口的工具，接上吸尘器或集尘器；在车间里，每台机器都装抽尘。"
+     },
+     {
+      "en": "Bring in fresh air and take vapour away from where you breathe; work with windows open or extraction on.",
+      "zh": "引入新鲜空气，把蒸气从呼吸的位置带走；开窗或开抽风。"
+     },
+     {
+      "en": "Wet the material, use a vacuum with a HEPA filter, enclose or isolate the work area, and put waste in leak-tight bags.",
+      "zh": "把材料打湿，用带高效(HEPA)过滤器的吸尘器，把作业区封闭隔离，废料装入不漏的袋子。"
+     },
+     {
+      "en": "Cut, grind, drill and chip with water fed to the tool, or with a dust extractor fitted to the tool. Keep the tool in good order.",
+      "zh": "切割、打磨、钻孔、凿击时，用带供水的工具，或装有吸尘罩的工具，并保持工具完好。"
+     },
+     {
+      "en": "Provide shade (tent, shelter) for breaks and for work that can be done in it.",
+      "zh": "为休息和能在阴凉处做的活提供遮阳(帐篷、棚子)。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean with a vacuum or wet methods. Do not blow dust off with compressed air.",
+      "zh": "用吸尘器或湿法清洁，不要用压缩空气吹灰。"
+     },
+     {
+      "en": "Before demolition or maintenance, the employer must find out whether asbestos is there (building records, survey). If nobody knows, treat the material as asbestos.",
+      "zh": "拆除或维修前，用人单位应先查明有没有石棉(查建筑资料、做检测)；没人能确定时，按含石棉处理。"
+     },
+     {
+      "en": "Your employer should have a written work plan, train you, keep work clothes apart from street clothes, give you a clean place to eat, offer health checks before and during exposure, and keep exposure records.",
+      "zh": "用人单位应当有书面作业方案、培训劳动者、工作服与便服分开、提供不受污染的吃饭地方、在接触前和接触期间组织健康检查并保存接触记录。"
+     },
+     {
+      "en": "Clean up with an industrial vacuum with a fine-dust filter, or wet cleaning. Do not dry-sweep and do not blow dust off with compressed air.",
+      "zh": "用带细尘过滤器的工业吸尘器或湿法清扫；不要干扫，也不要用压缩空气吹灰。"
+     },
+     {
+      "en": "Your employer should assess the dust, have a written plan for each dusty task, train you and offer health checks.",
+      "zh": "用人单位应当评估粉尘情况、为每项产尘作业制定书面方案、培训劳动者并组织职业健康检查。"
+     },
+     {
+      "en": "Where possible, plan the hardest outdoor tasks outside the midday hours, when UV is strongest.",
+      "zh": "能安排的话，把最重的户外活放在中午以外的时间，中午紫外线最强。"
+     },
+     {
+      "en": "In older buildings, check for asbestos boards and concrete dust sources before drilling or cutting. On site use tools with vacuum extraction.",
+      "zh": "在老建筑里钻、切之前，先查有没有石棉板；现场用带吸尘的工具。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Many asbestos tasks require a respirator chosen and provided by the employer, fitted to you, with training. Never use an ordinary dust mask for asbestos.",
+      "zh": "许多石棉作业要求戴呼吸防护用品，由用人单位选配、提供，要做适合性检验并经过培训。石棉作业不能用普通防尘口罩。"
+     },
+     {
+      "en": "Long sleeves and trousers of tightly woven cloth, a hat with a brim all round, UV-blocking sunglasses. Sunscreen is an extra, not a replacement.",
+      "zh": "穿织得紧密的长袖长裤，戴四周有帽檐的帽子和防紫外线的墨镜；防晒霜只是补充，不能代替。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Automated Routers and Large Diameter Disc Sanders (workshop machines, not site tools)",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail49.html",
+     "locator": "Description of control (local exhaust at the source)",
+     "quote": "the wood dust is controlled by a local exhaust system located at the router head",
+     "verified": true
+    },
+    {
+     "citation": "OSHA, Wood Dust - Possible Solutions / eTool: local exhaust ventilation and aspirated sanders",
+     "url": "https://www.osha.gov/etools/sawmills/plant-wide-hazards/health-hazards/wood-dust",
+     "locator": "Health hazards: wood dust",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "6.4.5 清洁",
+     "quote": "清洁作业禁止使用高压吹扫，宜采取湿式清洁等措施",
+     "verified": true
+    },
+    {
+     "citation": "Commission Regulation (EU) 2023/1464 (formaldehyde emission limits for furniture and wood-based articles, 0.062 mg/m3, applies from 6 Aug 2026)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2023/1464/oj/eng",
+     "locator": "Annex XVII, new formaldehyde entry",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2009/148/EC - exposure to asbestos at work (summary page)",
+     "url": "https://osha.europa.eu/en/legislation/directives/2009-148-ec-exposure-to-asbestos-at-work",
+     "locator": "Contents: identification, plan of work, training, permit, health assessment, register",
+     "quote": "Before beginning demolition or maintenance work, employers shall take all necessary steps to identify presumed asbestos-containing materials.",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1926.1101, Asbestos (construction), eCFR current to 2026-11-30",
+     "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1101",
+     "locator": "(g)(1) Engineering controls and work practices for all operations",
+     "quote": "Wet methods, or wetting agents, to control employee exposures during asbestos handling, mixing, removal, cutting, application, and cleanup",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1926.1101, Asbestos (construction), eCFR current to 2026-11-30",
+     "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1101",
+     "locator": "(g)(2) additional controls (local exhaust with HEPA, enclosure); (h) respiratory protection; (o) competent person",
+     "quote": "Local exhaust ventilation equipped with HEPA filter dust collection systems",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA OSHwiki, Respirable Crystalline Silica",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica",
+     "locator": "Controls: local ventilation; tools and cleaning methods; personal respiratory protection",
+     "quote": "All respirator wearers should have a \"fit test\" to ensure the mask they are being asked to wear is suitable",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Silica and Worker Health (CDC page reviewed 7 July 2026), summarising the OSHA/NIOSH Hazard Alert on countertop work (25 Feb 2026)",
+     "url": "https://www.cdc.gov/niosh/silica/about/index.html",
+     "locator": "Risks: silica exposure in countertop work",
+     "quote": "Choose stone materials that contain little or no crystalline silica.",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+     "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153",
+     "locator": "(c) and Table 1: specified exposure control methods",
+     "quote": "the employer shall fully and properly implement the engineering controls, work practices, and respiratory protection specified for the task on Table 1",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "6.2.1 尘源湿式作业; 6.2.2 尘源密闭隔绝",
+     "quote": "宜采取湿式作业方式",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+     "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153",
+     "locator": "(f) Housekeeping",
+     "quote": "The employer shall not allow dry sweeping or dry brushing where such activity could contribute to employee exposure to respirable crystalline silica",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA OSHwiki, Respirable Crystalline Silica",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica",
+     "locator": "Tools and cleaning methods",
+     "quote": "Cleaning up dust should never be done by using a broom or by blowing off dust deposits",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+     "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153",
+     "locator": "(g) Written exposure control plan; (h) Medical surveillance",
+     "quote": "The employer shall establish and implement a written exposure control plan",
+     "verified": true
+    },
+    {
+     "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+     "locator": "第十条 (培训), 第三十条、第三十一条 (职业健康检查和监护档案)",
+     "quote": "职业健康检查费用由用人单位承担。",
+     "verified": true
+    },
+    {
+     "citation": "CDC, Sun Safety (skin cancer prevention)",
+     "url": "https://www.cdc.gov/skin-cancer/sun-safety/index.html",
+     "locator": "How to protect your skin from the sun (shade, clothing, hat, sunglasses, sunscreen)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Carpentry and joinery",
+     "Pentachlorophenol"
+    ],
+    "task": "treated-wood",
+    "task_en": "working with preserved or treated wood",
+    "task_zh": "处理或使用防腐木"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Do not cut or sand treated timber without dust extraction; do not burn it.",
+      "zh": "没有吸尘装置不要切割、打磨防腐木，也不要烧。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Handle treated timber as hazardous: wear gloves and long sleeves, do not eat or drink while handling it, wash afterwards, and keep work clothes apart from street clothes.",
+      "zh": "防腐木、枕木按有害材料对待：戴手套、穿长袖，处理时不吃不喝，处理后洗手洗澡，工作服与便服分开。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A respirator is the last layer, after the steps above. It must be the right type for the hazard, fitted to your face (fit test) and you need training. An ordinary dust mask does not stop vapours.",
+      "zh": "呼吸防护用品是最后一道防线，要在上面各项措施之后才用。必须选对类型、做适合性检验(戴得严)并经过培训。普通防尘口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "6.2.1 尘源湿式作业; 6.2.2 尘源密闭隔绝",
+     "quote": "宜采取湿式作业方式",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA OSHwiki, Respirable Crystalline Silica",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica",
+     "locator": "Controls: local ventilation; tools and cleaning methods; personal respiratory protection",
+     "quote": "All respirator wearers should have a \"fit test\" to ensure the mask they are being asked to wear is suitable",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+     "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+     "locator": "附录C 表C.1, C.2(b) (个体防护用品选用)",
+     "quote": "需要同时防护粉尘、有毒气体或蒸气的，可选择隔绝式或过滤式呼吸防护用品",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Low-emission boards: the EU sets a formaldehyde emission limit of 0.062 mg/m3 for furniture and wood-based articles from 6 August 2026.",
+   "zh": "用低释放量板材：欧盟自2026年8月6日起，对家具和木质品设了0.062毫克/立方米的甲醛释放上限。",
+   "source": {
+    "citation": "Commission Regulation (EU) 2023/1464 (formaldehyde emission limits for furniture and wood-based articles, 0.062 mg/m3, applies from 6 Aug 2026)",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/1464/oj/eng",
+    "locator": "Annex XVII, new formaldehyde entry",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC: carcinogens, mutagens or reprotoxic substances at work (summary)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu"
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2009/148/EC: exposure to asbestos at work (summary)",
+   "url": "https://osha.europa.eu/en/legislation/directives/2009-148-ec-exposure-to-asbestos-at-work",
+   "lang": "en",
+   "jurisdiction": "eu"
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Roadmap on Carcinogens (home; not reachable in this session, not verified)",
+   "url": "https://roadmaponcarcinogens.eu/",
+   "lang": "en",
+   "jurisdiction": "eu"
+  },
+  {
+   "org": "INRS",
+   "title": "Silice cristalline: ce qu'il faut retenir (link only)",
+   "url": "https://www.inrs.fr/risques/silice-cristalline/ce-qu-il-faut-retenir.html",
+   "lang": "fr",
+   "jurisdiction": "eu"
+  },
+  {
+   "org": "INRS",
+   "title": "Amiante: ce qu'il faut retenir (link only)",
+   "url": "https://www.inrs.fr/risques/amiante/ce-qu-il-faut-retenir.html",
+   "lang": "fr",
+   "jurisdiction": "eu"
+  },
+  {
+   "org": "INRS",
+   "title": "Bâtiment et travaux publics (link only)",
+   "url": "https://www.inrs.fr/metiers/btp.html",
+   "lang": "fr",
+   "jurisdiction": "eu"
+  },
+  {
+   "org": "HSE (UK)",
+   "title": "COSHH essentials, good practice only (site not reachable in this session, not verified)",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl"
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+   "lang": "en",
+   "jurisdiction": "us"
+  },
+  {
+   "org": "NIOSH",
+   "title": "Silica and Worker Health",
+   "url": "https://www.cdc.gov/niosh/silica/about/index.html",
+   "lang": "en",
+   "jurisdiction": "us"
+  },
+  {
+   "org": "OSHA (eCFR)",
+   "title": "29 CFR 1926.1153 Respirable crystalline silica",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153",
+   "lang": "en",
+   "jurisdiction": "us"
+  },
+  {
+   "org": "OSHA (eCFR)",
+   "title": "29 CFR 1926.1101 Asbestos",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1101",
+   "lang": "en",
+   "jurisdiction": "us"
+  },
+  {
+   "org": "OSHA (eCFR)",
+   "title": "29 CFR 1926.62 Lead",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-D/section-1926.62",
+   "lang": "en",
+   "jurisdiction": "us"
+  },
+  {
+   "org": "OSHA (eCFR)",
+   "title": "29 CFR 1926.1126 Chromium (VI)",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1126",
+   "lang": "en",
+   "jurisdiction": "us"
+  },
+  {
+   "org": "国家卫生健康委员会",
+   "title": "工作场所职业卫生管理规定(第5号令)",
+   "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+   "lang": "zh",
+   "jurisdiction": "cn"
+  },
+  {
+   "org": "国家卫生健康委员会",
+   "title": "GBZ/T 340-2025 工作场所粉尘危害预防控制指南(推荐性标准)",
+   "url": "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf",
+   "lang": "zh",
+   "jurisdiction": "cn"
+  },
+  {
+   "org": "NIOSH",
+   "title": "Engineering controls database: wood dust",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail49.html",
+   "lang": "en",
+   "jurisdiction": "us"
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "Directive 2004/37/EC covers carcinogens classified 1A or 1B and the processes in its Annex I (including hardwood dust, respirable crystalline silica from work processes, diesel exhaust, and coal tar or pitch PAHs), not every IARC agent; for those, Art. 4 requires replacement where technically possible, Art. 5 a closed system where possible, otherwise exposure as low as technically possible, and Art. 14 health surveillance. For asbestos, Directive 2009/148/EC also requires identifying asbestos before work, a plan of work, training, health assessment and exposure records.",
+   "zh": "欧盟指令2004/37/EC适用于分类为1A、1B类的致癌物和附件一所列的工艺(含硬木粉尘、作业过程产生的可吸入结晶二氧化硅粉尘、柴油机尾气、煤烟煤焦油沥青中的多环芳烃)，并非所有IARC致癌物；对这些，第4条要求技术可行时替代，第5条要求尽可能封闭使用，否则把接触降到技术上可行的最低水平，第14条要求健康监护。 对石棉，指令2009/148/EC还要求作业前查明石棉、制定作业方案、培训、健康评估和保存接触记录。"
+  },
+  "us": {
+   "en": "Under the OSH Act the employer must keep the workplace free of recognised hazards likely to cause death or serious harm (Section 5(a)(1), general duty clause); for this job the construction standards 29 CFR 1926.1153 (silica), 29 CFR 1926.1101 (asbestos) set specific duties.",
+   "zh": "依据美国《职业安全与健康法》，雇主须使工作场所没有可能造成死亡或严重伤害的已知危害(第5条(a)(1)，一般责任条款)；本工种适用的建筑业标准有：29 CFR 1926.1153 (silica)、29 CFR 1926.1101 (asbestos)。"
+  },
+  "cn": {
+   "en": "Under the Law on Prevention and Control of Occupational Diseases and the NHC Provisions on Occupational Health Management at Workplaces (Order No. 5, Art. 4 and Art. 27), the employer is the responsible party for preventing occupational disease and should prefer new technology and materials that replace hazardous ones.",
+   "zh": "依据《中华人民共和国职业病防治法》和《工作场所职业卫生管理规定》(国家卫生健康委员会令第5号)第四条、第二十七条，用人单位是职业病防治的责任主体，应当优先采用有利于防治职业病危害的新技术、新材料，逐步替代有危害的技术和材料。"
+  },
+  "sources": [
+   {
+    "citation": "Directive 2004/37/EC of 29 April 2004, consolidated version of 8 April 2024 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/b6405fae-280e-11ef-a195-01aa75ed71a1.0002.02/DOC_1",
+    "locator": "Art. 2(a); Art. 4(1); Art. 5(2)-(3); Art. 14; Annex I",
+    "quote": "Where it is not technically possible to replace the carcinogen, mutagen or reprotoxic substance",
+    "verified": true
+   },
+   {
+    "citation": "EU-OSHA, Directive 2009/148/EC - exposure to asbestos at work (summary page)",
+    "url": "https://osha.europa.eu/en/legislation/directives/2009-148-ec-exposure-to-asbestos-at-work",
+    "locator": "Contents: identification, plan of work, training, permit, health assessment, register",
+    "quote": "Before beginning demolition or maintenance work, employers shall take all necessary steps to identify presumed asbestos-containing materials.",
+    "verified": true
+   },
+   {
+    "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+    "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+    "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+    "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+    "verified": true
+   },
+   {
+    "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+    "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+    "locator": "Section 5(a)(1)",
+    "quote": null,
+    "verified": false
+   },
+   {
+    "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+    "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+    "locator": "第四条",
+    "quote": "用人单位是职业病防治的责任主体，并对本单位产生的职业病危害承担责任。",
+    "verified": true
+   },
+   {
+    "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+    "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+    "locator": "第二十七条",
+    "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备，逐步替代产生职业病危害的技术、工艺、材料、设备。",
+    "verified": true
+   },
+   {
+    "citation": "中华人民共和国职业病防治法 (2018年12月29日修正)",
+    "url": "https://flk.npc.gov.cn/",
+    "locator": "全文 (条文序号未核对)",
+    "quote": null,
+    "verified": false
+   },
+   {
+    "citation": "29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+    "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153",
+    "locator": "(c) and Table 1: specified exposure control methods",
+    "quote": "the employer shall fully and properly implement the engineering controls, work practices, and respiratory protection specified for the task on Table 1",
+    "verified": true
+   },
+   {
+    "citation": "29 CFR 1926.1101, Asbestos (construction), eCFR current to 2026-11-30",
+    "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1101",
+    "locator": "(g)(1) Engineering controls and work practices for all operations",
+    "quote": "Wet methods, or wetting agents, to control employee exposures during asbestos handling, mixing, removal, cutting, application, and cleanup",
+    "verified": true
+   }
+  ],
+  "us_scope_note": "No OSHA standard sets a wood dust or formaldehyde duty for construction carpentry in this research; the silica and asbestos construction standards apply where those dusts arise. Formaldehyde has a construction standard (29 CFR 1926.1148), not read here.",
+  "notes": "EU articles 2, 4, 5, 14 and Annex I were read in the consolidated text (Publications Office). The US general duty clause and the Chinese Law on Prevention and Control of Occupational Diseases were not read in the original text (OSHA site and law hosts not reachable); no article numbers are cited for the Chinese law. The NHC Provisions articles (4, 27) were read on gov.cn."
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Hierarchy of Controls (CDC, page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html",
+   "locator": "Key points",
+   "quote": "Elimination, substitution, and engineering controls are more effective because they control exposures without significant human interaction.",
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "locator": "Contents: Risk assessment; Prevention measures; Training and information",
+   "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+   "verified": true
+  },
+  {
+   "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+   "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+   "locator": "第四条",
+   "quote": "用人单位是职业病防治的责任主体，并对本单位产生的职业病危害承担责任。",
+   "verified": true
+  }
+ ],
+ "notes": " Item sources apply to the measures in the item, not necessarily to each sentence; sentences whose source is verified:false were reached only through search summaries."
+}

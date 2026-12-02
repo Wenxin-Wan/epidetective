@@ -1,0 +1,86 @@
+{
+ "_about": "V2 blind re-derivation for furniture-woodworker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "job": "furniture-woodworker",
+ "derived": [
+  {
+   "agent": "Wood dust",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Sect. 2.7 Furniture and cabinet-making industry",
+     "quote": "the Working Group attributed the causal association between working in the furniture and cabinet-making industry and sinonasal and nasopharyngeal cancers to wood dust",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Painter (occupational)",
+   "type": "task_specific",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, firefighting, shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Sect. 1 (paint uses, incl. furniture coatings)",
+     "quote": "paints for houses, automobiles, furniture and appliances",
+     "opened": true
+    }
+   ],
+   "why": "Spray painting/lacquering of furniture; Vol 98 evaluates occupational exposure as a painter. Furniture-specific link is by task, not by explicit IARC statement."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29.pdf",
+     "locator": "Sect. 1.4, Table 1.1 (EU workers exposed above background)",
+     "quote": "Manufacture of furniture and fixtures, except primarily of metal 179000",
+     "opened": true
+    },
+    {
+     "citation": "CAREX Canada, Formaldehyde profile",
+     "url": "https://www.carexcanada.ca/profile/formaldehyde/",
+     "locator": "Occupational Exposures",
+     "quote": "In furniture manufacturing, formaldehyde is released when preparing and applying varnishes or paints",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005 China industry data)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "locator": "Table 1.4",
+     "quote": "Furniture manufacturing 8 sets, 618 samples, median 39.3 mg/m3",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Table 1.2",
+     "quote": "Furniture stripping (USA) Stripping and rinsing using tank 39-332 ppm",
+     "opened": true
+    }
+   ],
+   "why": "Paint/varnish stripping and refinishing only; not general furniture manufacture."
+  }
+ ],
+ "diff": null
+}

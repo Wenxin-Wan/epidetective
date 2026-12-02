@@ -1,0 +1,189 @@
+{
+ "_about": "V1 source check by verification agent V1-manufacturing, 2 December 2026. All cited sources were opened and read in full text (IARC PDFs from publications.iarc.who.int, EU-OSHA WES PDF, CAREX Canada pages, PMC full text). D3 file checked as it stood at 12:00 on 2 December 2026. Printer: 4 supported, 1 partly (mineral oils).",
+ "job": "printer",
+ "items": [
+  {
+   "job": "printer",
+   "agent": "Printing processes",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono65-5.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures in printing processes are possibly carcinogenic to humans (Group 2B).",
+     "locator": "Section 5.5 Evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono65-5.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "there is weak evidence of an increased risk of lung and urinary bladder cancers among workers in the printing industry",
+     "locator": "Section 5.2 Human carcinogenicity data (summary)"
+    }
+   ],
+   "issues": [
+    "Confirmed. Add Section 5.5 as locator (evaluation text says 'limited evidence'; 'weak' is the Working Group's wording for lung and bladder in the epidemiology summary; both consistent with the D3 sentence). Printing inks themselves are Group 3, correctly not linked."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "1,2-Dichloropropane",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C03-1,2-Dichloropropane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "has also been used as cleaner in offset-printing processes",
+     "locator": "Section 1.2.2 Use"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C03-1,2-Dichloropropane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "It is not known whether 1,2-dichloropropane has been used extensively in the printing industry (outside Japan)",
+     "locator": "Section 1.2.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C03-1,2-Dichloropropane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Osaka, proof printing, 50-100 (workers) ... exposure estimates 130-360 mg/m3; Table of Japanese printing plants",
+     "locator": "Section 1.3, Table 1.3; Section 2.1.1"
+    }
+   ],
+   "issues": [
+    "Fully supported. mainly_past and the caveat about use outside Japan are correct. 'Offset presses ... small enclosed rooms' fits the Osaka offset colour proof-printing room (Section 2.1.1). Zh matches en."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "Dichloromethane",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "cleaning solvent used to remove printer ink during the offset printing process",
+     "locator": "Section 1.2 (use), Printing industry"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Printing workers (USA), cleaning presses, 7 ppm (Lee et al. 2009); Table 1.3 Osaka and other Japanese printers",
+     "locator": "Tables 1.2 and 1.3"
+    }
+   ],
+   "issues": [
+    "Supported. Locator 'Table 1.x' should read Tables 1.2 and 1.3. Period 'past_and_current' is reasonable (Lee 2009 US and 2012-14 Japanese data)."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "Trichloroethylene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/trichloroethylene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The largest industrial groups exposed are personal and household goods repair and maintenance, fabricated metal product manufacturing, and printing and related support activities.",
+     "locator": "Occupational Exposures"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Printing-machine operators (8251): task-based mean 195.3 mg/m3 (87 measurements); full-shift 94.7 (40)",
+     "locator": "Table 2; Abstract"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Printing on glass industry (Italy), 49 workers (P), mean 83.3 mg/m3 (Imbriani et al. 2001)",
+     "locator": "Table 1.6"
+    }
+   ],
+   "issues": [
+    "Supported at T2 (CAREX Canada plus IARC Vol. 106 exposure data). 'Mostly through cleaning and degreasing' is an inference: Vol. 106 lists printing among degreasing industries but no source states that most printing exposure is from cleaning of presses. Soften or cite.",
+    "The Vol. 106 quote cited is about five degreasing industries (furniture, metals, electronics, transport) and does not name printing in that sentence (printing appears in the following list of other uses); use the Table 1.6 printing-on-glass row instead. CAREX Canada is a Canadian, not Chinese or EU, figure; prevalence not_quantified is right."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Such occupations include metalworking, printing-press operating, and cotton- and jute-spinning",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono65-5.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Environmental exposure to mineral oil mist in the pressroom ranged from 5 to 21 mg/m3.",
+     "locator": "Section 2.3 (Goldstein et al. 1970), Table 12"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Mineral-oil aerosol concentrations in newspaper pressmen studies ranged from approximately 0.3 mg/m3 to about 3 mg/m3",
+     "locator": "Section 1.3.1"
+    }
+   ],
+   "issues": [
+    "Mineral oil mist at presses is confirmed, with current-era measurements (0.3-3 mg/m3) as well as the 1947-62 New York figure. But Vol. 100F's Group 1 is untreated or mildly treated oils, and no source says the press oils or ink oils in printing were of that kind (the D3 note admits this). The type/tier T2 link to the Group 1 agent is therefore only partly demonstrated.",
+    "Proposal: keep at medium or downgrade to low and add the sentence 'it is not known whether press oils were untreated or mildly treated' in how; or drop if the coordinator requires agent-specific evidence."
+   ]
+  }
+ ]
+}
