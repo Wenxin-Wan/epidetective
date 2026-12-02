@@ -1,7 +1,7 @@
 import re,sys,os
 BASE=os.path.dirname(os.path.abspath(__file__))
 def norm(s):
-    s=s.replace('­','').replace('’',"'").replace('‘',"'").replace('“','"').replace('”','"').replace('–','-').replace('‑','-')
+    s=re.sub('\u00ad\\s*','',s).replace('’',"'").replace('‘',"'").replace('“','"').replace('”','"').replace('–','-').replace('‑','-')
     s=re.sub(r'-\s+(?=[a-z])','',s) if False else s
     s=re.sub(r'\s+',' ',s)
     return s.strip().lower()

@@ -177,6 +177,11 @@ def main():
             used.update(p["src"] for p in l["prev"] if p.get("src"))
         for x in j["iarc_notes"]:
             used.update(x["src"])
+        if j["controls"]:
+            used.update(t["src"] for t in j["controls"]["top3"] if t.get("src"))
+            used.update(x["src"] for x in j["controls"]["subst"] if x.get("src"))
+            for it in j["controls"]["items"]:
+                used.update(it["src"])
     for a in wp["agents"]:
         for lst in a["limits"].values():
             used.update(e["src"] for e in lst if e.get("src"))
@@ -253,8 +258,9 @@ def main():
     if args.html:
         crawl(err, warn, wp)
 
-    if not wp["meta"]["controls_present"]:
-        warn("D4 controls absent: job pages show the protection placeholder")
+    nc = wp["meta"]["controls_jobs"]
+    if nc < len(wp["jobs"]):
+        warn("D4 controls exist for %d of %d jobs: the others show the protection placeholder" % (nc, len(wp["jobs"])))
 
     counts = wp["meta"]["counts"]
     print("validate_workplace: %d jobs (%d with links), %d agents, %d links (%d raw D3 links), %d sources"

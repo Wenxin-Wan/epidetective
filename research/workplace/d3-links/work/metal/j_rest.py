@@ -69,7 +69,7 @@ items.append(link(JOB,T,"Coal-tar pitch","task_specific","T2",NQ,"No share given
  S("f22","Section 1.2 Manufacturing processes","Pre-baked anodes are produced by moulding petroleum coke and coal-tar pitch binder"),
  "past_and_current",["anode-making-baking","pitch-handling"],[("coal-tar pitch binder and Soderberg paste","煤沥青、自焙阳极糊")],
  "Pitch binder is handled hot in anode making and given off as fume when anodes bake or the paste is added to pots.","阳极制造中热沥青黏结剂挥发出烟，自焙阳极糊加入电解槽时也冒烟。","high",
- [S("f17","Section 1.2.1","Coal-tar pitch is used in electrode manufacture, roofing and paving")],"Cancer: lung, bladder (limited)."))
+ [S("f17","Section 1.2.1","is used in electrode manufacture, roofing and paving")],"Cancer: lung, bladder (limited)."))
 items.append(link(JOB,T,"Asbestos (all forms)","task_specific","T2",NQ,"No share given.",
  S("f22","Section 1.3","asbestos; extreme heat"),
  "mainly_past",["pot-relining"],[("asbestos insulation and refractory materials","石棉保温、耐火材料")],

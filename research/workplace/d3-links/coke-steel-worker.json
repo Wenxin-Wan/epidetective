@@ -1,0 +1,362 @@
+{
+ "_about": "D3 job x agent links for 'coke-steel-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "job": "coke-steel-worker",
+ "job_name": {
+  "en": "Coke-oven and steel-plant worker",
+  "zh": "焦化工、炼铁炼钢工"
+ },
+ "tasks": [
+  {
+   "id": "coke-oven-charging-pushing",
+   "en": "charging and pushing coke ovens",
+   "zh": "装煤推焦"
+  },
+  {
+   "id": "quenching-coke",
+   "en": "quenching coke",
+   "zh": "熄焦"
+  },
+  {
+   "id": "tar-byproduct-plant",
+   "en": "tar and by-product plant work",
+   "zh": "化产回收（焦油）"
+  },
+  {
+   "id": "blast-furnace-steelmaking-tapping",
+   "en": "blast furnace and steelmaking tapping",
+   "zh": "高炉出铁炼钢出钢"
+  },
+  {
+   "id": "rolling-finishing",
+   "en": "rolling, pickling and finishing steel",
+   "zh": "轧钢、酸洗、精整"
+  }
+ ],
+ "iarc_notes": [],
+ "items": [
+  {
+   "job": "coke-steel-worker",
+   "agent": "Coke production",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given; IARC evaluated the industry itself.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Coke production is carcinogenic to humans (Group 1)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "coke-oven-charging-pushing",
+     "en": "charging and pushing coke ovens",
+     "zh": "装煤推焦"
+    },
+    {
+     "id": "quenching-coke",
+     "en": "quenching coke",
+     "zh": "熄焦"
+    },
+    {
+     "id": "tar-byproduct-plant",
+     "en": "tar and by-product plant work",
+     "zh": "化产回收（焦油）"
+    }
+   ],
+   "products": [
+    {
+     "en": "coke-oven gas, coal tar",
+     "zh": "焦炉煤气、煤焦油"
+    }
+   ],
+   "how": {
+    "en": "Emissions from oven doors, charging and pushing carry PAHs; topside workers are most exposed.",
+    "zh": "装煤、推焦、炉门冒出的烟气含多环芳烃，炉顶工人接触最多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "locator": "Section 1.2 Human exposure",
+     "quote": "Coke-oven workers are primarily exposed to polycyclic aromatic hydrocarbons",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "locator": "Table 1.1 (includes Chinese coke-oven studies, Liu 2006, Yang 2007)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Liu AL et al. Elevated levels of urinary 8-OHdG, lymphocytic micronuclei and serum GST in workers exposed to coke oven emissions (northern China). Environ Health Perspect 2006",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1459918/",
+     "locator": "Abstract (47 coke oven workers, northern China)",
+     "quote": "exposure to COEs had the highest odds ratio among variables analyzed",
+     "verified": true
+    }
+   ],
+   "notes": "Cancer: lung. Steelmaking itself is not covered by this evaluation."
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Coal-tar distillation",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Section 1.1",
+     "quote": "The part of coke-oven tar that is normally distillable at atmospheric pressure boils at up to",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "tar-byproduct-plant",
+     "en": "tar and by-product plant work",
+     "zh": "化产回收（焦油）"
+    }
+   ],
+   "products": [
+    {
+     "en": "coal tar and pitch",
+     "zh": "煤焦油、沥青"
+    }
+   ],
+   "how": {
+    "en": "Tar from the ovens is processed in the by-product plant, where tar vapours and pitch are handled.",
+    "zh": "焦炉焦油在化产车间处理，会接触焦油蒸气和沥青。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "cause cancer of the skin",
+     "verified": true
+    }
+   ],
+   "notes": "IARC evaluated tar distillers as an industry; whether coke-plant by-product work equals that is not established, so T2 low."
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "alkaline chromates during steel smelting and welding",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "blast-furnace-steelmaking-tapping",
+     "en": "blast furnace and steelmaking tapping",
+     "zh": "高炉出铁炼钢出钢"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless and alloy steel melts",
+     "zh": "不锈钢、合金钢钢水"
+    }
+   ],
+   "how": {
+    "en": "Melting and tapping alloy steel gives chromium VI in fume.",
+    "zh": "炼钢、出钢（特别是合金钢）时烟尘中含六价铬。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "production, use and welding of chromium-containing metals and alloys",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given. CAREX (EU) lists 68,000 workers potentially exposed in iron and steel basic industries.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "‘iron and steel basic industries’ (n = 68000)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "blast-furnace-steelmaking-tapping",
+     "en": "blast furnace and steelmaking tapping",
+     "zh": "高炉出铁炼钢出钢"
+    },
+    {
+     "id": "coke-oven-charging-pushing",
+     "en": "charging and pushing coke ovens",
+     "zh": "装煤推焦"
+    }
+   ],
+   "products": [
+    {
+     "en": "refractory bricks and linings",
+     "zh": "耐火砖、炉衬"
+    }
+   ],
+   "how": {
+    "en": "Refractory linings are broken out and repaired around furnaces and ovens, giving silica dust.",
+    "zh": "拆修炉衬、耐火砖时产生硅尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "locator": "Section 1.2",
+     "quote": "may be exposed to a large number of compounds, including asbestos, silica, amines, arsenic, cadmium, lead, nickel",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Acid mists, strong inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given. CAREX (EU) lists 37,100 workers exposed in iron and steel basic industries.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "locator": "Section 1.2.1",
+     "quote": "pickling and other acid treatment of metals",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "rolling-finishing",
+     "en": "rolling, pickling and finishing steel",
+     "zh": "轧钢、酸洗、精整"
+    }
+   ],
+   "products": [
+    {
+     "en": "sulfuric acid pickling baths",
+     "zh": "硫酸酸洗槽"
+    }
+   ],
+   "how": {
+    "en": "Mist rises from acid pickling tanks in steel finishing lines.",
+    "zh": "钢材酸洗槽冒出酸雾。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "locator": "Section 1.2.1",
+     "quote": "a trend in the steel industry to use hydrochloric acid instead of sulfuric acid",
+     "verified": true
+    }
+   ],
+   "notes": "Trend to hydrochloric acid reduces sulfuric mist."
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "locator": "Section 1.2",
+     "quote": "including asbestos, silica, amines",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "coke-oven-charging-pushing",
+     "en": "charging and pushing coke ovens",
+     "zh": "装煤推焦"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Old oven insulation could contain asbestos.",
+    "zh": "旧炉体保温材料可能含石棉。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "locator": "Section 1.2",
+     "quote": "including asbestos, silica, amines",
+     "verified": true
+    }
+   ],
+   "notes": "List entry only."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Iron and steel founding",
+   "reason": "Applies to foundries; steelmaking and rolling not evaluated as such (see foundry job)."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "Benzene is recovered as a by-product (Vol. 100F-18 1.1) but no exposure data read."
+  },
+  {
+   "agent": "Arsenic, Cadmium, Lead, Nickel",
+   "reason": "Only a generic list in Vol. 100F-18 1.2."
+  },
+  {
+   "agent": "Coal gasification",
+   "reason": "Different industry."
+  }
+ ]
+}

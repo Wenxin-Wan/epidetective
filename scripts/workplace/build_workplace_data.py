@@ -118,6 +118,37 @@ def job_notes(d3, src, used):
     return []
 
 
+def job_controls(R, jid, src, used):
+    """D4 for one job (None when the file is absent): top3, hierarchy items, link-outs, rights.
+    Source objects are replaced by registry keys here and by numbers once all are known."""
+    d = jload(os.path.join(R, "d4-controls", jid + ".json"))
+    if not d:
+        return None
+
+    def k(s_):
+        key = src.add(s_) if s_ else None
+        if key:
+            used.add(key)
+        return key
+    out = {"top3": [{"en": t.get("en"), "zh": t.get("zh"), "level": t.get("level"), "_k": k(t.get("source"))}
+                    for t in d.get("top3") or []],
+           "items": [], "rights": d.get("rights") or {}, "link_outs": [], "subst": []}
+    for it in d.get("items") or []:
+        out["items"].append({"for": it.get("for") or {}, "hierarchy": it.get("hierarchy") or {},
+                             "_ks": [k(s_) for s_ in it.get("sources") or []]})
+        for ex in it.get("substitution_examples") or []:
+            out["subst"].append({"en": ex.get("en"), "zh": ex.get("zh"), "_k": k(ex.get("source"))})
+        for lo in it.get("link_outs") or []:
+            if lo.get("url") and lo["url"] not in [x["url"] for x in out["link_outs"]]:
+                out["link_outs"].append(lo)
+    for ex in d.get("substitution_examples") or []:
+        out["subst"].append({"en": ex.get("en"), "zh": ex.get("zh"), "_k": k(ex.get("source"))})
+    for lo in d.get("link_outs") or []:
+        if lo.get("url") and lo["url"] not in [x["url"] for x in out["link_outs"]]:
+            out["link_outs"].append(lo)
+    return out
+
+
 def limit_status(jur, item, v):
     kind = (v.get("kind") or "")
     if jur == "eu":
@@ -372,7 +403,7 @@ def main():
                                 if iarc.get("evaluated") else None),
             "agency_temp": bool(jr.get("agency_temp_relevant")),
             "product_terms": {"en": notes.get("product_terms_en") or [], "zh": notes.get("product_terms_zh") or []},
-            "tasks": tasks, "links": links,
+            "tasks": tasks, "links": links, "controls": job_controls(R, jid, src, used),
             "not_included": (d3 or {}).get("considered_not_included") or [],
             "iarc_notes": [{"evaluation": x.get("evaluation"), "group": x.get("group"),
                             "volume": x.get("volume"), "note": bil(x.get("note")),
@@ -386,7 +417,6 @@ def main():
     limits_by_agent = {a: v for a, v in limits_by_agent.items() if a in links_by_agent}  # linked agents only
     recognition, rec_by_agent = build_recognition(R, agents_by_id, src, counts)
     burden, framing = build_burden(R, src, counts)
-    controls = jload(os.path.join(R, "d4-controls", "controls.json"))
 
     # sources used by limits, recognition and burden
     for ents in limits_by_agent.values():
@@ -404,6 +434,14 @@ def main():
         return nums.get(k)
 
     for j in jobs:
+        c = j["controls"]
+        if c:
+            for t in c["top3"]:
+                t["src"] = n(t.pop("_k")) if t.get("_k") else None
+            for it in c["items"]:
+                it["src"] = sorted({n(x) for x in it.pop("_ks") if n(x)})
+            for x in c["subst"]:
+                x["src"] = n(x.pop("_k")) if x.get("_k") else None
         for x in j["iarc_notes"]:
             x["src"] = sorted({n(k) for k in x.pop("_src") if n(k)})
         for l in j["links"]:
@@ -468,7 +506,7 @@ def main():
             "explorer_commit": snap["meta"].get("explorer_commit"),
             "explorer_sha256": snap["meta"].get("explorer_sha256"),
             "snapshot_sha256": hashlib.sha256(snap_raw).hexdigest(),
-            "controls_present": bool(controls),
+            "controls_jobs": sum(1 for j in jobs if j["controls"]),
             "counts": {"jobs": len(jobs), "jobs_with_links": sum(1 for j in jobs if j["links"]),
                        "agents": len(agents), "links": sum(len(j["links"]) for j in jobs),
                        "sources": len(sources), **counts},
@@ -478,8 +516,6 @@ def main():
                     for s in sectors_cfg],
         "jobs": jobs, "agents": agents, "cancers": cancers, "cancer_names": cancer_names,
         "recognition": recognition,
-        "controls": controls["items"] if controls else [],
-        "controls_about": controls.get("_about") if controls else None,
         "burden": burden, "framing": framing, "sources": sources,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
@@ -495,7 +531,7 @@ def main():
     print("  limits kept %d (unverified %d, no agent %d); recognition items dropped %d; burden unverified %d"
           % (m["limits_kept"], m["limits_unverified"], m["limits_no_agent"], m["recognition_dropped"],
              m["burden_unverified"]))
-    print("  D4 controls: %s" % ("present" if controls else "absent (placeholder)"))
+    print("  D4 controls: %d of %d jobs (the others keep the placeholder)" % (out["meta"]["controls_jobs"], len(jobs)))
 
 
 if __name__ == "__main__":

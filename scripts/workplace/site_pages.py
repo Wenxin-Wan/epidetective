@@ -239,52 +239,46 @@ class Site:
                 % (self.esc(self.T("block_" + block.lower())), "".join('<th scope="col">%s</th>' % self.T(h) for h in heads),
                    "".join(rows), self.d["lbl_sus"] + ":", self.T("def_suspected")))
 
-    # ---------- controls (D4) ----------
-    def controls_for(self, j):
-        items = self.wp["controls"]
-        if not items:
-            return None
-        task_ids = {t["id"] for t in j["tasks"]}
-        found = []
-        for l in sorted(j["links"], key=self.rank):
-            for c in items:
-                f = c.get("for") or {}
-                if f.get("agent") == l["agent"] and (not f.get("task") or f["task"] in task_ids):
-                    found.append(c)
-        return found
-
-    def top_measures(self, j):
-        found = self.controls_for(j)
-        if not found:
-            return None
-        seen, out = set(), []
-        for lvl in HIER:
-            for c in found:
-                for m in (c.get("hierarchy") or {}).get(lvl, []):
-                    t = self.nm(m)
-                    if t and t not in seen:
-                        seen.add(t)
-                        out.append((lvl, t))
-        return out[:3]
-
+    # ---------- controls (D4: one file per job) ----------
     def protect_html(self, j):
-        ms = self.top_measures(j)
-        if ms is None:
+        c = j["controls"]
+        if not c or not c["top3"]:
             body = '<p class="w-placeholder">%s</p>' % self.T("protect_placeholder")
         else:
-            body = ('<ol class="measures">%s</ol>' % "".join(
-                '<li><span class="k">%s</span> %s</li>' % (self.T("lvl_" + lvl), self.esc(t)) for lvl, t in ms))
+            body = '<ol class="measures">%s</ol>' % "".join(
+                '<li><span class="k">%s</span> %s %s</li>' % (self.T("lvl_" + (t["level"] or "ppe")),
+                                                              self.esc(self.nm(t)), self.cites([t["src"]]) if t.get("src") else "")
+                for t in c["top3"])
             body += '<p class="sub">%s</p>' % self.T("protect_employer_first")
-            outs = []
-            for c in self.controls_for(j) or []:
-                for lo in c.get("link_outs") or []:
-                    if lo.get("url") and lo["url"] not in [o[0] for o in outs]:
-                        outs.append((lo["url"], lo.get("org", ""), lo.get("title", "")))
-            if outs:
+            full = []
+            for lvl in HIER:
+                ms = []
+                for it in c["items"]:
+                    f = it["for"]
+                    who = f.get("agent") or f.get("task") or ""
+                    for m in (it["hierarchy"] or {}).get(lvl, []):
+                        ms.append('<li>%s <span class="sub">(%s)</span></li>' % (self.esc(self.nm(m)), self.esc(self.agent_label(who))))
+                if ms:
+                    full.append("<h4>%s</h4><ul>%s</ul>" % (self.T("lvl_" + lvl), "".join(ms)))
+            if c["subst"]:
+                full.append("<h4>%s</h4><ul>%s</ul>" % (self.T("lvl_examples"), "".join(
+                    "<li>%s %s</li>" % (self.esc(self.nm(x)), self.cites([x["src"]]) if x.get("src") else "") for x in c["subst"])))
+            if full:
+                body += '<details class="w-more"><summary>%s</summary>%s</details>' % (self.T("protect_full"), "".join(full))
+            if c["link_outs"]:
                 body += '<ul class="linkouts">%s</ul>' % "".join(
-                    '<li><a href="%s" rel="noopener">%s: %s</a></li>' % (self.esc(u), self.esc(o), self.esc(t)) for u, o, t in outs[:6])
+                    '<li><a href="%s" rel="noopener">%s: %s</a></li>' % (self.esc(lo["url"]), self.esc(lo.get("org", "")), self.esc(lo.get("title", "")))
+                    for lo in c["link_outs"][:8])
         return ('<section class="w-sec" id="protect"><h2>%s</h2>%s<p class="sub">%s</p></section>'
                 % (self.T("h_protect"), body, self.T("mask_note")))
+
+    def agent_label(self, ident):
+        a = self.agents.get(ident)
+        return self.nm(a["name"]) if a else ident
+
+    def top3_text(self, j):
+        c = j["controls"]
+        return [self.nm(t) for t in c["top3"]] if c and c["top3"] else []
 
     # ---------- limits ----------
     def limits_rows(self, agent_ids, jur):
