@@ -1,0 +1,61 @@
+{
+ "_about": "Reconciler, batch energy-services, dry-cleaner, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/dry-cleaner.json, v1-dry-cleaner.json, v2-dry-cleaner.json, decisions-d3.md. All not_quantified prevalence objects have level null.",
+ "job": "dry-cleaner",
+ "items": [
+  {
+   "agent": "Dry cleaning",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived, agreed"
+   ]
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band most -> not_quantified (figure is shops, not workers); level null; basis text kept"
+   ],
+   "basis": [
+    "V1: supported; band describes shops",
+    "V2: change band to not_quantified"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (200 workers figure is Canada)",
+    "V2: derived; period difference minor"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, period=partly)",
+    "V2: doubtful, drop or mainly_past",
+    "rule 1: V2 doubtful and V1 occurs not a plain yes"
+   ]
+  },
+  {
+   "agent": "1,1,1-Trichloroethane",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported; figures are shares of machines",
+    "V2: derived, agreed"
+   ]
+  }
+ ]
+}

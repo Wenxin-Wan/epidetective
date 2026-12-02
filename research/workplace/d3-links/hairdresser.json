@@ -39,7 +39,7 @@
     "band": "not_quantified",
     "basis": "Not applicable; the evaluation is of the occupation. Vol. 99 gives no share exposed.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [],
@@ -70,18 +70,18 @@
      "verified": true
     }
    ],
-   "notes": "Limited human evidence (bladder cancer; Vol. 99 2008 meeting, Vol. 57 1993 earlier). The evaluation concerns the OCCUPATION. Personal use of hair colourants was evaluated separately as Group 3 (not classifiable): 'Personal use of hair colourants is not classifiable as to its carcinogenicity to humans (Group 3).' Do not mix the two on the page. Vol. 99 notes dyes of the 1970s and earlier differed from today's products (some then-used aromatic amines were removed after 1975 mutagenicity findings)."
+   "notes": "Limited human evidence; bladder cancer is the main finding (Vol. 99, 2008 meeting; earlier evaluation in Vol. 57, 1993). The evaluation concerns the OCCUPATION. Personal use of hair colourants was evaluated separately as Group 3 (not classifiable): 'Personal use of hair colourants is not classifiable as to its carcinogenicity to humans (Group 3).' Do not mix the two on the page. Vol. 99 notes dyes of the 1970s and earlier differed from today's products (some then-used aromatic amines were removed after 1975 mutagenicity findings)."
   },
   {
    "job": "hairdresser",
    "agent": "Formaldehyde",
-   "type": "exposure_sources",
+   "type": "task_specific",
    "tier": "T3",
    "prevalence": {
     "band": "not_quantified",
-    "basis": "No share of hairdressers reported. Kumasi study: mean salon formaldehyde 88.67-170.67 µg/m3; 36 of 60 salons above the WHO 100 µg/m3 value.",
+    "basis": "No share of hairdressers reported. Kumasi (60 mixed-service beauty salons, area samples): mean salon formaldehyde by sub-metro 88.67-170.67 ug/m3; 36 of 60 salons above the WHO 100 ug/m3 value. Pierce 2011: simulated use of four professional keratin smoothing products, 8-h TWA 0.02-0.75 ppm.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "current",
    "tasks": [
@@ -104,21 +104,28 @@
    "confidence": "low",
    "sources": [
     {
-     "citation": "Formaldehyde Exposure and Its Potential Health Risk in Some Beauty Salons in Kumasi Metropolis. J Toxicol 2020 (abstract read; full text not read)",
+     "citation": "Formaldehyde Exposure and Its Potential Health Risk in Some Beauty Salons in Kumasi Metropolis. J Toxicol 2020 (full text checked by V1)",
      "url": "https://doi.org/10.1155/2020/8875167",
-     "locator": "Abstract: 60 beauty salons sampled",
-     "quote": "The mean levels of formaldehyde concentrations ranged from 88.67 to 170.67 µg/m3",
+     "locator": "Results: 60 salons offering hair, nail and make-up services; area samples at salon centre",
+     "quote": "The mean levels of formaldehyde concentrations ranged from 88.67 to 170.67 ug/m3",
      "verified": true
     },
     {
-     "citation": "Impact of occupational exposure to formaldehyde in Keratin hair treatments on lung function among salon workers. J Public Health Res 2026 (abstract read; full text not read)",
+     "citation": "Pierce JS et al. Characterization of formaldehyde exposure resulting from the use of four professional hair straightening products. J Occup Environ Hyg 2011;8:686-699 (abstract read)",
+     "url": "https://doi.org/10.1080/15459624.2011.626259",
+     "locator": "Abstract: simulated salon use of four keratin smoothing products; 8-h TWAs 0.02-0.75 ppm",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Impact of occupational exposure to formaldehyde in Keratin hair treatments on lung function among salon workers. J Public Health Res 2026 (abstract read; spirometry study, no air measurement)",
      "url": "https://doi.org/10.1177/22799036261441337",
      "locator": "Abstract Background",
      "quote": "these treatments often contain formaldehyde",
      "verified": true
     }
    ],
-   "notes": "T3 only: measurement studies in beauty salons in Ghana; the keratin-treatment study is a lung function study. No IARC or CAREX document ties formaldehyde to hairdressing. Product content varies and has been regulated in the EU. Formaldehyde is Group 1 (nasopharynx, leukaemia)."
+   "notes": "T3 only, low confidence: Kumasi is an area-sampling study in mixed beauty salons; Pierce 2011 is a simulation of keratin smoothing products; the keratin paper measures lung function. No IARC or CAREX document ties formaldehyde to hairdressing. Product content varies and has been regulated in the EU. Formaldehyde is Group 1 (nasopharynx, leukaemia)."
   }
  ],
  "considered_not_included": [

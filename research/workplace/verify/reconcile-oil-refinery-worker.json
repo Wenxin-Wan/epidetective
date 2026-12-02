@@ -1,0 +1,94 @@
+{
+ "_about": "Reconciler, batch energy-services, oil-refinery-worker, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/oil-refinery-worker.json, v1-oil-refinery-worker.json, v2-oil-refinery-worker.json, decisions-d3.md. All not_quantified prevalence objects have level null.",
+ "job": "oil-refinery-worker",
+ "items": [
+  {
+   "agent": "Petroleum refining (occupational)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived, agreed"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived, agreed"
+   ]
+  },
+  {
+   "agent": "Automotive gasoline",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: removed 'on their hands' (Vol. 45 has no skin-exposure data), en and zh",
+    "prevalence basis relabelled as total hydrocarbons (Table 6)"
+   ],
+   "basis": [
+    "V1: partly_supported (how=no)",
+    "V2: derived (task_specific, minor)"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived (mainly_past per V2; period left past_and_current, V1 period yes and notes say replacement began in 1960s)"
+   ]
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period past_and_current -> mainly_past",
+    "tasks cleared (unit operation did not match lubricant/wax units)",
+    "how rewritten around Vol. 100F wax-unit pressmen 1937-56; skin exposure fell sharply",
+    "locator Vol. 100F corrected to Sect. 2.2 with quote",
+    "kept low"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, period=no)",
+    "V2: shared weak link, keep low or drop; occurs check not 'yes' but V2 derived it too so not listed as absent"
+   ]
+  },
+  {
+   "agent": "Nickel compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence basis corrected: Sect. 2.5(p) has nickel oxide measurements",
+    "confidence low -> medium",
+    "how rewritten around furnace-box and scaffolding cleaning (no catalyst-handling data); zh matched",
+    "tasks reduced to turnaround maintenance",
+    "locators Sect. 2.5(p) and Table 5"
+   ],
+   "basis": [
+    "V1: partly_supported (prevalence=no, how=partly)",
+    "V2: derived, low"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence basis and locator corrected to Sect. 2.5(m) (turnaround measurements, one refinery)",
+    "confidence low -> medium"
+   ],
+   "basis": [
+    "V1: partly_supported (prevalence=no)",
+    "V2: derived, low"
+   ]
+  }
+ ]
+}

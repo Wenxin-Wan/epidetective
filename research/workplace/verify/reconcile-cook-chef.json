@@ -1,0 +1,32 @@
+{
+ "_about": "Reconciler, batch energy-services, cook-chef, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/cook-chef.json, v1-cook-chef.json, v2-cook-chef.json, decisions-d3.md. All not_quantified prevalence objects have level null.",
+ "job": "cook-chef",
+ "items": [
+  {
+   "agent": "Frying, high-temperature emissions",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "Group 2A quote moved to its own source with locator Section 5 Evaluation; Table 1.11 locator lists Finland, Norway, Shenzhen, Beijing, Taiwan, Korea",
+    "'Chinese cafeteria kitchens' relabelled as Kaohsiung, Taiwan"
+   ],
+   "basis": [
+    "V1: supported; quote/locator mismatch",
+    "V2: derived (task_specific, minor; type left)"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "confidence medium -> high",
+    "added Vol. 95 Table 1.11 and the 2019 Taiwan personal-sampling paper; prevalence basis lists measured values"
+   ],
+   "basis": [
+    "V1: supported; better supported than stated",
+    "V2: derived, medium (task_specific minor; type left)"
+   ]
+  }
+ ]
+}

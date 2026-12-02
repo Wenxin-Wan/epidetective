@@ -45,7 +45,7 @@
      "quote": null,
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "road transport"
    },
    "period": "past_and_current",
@@ -105,12 +105,12 @@
      "verified": true
     }
    ],
-   "notes": "Vol. 105: professional drivers have lower average elemental carbon (about 2 µg/m3) than miners (>100) or diesel mechanics (20-40), but occupational cohorts including heavy-duty, bus and taxi drivers contributed to the Group 1 evaluation (lung; limited for bladder). Levels vary widely within job title. Truck emission standards change exposure over time."
+   "notes": "Vol. 105: professional drivers have lower average elemental carbon (about 2 ug/m3) than miners (>100) or diesel mechanics (20-40). The Working Group gave less weight to studies of occupations such as heavy-duty vehicle, bus and taxi drivers; the informative cohorts were miners, railroad workers and transport-industry (trucking) workers. Group 1 (lung; limited for bladder). Levels vary widely within job title. Truck emission standards change exposure over time."
   },
   {
    "job": "driver",
    "agent": "Benzene",
-   "type": "exposure_sources",
+   "type": "task_specific",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
@@ -122,15 +122,15 @@
      "quote": null,
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "road transport"
    },
    "period": "past_and_current",
    "tasks": [
     {
-     "id": "urban-delivery",
-     "en": "urban delivery in traffic",
-     "zh": "市区配送"
+     "id": "loading-unloading",
+     "en": "loading and unloading",
+     "zh": "装卸货"
     },
     {
      "id": "depot-refuelling",
@@ -145,8 +145,8 @@
     }
    ],
    "how": {
-    "en": "Benzene is in petrol vapour and exhaust; delivery, courier and taxi drivers breathe it in traffic and when refuelling.",
-    "zh": "汽油油气和尾气里有苯；送货、快递、出租车司机在路上和加油时会吸入。"
+    "en": "Benzene is in petrol vapour: tanker drivers breathe it when petrol is transferred from the tanker to storage tanks; other drivers have mostly low-level exposure from traffic exhaust and refuelling.",
+    "zh": "汽油油气里含苯：油罐车司机往储罐卸油时会吸入；其他司机主要是在路上吸入尾气、加油时接触，水平较低。"
    },
    "confidence": "medium",
    "sources": [
@@ -170,9 +170,16 @@
      "locator": "Section 3.6.1, Table 20",
      "quote": null,
      "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(ii) Gasoline tanker drivers (Lovreglio 2010: tanker drivers had higher BTEX exposure than service-station attendants)",
+     "quote": null,
+     "verified": true
     }
    ],
-   "notes": "Vol. 138: bus drivers in Genoa 20 µg/m3 vs referents 8 µg/m3 (Farmer 2005), so well below service-station levels. Low-level exposure."
+   "notes": "Task-specific for tanker work; other drivers have low-level exposure. Vol. 138: bus drivers in Genoa 20 ug/m3 vs referents 8 ug/m3 (Farmer 2005); taxi drivers 200-300 ug/m3 (Bahrami 2007). WES figures are circumstance shares of all benzene-exposed workers, not driver prevalence."
   },
   {
    "job": "driver",
@@ -183,7 +190,7 @@
     "band": "not_quantified",
     "basis": "No share reported; applies to fuel tanker drivers only.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -219,50 +226,6 @@
     }
    ],
    "notes": "Only for fuel tanker drivers (a sub-group of the driver job). Vol. 138: tanker drivers studied by Lovreglio 2010 had higher BTEX exposure than service-station attendants; closed systems with vapour recovery couplers are now the norm in many countries."
-  },
-  {
-   "job": "driver",
-   "agent": "Night shift work",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "IARC Q&A names transportation among sectors with higher percentages of night-shift workers, no figure for drivers.",
-    "source": null,
-    "level": "sector",
-    "setting": "road transport"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "night-driving",
-     "en": "night driving shifts",
-     "zh": "夜班驾驶"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Some drivers work at night or on rotating shifts, which disturbs the body's day-night rhythm.",
-    "zh": "有的司机跑夜班或倒班，打乱了正常的作息节律。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 124 (2019), Questions and Answers on night shift work",
-     "url": "https://www.iarc.who.int/wp-content/uploads/2019/07/QA_Monographs_Volume124.pdf",
-     "locator": "Introduction paragraph on who works night shifts",
-     "quote": "Higher percentages of night shift workers are seen in the manufacturing, medical, retail, service (including information technology), and transportation sectors.",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work: 6. Evaluation and rationale",
-     "url": "https://publications.iarc.who.int/download/124-12-Section6.pdf",
-     "locator": "Section 6.4 Overall evaluation",
-     "quote": "Night shift work is probably carcinogenic to humans (Group 2A).",
-     "verified": true
-    }
-   ],
-   "notes": "Sector-level statement only; IARC rated the evidence limited (breast, prostate, colon, rectum). A job-level source on night driving (e.g. Eurofound European Working Conditions Survey by occupation) was not retrieved in this pass; should be added before publication."
   }
  ],
  "considered_not_included": [
@@ -285,6 +248,10 @@
   {
    "agent": "Gasoline engine exhaust (not in explorer, Group 2B)",
    "reason": "Vol. 105 ranks professional drivers first in on-road gasoline exhaust exposure ('professional drivers > border inspectors > tollbooth workers > car mechanics > service station attendants'); not an explorer agent; listed in summary."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "Only a sector-level statement (IARC Q&A: transportation sector has higher percentages of night-shift workers); nothing shows that drivers work nights. A job-level source (Eurostat or Eurofound night-work shares for drivers) was not found (decision 10)."
   }
  ]
 }

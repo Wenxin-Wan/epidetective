@@ -39,7 +39,7 @@
     "band": "not_quantified",
     "basis": "Not applicable; evaluation of the industry's exposures.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [],
@@ -78,8 +78,8 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "basis": "Share of dry-cleaning businesses using it, not of workers: about 70% of US dry-cleaners in 2007, two thirds in Denmark and 90% in France (Vol. 106). Workers in those shops are exposed through machine tasks.",
+    "band": "not_quantified",
+    "basis": "Not a share of workers. Share of dry-cleaning businesses using the solvent: about 70% of US dry-cleaners in 2007, two thirds in Denmark and 90% in France (Vol. 106). Workers in those shops are exposed through machine tasks.",
     "source": {
      "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Tetrachloroethylene",
      "url": "https://publications.iarc.who.int/download/mono106-002_new.pdf",
@@ -87,7 +87,7 @@
      "quote": "In 2007, tetrachloroethylene was used by about 70% of dry-cleaners in the USA",
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "dry cleaning and laundries"
    },
    "period": "past_and_current",
@@ -147,7 +147,7 @@
      "verified": true
     }
    ],
-   "notes": "Personal exposures in Nordic dry cleaning fell from a median of about 20 ppm (mid-1970s) to about 3 ppm (2000) (Vol. 106); recent studies in Egypt and Iran still show about 100 ppm. Group 2A (bladder limited). Many shops use PCE in newer closed machines; the band describes the solvent in shops only."
+   "notes": "Personal exposures in Nordic dry cleaning fell from a median of about 20 ppm (mid-1970s) to about 3 ppm (2000) (Vol. 106); recent studies in Egypt and Iran still show about 100 ppm. Group 2A (bladder limited). Many shops use PCE in newer closed machines; the figures describe shops using the solvent, not workers."
   },
   {
    "job": "dry-cleaner",
@@ -164,7 +164,7 @@
      "quote": null,
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "dry cleaning and laundries"
    },
    "period": "past_and_current",
@@ -228,60 +228,6 @@
   },
   {
    "job": "dry-cleaner",
-   "agent": "Benzene",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "WES 2022-23: among EU workers exposed to benzene, 3% used solvent cleaners to clean stains from fabrics and 3% used petroleum-distillate solvents for dry cleaning (shares of exposed workers, Table 20).",
-    "source": null,
-    "level": "sector",
-    "setting": "dry cleaning and laundries"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "spot-removal",
-     "en": "spot removal with solvents",
-     "zh": "溶剂去渍"
-    },
-    {
-     "id": "load-unload-machines",
-     "en": "loading and unloading dry-cleaning machines",
-     "zh": "干洗机装卸衣物"
-    }
-   ],
-   "products": [
-    {
-     "en": "petroleum-distillate (hydrocarbon) dry-cleaning solvents; benzene-based cleaners in the early 1900s",
-     "zh": "石油馏分（烃类）干洗溶剂；早年的苯类清洗剂"
-    }
-   ],
-   "how": {
-    "en": "Benzene can be present in petroleum-based cleaning solvents; early dry cleaning used benzene itself.",
-    "zh": "石油系干洗溶剂里可能含苯；早期干洗还直接用过苯。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.6.1 Benzene, Table 20 (stain cleaners 3%; hydrocarbon dry cleaners 3%)",
-     "quote": null,
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 63 (1995), Dry Cleaning, Some Chlorinated Solvents and Other Industrial Chemicals: Dry cleaning",
-     "url": "https://publications.iarc.who.int/download/mono63-5.pdf",
-     "locator": "Section 1.1 Historical overview",
-     "quote": "benzene (see IARC, 1987a), benzine (light petroleum naphtha), benzoline",
-     "verified": true
-    }
-   ],
-   "notes": "Low confidence: WES infers benzene from the type of solvent, no measurement in dry cleaners. Historic benzene use is mainly past."
-  },
-  {
-   "job": "dry-cleaner",
    "agent": "1,1,1-Trichloroethane",
    "type": "exposure_sources",
    "tier": "T2",
@@ -289,7 +235,7 @@
     "band": "not_quantified",
     "basis": "Vol. 63: 5% of Japanese dry-cleaning machines (1,800) used it in 1989; <1% in a US survey.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "mainly_past",
    "tasks": [
@@ -358,6 +304,10 @@
   {
    "agent": "Industrial laundering of hospital linen",
    "reason": "No carcinogen data found for this task."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "Rule 1 (V2 doubtful and V1 occurs = partly): benzene is inferred from solvent type (WES circumstance shares of benzene-exposed workers) and from historical benzene use (Vol. 63); Vol. 63 found no benzene in 71 French spotting agents; no dry-cleaner measurement. At most mainly past."
   }
  ]
 }

@@ -45,7 +45,7 @@
      "quote": null,
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "vehicle repair"
    },
    "period": "past_and_current",
@@ -119,7 +119,7 @@
      "quote": null,
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "vehicle repair"
    },
    "period": "past_and_current",
@@ -185,7 +185,7 @@
     "band": "not_quantified",
     "basis": "No share reported; Vol. 138 calls data on mechanics limited.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -210,7 +210,7 @@
     "en": "Mechanics get petrol on hands and breathe vapour when repairing fuel systems, draining tanks and cleaning up spills, and use petroleum-based degreasers.",
     "zh": "修油路、放油、清理漏油时手上沾汽油、吸入油气，还要用石油类清洗剂。"
    },
-   "confidence": "high",
+   "confidence": "medium",
    "sources": [
     {
      "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
@@ -220,7 +220,7 @@
      "verified": true
     }
    ],
-   "notes": "Vol. 138 (2025) Group 1."
+   "notes": "Vol. 138 (2025) Group 1. Reconcile: confidence high -> medium (the monograph calls the mechanic data limited; no gasoline measurement)."
   },
   {
    "job": "car-mechanic",
@@ -229,9 +229,9 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "basis": "Not quantified. Vol. 100C: Finnish register 2006 listed about 1500 workers, mainly construction workers and auto mechanics, as exposed to asbestos despite the total ban; US NIOSH brake-servicing TWA 0.004-0.28 fibres/ml.",
+    "basis": "Not quantified. Vol. 100C: Finnish register 2006 listed about 1500 workers, mainly construction workers and auto mechanics, as exposed to asbestos despite the total ban; US NIOSH brake-servicing time-weighted averages 0.004-0.28 fibres/ml (1-6 hour samples).",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -248,8 +248,8 @@
     }
    ],
    "how": {
-    "en": "Asbestos in brake and clutch parts is released as dust when parts are removed, blown out or brushed clean.",
-    "zh": "拆刹车片、离合器片，用气枪吹或刷灰时，里面的石棉会变成粉尘飞出来。"
+    "en": "Asbestos in older or non-compliant brake and clutch parts is released as dust when parts are removed, blown out or brushed clean; today's exposure comes mainly from old vehicles and imported parts.",
+    "zh": "老车或不合规配件的刹车片、离合器片里含石棉，拆卸、用气枪吹或刷灰时会变成粉尘飞出来；现在的接触主要来自旧车和进口配件。"
    },
    "confidence": "high",
    "sources": [
@@ -279,54 +279,6 @@
   },
   {
    "job": "car-mechanic",
-   "agent": "Tetrachloroethylene",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "No share reported; in 2004 aerosol automotive cleaners were 12% of US tetrachloroethylene use.",
-    "source": null,
-    "level": "job"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "solvent-degreasing",
-     "en": "degreasing with solvents",
-     "zh": "溶剂清洗"
-    }
-   ],
-   "products": [
-    {
-     "en": "aerosol brake, engine and carburettor cleaners (some contain tetrachloroethylene)",
-     "zh": "刹车、发动机、化油器清洗喷剂（有些含四氯乙烯）"
-    }
-   ],
-   "how": {
-    "en": "Spray cleaners used on brakes and engines can contain chlorinated solvents that are breathed in and absorbed through skin.",
-    "zh": "清洗刹车、发动机的喷剂有的含氯代溶剂，会被吸入，也能通过皮肤吸收。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Tetrachloroethylene",
-     "url": "https://publications.iarc.who.int/download/mono106-002_new.pdf",
-     "locator": "Section 1.2 Use: metal degreasing in the automotive and metal industries",
-     "quote": "Tetrachloroethylene is used as a solvent in aerosol products for cleaning tyres, brakes, engines, carburettors and wire",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents: Tetrachloroethylene",
-     "url": "https://publications.iarc.who.int/download/mono106-002_new.pdf",
-     "locator": "Section 3 Cancer in humans (introduction)",
-     "quote": "While tetrachloroethylene has been used in several occupations, including vehicle repair, other mechanics, printers, and electricians",
-     "verified": true
-    }
-   ],
-   "notes": "Product content varies; formulations changed. Check the safety data sheet. Low confidence: product use documented, no exposure measurement for mechanics."
-  },
-  {
-   "job": "car-mechanic",
    "agent": "1,1,1-Trichloroethane",
    "type": "task_specific",
    "tier": "T2",
@@ -334,7 +286,7 @@
     "band": "not_quantified",
     "basis": "No share reported.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "mainly_past",
    "tasks": [
@@ -360,14 +312,14 @@
      "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane (Monograph 1)",
      "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
      "locator": "Section 1.4.4 Occupational exposure",
-     "quote": null,
+     "quote": "machine and engine mechanics (Talibov et al., 2017)",
      "verified": true
     },
     {
      "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane (Monograph 1)",
      "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
      "locator": "Section 1.4.4 Occupational exposure: pre-Montreal Protocol era; US EPA list of automotive and electric-tool repair shops using it for cleaning",
-     "quote": null,
+     "quote": "automotive and electric-tool repair shops (US EPA 1994a)",
      "verified": true
     }
    ],
@@ -382,7 +334,7 @@
     "band": "not_quantified",
     "basis": "No share reported; one US measurement: technicians doing chemical paint stripping 26-120 ppm TWA (Enander 2004).",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -416,147 +368,40 @@
   },
   {
    "job": "car-mechanic",
-   "agent": "Welding fumes",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "No share reported; non-exhaustive co-exposure list.",
-    "source": null,
-    "level": "job"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "bodywork-grinding-spraying",
-     "en": "body work: grinding, filling, spraying, paint stripping",
-     "zh": "钣金打磨喷漆"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Recorded as a co-exposure of automobile mechanics in job-exposure matrices (welding in body repair).",
-    "zh": "在职业接触矩阵中，汽车修理工被记录有这项接触（如钣金焊接、打磨、喷漆时）。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
-     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
-     "locator": "Table 1.10 Non-exhaustive list of co-exposures (automobile mechanics; references: Menicagli 2018; MatEmESp; JEMs CANJEM and MatEmESp)",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "Evidence is a tick in IARC's co-exposure table built from Canadian (CANJEM) and Spanish (MatEmESp) job-exposure matrices; no concentrations. Owner/second pass should read CANJEM directly before keeping this link."
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "Chromium(VI) compounds",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "No share reported; non-exhaustive co-exposure list.",
-    "source": null,
-    "level": "job"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "bodywork-grinding-spraying",
-     "en": "body work: grinding, filling, spraying, paint stripping",
-     "zh": "钣金打磨喷漆"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Recorded as a co-exposure of automobile mechanics in job-exposure matrices (chromate-containing primers and paints).",
-    "zh": "在职业接触矩阵中，汽车修理工被记录有这项接触（如钣金焊接、打磨、喷漆时）。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
-     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
-     "locator": "Table 1.10 Non-exhaustive list of co-exposures (automobile mechanics; references: Vitayavirasuk 2005; NIOSH 2018b; CANJEM; JEMs CANJEM and MatEmESp)",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "Evidence is a tick in IARC's co-exposure table built from Canadian (CANJEM) and Spanish (MatEmESp) job-exposure matrices; no concentrations. Owner/second pass should read CANJEM directly before keeping this link."
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "Nickel compounds",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "basis": "No share reported; non-exhaustive co-exposure list.",
-    "source": null,
-    "level": "job"
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "bodywork-grinding-spraying",
-     "en": "body work: grinding, filling, spraying, paint stripping",
-     "zh": "钣金打磨喷漆"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Recorded as a co-exposure of automobile mechanics in job-exposure matrices (metal dust and welding).",
-    "zh": "在职业接触矩阵中，汽车修理工被记录有这项接触（如钣金焊接、打磨、喷漆时）。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
-     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
-     "locator": "Table 1.10 Non-exhaustive list of co-exposures (automobile mechanics; references: Ikese 2021; MatEmESp; JEMs CANJEM and MatEmESp)",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "Evidence is a tick in IARC's co-exposure table built from Canadian (CANJEM) and Spanish (MatEmESp) job-exposure matrices; no concentrations. Owner/second pass should read CANJEM directly before keeping this link."
-  },
-  {
-   "job": "car-mechanic",
    "agent": "Cadmium & cadmium compounds",
    "type": "exposure_sources",
-   "tier": "T2",
+   "tier": "T3",
    "prevalence": {
     "band": "not_quantified",
-    "basis": "No share reported; non-exhaustive co-exposure list.",
+    "basis": "No share of workers reported. Khan 2023: blood cadmium 4.45 +/- 0.65 ug/dL in 10 mechanics (Mingora, Pakistan), the highest of the metals measured and higher than controls; biomonitoring in one small sample.",
     "source": null,
-    "level": "job"
+    "level": null
    },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "bodywork-grinding-spraying",
-     "en": "body work: grinding, filling, spraying, paint stripping",
-     "zh": "钣金打磨喷漆"
-    }
-   ],
+   "period": "current",
+   "tasks": [],
    "products": [],
    "how": {
-    "en": "Recorded as a co-exposure of automobile mechanics in job-exposure matrices (metal parts and coatings).",
-    "zh": "在职业接触矩阵中，汽车修理工被记录有这项接触（如钣金焊接、打磨、喷漆时）。"
+    "en": "In one small study in Pakistan, blood cadmium was higher in 10 car mechanics than in a comparison group; this is a body measurement, not an air measurement, and the source of the cadmium was not established.",
+    "zh": "巴基斯坦一项小样本研究中，10名汽车修理工的血镉高于对照组；这是体内检测而不是空气检测，镉的来源也没有查明。"
    },
    "confidence": "low",
    "sources": [
     {
+     "citation": "Khan et al. 2023, Front Public Health (PMC10662099; full text read by V1)",
+     "url": "https://doi.org/10.3389/fpubh.2023.1277182",
+     "locator": "Results, blood metals in automobile mechanics vs controls (Mingora, Pakistan)",
+     "quote": "in the case of cadmium (Cd), the mechanics' group exhibited the highest level of exposure (4.45 +/- 0.65 ug/dL)",
+     "verified": true
+    },
+    {
      "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
      "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
-     "locator": "Table 1.10 Non-exhaustive list of co-exposures (automobile mechanics; references: Khan 2023b; JEMs CANJEM and MatEmESp)",
+     "locator": "Table 1.10 Non-exhaustive list of co-exposures (automobile mechanics; reference Khan 2023b)",
      "quote": null,
      "verified": true
     }
    ],
-   "notes": "Evidence is a tick in IARC's co-exposure table built from Canadian (CANJEM) and Spanish (MatEmESp) job-exposure matrices; no concentrations. Owner/second pass should read CANJEM directly before keeping this link."
+   "notes": "T3, low confidence: biomonitoring (blood) in one small Pakistani sample; no air measurement and no cadmium compound identified. The link to welding fumes is the authors' interpretation. Also a tick in IARC Vol. 138 Table 1.10 (job-exposure matrices CANJEM and MatEmESp, not opened)."
   }
  ],
  "considered_not_included": [
@@ -583,6 +428,22 @@
   {
    "agent": "Methylene chloride in aerosols and other solvents (toluene, xylene, hexane)",
    "reason": "Toluene and xylene are not classified as carcinogens by IARC (Group 3); hexane not carcinogens in explorer."
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "reason": "Rule 1 (V2 doubtful and V1 occurs = partly): Vol. 106 documents product use only (aerosol brake and engine cleaners; 12% of US use in 2004) and vehicle repair among occupations studied, with no exposure measurement for mechanics. Products can contain it; check the safety data sheet."
+  },
+  {
+   "agent": "Welding fumes",
+   "reason": "V1 not_supported: the cited paper (Menicagli 2018) measures salivary oxidative stress, not welding fumes; CANJEM and MatEmESp could not be opened. Only a job-exposure-matrix tick in Vol. 138 Table 1.10."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "V1 not_supported: the cited study (Vitayavirasuk 2005) is of spray painters in auto body shops and measured total chromium, not Cr(VI). Spray painting is a painter task (decisions-d3 item 7: cross-reference to the painter page)."
+  },
+  {
+   "agent": "Nickel compounds",
+   "reason": "V1 source_unreachable: the basis (Ikese 2021, spent engine oil and fingernails, Nigeria) could not be opened and is not an occupational nickel-compound exposure measurement; otherwise a job-exposure-matrix tick only."
   }
  ]
 }

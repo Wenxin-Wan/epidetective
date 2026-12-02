@@ -50,7 +50,7 @@
      "quote": null,
      "verified": true
     },
-    "level": "sector",
+    "level": null,
     "setting": "nuclear and radiation industries (all jobs)"
    },
    "period": "past_and_current",
@@ -83,8 +83,8 @@
     }
    ],
    "how": {
-    "en": "External radiation from the reactor, fuel and sealed sources reaches workers in controlled areas, mostly at low individually monitored doses; industrial radiography can give higher doses.",
-    "zh": "反应堆、燃料和探伤用放射源发出的射线照到控制区里的工作人员身上，剂量一般较低并有个人剂量监测；工业探伤的剂量可能更高。"
+    "en": "External radiation from the reactor, fuel and sealed sources reaches workers in controlled areas, mostly at low individually monitored doses.",
+    "zh": "反应堆、燃料和放射源发出的射线照到控制区里的工作人员身上，剂量一般较低并有个人剂量监测。"
    },
    "confidence": "high",
    "sources": [
@@ -117,7 +117,7 @@
      "verified": true
     }
    ],
-   "notes": "Mean annual occupational dose fell from 1.9 mSv (1975-79) to 0.6 mSv (1990-94) (Vol. 100D). Group 1; sufficient evidence for many cancers. Doses in the early decades of the nuclear industry were higher than today. Chinese data not checked."
+   "notes": "Mean annual occupational dose fell from 1.9 mSv (1975-79) to 0.6 mSv (1990-94) (Vol. 100D). Group 1; sufficient evidence for many cancers. Doses in the early decades of the nuclear industry were higher than today. Chinese data not checked. Reconcile: unsourced sentence on industrial radiography giving higher doses removed (Vol. 100D Table 1.3 shows a lower average for industrial uses, 0.5 mSv, than for the fuel cycle, 1.8 mSv)."
   },
   {
    "job": "radiation-worker",
@@ -126,10 +126,9 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "basis": "Not quantified here. Vol. 100D Table 1.3: 'above-ground workplaces (radon)' about 1.25 million monitored workers, average dose 4.8 mSv/yr (UNSCEAR 2000), across all jobs; uranium mining is among the most exposed.",
+    "basis": "Not quantified for this job. Vol. 100D Table 1.3 has no radon row for uranium mining (it sits in the 'nuclear fuel cycle' row, about 800 000 monitored workers, 1.8 mSv, all fuel-cycle jobs). The 'above-ground workplaces (radon)' row (about 1.25 million monitored workers, average 4.8 mSv/yr, UNSCEAR 2000) concerns other workplaces, not this job.",
     "source": null,
-    "level": "sector",
-    "setting": "nuclear and radiation industries (all jobs)"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -168,7 +167,7 @@
     {
      "citation": "IARC Monographs Vol. 100D (2012), Radiation: X- and gamma-radiation and neutron radiation",
      "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
-     "locator": "Table 1.3 (mining other than coal 2.7 mSv/yr; above-ground workplaces radon 4.8 mSv/yr)",
+     "locator": "Table 1.3 (rows: nuclear fuel cycle incl. uranium mining 1.8 mSv/yr; mining other than coal 2.7 mSv/yr; above-ground workplaces (radon) 4.8 mSv/yr)",
      "quote": null,
      "verified": true
     }
@@ -184,7 +183,7 @@
     "band": "not_quantified",
     "basis": "No share reported.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
@@ -230,7 +229,7 @@
     "band": "not_quantified",
     "basis": "No share reported; exposure limited to workers processing plutonium.",
     "source": null,
-    "level": "job"
+    "level": null
    },
    "period": "past_and_current",
    "tasks": [
