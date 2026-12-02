@@ -1,0 +1,390 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "job": {
+  "id": "asbestos-demolition",
+  "name": {
+   "en": "Asbestos removal, demolition and insulation worker",
+   "zh": "石棉拆除、拆房、保温绝热工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "strip-acm",
+   "en": "stripping asbestos-containing materials",
+   "zh": "清除含石棉材料"
+  },
+  {
+   "id": "demolition",
+   "en": "demolition and breaking of walls and floors",
+   "zh": "拆墙破地"
+  },
+  {
+   "id": "lagging",
+   "en": "lagging and insulating pipes and boilers (and removing old lagging)",
+   "zh": "管道锅炉保温(及拆除旧保温层)"
+  },
+  {
+   "id": "cutting-boards",
+   "en": "cutting insulation boards and sheets",
+   "zh": "切割保温板、板材"
+  },
+  {
+   "id": "waste",
+   "en": "bagging and disposing of waste",
+   "zh": "废料装袋清运"
+  }
+ ],
+ "items": [
+  {
+   "job": "asbestos-demolition",
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "strip-acm",
+     "en": "stripping asbestos-containing materials",
+     "zh": "清除含石棉材料"
+    },
+    {
+     "id": "demolition",
+     "en": "demolition and breaking of walls and floors",
+     "zh": "拆墙破地"
+    },
+    {
+     "id": "lagging",
+     "en": "lagging and insulating pipes and boilers (and removing old lagging)",
+     "zh": "管道锅炉保温(及拆除旧保温层)"
+    },
+    {
+     "id": "cutting-boards",
+     "en": "cutting insulation boards and sheets",
+     "zh": "切割保温板、板材"
+    },
+    {
+     "id": "waste",
+     "en": "bagging and disposing of waste",
+     "zh": "废料装袋清运"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos insulation, lagging and sprayed coatings",
+     "zh": "石棉保温层、喷涂石棉"
+    },
+    {
+     "en": "asbestos-cement sheets and pipes",
+     "zh": "石棉水泥板、管"
+    }
+   ],
+   "how": {
+    "en": "Breaking out, stripping or cutting old asbestos-containing materials releases fibres that workers breathe; today this mostly happens in maintenance, refurbishment and removal of old buildings.",
+    "zh": "拆除、清理或切割含石棉的旧材料会释放石棉纤维;现在的接触主要发生在旧建筑的维修、翻新和清除中。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.5 (occupational exposure)",
+     "quote": "current occupational exposures to asbestos primarily occur during maintenance activities or remediation of buildings that contain asbestos",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.5, Hagemeyer et al. 2006 (West Germany, historical)",
+     "quote": "removal of asbestos insulations in the ship repair industry (320 [f/mL])",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 9 and Table 11 (Removal of asbestos-containing materials: 7% of asbestos-exposed workers; control-measure use tabulated in Table 11; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Asbestos: occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
+     "locator": "Occupational exposures overview",
+     "quote": "Many of the workers currently expected to be exposed work in the construction sector",
+     "verified": true
+    }
+   ],
+   "notes": "Period: insulation and removal exposures were much higher in 1940-1970 (insulators ~8-9 f/mL median 1940-65, Williams 2007a in IARC 100C), far lower under modern controls. EU asbestos ban 2005 (WES); China not checked here. No prevalence share because the job is defined by the exposure."
+  },
+  {
+   "job": "asbestos-demolition",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "exposure to RCS (57.5% vs 8.4%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "demolition",
+     "en": "demolition and breaking of walls and floors",
+     "zh": "拆墙破地"
+    },
+    {
+     "id": "cutting-boards",
+     "en": "cutting insulation boards and sheets",
+     "zh": "切割保温板、板材"
+    }
+   ],
+   "products": [
+    {
+     "en": "concrete, brick, mortar and plaster",
+     "zh": "混凝土、砖、砂浆、抹灰层"
+    }
+   ],
+   "how": {
+    "en": "Breaking concrete, masonry and plaster with hand tools or machines makes respirable silica dust.",
+    "zh": "破拆混凝土、砖墙、抹灰层会产生可吸入的含二氧化硅粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.2 (Construction)",
+     "quote": "Masonry, concrete work, demolition",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.3, Tjoe-Nij et al. 2003 (Netherlands) and Woskie et al. 2002 (USA) (Demolition worker 1.1 (4.0) mg/m3 in one study; 0.14 mg/m3 in another (geometric means, respirable crystalline silica); transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 12 (Demolitions or teardowns (in construction trades): 4% of RCS-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Quote in the second source is a summary of table values, not verbatim."
+  },
+  {
+   "job": "asbestos-demolition",
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "EU WES 2022-23: 19.1% of workers in specialised construction probably exposed to lead. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "lead and inorganic compounds in specialised construction activities (19.1% vs 3.8%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "demolition",
+     "en": "demolition and breaking of walls and floors",
+     "zh": "拆墙破地"
+    },
+    {
+     "id": "cutting-boards",
+     "en": "cutting insulation boards and sheets",
+     "zh": "切割保温板、板材"
+    }
+   ],
+   "products": [
+    {
+     "en": "old lead-based paint",
+     "zh": "旧的含铅漆"
+    }
+   ],
+   "how": {
+    "en": "Breaking out or burning off old lead paint, and cutting old lead pipework, put lead dust or fume in the air.",
+    "zh": "拆除、切割涂有旧含铅漆的构件和旧铅管,会产生含铅粉尘或烟。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 46 (Stripping old paint that was likely to have been applied before 2001: 5% of lead-exposed workers (sanding, blasting or grinding: 5%); transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Group 2A (stomach cancer, limited)."
+  },
+  {
+   "job": "asbestos-demolition",
+   "agent": "Polychlorinated biphenyls",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "demolition",
+     "en": "demolition and breaking of walls and floors",
+     "zh": "拆墙破地"
+    }
+   ],
+   "products": [
+    {
+     "en": "old sealants and caulks in buildings of the 1960s-70s",
+     "zh": "60-70年代建筑的旧密封胶、嵌缝胶"
+    }
+   ],
+   "how": {
+    "en": "Removing old PCB-containing sealants and materials (abatement) can expose workers to PCBs.",
+    "zh": "清除含多氯联苯的旧密封胶等材料时,工人会接触多氯联苯。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 107 (2016), Polychlorinated biphenyls, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono107-006-PCBs-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "More recent exposures may occur during abatement in construction (up to 120 µg/m3)",
+     "verified": true
+    }
+   ],
+   "notes": "IARC states abatement in construction only; no worker count."
+  },
+  {
+   "job": "asbestos-demolition",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "AWES 2011-12 (Australia), construction industry: 37% of respondents probably exposed. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Diesel engine exhaust 37% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "demolition",
+     "en": "demolition and breaking of walls and floors",
+     "zh": "拆墙破地"
+    },
+    {
+     "id": "waste",
+     "en": "bagging and disposing of waste",
+     "zh": "废料装袋清运"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Demolition machinery, compressors and lorries run on diesel on site.",
+    "zh": "拆除机械、空压机、运渣车多用柴油,现场会吸入尾气。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "are exposed to levels of elemental carbon of around 10",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "asbestos-demolition",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "demolition",
+     "en": "demolition and breaking of walls and floors",
+     "zh": "拆墙破地"
+    }
+   ],
+   "products": [
+    {
+     "en": "chromate paint on old structures",
+     "zh": "旧构件上的铬酸盐漆"
+    }
+   ],
+   "how": {
+    "en": "Removing old chromate paint with abrasive blasting or burning releases chromium(VI).",
+    "zh": "喷砂或烧除旧的铬酸盐漆层会释放六价铬。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.5.2",
+     "quote": "chromate-paint removal with abrasive blasting",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Man-made vitreous fibres (mineral wool, glass wool)",
+   "reason": "Not in the explorer; IARC Group 3 (not classifiable) per D2 note, not verified here."
+  },
+  {
+   "agent": "Welding fumes",
+   "reason": "Torch cutting of steel structures during demolition: no source."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "Much of this work is enclosed or screened; no job-level source."
+  },
+  {
+   "agent": "Benzo[a]pyrene / coal tar",
+   "reason": "Removal of tar-containing roofing is covered under the roofer job."
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "job": {
+  "id": "road-paver",
+  "name": {
+   "en": "Road paver and asphalt worker",
+   "zh": "沥青铺路工、道路施工工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "hot-asphalt",
+   "en": "laying hot asphalt with paver and screed",
+   "zh": "摊铺热沥青"
+  },
+  {
+   "id": "raking",
+   "en": "hand raking and finishing",
+   "zh": "人工耙平"
+  },
+  {
+   "id": "rolling",
+   "en": "operating rollers",
+   "zh": "压路"
+  },
+  {
+   "id": "milling",
+   "en": "milling and breaking old road",
+   "zh": "铣刨旧路面"
+  },
+  {
+   "id": "plant",
+   "en": "asphalt plant work",
+   "zh": "沥青搅拌站作业"
+  }
+ ],
+ "items": [
+  {
+   "job": "road-paver",
+   "agent": "Coal-tar pitch",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "hot-asphalt",
+     "en": "laying hot asphalt with paver and screed",
+     "zh": "摊铺热沥青"
+    },
+    {
+     "id": "milling",
+     "en": "milling and breaking old road",
+     "zh": "铣刨旧路面"
+    }
+   ],
+   "products": [
+    {
+     "en": "coal-tar binder in old road surfaces and recycled coal-tar asphalt",
+     "zh": "旧路面的煤焦油沥青和含煤焦油的再生沥青"
+    }
+   ],
+   "how": {
+    "en": "Coal tar was used for paving in many countries and can still turn up in old asphalt that is milled or recycled.",
+    "zh": "很多国家过去用煤焦油铺路,铣刨、回收旧沥青路面时仍可能遇到含煤焦油的沥青。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 5 (Evaluation)",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal-tar pitch as encountered in paving and roofing.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 1.2(b) Paving",
+     "quote": "workers in road paving have continued to be exposed to this substance due to the use of recycled coal-tar asphalt in some countries",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 1.4(c) Coexposures",
+     "quote": "exposure to benzo[a]pyrene by inhalation among road pavers was estimated to be a factor of five higher when coal tar was present",
+     "verified": true
+    }
+   ],
+   "notes": "Coal-tar paving stopped in Europe/US decades ago (e.g. Switzerland 1991); current exposure depends on recycled material. China not checked."
+  },
+  {
+   "job": "road-paver",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "AWES 2011-12 (Australia), construction industry: 37% of respondents probably exposed to diesel exhaust. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Diesel engine exhaust 37% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "hot-asphalt",
+     "en": "laying hot asphalt with paver and screed",
+     "zh": "摊铺热沥青"
+    },
+    {
+     "id": "rolling",
+     "en": "operating rollers",
+     "zh": "压路"
+    },
+    {
+     "id": "milling",
+     "en": "milling and breaking old road",
+     "zh": "铣刨旧路面"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Paving machines, rollers, milling machines and lorries run on diesel and paving crews work next to them.",
+    "zh": "摊铺机、压路机、铣刨机、运料车多用柴油,施工人员在旁边作业会吸入尾气。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 1.4(c) Coexposures",
+     "quote": "Road-paving workers are exposed to diesel exhaust because paving machines are usually powered by diesel fuel.",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "road-paver",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "exposure to RCS (57.5% vs 8.4%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "milling",
+     "en": "milling and breaking old road",
+     "zh": "铣刨旧路面"
+    },
+    {
+     "id": "plant",
+     "en": "asphalt plant work",
+     "zh": "沥青搅拌站作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "aggregate, sand and old road surface",
+     "zh": "骨料、砂、旧路面"
+    }
+   ],
+   "how": {
+    "en": "Milling old road, preparing the road base and mixing asphalt with sand and stone aggregate release silica dust.",
+    "zh": "铣刨旧路面、整理路基、用砂石骨料拌沥青都会产生含二氧化硅的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 12 (Ground construction, or preparing road surface for paving: 5%; Road paving and/or sealing: 4%; Mixing asphalt, tarmac or bitumen: 3% of RCS-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.2 (Construction)",
+     "quote": "Highway and tunnel construction",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "road-paver",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "AWES 2011-12 (Australia), construction industry: 86% of respondents probably exposed to solar UV. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "hot-asphalt",
+     "en": "laying hot asphalt with paver and screed",
+     "zh": "摊铺热沥青"
+    },
+    {
+     "id": "raking",
+     "en": "hand raking and finishing",
+     "zh": "人工耙平"
+    },
+    {
+     "id": "rolling",
+     "en": "operating rollers",
+     "zh": "压路"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Paving crews work in the open all day, often on a reflective road surface.",
+    "zh": "道路施工人员整天在露天作业,路面还会反光。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1 (exposure)",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Solar UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Quick summary / occupational exposures",
+     "quote": "The largest occupational groups exposed are construction trades helpers and labourers, farmers and farm managers",
+     "verified": true
+    }
+   ],
+   "notes": "No road-paver-specific figure."
+  },
+  {
+   "job": "road-paver",
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "EU WES 2022-23: 19.1% of workers in specialised construction probably exposed to lead (any level). Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "lead and inorganic compounds in specialised construction activities (19.1% vs 3.8%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "milling",
+     "en": "milling and breaking old road",
+     "zh": "铣刨旧路面"
+    }
+   ],
+   "products": [
+    {
+     "en": "lead-based road marking paint",
+     "zh": "含铅路面标线漆"
+    }
+   ],
+   "how": {
+    "en": "Removing old lead-based road markings can release lead dust.",
+    "zh": "清除旧的含铅路面标线会产生含铅粉尘。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 46 (Removing lead-based road markings (in jobs related to road construction and maintenance): 3% of lead-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Small share; Group 2A (stomach cancer, limited)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Night shift work",
+   "reason": "Road works are often at night, but no source read on paving crews."
+  },
+  {
+   "agent": "Benzo[a]pyrene / PAHs",
+   "reason": "Not an explorer agent; covered by coal-tar pitch and bitumen."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Asbestos-cement pipes in roadworks: no source."
+  },
+  {
+   "agent": "Welding fumes",
+   "reason": "No source for paving crews."
+  },
+  {
+   "agent": "Bitumens (hard, mastic asphalt work)",
+   "reason": "Mastic asphalt is a different exposure; the road-paving evaluation is recorded under iarc_notes (decision 1)."
+  }
+ ],
+ "iarc_notes": [
+  {
+   "evaluation": "Occupational exposures to straight-run bitumens and their emissions during road paving",
+   "group": "2B",
+   "volume": "Vol. 103 (2013)",
+   "note": {
+    "en": "IARC found inadequate evidence in people that road paving with bitumen causes cancer, and rated it possibly carcinogenic (Group 2B) mainly on mechanistic evidence such as DNA damage in pavers. Fume exposure is lower than for roofers and mastic-asphalt workers and has fallen two- to threefold per decade in Europe since 1970. This is not the same as mastic asphalt work.",
+    "zh": "国际癌症研究机构认为,沥青铺路与癌症的关系在人群中证据不足,主要依据铺路工人出现DNA损伤等机制证据,把它列为可能致癌(2B类)。铺路时的沥青烟接触量低于屋面工和浇筑沥青玛蹄脂的工人,欧洲自1970年以来每十年下降两到三倍。这和沥青玛蹄脂作业不是一回事。"
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 6.4 Overall evaluation",
+     "quote": "Occupational exposures to straight-run bitumens and their emissions during road paving are possibly carcinogenic to humans (Group 2B).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 6.1 Cancer in humans",
+     "quote": "There is inadequate evidence in humans for the carcinogenicity of occupational exposures to bitumens and bitumen emissions during road paving.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 1.4 (synopsis)",
+     "quote": "exposures have decreased by a factor of two to three each decade since 1970",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

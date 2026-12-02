@@ -1,0 +1,677 @@
+{
+ "_about": "D3 job x agent links for 'welder'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "job": "welder",
+ "job_name": {
+  "en": "Welder and flame-cutter",
+  "zh": "焊工、电焊工"
+ },
+ "tasks": [
+  {
+   "id": "arc-welding-mild-steel",
+   "en": "arc welding of mild steel",
+   "zh": "碳钢电弧焊"
+  },
+  {
+   "id": "stainless-nickel-alloy-welding",
+   "en": "stainless steel and nickel alloy welding",
+   "zh": "不锈钢、镍合金焊接"
+  },
+  {
+   "id": "gas-cutting-gouging",
+   "en": "gas cutting and gouging",
+   "zh": "气割、碳弧气刨"
+  },
+  {
+   "id": "confined-space-welding",
+   "en": "welding in confined spaces",
+   "zh": "密闭空间焊接"
+  },
+  {
+   "id": "grinding-welds",
+   "en": "grinding welds",
+   "zh": "打磨焊缝"
+  }
+ ],
+ "iarc_notes": [],
+ "items": [
+  {
+   "job": "welder",
+   "agent": "Welding fumes",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "level": "job",
+    "basis": "IARC Vol. 118 Table 1.5: 64% (ECRHS II, self-reported) and 98% (CANJEM, expert assessment) of job periods of welders and flame cutters involved welding fumes.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.1.5, Table 1.5 (welders and flame cutters: 64% ECRHS II, 98% CANJEM)",
+     "quote": null,
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    },
+    {
+     "id": "stainless-nickel-alloy-welding",
+     "en": "stainless steel and nickel alloy welding",
+     "zh": "不锈钢、镍合金焊接"
+    },
+    {
+     "id": "gas-cutting-gouging",
+     "en": "gas cutting and gouging",
+     "zh": "气割、碳弧气刨"
+    },
+    {
+     "id": "confined-space-welding",
+     "en": "welding in confined spaces",
+     "zh": "密闭空间焊接"
+    }
+   ],
+   "products": [
+    {
+     "en": "welding rods and flux-cored wire (electrodes)",
+     "zh": "焊条、药芯焊丝"
+    },
+    {
+     "en": "welding wire for gas-shielded welding",
+     "zh": "气体保护焊丝"
+    }
+   ],
+   "how": {
+    "en": "Arc welding and flame cutting heat the metal, the rod and its coating into a fume that welders breathe in, most of all in confined spaces or without fume extraction.",
+    "zh": "电弧焊和气割时，金属、焊条和药皮受热冒出烟尘，焊工直接吸入；在密闭空间里或没有排烟时吸入更多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
+     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
+     "locator": "Section 6.1 Cancer in humans",
+     "quote": "Welding fumes cause cancer of the lung",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.1.5, Table 1.5",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Welding fumes profile",
+     "url": "https://www.carexcanada.ca/profile/welding-fumes/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational groups exposed to welding fumes are welders and related machine operators",
+     "verified": true
+    }
+   ],
+   "notes": "IARC evaluated welding (the process) rather than the welder occupation as such, so this is rated T2 (IARC exposure data) rather than T1; coordinator may want to treat 'welding fumes' as T1 for welders. Welding done by other trades is common: Vol. 118 estimates only about one in ten exposed workers has the job title welder."
+  },
+  {
+   "job": "welder",
+   "agent": "UV emissions from welding",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of welders is given. EU-OSHA WES 2022-23: 2.9% of all workers probably exposed to artificial UV; two thirds of those exposed work in welding, torching, brazing, cutting or lasering of metals.",
+    "source": {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.2 and Table 3 (66% of workers exposed to artificial UV: welding, torching, brazing, cutting or lasering metals)",
+     "quote": "is welding, torching, brazing, cutting or lasering metals",
+     "verified": true
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    },
+    {
+     "id": "stainless-nickel-alloy-welding",
+     "en": "stainless steel and nickel alloy welding",
+     "zh": "不锈钢、镍合金焊接"
+    },
+    {
+     "id": "gas-cutting-gouging",
+     "en": "gas cutting and gouging",
+     "zh": "气割、碳弧气刨"
+    },
+    {
+     "id": "confined-space-welding",
+     "en": "welding in confined spaces",
+     "zh": "密闭空间焊接"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "The welding arc gives off ultraviolet light that reaches the eyes and skin of the welder, and of other people working close by if they are not shielded.",
+    "zh": "电弧会发出紫外线，照到焊工的眼睛和皮肤，在旁边干活又没挡好的人也会受到照射。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.5(a) UV",
+     "quote": "welders of all types in all industries are exposed to UV radiation from the welding arc",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
+     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
+     "locator": "Section 6.1 Cancer in humans",
+     "quote": "Ultraviolet radiation from welding causes ocular melanoma",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Artificial UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/artificial_uv_radiation/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational group exposed is welders and related machine operators",
+     "verified": true
+    }
+   ],
+   "notes": "Cancer: ocular (eye) melanoma. Oxyfuel welding emits much less UV than arc welding (Vol. 118 1.3.5)."
+  },
+  {
+   "job": "welder",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of welders given. CAREX Canada: welders are the largest occupational group exposed to chromium (VI) (about 85,000 Canadians exposed in all jobs). EU-OSHA WES: welding, cutting or brazing is the circumstance of 27% of all workers exposed to chromium VI.",
+    "source": {
+     "citation": "CAREX Canada, Chromium (hexavalent) profile",
+     "url": "https://www.carexcanada.ca/profile/chromium_hexavalent/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "the groups with the largest number of exposures to chromium (VI) are welders (who are exposed when welding stainless steel)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "stainless-nickel-alloy-welding",
+     "en": "stainless steel and nickel alloy welding",
+     "zh": "不锈钢、镍合金焊接"
+    },
+    {
+     "id": "grinding-welds",
+     "en": "grinding welds",
+     "zh": "打磨焊缝"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless-steel and chromium-alloy welding rods and wire",
+     "zh": "不锈钢、铬合金焊条和焊丝"
+    },
+    {
+     "en": "chromium-plated steel",
+     "zh": "镀铬钢件"
+    }
+   ],
+   "how": {
+    "en": "Welding or cutting stainless steel, or steel with a chromium coating, turns the chromium in the metal and the rod into hexavalent chromium in the fume.",
+    "zh": "焊接或切割不锈钢、镀铬件时，金属和焊条里的铬会变成六价铬进入烟尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.2 and Table 1.9",
+     "quote": "Chromium VI exposures tended to be highest for MMA-SS welders (range of means, 50",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4 Human exposure, occupational exposure",
+     "quote": "Industries and processes in which exposure to chromium (VI) occurs include: production, use and welding of chromium-containing metals and alloys",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.4 and Table 44",
+     "quote": "The main circumstances of exposure to hexavalent chromium are welding, cutting or brazing tasks (27%",
+     "verified": true
+    }
+   ],
+   "notes": "Mild-steel welding gives airborne chromium and nickel up to 10 times lower than stainless steel (Vol. 118 1.3.2). Vol. 118 Table 1.1 lists chromium VI under 'all stainless-steel welding'."
+  },
+  {
+   "job": "welder",
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of welders given. CAREX Canada: welders working with stainless steel are the largest occupational group exposed to nickel (about 100,000 Canadians in all jobs). EU-OSHA WES: 33% of workers exposed to nickel are exposed through welding, cutting or brazing nickel, nickel alloys or stainless steel.",
+    "source": {
+     "citation": "CAREX Canada, Nickel profile",
+     "url": "https://www.carexcanada.ca/profile/nickel/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational groups exposed to nickel are welders (working with stainless steel)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "stainless-nickel-alloy-welding",
+     "en": "stainless steel and nickel alloy welding",
+     "zh": "不锈钢、镍合金焊接"
+    },
+    {
+     "id": "grinding-welds",
+     "en": "grinding welds",
+     "zh": "打磨焊缝"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless-steel and nickel-alloy welding rods and wire",
+     "zh": "不锈钢、镍基合金焊条和焊丝"
+    }
+   ],
+   "how": {
+    "en": "Welding or grinding stainless steel and nickel alloys releases nickel into the fume and the grinding dust.",
+    "zh": "焊接、打磨不锈钢和镍合金时，镍会进入烟尘和打磨粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.2 and Table 1.9 (stainless-steel welding, nickel 1.6 to 440 ug/m3 depending on process)",
+     "quote": "nickel exposures were lowest in two studies of GTA welding",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.6 and Table 48",
+     "quote": "A third of the workers are exposed to nickel fumes during welding operations (33%)",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Nickel profile",
+     "url": "https://www.carexcanada.ca/profile/nickel/",
+     "locator": "Occupational Exposures Overview",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Explorer agent covers nickel compounds (Group 1); metallic nickel and alloys are Group 2B and not in the explorer."
+  },
+  {
+   "job": "welder",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of welders given. CAREX Canada: welders are the largest occupational group exposed to cadmium (about 25,000 Canadians in all jobs). EU-OSHA WES: welding, cutting or brazing cadmium-plated steel or hard-metal alloys is the circumstance of 24% of workers exposed to cadmium.",
+    "source": {
+     "citation": "CAREX Canada, Cadmium profile",
+     "url": "https://www.carexcanada.ca/profile/cadmium/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "the largest occupational group exposed is welders",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "gas-cutting-gouging",
+     "en": "gas cutting and gouging",
+     "zh": "气割、碳弧气刨"
+    },
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    }
+   ],
+   "products": [
+    {
+     "en": "cadmium-plated steel",
+     "zh": "镀镉钢件"
+    },
+    {
+     "en": "silver-cadmium brazing alloys",
+     "zh": "含镉银钎料"
+    }
+   ],
+   "how": {
+    "en": "Welding, cutting or brazing parts that are plated with cadmium, or using cadmium-containing solder, gives off cadmium fume.",
+    "zh": "焊接、切割镀镉的零件，或用含镉钎料钎焊时，会冒出含镉烟尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Cadmium profile",
+     "url": "https://www.carexcanada.ca/profile/cadmium/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "this exposure can occur when welding cadmium-coated surfaces or stainless steel that contains cadmium",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.2 and Table 40",
+     "quote": "Exposure to cadmium is frequent during welding, cutting or brazing of cadmium-plated steel or hard metal",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "locator": "Section 1.4 occupational exposure, Wang et al. (2006), two vehicle-manufacturing plants in China",
+     "quote": "The geometric mean concentration of cadmium in the blood of welders was 3.54",
+     "verified": true
+    }
+   ],
+   "notes": "Only parts that are cadmium plated or alloys that contain cadmium; plating is not always known to the welder (check the safety data sheet)."
+  },
+  {
+   "job": "welder",
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of welders given. CAREX Canada: welders are the largest occupational group exposed to lead (about 273,000 Canadians in all jobs). EU-OSHA WES: welding, cutting or brazing brass, bronze, lead alloys or lead-plated steel is the circumstance of 10% of workers exposed to lead.",
+    "source": {
+     "citation": "CAREX Canada, Lead profile",
+     "url": "https://www.carexcanada.ca/profile/lead/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "the two largest exposed groups are welders, followed by police officers",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "gas-cutting-gouging",
+     "en": "gas cutting and gouging",
+     "zh": "气割、碳弧气刨"
+    },
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    }
+   ],
+   "products": [
+    {
+     "en": "lead-containing solder, brass and bronze",
+     "zh": "含铅焊料、黄铜、青铜"
+    },
+    {
+     "en": "steel coated with lead paint or primer",
+     "zh": "涂铅漆或铅底漆的钢件"
+    }
+   ],
+   "how": {
+    "en": "Cutting or welding steel coated with lead paint or plating, or brass, bronze and lead solder, gives off lead fume.",
+    "zh": "切割、焊接涂了铅漆或镀铅的钢件，或焊接黄铜、青铜、含铅焊料时，会冒出铅烟。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "locator": "Section 1.4.3 Occupational exposure",
+     "quote": "Potentially high levels of lead may occur in the following industries or workplaces: lead smelting and refining industries, battery manufacturing plants, steel welding or cutting operations",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.5 and Table 46",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Table 1.1 (inorganic lead: in solder, brass and bronze alloys; welding on lead-containing or lead-coated materials)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "IARC evidence for inorganic lead is limited (stomach cancer); Group 2A."
+  },
+  {
+   "job": "welder",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of welders given. Vol. 118: in a US shipyard cohort, 6% of welders were considered to have had high asbestos exposure (historic job-exposure matrix).",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "6% of welders were considered to have experienced high exposures to asbestos",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "confined-space-welding",
+     "en": "welding in confined spaces",
+     "zh": "密闭空间焊接"
+    },
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos insulation on ships and pipes",
+     "zh": "船舶、管道的石棉保温层"
+    },
+    {
+     "en": "asbestos heat-protective blankets and gloves used by welders",
+     "zh": "石棉防火毯、焊工防护用品"
+    }
+   ],
+   "how": {
+    "en": "In the past, welders cut or welded next to asbestos insulation, wore asbestos protective gear or used asbestos blankets, and the heat released the fibres.",
+    "zh": "过去焊工在石棉保温层旁边切割、焊接，或使用石棉防护用品、石棉毯，高温会把石棉纤维弄到空气中。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "A historical exposure related to welding is asbestos",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Table 1.1 (asbestos: insulation material and heat-protective equipment of welders; shipyard welding)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Mainly shipyard and repair welding before bans. Welders on repair and demolition jobs can still meet old asbestos materials (not sourced here)."
+  },
+  {
+   "job": "welder",
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for TCE alone. Vol. 118 (CANJEM): among welder occupations (sheet metal workers, mechanics, welders) 10-20% of job periods were exposed to both chlorinated solvents and welding fumes.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "10–20% of the job periods were deemed exposed to both chlorinated solvents and welding fumes",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    },
+    {
+     "id": "gas-cutting-gouging",
+     "en": "gas cutting and gouging",
+     "zh": "气割、碳弧气刨"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing solvents for metal parts",
+     "zh": "金属零件除油脱脂溶剂"
+    }
+   ],
+   "how": {
+    "en": "Parts are cleaned with chlorinated solvents before welding, and welders breathe the solvent vapour and its breakdown products near the arc.",
+    "zh": "焊前常用氯化溶剂清洗零件，焊工会吸入溶剂蒸气，以及电弧附近产生的分解产物。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "The use of chlorinated solvents, such as trichloroethylene (TCE) or tetrachloroethylene, for cleaning coated metal in tandem with welding",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2 Use",
+     "quote": "Degreasing is important in all metalworking and maintenance operations",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 118: the Working Group could not find reported TCE exposure levels for welders. Tetrachloroethylene (2A) is named with TCE but not linked separately."
+  },
+  {
+   "job": "welder",
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for welders alone. Vol. 118 (CANJEM): 11% of job periods exposed to any welding fumes were also exposed to benzene (4% after 1980).",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "Benzene has historically been used in solvents for metal cleaning",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "arc-welding-mild-steel",
+     "en": "arc welding of mild steel",
+     "zh": "碳钢电弧焊"
+    },
+    {
+     "id": "gas-cutting-gouging",
+     "en": "gas cutting and gouging",
+     "zh": "气割、碳弧气刨"
+    }
+   ],
+   "products": [
+    {
+     "en": "metal-cleaning solvents containing benzene (historic)",
+     "zh": "含苯的金属清洗溶剂（旧时）"
+    }
+   ],
+   "how": {
+    "en": "In the past, benzene was in solvents used to clean metal before welding.",
+    "zh": "过去清洗金属零件用的溶剂里含有苯，焊接前清洗时会接触到。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "Among CANJEM job periods exposed to any welding fumes, 11% were also deemed exposed to benzene (4% after 1980)",
+     "verified": true
+    }
+   ],
+   "notes": "Mainly past: 4% of welding-exposed job periods after 1980 (Vol. 118)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Beryllium & beryllium compounds",
+   "reason": "Vol. 118 Table 1.1 lists it as a hardening agent in some copper, magnesium and aluminium alloys welded by GMA/GTA, but no exposure data for welders and the alloys are not among the job's main tasks."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "reason": "Vol. 118 Table 1.1: some welding fluxes contain silica; no exposure data for welders found."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Vol. 118 Table 1.1: impurity in some mild-steel welding fumes only; no exposure data."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "Vol. 118 Table 1.1 lists metal coatings and degreasing solvents as sources; no exposure data for welders."
+  },
+  {
+   "agent": "Magnetic fields, extremely low-frequency",
+   "reason": "Exposure documented (Vol. 118 1.3.5; NIOSH: welders have the highest average daily median ELF magnetic field of the workers listed) but the only IARC cancer link is childhood leukaemia (limited), not a cancer of the exposed worker."
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "reason": "Named with TCE in Vol. 118 1.3.6 as a cleaning solvent, no separate exposure data; covered by the TCE link."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "Sector-level survey figures only (AWES manufacturing 20%, WES all workers 19.9%); no welder-specific source."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "Outdoor construction and shipyard welding likely, but no welder-specific figure; sector surveys only."
+  },
+  {
+   "agent": "Cobalt (not in explorer)",
+   "reason": "Cobalt metal without tungsten carbide and soluble cobalt(II) salts (Group 2A, Vol. 131) are not explorer agents; WES: 36% of workers exposed to cobalt are exposed during welding, cutting or brazing; CAREX Canada lists welders among the largest exposed groups. Listed in the batch summary."
+  }
+ ]
+}

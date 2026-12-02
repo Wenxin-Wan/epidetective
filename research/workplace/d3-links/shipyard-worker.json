@@ -1,0 +1,619 @@
+{
+ "_about": "D3 job x agent links for 'shipyard-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "job": "shipyard-worker",
+ "job_name": {
+  "en": "Shipyard worker",
+  "zh": "造船厂工人"
+ },
+ "tasks": [
+  {
+   "id": "welding-cutting-hull",
+   "en": "welding and cutting hull sections",
+   "zh": "船体焊接切割"
+  },
+  {
+   "id": "blasting-painting",
+   "en": "blasting and painting hulls and tanks",
+   "zh": "船体喷砂涂装"
+  },
+  {
+   "id": "removing-lagging",
+   "en": "removing lagging and old insulation",
+   "zh": "拆除旧保温"
+  },
+  {
+   "id": "confined-space-work",
+   "en": "work in confined spaces (tanks, holds, engine rooms)",
+   "zh": "舱室、油舱等密闭空间作业"
+  },
+  {
+   "id": "outfitting-pipework",
+   "en": "outfitting and pipework",
+   "zh": "舾装、管系安装"
+  }
+ ],
+ "iarc_notes": [],
+ "items": [
+  {
+   "job": "shipyard-worker",
+   "agent": "Welding fumes",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of shipyard workers given. Vol. 118 reports shipyard fume measurements (Table 1.8) and lists shipbuilding among the industries where welding and flame cutting are done.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Table 1.8 (shipyard measurements) and Table 1.2",
+     "quote": null,
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "welding-cutting-hull",
+     "en": "welding and cutting hull sections",
+     "zh": "船体焊接切割"
+    },
+    {
+     "id": "confined-space-work",
+     "en": "work in confined spaces (tanks, holds, engine rooms)",
+     "zh": "舱室、油舱等密闭空间作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "welding rods and wire",
+     "zh": "焊条、焊丝"
+    }
+   ],
+   "how": {
+    "en": "Hull sections are welded and flame-cut, often inside tanks and double bottoms where the fume stays in the air.",
+    "zh": "船体分段焊接、气割，常在舱室、双层底里干，烟尘排不出去，吸入更多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.1 and Table 1.8 (shipyard welders, personal and area samples)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
+     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
+     "locator": "Section 6.1 Cancer in humans",
+     "quote": "Welding fumes cause cancer of the lung",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Welding fumes profile",
+     "url": "https://www.carexcanada.ca/profile/welding-fumes/",
+     "locator": "General information",
+     "quote": "Welding is performed in many industry sectors, including repair, construction, mining and manufacturing.",
+     "verified": true
+    }
+   ],
+   "notes": "Outcome evidence for welding fumes is in welders generally. Work in confined spaces raised urinary chromium and nickel in welders (Vol. 118 1.3.2)."
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "UV emissions from welding",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of shipyard workers given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.5(a) UV",
+     "quote": "Unprotected bystanders can also be exposed to UV radiation",
+     "verified": true
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "welding-cutting-hull",
+     "en": "welding and cutting hull sections",
+     "zh": "船体焊接切割"
+    },
+    {
+     "id": "outfitting-pipework",
+     "en": "outfitting and pipework",
+     "zh": "舾装、管系安装"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "The welding arc gives off ultraviolet light that reaches the eyes and skin of welders and of fitters or helpers working next to them.",
+    "zh": "电弧发出紫外线，焊工和在旁边干活的装配、辅助工的眼睛和皮肤都会受到照射。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.5(a) UV",
+     "quote": "welders of all types in all industries are exposed to UV radiation from the welding arc",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
+     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
+     "locator": "Section 6.1 Cancer in humans",
+     "quote": "Ultraviolet radiation from welding causes ocular melanoma",
+     "verified": true
+    }
+   ],
+   "notes": "Cancer: ocular melanoma."
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of shipyard workers given. Vol. 118: in a NIOSH shipyard cohort, 6% of welders were considered to have had high asbestos exposure.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "6% of welders were considered to have experienced high exposures to asbestos",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "removing-lagging",
+     "en": "removing lagging and old insulation",
+     "zh": "拆除旧保温"
+    },
+    {
+     "id": "welding-cutting-hull",
+     "en": "welding and cutting hull sections",
+     "zh": "船体焊接切割"
+    },
+    {
+     "id": "outfitting-pipework",
+     "en": "outfitting and pipework",
+     "zh": "舾装、管系安装"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos insulation and lagging on pipes, boilers and bulkheads",
+     "zh": "管道、锅炉、舱壁的石棉保温层"
+    },
+    {
+     "en": "asbestos-containing paints and coatings",
+     "zh": "含石棉的油漆涂料"
+    }
+   ],
+   "how": {
+    "en": "Ships were insulated with asbestos; tearing out old insulation, or welding and fitting next to it, put the fibres in the air.",
+    "zh": "船上的保温层用过石棉，拆旧保温层，或在旁边焊接、装配，纤维就会飘到空气中。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.2 Human exposure (Williams et al. 2007b, shipyard and non-shipyard settings)",
+     "quote": "Average fibre concentrations in US shipyards were about 2-fold greater",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.2 Human exposure (Germany 1950s-1990)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
+     "quote": "it was commonly used as an insulating material in ships",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "locator": "Section 1.1.1(h) Asbestos in paints",
+     "quote": "particularly those used in shipyards and on bridges",
+     "verified": true
+    }
+   ],
+   "notes": "Mainly past in new-build yards after bans; no current-exposure source was read for ship repair or ship breaking, where old asbestos may remain aboard (not verified)."
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of shipyard workers given. Vol. 118 Table 1.9: shipyard manual metal arc welding of stainless steel, mean chromium VI 140 ug/m3 (range 3.6 to 640).",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Table 1.9 (Karlsen et al. 1994, shipyard MMA stainless steel)",
+     "quote": null,
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "welding-cutting-hull",
+     "en": "welding and cutting hull sections",
+     "zh": "船体焊接切割"
+    },
+    {
+     "id": "blasting-painting",
+     "en": "blasting and painting hulls and tanks",
+     "zh": "船体喷砂涂装"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless-steel welding rods",
+     "zh": "不锈钢焊条"
+    },
+    {
+     "en": "chromate primers and anti-corrosion paints",
+     "zh": "铬酸盐底漆、防锈漆"
+    }
+   ],
+   "how": {
+    "en": "Welding stainless steel gives chromium VI in the fume, and chromate paints give it off when old coatings are blasted, ground or burned off.",
+    "zh": "焊接不锈钢会产生六价铬烟尘；旧的铬酸盐防锈漆在喷砂、打磨、烧割时也会产生含铬粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4 Human exposure, occupational exposure",
+     "quote": "removal in construction and maritime industries",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.2 and Table 1.9",
+     "quote": "Chromium VI exposures tended to be highest for MMA-SS welders (range of means, 50",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Chromium (hexavalent) profile",
+     "url": "https://www.carexcanada.ca/profile/chromium_hexavalent/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "However, many workers are exposed to moderate or high levels of chromium (VI) in fabricated metal products, transportation equipment manufacturing",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of shipyard workers given. Vol. 118 Table 1.9: shipbuilding, stainless-steel MMA and GMA welding, nickel 72 and 100 ug/m3 (medians).",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Table 1.9 (Angerer and Lehnert 1990, shipbuilding)",
+     "quote": null,
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "welding-cutting-hull",
+     "en": "welding and cutting hull sections",
+     "zh": "船体焊接切割"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless-steel and nickel-alloy welding rods",
+     "zh": "不锈钢、镍合金焊条"
+    }
+   ],
+   "how": {
+    "en": "Welding stainless steel or nickel alloys on hull and pipe work releases nickel in the fume.",
+    "zh": "焊接船体、管系的不锈钢或镍合金时，烟尘里含镍。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.2 and Table 1.9",
+     "quote": "nickel exposures were lowest in two studies of GTA welding",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Nickel profile",
+     "url": "https://www.carexcanada.ca/profile/nickel/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational groups exposed to nickel are welders (working with stainless steel)",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Painter (occupational)",
+   "type": "task_specific",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": null,
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "blasting-painting",
+     "en": "blasting and painting hulls and tanks",
+     "zh": "船体喷砂涂装"
+    }
+   ],
+   "products": [
+    {
+     "en": "special waterproof coatings for ships, tanks and pipes",
+     "zh": "船舶、油罐、管道用的特种防水涂料"
+    },
+    {
+     "en": "anti-corrosion and antifouling paints",
+     "zh": "防锈漆、防污漆"
+    }
+   ],
+   "how": {
+    "en": "Hull and tank painting means breathing paint solvents and the fine dust of old paint, with pigments and fillers in the coating.",
+    "zh": "给船体、油舱喷涂时会吸入油漆溶剂，以及打磨旧漆产生的粉尘，涂料里还有颜料、填料。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of occupational exposure as a painter",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "locator": "Section 1 Exposure data, table of paint ingredients: 'Special waterproof coatings (ships, tanks, pipes)'",
+     "quote": "Special waterproof coatings (ships, tanks, pipes)",
+     "verified": true
+    }
+   ],
+   "notes": "IARC evaluated painters as an occupation; shipyard painters are not separately evaluated, so the link applies to the painting task and confidence is medium. Cancers: lung, mesothelioma, bladder."
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of shipyard workers given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "locator": "Section 1.4.3 Occupational exposure",
+     "quote": "steel welding or cutting operations, construction, painting and printing industries",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "blasting-painting",
+     "en": "blasting and painting hulls and tanks",
+     "zh": "船体喷砂涂装"
+    },
+    {
+     "id": "welding-cutting-hull",
+     "en": "welding and cutting hull sections",
+     "zh": "船体焊接切割"
+    }
+   ],
+   "products": [
+    {
+     "en": "lead-based primers and paints",
+     "zh": "含铅底漆、油漆"
+    }
+   ],
+   "how": {
+    "en": "Lead paint on old steel is released when it is blasted, ground or burned off, and lead fume comes from cutting or welding coated steel.",
+    "zh": "旧钢板上的铅漆在喷砂、打磨、烧割时会释放出铅；切割、焊接涂了铅漆的钢板也会冒铅烟。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "locator": "Section 1.4.3 Occupational exposure",
+     "quote": "Potentially high levels of lead may occur in the following industries or workplaces",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "locator": "Section 1.1.1 Pigments and fillers",
+     "quote": "Hazardous pigments and fillers",
+     "verified": true
+    }
+   ],
+   "notes": "General sources only (no shipyard measurements read). Group 2A; stomach cancer limited."
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given. Vol. 100C: 'sandblasting of metal surfaces' is among the main industries with exposure.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4 Human exposure, occupational exposure",
+     "quote": "sandblasting of metal surfaces",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "blasting-painting",
+     "en": "blasting and painting hulls and tanks",
+     "zh": "船体喷砂涂装"
+    }
+   ],
+   "products": [
+    {
+     "en": "silica sand for abrasive blasting (older practice)",
+     "zh": "喷砂用石英砂"
+    }
+   ],
+   "how": {
+    "en": "Blasting steel hulls and tanks to remove rust and paint can create fine silica dust when the abrasive contains silica, and dust from old coatings.",
+    "zh": "给船体、油舱喷砂除锈除漆时，如果磨料含石英砂，会产生细小的硅尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4 Human exposure, occupational exposure",
+     "quote": "handling or use of sand- and other silica-containing products (e.g. foundry processes, such as casting, furnace installation and repair; abrasive blasting",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.3.2 Respirable crystalline silica",
+     "quote": "sandblasting of metal surfaces",
+     "verified": true
+    }
+   ],
+   "notes": "Whether the abrasive contains silica depends on the yard and period; no shipyard measurements were read."
+  },
+  {
+   "job": "shipyard-worker",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and arsenic compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.3 Production and use",
+     "quote": "antifouling agents in paints",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "blasting-painting",
+     "en": "blasting and painting hulls and tanks",
+     "zh": "船体喷砂涂装"
+    }
+   ],
+   "products": [
+    {
+     "en": "antifouling paints containing arsenic compounds (historic)",
+     "zh": "含砷防污漆（旧时）"
+    }
+   ],
+   "how": {
+    "en": "In the past, antifouling hull paints could contain arsenic compounds, released when old coats were scraped or blasted off.",
+    "zh": "过去船底防污漆可能含砷化合物，刮除、喷砂清除旧漆时会释放出来。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and arsenic compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.3 Production and use",
+     "quote": "antifouling agents in paints",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "locator": "Section 1 Exposure data, table of paint ingredients",
+     "quote": "Arsenic compounds (e.g. copper aceto-arsenate) Asbestos Antifouling agents",
+     "verified": true
+    }
+   ],
+   "notes": "Historic use of arsenical antifouling agents; current use not established here."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "No shipyard-specific figure read; AWES manufacturing sector 20% and WES all workers 19.9% are not specific."
+  },
+  {
+   "agent": "Polychlorinated biphenyls",
+   "reason": "The Vol. 100F painter table lists PCBs near 'special waterproof coatings (ships, tanks, pipes)' but the column alignment in the PDF text could not be confirmed, so no link."
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "reason": "Paint table lists coal-tar and asphalt as fillers in waterproof coatings for ships, but the evaluated agent behind that row (coal tar, pitch or bitumens) could not be confirmed."
+  },
+  {
+   "agent": "Dichloromethane",
+   "reason": "Paint-stripper use documented in general (Vol. 110) but no shipyard data."
+  },
+  {
+   "agent": "Trichloroethylene",
+   "reason": "Degreasing before painting is documented generally (Vol. 106) but no shipyard data."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "Outdoor yard work, but no shipyard-specific figure."
+  },
+  {
+   "agent": "Formaldehyde, Benzene (paint solvents)",
+   "reason": "Covered by the IARC painter evaluation (T1 link); no separate shipyard exposure data."
+  }
+ ]
+}

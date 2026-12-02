@@ -1,0 +1,483 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "job": {
+  "id": "carpenter-joiner",
+  "name": {
+   "en": "Carpenter and joiner",
+   "zh": "木工、细木工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "saw-plane-sand",
+   "en": "sawing, planing and sanding wood",
+   "zh": "锯、刨、打磨木材"
+  },
+  {
+   "id": "cut-boards",
+   "en": "cutting wood-based boards (MDF, particleboard, plywood)",
+   "zh": "切割密度板、刨花板、胶合板"
+  },
+  {
+   "id": "glue-fix",
+   "en": "gluing, varnishing and fixing",
+   "zh": "涂胶、刷清漆、安装"
+  },
+  {
+   "id": "install",
+   "en": "installing flooring and cabinets on site",
+   "zh": "铺地板、装柜"
+  },
+  {
+   "id": "treated-wood",
+   "en": "working with preserved or treated wood",
+   "zh": "处理或使用防腐木"
+  }
+ ],
+ "items": [
+  {
+   "job": "carpenter-joiner",
+   "agent": "Carpentry and joinery",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "saw-plane-sand",
+     "en": "sawing, planing and sanding wood",
+     "zh": "锯、刨、打磨木材"
+    },
+    {
+     "id": "cut-boards",
+     "en": "cutting wood-based boards (MDF, particleboard, plywood)",
+     "zh": "切割密度板、刨花板、胶合板"
+    },
+    {
+     "id": "glue-fix",
+     "en": "gluing, varnishing and fixing",
+     "zh": "涂胶、刷清漆、安装"
+    },
+    {
+     "id": "install",
+     "en": "installing flooring and cabinets on site",
+     "zh": "铺地板、装柜"
+    },
+    {
+     "id": "treated-wood",
+     "en": "working with preserved or treated wood",
+     "zh": "处理或使用防腐木"
+    }
+   ],
+   "products": [
+    {
+     "en": "hardwood and softwood",
+     "zh": "硬木、软木"
+    },
+    {
+     "en": "impregnated (preserved) wood",
+     "zh": "防腐处理木材"
+    }
+   ],
+   "how": {
+    "en": "IARC found limited evidence that working as a carpenter or joiner is linked to nose and sinus cancer, and could not separate wood dust from the many other chemicals carpenters handle.",
+    "zh": "国际癌症研究机构认为,木工、细木工这个工种与鼻腔、鼻窦癌有关联,证据有限,而且分不清是木粉尘还是木工接触的其他化学品造成的。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Supplement 7 (1987), Carpentry and joinery",
+     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
+     "locator": "Carpentry and joinery (Group 2B), summary",
+     "quote": "Carpenters and joiners usually work with impregnated wood, use a variety of types of wood and are exposed to many chemicals used in carpentry",
+     "verified": true
+    }
+   ],
+   "notes": "1987 evaluation (Suppl. 7), Group 2B; it has not been updated. Wood dust itself is Group 1 (separate link)."
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Wood dust",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": [
+    {
+     "setting": "Manufacture of joinery (sector)",
+     "level": "sector",
+     "band": "most",
+     "basis": "WOODEX (EU 25, 2000-03): 71% of workers in the sector 'manufacture of joinery' exposed to wood dust (330,000 of 472,000).",
+     "source": {
+      "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+      "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+      "locator": "Table 1.2 (WOODEX) (Manufacture of joinery 472000 employed, 330000 exposed (71%); Construction 13 million, 1.2 million (9%); transcribed from table/rows, not a verbatim quote)",
+      "quote": null,
+      "verified": true
+     }
+    },
+    {
+     "setting": "Construction (sector)",
+     "level": "sector",
+     "band": "few",
+     "basis": "WOODEX (EU 25, 2000-03): 9% of all workers in the construction sector exposed (1.2 million of 13 million); EU-OSHA WES 2022-23 gives 11.5% in construction of buildings and specialised construction (any level). Includes many non-wood trades.",
+     "source": {
+      "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+      "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+      "locator": "Table 1.2 (WOODEX) (Manufacture of joinery 472000 employed, 330000 exposed (71%); Construction 13 million, 1.2 million (9%); transcribed from table/rows, not a verbatim quote)",
+      "quote": null,
+      "verified": true
+     }
+    }
+   ],
+   "period": "current",
+   "tasks": [
+    {
+     "id": "saw-plane-sand",
+     "en": "sawing, planing and sanding wood",
+     "zh": "锯、刨、打磨木材"
+    },
+    {
+     "id": "cut-boards",
+     "en": "cutting wood-based boards (MDF, particleboard, plywood)",
+     "zh": "切割密度板、刨花板、胶合板"
+    },
+    {
+     "id": "install",
+     "en": "installing flooring and cabinets on site",
+     "zh": "铺地板、装柜"
+    }
+   ],
+   "products": [
+    {
+     "en": "particleboard, plywood and other wood boards",
+     "zh": "刨花板、胶合板等板材"
+    },
+    {
+     "en": "hardwood",
+     "zh": "硬木"
+    }
+   ],
+   "how": {
+    "en": "Sawing, planing and especially sanding wood makes inhalable dust; carpenters on building projects measured on average several mg/m3 indoors.",
+    "zh": "锯、刨,尤其是打磨木材会产生木粉尘;施工现场木工在室内测到的粉尘浓度平均有几毫克每立方米。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Section 1.2.1",
+     "quote": "The highest exposure levels were estimated to occur in the construction sector and furniture industry.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Table 1.3 (Spee et al. 2007, Netherlands building projects) (Carpenters overall 3.3 (GSD 2.1); working indoors 5.2 mg/m3 (inhalable wood dust, geometric/arithmetic means); transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Wood dust profile",
+     "url": "https://www.carexcanada.ca/profile/wood_dust/",
+     "locator": "Occupational exposures overview",
+     "quote": "The largest occupational group exposed to wood dust are carpenters.",
+     "verified": true
+    }
+   ],
+   "notes": "Two settings shown on purpose (decision 3). Wood dust: Group 1 (nasal cavity and sinus, nasopharynx)."
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "AWES 2011-12 (Australia), construction industry: 15% of respondents probably exposed to formaldehyde. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Formaldehyde 15% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cut-boards",
+     "en": "cutting wood-based boards (MDF, particleboard, plywood)",
+     "zh": "切割密度板、刨花板、胶合板"
+    },
+    {
+     "id": "glue-fix",
+     "en": "gluing, varnishing and fixing",
+     "zh": "涂胶、刷清漆、安装"
+    },
+    {
+     "id": "install",
+     "en": "installing flooring and cabinets on site",
+     "zh": "铺地板、装柜"
+    }
+   ],
+   "products": [
+    {
+     "en": "particleboard, plywood and other resin-bonded boards",
+     "zh": "刨花板、胶合板等胶合板材"
+    },
+    {
+     "en": "floor varnishes",
+     "zh": "地板清漆"
+    }
+   ],
+   "how": {
+    "en": "Resin-bonded wood boards and some floor varnishes release formaldehyde when cut, sanded or applied.",
+    "zh": "用树脂胶的板材,以及某些地板清漆,在锯切、打磨、涂刷时会释放甲醛。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Section 1.2",
+     "quote": "Many of them also varnish wooden floors with solvent- or water-based varnishes, some of which may release formaldehyde.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.2",
+     "quote": "were measured in the past during varnishing of furniture and wooden floors",
+     "verified": true
+    }
+   ],
+   "notes": "The highest continuous values cited by IARC were measured in the past (2-5 ppm)."
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "few",
+    "basis": "EU WES 2022-23: 6.7% of civil-engineering workers probably exposed to asbestos; AWES construction 4%. Sector figures.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "exposure to asbestos in civil engineering (6.7% vs 1.7%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "install",
+     "en": "installing flooring and cabinets on site",
+     "zh": "铺地板、装柜"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos-containing boards, ceilings and cement sheets in older buildings",
+     "zh": "旧建筑里的石棉板、顶棚、石棉水泥板"
+    }
+   ],
+   "how": {
+    "en": "Carpenters cut, drill and take out old asbestos-containing boards and sheets when fitting out or refurbishing old buildings.",
+    "zh": "木工在旧建筑里改造、拆装时,会切割、钻孔、拆除含石棉的板材。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Asbestos: occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
+     "locator": "Occupational exposures overview",
+     "quote": "the largest exposed groups are carpenters (36,000 workers exposed), construction trades helpers and labourers (36,000 workers exposed)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Section 1.2",
+     "quote": "Construction woodworkers may be exposed to asbestos and silica in their work environment.",
+     "verified": true
+    }
+   ],
+   "notes": "Carpenters are the largest exposed group for asbestos in CAREX Canada."
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "exposure to RCS (57.5% vs 8.4%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "install",
+     "en": "installing flooring and cabinets on site",
+     "zh": "铺地板、装柜"
+    }
+   ],
+   "products": [
+    {
+     "en": "concrete, brick and plaster",
+     "zh": "混凝土、砖、抹灰层"
+    }
+   ],
+   "how": {
+    "en": "Drilling or cutting into concrete and masonry while fixing frames and fittings makes silica dust.",
+    "zh": "安装框架、配件时在混凝土、砖墙上钻孔、切割会产生含二氧化硅的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Section 1.2",
+     "quote": "Construction woodworkers may be exposed to asbestos and silica in their work environment.",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 12 (Drilling or making holes in walls (in construction trades): 16% of RCS-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Sector figure, not carpenter-specific."
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Pentachlorophenol",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "treated-wood",
+     "en": "working with preserved or treated wood",
+     "zh": "处理或使用防腐木"
+    }
+   ],
+   "products": [
+    {
+     "en": "pentachlorophenol-treated wood and wood preservatives",
+     "zh": "五氯酚处理的木材、木材防腐剂"
+    }
+   ],
+   "how": {
+    "en": "Handling wood treated with pentachlorophenol preservatives can lead to uptake through the skin and air; IARC lists it among exposures of wood workers.",
+    "zh": "接触用五氯酚处理的防腐木,可经皮肤和空气吸收。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 117 (2018), Pentachlorophenol",
+     "url": "https://publications.iarc.who.int/download/117-008-Pentachlorophenol.pdf",
+     "locator": "Section 1.4, Table 1.2 (biomonitoring) (Furniture joiners 61, mean plasma 0.2 mmol/L (Jones et al. 1986); transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "One 1986 biomonitoring study in furniture joiners; period assumed past as PCP use has fallen (not sourced here). Group 1 (NHL, myeloma)."
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "AWES 2011-12 (Australia), construction industry: 86% of respondents probably exposed to solar UV. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "install",
+     "en": "installing flooring and cabinets on site",
+     "zh": "铺地板、装柜"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Construction carpenters work outdoors on frames, roofs and decking.",
+    "zh": "工地木工做框架、屋架、露台时在户外干活,会受日晒。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1 (exposure)",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Table 1.3 (Spee et al. 2007) (working outdoors 2.2 (mg/m3 wood dust, carpenters on building projects); transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Sector-level only; joinery workshop carpenters have none."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Creosotes",
+   "reason": "Treated timber; no carpenter-specific exposure source read."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "No source."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "Copper-chromium-arsenic impregnated wood in some sawmills (IARC 100C) is a sawmill, not carpenter, exposure."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "As above (CCA wood in sawmills); no carpenter exposure data."
+  },
+  {
+   "agent": "Leather dust",
+   "reason": "Not relevant."
+  }
+ ]
+}

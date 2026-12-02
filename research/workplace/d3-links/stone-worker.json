@@ -1,0 +1,169 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "job": {
+  "id": "stone-worker",
+  "name": {
+   "en": "Stonemason and stone or engineered-stone cutter",
+   "zh": "石材加工工、石匠"
+  }
+ },
+ "tasks": [
+  {
+   "id": "cut-slabs",
+   "en": "dry or wet cutting slabs with saw or angle grinder",
+   "zh": "干切、湿切石板(切割机、角磨机)"
+  },
+  {
+   "id": "polish-edge",
+   "en": "polishing and edging",
+   "zh": "抛光磨边"
+  },
+  {
+   "id": "drill-chisel",
+   "en": "drilling and chiselling",
+   "zh": "钻孔、凿石"
+  },
+  {
+   "id": "install",
+   "en": "installing countertops on site",
+   "zh": "现场安装台面"
+  },
+  {
+   "id": "clean-up",
+   "en": "cleaning the workshop by sweeping or compressed air",
+   "zh": "扫地、吹灰"
+  }
+ ],
+ "items": [
+  {
+   "job": "stone-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "EU WES 2022-23 gives 97.1% probable RCS exposure for the sector 'mining of metal ores or other mining and quarrying' but no figure for stone cutting and finishing; engineered-stone fabrication has no sector figure.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cut-slabs",
+     "en": "dry or wet cutting slabs with saw or angle grinder",
+     "zh": "干切、湿切石板(切割机、角磨机)"
+    },
+    {
+     "id": "polish-edge",
+     "en": "polishing and edging",
+     "zh": "抛光磨边"
+    },
+    {
+     "id": "drill-chisel",
+     "en": "drilling and chiselling",
+     "zh": "钻孔、凿石"
+    },
+    {
+     "id": "install",
+     "en": "installing countertops on site",
+     "zh": "现场安装台面"
+    },
+    {
+     "id": "clean-up",
+     "en": "cleaning the workshop by sweeping or compressed air",
+     "zh": "扫地、吹灰"
+    }
+   ],
+   "products": [
+    {
+     "en": "engineered stone (quartz agglomerate) worktops, more than 90% crystalline silica",
+     "zh": "人造石英石台面(结晶二氧化硅含量90%以上)"
+    },
+    {
+     "en": "granite (about 40-50% silica) and other natural stone",
+     "zh": "花岗岩(二氧化硅约40%-50%)等天然石材"
+    },
+    {
+     "en": "marble (under 10% silica)",
+     "zh": "大理石(二氧化硅低于10%)"
+    }
+   ],
+   "how": {
+    "en": "Cutting, grinding, polishing and drilling stone makes fine respirable silica dust, far more with engineered stone, and dry cutting or sweeping and compressed-air cleaning raise it further.",
+    "zh": "切割、打磨、抛光、钻凿石材会产生很细的可吸入二氧化硅粉尘,人造石英石的粉尘最多;干切、扫地、用压缩空气吹灰会让粉尘更多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.2 (Quarrying and related milling operations)",
+     "quote": "monumental stone cutting and abrasive blasting",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.5.2 (CAREX Europe estimate)",
+     "quote": "Nearly 87% of these workers were employed in ‘construction’ (n = 2080000)",
+     "verified": true
+    },
+    {
+     "citation": "Fazio JC et al. (2025), A review of silicosis and other silica-related diseases in the engineered stone countertop processing industry, J Occup Med Toxicol 20:11",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11917111/",
+     "locator": "Abstract",
+     "quote": "composed of over 90% crystalline silica by weight",
+     "verified": true
+    },
+    {
+     "citation": "Fazio JC et al. (2025), A review of silicosis and other silica-related diseases in the engineered stone countertop processing industry, J Occup Med Toxicol 20:11",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11917111/",
+     "locator": "Section on exposure and controls",
+     "quote": "exposure to respirable crystalline silica when cutting ES frequently exceeds safe exposure levels",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.3.2, main circumstances paragraph",
+     "quote": "working with artificial stone (cutting, grinding, etc.)",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Silica (crystalline): occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/silica_crystalline-occupational-exposures/",
+     "locator": "Overview",
+     "quote": "Engineered stone contains much higher levels of silica (approximately 90%) compared to other countertop materials like granite (40%) and marble (5%)",
+     "verified": true
+    }
+   ],
+   "notes": "IARC 100C (2012) predates the engineered-stone outbreaks; engineered-stone evidence comes from peer-reviewed reviews (T3). Same agent causes silicosis, not only lung cancer; silicosis outbreaks are reported in Spain, Australia, USA, China (Fazio 2025). Chinese-language reports of rapid silicosis in 人造石英石 workers were found in search results (chinanews, 2026) but could not be opened, so no Chinese source is cited as verified. Band left not_quantified on purpose."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Styrene",
+   "reason": "A review says resin VOCs such as styrene may be produced when engineered-stone slabs are made; no measurements read, so not linked."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "D2 lead 'resin vapours'; no source read."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "No stone-fabrication source; mixed stone cutting mentions asbestos only for contaminated rock."
+  },
+  {
+   "agent": "Radon-222 & decay products",
+   "reason": "Granite workshops: no source read."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "Quarry sector 97.5% (WES) but that is quarrying, not stone fabrication."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "On-site installers work indoors mostly; no job-level source."
+  }
+ ]
+}

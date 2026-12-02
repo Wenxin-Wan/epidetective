@@ -1,0 +1,452 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed.",
+ "job": {
+  "id": "roofer",
+  "name": {
+   "en": "Roofer",
+   "zh": "屋面工、防水工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "hot-bitumen",
+   "en": "heating and applying hot bitumen",
+   "zh": "熬沥青、热沥青施工"
+  },
+  {
+   "id": "torch-on",
+   "en": "laying torch-on membranes",
+   "zh": "热熔卷材铺贴"
+  },
+  {
+   "id": "tear-off",
+   "en": "removing old roofing (tear-off)",
+   "zh": "拆除旧屋面"
+  },
+  {
+   "id": "cutting",
+   "en": "cutting tiles and sheets",
+   "zh": "切割瓦片、板材"
+  },
+  {
+   "id": "outdoors",
+   "en": "working at height in the sun",
+   "zh": "高处日晒作业"
+  }
+ ],
+ "items": [
+  {
+   "job": "roofer",
+   "agent": "Bitumens (oxidized, roofing)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "CAREX Canada counts about 13,000 roofers and shinglers exposed to bitumens (2016) but gives no share of all roofers.",
+    "source": {
+     "citation": "CAREX Canada, Bitumens: occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/bitumens-occupational-exposures/",
+     "locator": "Prevalence estimate",
+     "quote": "roofers and shinglers (13,000 workers exposed)",
+     "verified": true
+    },
+    "level": "job"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "hot-bitumen",
+     "en": "heating and applying hot bitumen",
+     "zh": "熬沥青、热沥青施工"
+    },
+    {
+     "id": "torch-on",
+     "en": "laying torch-on membranes",
+     "zh": "热熔卷材铺贴"
+    },
+    {
+     "id": "tear-off",
+     "en": "removing old roofing (tear-off)",
+     "zh": "拆除旧屋面"
+    }
+   ],
+   "products": [
+    {
+     "en": "hot-applied roofing bitumen (oxidized/blown bitumen)",
+     "zh": "热施工屋面沥青(氧化沥青)"
+    },
+    {
+     "en": "roofing felt and shingles",
+     "zh": "油毡、沥青瓦"
+    }
+   ],
+   "how": {
+    "en": "Roofers melt bitumen in a kettle at about 180 to 230 degrees C and spread it, breathing the fume and getting it on the skin.",
+    "zh": "屋面工把沥青在锅里加热到约180到230摄氏度再涂铺,会吸入沥青烟,皮肤也会接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 6.4 Overall evaluation",
+     "quote": "Occupational exposures to oxidized bitumens and their emissions during roofing are probably carcinogenic to humans (Group 2A).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and Bitumen Emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 1.4 (synopsis)",
+     "quote": "The highest exposures to fume and vapours have been described for mastic-asphalt workers and roofers applying hot bitumen",
+     "verified": true
+    }
+   ],
+   "notes": "Limited evidence in humans (lung, upper aerodigestive tract). Exposure to bitumen fume in road paving fell two- to threefold per decade since 1970 in Europe; no such trend data for roofing."
+  },
+  {
+   "job": "roofer",
+   "agent": "Coal-tar pitch",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": "job"
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "tear-off",
+     "en": "removing old roofing (tear-off)",
+     "zh": "拆除旧屋面"
+    },
+    {
+     "id": "hot-bitumen",
+     "en": "heating and applying hot bitumen",
+     "zh": "熬沥青、热沥青施工"
+    }
+   ],
+   "products": [
+    {
+     "en": "coal-tar pitch roofing on old roofs",
+     "zh": "旧屋面的煤焦油沥青"
+    }
+   ],
+   "how": {
+    "en": "Tearing off old coal-tar roofs, and in the past laying coal-tar pitch, exposes roofers to PAHs.",
+    "zh": "拆除旧的煤焦油沥青屋面(过去还有铺设煤焦油沥青),会接触多环芳烃。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 5 (Evaluation)",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal-tar pitch as encountered in paving and roofing.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 1.2(a) Roofing",
+     "quote": "Roofers are primarily exposed to PAHs. Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Coal tar profile",
+     "url": "https://www.carexcanada.ca/profile/coal_tar/",
+     "locator": "Occupational exposure",
+     "quote": "The largest exposed occupational groups are roofers and shinglers",
+     "verified": true
+    }
+   ],
+   "notes": "Evaluation covers paving and roofing with coal-tar pitch. Period: use stopped in many countries but old roofs remain; in China not checked."
+  },
+  {
+   "job": "roofer",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "few",
+    "basis": "AWES 2011-12 (Australia), construction industry: 4% of respondents probably exposed. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Asbestos 4% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "tear-off",
+     "en": "removing old roofing (tear-off)",
+     "zh": "拆除旧屋面"
+    },
+    {
+     "id": "cutting",
+     "en": "cutting tiles and sheets",
+     "zh": "切割瓦片、板材"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos-cement sheets and old roofing materials",
+     "zh": "石棉水泥瓦、旧屋面材料"
+    }
+   ],
+   "how": {
+    "en": "Removing or cutting old asbestos-containing roof sheets and roofing materials releases fibres.",
+    "zh": "拆除、切割旧的石棉瓦和老屋面材料时会释放石棉纤维。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 1.2(a) Roofing",
+     "quote": "Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Asbestos profile",
+     "url": "https://www.carexcanada.ca/profile/asbestos/",
+     "locator": "Quick summary (Uses)",
+     "quote": "Found in roofing, thermal and electrical insulation, cement pipe and sheets",
+     "verified": true
+    }
+   ],
+   "notes": "Roofers are not in CAREX Canada's top occupational groups for asbestos; link rests on IARC's statement and product use."
+  },
+  {
+   "job": "roofer",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "AWES 2011-12 (Australia), construction industry: 86% of respondents probably exposed to solar UV. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "outdoors",
+     "en": "working at height in the sun",
+     "zh": "高处日晒作业"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Roof work is outdoors at height, often with reflective roof surfaces, so roofers get long hours of sun.",
+    "zh": "屋面工作业在户外高处,屋面还会反光,长时间受日晒。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1.3 (exposure)",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 1 (solar UV circumstances) (Working with or near reflective surfaces (sand, glass, roofing iron, water, concrete or cement, plastic, snow): 40%; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "No figure for roofers separately."
+  },
+  {
+   "job": "roofer",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "exposure to RCS (57.5% vs 8.4%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "cutting",
+     "en": "cutting tiles and sheets",
+     "zh": "切割瓦片、板材"
+    }
+   ],
+   "products": [
+    {
+     "en": "concrete and clay roof tiles, fibre-cement sheets",
+     "zh": "混凝土瓦、陶瓦、纤维水泥板"
+    }
+   ],
+   "how": {
+    "en": "Cutting tiles and sheets with a saw or grinder, and handling sand and granule-surfaced roofing, makes silica dust.",
+    "zh": "用切割机、角磨机切瓦片、板材,以及处理带砂粒的屋面材料,会产生含二氧化硅的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 1.2(a) Roofing",
+     "quote": "Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.2 (asphalt and roofing felt)",
+     "quote": "Filling and granule application",
+     "verified": true
+    }
+   ],
+   "notes": "Tile-cutting link is from D2 task list; the IARC sources name silica for roofing generally."
+  },
+  {
+   "job": "roofer",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "AWES 2011-12 (Australia), construction industry: 37% of respondents probably exposed to diesel exhaust. Sector figure.",
+    "source": {
+     "citation": "Carey RN et al. (2014), Estimated prevalence of exposure to occupational carcinogens in Australia (2011-2012), Occup Environ Med 71:55-62 (Australian Work Exposures Study)",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Industry table, construction industry: Diesel engine exhaust 37% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)",
+     "quote": null,
+     "verified": false
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "outdoors",
+     "en": "working at height in the sun",
+     "zh": "高处日晒作业"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Rooftop equipment, generators and site vehicles run on diesel, and roofers work close to them.",
+    "zh": "屋顶设备、发电机、工地车辆多用柴油,屋面工在附近干活会吸入尾气。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 1.2(a) Roofing",
+     "quote": "Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "are exposed to levels of elemental carbon of around 10",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "roofer",
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "basis": "EU WES 2022-23: 19.1% of workers in specialised construction probably exposed to lead. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "lead and inorganic compounds in specialised construction activities (19.1% vs 3.8%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "tear-off",
+     "en": "removing old roofing (tear-off)",
+     "zh": "拆除旧屋面"
+    },
+    {
+     "id": "cutting",
+     "en": "cutting tiles and sheets",
+     "zh": "切割瓦片、板材"
+    }
+   ],
+   "products": [
+    {
+     "en": "lead flashing",
+     "zh": "铅皮泛水"
+    }
+   ],
+   "how": {
+    "en": "Handling or cutting lead flashing exposes roofers to lead.",
+    "zh": "处理、切割铅皮泛水时会接触铅。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 46 (Handling lead flashing when doing roofing (in construction trades): 3% of lead-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Small share of lead-exposed workers; Group 2A (stomach cancer, limited)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Bitumens (hard, mastic asphalt work)",
+   "reason": "Mastic asphalt is a separate task (waterproofing floors, flat roofs and bridge decks in some countries); roofing is covered by the oxidized-bitumen entry. Check if roofers in the target countries lay mastic."
+  },
+  {
+   "agent": "Creosotes",
+   "reason": "No roofer exposure source found."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "No roofer-specific source."
+  },
+  {
+   "agent": "Diesel: IARC Vol. 105 job-specific data",
+   "reason": "Only the general construction group, see link above."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "No source."
+  }
+ ]
+}
