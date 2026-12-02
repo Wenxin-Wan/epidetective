@@ -44,11 +44,22 @@ the explorer ids in `data/workplace/explorer_agents.json` (`agents[].id`), copie
 ```json
 {"job": "welder", "agent": "Welding fumes",
  "type": "iarc_occupation|exposure_sources|task_specific",
+ "tier": "T1|T2|T3",
+ "prevalence": {"band": "most|some|few|not_quantified", "basis": "e.g. EU-OSHA WES 2022-23: 61% of welders reported…", "source": SOURCE},
+ "period": "current|mainly_past|past_and_current",
  "tasks": [{"en": "welding stainless steel", "zh": "焊接不锈钢"}],
+ "products": [{"en": "stainless-steel rods and wire", "zh": "不锈钢焊条、焊丝"}],
  "how": {"en": "one plain sentence on how the exposure happens", "zh": "…"},
  "confidence": "high|medium|low",
  "sources": [SOURCE], "notes": ""}
 ```
+Tiers (panel round 1, decision 15): T1 = IARC evaluated the occupation or industry itself;
+T2 = IARC Monograph exposure data, or an authoritative exposure assessment (CAREX, CAREX
+Canada, published JEMs, national exposure surveys such as EU-OSHA WES or AWES); T3 =
+measurement studies in the peer-reviewed literature. Expert judgement alone is not enough
+for version 1: leave the link out and list it in `notes` of the summary instead.
+`prevalence.band`: "most" (>50% of workers in the job), "some" (10–50%), "few" (<10%),
+only when a source gives a figure; otherwise "not_quantified".
 
 ## D4 `d4-controls/controls.json` (`items` keyed by agent or task)
 ```json
