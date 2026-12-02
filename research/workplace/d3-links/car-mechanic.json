@@ -1,0 +1,449 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "car-mechanic",
+ "job_note": "Brakes and clutches: asbestos use in new Chinese-market parts not verified in this pass.",
+ "tasks": [
+  {
+   "id": "engine-repair-oil-change",
+   "en": "engine repair and oil changes",
+   "zh": "发动机维修换机油"
+  },
+  {
+   "id": "brake-clutch-work",
+   "en": "brake and clutch work (asbestos-containing parts in older vehicles)",
+   "zh": "制动离合器维修"
+  },
+  {
+   "id": "solvent-degreasing",
+   "en": "degreasing with solvents",
+   "zh": "溶剂清洗"
+  },
+  {
+   "id": "bodywork-grinding-spraying",
+   "en": "body work: grinding, filling, spraying, paint stripping",
+   "zh": "钣金打磨喷漆"
+  },
+  {
+   "id": "workshop-exhaust",
+   "en": "exhaust and diesel work in workshop",
+   "zh": "车间尾气"
+  }
+ ],
+ "items": [
+  {
+   "job": "car-mechanic",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No job-level share. WES 2022-23: 11% of EU workers exposed to diesel exhaust were doing maintenance on diesel vehicles, 4% tune-ups, exhaust work or engine overhauls (shares of exposed workers).",
+    "source": {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.2, Table 7",
+     "quote": null,
+     "verified": true
+    },
+    "level": null,
+    "setting": "vehicle repair"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "workshop-exhaust",
+     "en": "exhaust and diesel work in workshop",
+     "zh": "车间尾气"
+    },
+    {
+     "id": "engine-repair-oil-change",
+     "en": "engine repair and oil changes",
+     "zh": "发动机维修换机油"
+    }
+   ],
+   "products": [
+    {
+     "en": "diesel and petrol engine exhaust in workshops",
+     "zh": "车间里的柴油和汽油尾气"
+    }
+   ],
+   "how": {
+    "en": "Running and testing engines indoors fills the workshop with exhaust unless it is extracted at the tailpipe.",
+    "zh": "在车间里发动车辆、试车，如果没有尾气排出装置，废气就留在车间里。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2012; publ. 2014), Diesel and Gasoline Engine Exhausts and Some Nitroarenes, sections 5-6",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5 exposure summary",
+     "quote": "Dock workers, diesel mechanics and maintenance personnel are exposed on average to levels between 20 and 40 µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10: engine exhaust emissions recorded for automobile mechanics (EU-OSHA 2013; CANJEM)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Diesel Engine Exhaust profile",
+     "url": "https://www.carexcanada.ca/profile/diesel_engine_exhaust/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "car mechanics, taxi drivers, couriers, and other professional drivers",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.2, Table 7 and Table 8 (51% of exposed doing tune-ups/engine overhauls reported local exhaust ventilation)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Levels quoted in Vol. 105 are for diesel mechanics (20-40 µg/m3 elemental carbon); car mechanics are ranked fourth for gasoline exhaust (professional drivers > border inspectors > tollbooth workers > car mechanics)."
+  },
+  {
+   "job": "car-mechanic",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No job-level share. CAREX Canada: automotive repair and maintenance is among the industries with the largest numbers of exposed workers. WES 2022-23: 9% of EU workers exposed to benzene did maintenance on petrol vehicles (shares of exposed workers).",
+    "source": {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview",
+     "quote": null,
+     "verified": true
+    },
+    "level": null,
+    "setting": "vehicle repair"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "engine-repair-oil-change",
+     "en": "engine repair and oil changes",
+     "zh": "发动机维修换机油"
+    },
+    {
+     "id": "solvent-degreasing",
+     "en": "degreasing with solvents",
+     "zh": "溶剂清洗"
+    },
+    {
+     "id": "workshop-exhaust",
+     "en": "exhaust and diesel work in workshop",
+     "zh": "车间尾气"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol, degreasing and cleaning products, exhaust",
+     "zh": "汽油、清洗脱脂产品、尾气"
+    }
+   ],
+   "how": {
+    "en": "Benzene comes from petrol when fuel systems are opened and drained, from some cleaning products and from exhaust in the workshop.",
+    "zh": "拆修油路、放汽油时有苯，一些清洗剂和车间尾气里也有。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(b)(i) Area air measurements",
+     "quote": "Studies of workers in automotive repair shops yielded a wider range of benzene concentrations, from 0.01 to 3160 μg/m3.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "Industries where the largest numbers of workers are exposed include automotive repair and maintenance",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1, Table 20 (maintenance on petrol vehicles 9%; tune-ups 5%; draining fuel tanks or changing fuel filters 4% of exposed)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Wide range reflects task and ventilation; peaks tied to short tasks (Fries 2018, cited in Vol. 138)."
+  },
+  {
+   "job": "car-mechanic",
+   "agent": "Automotive gasoline",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share reported; Vol. 138 calls data on mechanics limited.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "engine-repair-oil-change",
+     "en": "engine repair and oil changes",
+     "zh": "发动机维修换机油"
+    },
+    {
+     "id": "solvent-degreasing",
+     "en": "degreasing with solvents",
+     "zh": "溶剂清洗"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol; petroleum-based degreasers (toluene, xylene, hexane, naphtha)",
+     "zh": "汽油；石油类清洗脱脂剂（甲苯、二甲苯、己烷、石脑油）"
+    }
+   ],
+   "how": {
+    "en": "Mechanics get petrol on hands and breathe vapour when repairing fuel systems, draining tanks and cleaning up spills, and use petroleum-based degreasers.",
+    "zh": "修油路、放油、清理漏油时手上沾汽油、吸入油气，还要用石油类清洗剂。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(iv) Automobile mechanics",
+     "quote": "Automobile mechanics are exposed to many petroleum-based products that are used for degreasing and cleaning purposes.",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 138 (2025) Group 1. Reconcile: confidence high -> medium (the monograph calls the mechanic data limited; no gasoline measurement)."
+  },
+  {
+   "job": "car-mechanic",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Not quantified. Vol. 100C: Finnish register 2006 listed about 1500 workers, mainly construction workers and auto mechanics, as exposed to asbestos despite the total ban; US NIOSH brake-servicing time-weighted averages 0.004-0.28 fibres/ml (1-6 hour samples).",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "brake-clutch-work",
+     "en": "brake and clutch work (asbestos-containing parts in older vehicles)",
+     "zh": "制动离合器维修"
+    }
+   ],
+   "products": [
+    {
+     "en": "brake pads and linings, clutch facings (older or imported parts)",
+     "zh": "刹车片、刹车蹄片、离合器片（老车或进口配件）"
+    }
+   ],
+   "how": {
+    "en": "Asbestos in older or non-compliant brake and clutch parts is released as dust when parts are removed, blown out or brushed clean; today's exposure comes mainly from old vehicles and imported parts.",
+    "zh": "老车或不合规配件的刹车片、离合器片里含石棉，拆卸、用气枪吹或刷灰时会变成粉尘飞出来；现在的接触主要来自旧车和进口配件。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts: Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1 Exposure data, brake maintenance paragraphs",
+     "quote": "During brake repair of trucks or buses, the estimated 8-hour time-weighted average exposure to asbestos was 0.1–0.2 [f/mL].",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts: Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1 (Finnish ASA register)",
+     "quote": "about 1500 workers (mainly construction workers and auto mechanics) were reported as having exposure to asbestos",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10: asbestos recorded for automobile mechanics (IARC 1989; Paustenbach 2003; CANJEM)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Mainly past in countries that banned asbestos friction materials; still possible with old vehicles or imported parts. High levels (0.3-125 f/mL, mean 56) seen without local exhaust ventilation in the Finnish survey."
+  },
+  {
+   "job": "car-mechanic",
+   "agent": "1,1,1-Trichloroethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share reported.",
+    "source": null,
+    "level": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "solvent-degreasing",
+     "en": "degreasing with solvents",
+     "zh": "溶剂清洗"
+    }
+   ],
+   "products": [
+    {
+     "en": "solvent degreasers and automotive cleaning products (pre-phase-out)",
+     "zh": "溶剂清洗剂、汽车用清洗产品（淘汰前）"
+    }
+   ],
+   "how": {
+    "en": "It was widely used to clean parts in repair shops; use fell sharply after the ozone-layer treaty phase-out.",
+    "zh": "过去修理厂常用它清洗零件，臭氧层公约淘汰后用量大幅下降。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane (Monograph 1)",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.4.4 Occupational exposure",
+     "quote": "machine and engine mechanics (Talibov et al., 2017)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane (Monograph 1)",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.4.4 Occupational exposure: pre-Montreal Protocol era; US EPA list of automotive and electric-tool repair shops using it for cleaning",
+     "quote": "automotive and electric-tool repair shops (US EPA 1994a)",
+     "verified": true
+    }
+   ],
+   "notes": "Group 2A (Vol. 130, 2021, multiple myeloma limited). Vol. 130 notes that most reviewed occupational studies cover the pre-Montreal Protocol era. Section 1.4.4 lists machine and engine mechanics among occupations reported with exposure."
+  },
+  {
+   "job": "car-mechanic",
+   "agent": "Dichloromethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share reported; one US measurement: technicians doing chemical paint stripping 26-120 ppm TWA (Enander 2004).",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "bodywork-grinding-spraying",
+     "en": "body work: grinding, filling, spraying, paint stripping",
+     "zh": "钣金打磨喷漆"
+    }
+   ],
+   "products": [
+    {
+     "en": "solvent-based paint strippers",
+     "zh": "溶剂型脱漆剂"
+    }
+   ],
+   "how": {
+    "en": "Chemical paint strippers used to take paint off car panels can contain dichloromethane, which is breathed in.",
+    "zh": "给车身板件脱漆用的化学脱漆剂有的含二氯甲烷，会被吸入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2014), Some Chemicals Used as Solvents and in Polymer Manufacture: Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Table 1.2 Measured occupational exposures to dichloromethane (Automotive industry, technicians (USA): chemical paint stripping 26-120 ppm TWA, Enander et al. 2004)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Group 2A (Vol. 110; bile duct and NHL limited). Use of dichloromethane strippers is restricted in some jurisdictions (e.g. EU consumer and professional use limits); check current rules."
+  },
+  {
+   "job": "car-mechanic",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Khan 2023: blood cadmium 4.45 +/- 0.65 ug/dL in 10 mechanics (Mingora, Pakistan), the highest of the metals measured and higher than controls; biomonitoring in one small sample.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "In one small study in Pakistan, blood cadmium was higher in 10 car mechanics than in a comparison group; this is a body measurement, not an air measurement, and the source of the cadmium was not established.",
+    "zh": "巴基斯坦一项小样本研究中，10名汽车修理工的血镉高于对照组；这是体内检测而不是空气检测，镉的来源也没有查明。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Khan et al. 2023, Front Public Health (PMC10662099; full text read by V1)",
+     "url": "https://doi.org/10.3389/fpubh.2023.1277182",
+     "locator": "Results, blood metals in automobile mechanics vs controls (Mingora, Pakistan)",
+     "quote": "in the case of cadmium (Cd), the mechanics' group exhibited the highest level of exposure (4.45 +/- 0.65 ug/dL)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10 Non-exhaustive list of co-exposures (automobile mechanics; reference Khan 2023b)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "T3, low confidence: biomonitoring (blood) in one small Pakistani sample; no air measurement and no cadmium compound identified. The link to welding fumes is the authors' interpretation. Also a tick in IARC Vol. 138 Table 1.10 (job-exposure matrices CANJEM and MatEmESp, not opened)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Mineral oils, untreated/mildly treated (used engine oils)",
+   "reason": "Vol. 138 notes mechanics are exposed to used engine oil, but used engine oil is a different agent (Group 2B, not in explorer) and engine oils are treated oils; the explorer's mineral oil entry is untreated/mildly treated oils."
+  },
+  {
+   "agent": "Trichloroethylene",
+   "reason": "Vol. 106 lists 'automotive products' among consumer products and WES records manual degreasing 'not specific to any job'; no mechanic-specific measurement."
+  },
+  {
+   "agent": "Painter (occupational)",
+   "reason": "Vol. 100F evaluated painters; body-shop spraying is a painter task, but the monograph text read gives no vehicle-refinishing exposure data. Owner to decide whether the painter job page should absorb this task."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Vol. 138 Table 1.10 flags only historical exposure (leaded gasoline, organic lead) for mechanics."
+  },
+  {
+   "agent": "Polycyclic aromatic hydrocarbons (not in explorer)",
+   "reason": "Recorded as co-exposure in Vol. 138 Table 1.10 for mechanics; not an explorer agent."
+  },
+  {
+   "agent": "Methylene chloride in aerosols and other solvents (toluene, xylene, hexane)",
+   "reason": "Toluene and xylene are not classified as carcinogens by IARC (Group 3); hexane not carcinogens in explorer."
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "reason": "Rule 1 (V2 doubtful and V1 occurs = partly): Vol. 106 documents product use only (aerosol brake and engine cleaners; 12% of US use in 2004) and vehicle repair among occupations studied, with no exposure measurement for mechanics. Products can contain it; check the safety data sheet."
+  },
+  {
+   "agent": "Welding fumes",
+   "reason": "V1 not_supported: the cited paper (Menicagli 2018) measures salivary oxidative stress, not welding fumes; CANJEM and MatEmESp could not be opened. Only a job-exposure-matrix tick in Vol. 138 Table 1.10."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "V1 not_supported: the cited study (Vitayavirasuk 2005) is of spray painters in auto body shops and measured total chromium, not Cr(VI). Spray painting is a painter task (decisions-d3 item 7: cross-reference to the painter page)."
+  },
+  {
+   "agent": "Nickel compounds",
+   "reason": "V1 source_unreachable: the basis (Ikese 2021, spent engine oil and fingernails, Nigeria) could not be opened and is not an occupational nickel-compound exposure measurement; otherwise a job-exposure-matrix tick only."
+  }
+ ]
+}

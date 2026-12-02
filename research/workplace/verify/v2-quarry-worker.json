@@ -1,0 +1,116 @@
+{
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/quarry-worker.json.",
+ "job": "quarry-worker",
+ "derived": [
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, metals, fibres and dusts: Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Exposure data; PDF p.6",
+     "quote": "Quarrying and related milling operations",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.3.2, Table 12; PDF p.23",
+     "quote": "Working in mine yards or in open pits or quarries",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Sector comparison paragraph; PDF p.57",
+     "quote": "the largest differences with all workers are for exposure to RCS (97.1% vs 8.4%)",
+     "verified": true
+    }
+   ],
+   "note": "Sector-level WES 97.1% (mining and quarrying; small n)."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Sector comparison paragraph; PDF p.57",
+     "quote": "DEE (97.5% vs 19.9%)",
+     "verified": true
+    }
+   ],
+   "note": "Sector-level; loaders, haul trucks, excavators."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos (chrysotile, amosite, crocidolite, tremolite, actinolite, and anthophyllite)",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Exposure data; PDF p.8",
+     "quote": "44000 miners and other mine workers may have been exposed to asbestos during the mining of asbestos and some mineral commodities",
+     "verified": true
+    }
+   ],
+   "note": "Geology dependent; low confidence; WES sector 8.6%."
+  },
+  {
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Solar UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Occupational exposures overview",
+     "quote": "Other job categories with a potential for exposure to solar UVR include logging, fishing, open-pit mining",
+     "verified": true
+    }
+   ],
+   "note": "Qualitative CAREX Canada list; open-pit/surface work only."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Solar radiation",
+    "why": "CAREX Canada solar UV profile names open-pit mining among job categories with potential for exposure. Qualitative only; D3 excluded it for lack of a job-specific source. Optional, low confidence (surface quarry work only).",
+    "sources": [
+     {
+      "citation": "CAREX Canada, Solar UV radiation profile",
+      "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+      "locator": "Occupational exposures overview",
+      "quote": "Other job categories with a potential for exposure to solar UVR include logging, fishing, open-pit mining",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Asbestos (all forms)",
+    "why_doubtful": "Rests on the WES sector figure (8.6% of metal-ore and other mining/quarrying workers; n=158) and a NIOSH estimate for 'some mineral commodities'; geology dependent and not specific to quarries of aggregate or dimension stone. Low confidence is right; consider dropping."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "d3": "task_specific T2, band most (sector)",
+    "v2": "exposure_sources T2",
+    "why": "WES sector-level 97.1% is not job-specific, but Vol 100C Table 1.2/1.3 (quarries, crushing, UK silica-sand quarries 0.09 mg/m3) plus WES task 'working in mine yards or in open pits or quarries' support the link. Type label minor."
+   }
+  ],
+  "agreements": "Silica, diesel, asbestos match; V2 had no additional agents beyond solar. Radon in granite quarries and arsenic were left out by both."
+ }
+}

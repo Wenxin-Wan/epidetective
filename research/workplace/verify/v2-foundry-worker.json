@@ -1,0 +1,148 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. `derived` was written and saved from jobs.json, explorer_agents.json and IARC Monograph PDFs (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120) that I downloaded and read before d3-links was opened; `diff` was added afterwards. Locators with '~' or '?' are approximate positions in the extracted PDF text; quotes are from the text. Entries with tier null are candidates I rejected.",
+ "job": "foundry-worker",
+ "derived": [
+  {
+   "agent": "Iron and steel founding",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 5, p. 505",
+     "quote": "Occupational exposures during iron and steel founding are carcinogenic to humans (Group 1).",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2.1, p. 497",
+     "quote": "Nearly all production workers in iron and steel foundries are exposed to silica dust",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Silica, Table 1.2 (p. 358): Foundries - casting, shaking out; abrasive blasting, fettling",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Benzo[a]pyrene / PAH mixtures (coal dust, burnt binders)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2, p. 497; Table 1.1",
+     "quote": "Occupational exposures to airborne polycyclic aromatic hydrocarbons (PAHs) are also present",
+     "verified": true
+    }
+   ],
+   "note": "Explorer has no stand-alone PAH agent: map to 'Iron and steel founding' itself; do not list separately unless D3 maps it to Coal-tar pitch/Benzo[a]pyrene (not in explorer)."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Table 1.1 (Westberg 2005, Hot Box core-binder): core makers formaldehyde 8-h TWA geometric mean 200 ug/m3",
+     "quote": "formaldehyde 200 (core maker)",
+     "verified": true
+    }
+   ],
+   "note": "Core making with phenol/furan/urea-formaldehyde resin binders."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2, p. 497",
+     "quote": "some steel-foundry workers (e.g. fettlers) are exposed to airborne chromium and nickel compounds",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Chromium (VI), Section 1.3, p. 152: foundry operations surveyed by NIOSH",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Steel foundries, fettling/cutting/welding of alloy steel."
+  },
+  {
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2, p. 497",
+     "quote": "exposed to airborne chromium and nickel compounds",
+     "verified": true
+    }
+   ],
+   "note": "Same as Cr(VI)."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2 (non-ferrous castings; Taiwan steel-production study, urinary cadmium)",
+     "quote": "exposed to lead- and cadmium-containing dusts",
+     "verified": true
+    }
+   ],
+   "note": "Weak/borderline; non-ferrous foundry."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Welding fumes",
+    "why_doubtful": "Occurrence is supported (Vol. 100F foundry s.1.2: fettling operations such as welding and flame cutting), but D3 cites only Vol. 118 s.6.1 (cancer in humans), which does not show foundry occurrence. Keep at low confidence but replace/add the Vol. 100F foundry locator as source."
+   },
+   {
+    "agent": "Lead compounds, inorganic",
+    "why_doubtful": "Supported only by one sentence on lead in dusts/blood lead of foundry workers (Vol. 100F foundry s.1.2); non-ferrous castings mainly. Low confidence appropriate; type exposure_sources is too generic - task_specific (non-ferrous/lead-containing castings)."
+   },
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "why_doubtful": "Same Vol. 100F sentence ('cadmium in workers with non-ferrous metals'); not iron and steel founding. Low confidence appropriate, mainly_past ok."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Formaldehyde",
+    "d3": "T2 task_specific",
+    "v2": "T2/T3 task_specific",
+    "why": "Vol. 100F Table 1.1 gives measurements (core makers 200 ug/m3 geometric mean, Westberg 2005); T2 via IARC exposure data is fine."
+   }
+  ]
+ }
+}

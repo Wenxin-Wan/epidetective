@@ -1,0 +1,158 @@
+{
+ "_about": "V1 source check, verifier V1-energy-services, 2 December 2026. Every cited source was opened by the verifier (IARC PDFs and CAREX/WES pages read from the downloaded text; Europe PMC full text for the T3 measurement papers unless stated). doi.org is blocked in this session, so DOIs were resolved through Europe PMC. Chinese 'how' text compared with the English by the verifier. D3 files not edited.",
+ "job": "radiation-worker",
+ "items": [
+  {
+   "job": "radiation-worker",
+   "agent": "X- and gamma-radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "no"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposure to radiation occurs during nuclear power production and fuel recycling, military activities, industrial operations, flying and medical procedures",
+     "locator": "Sect. 1.3.1(vii); Table 1.3 (nuclear fuel cycle 800 thousand, 1.8 mSv; industrial uses 700 thousand, 0.5 mSv); 1.9 to 0.6 mSv confirmed"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "407391 nuclear industry workers who were individually monitored for external irradiation (primarily gamma-rays)",
+     "locator": "Sect. 2.4.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "2.5% of the workers are probably exposed to ionising radiation in the last working week at any level",
+     "locator": "Sect. 3.1.3, Table 5 (mobile X-ray/gammagraphy 6%, nuclear energy/waste 4%, medical X-ray 23%)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/ionizing_radiation/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposure to ionizing radiation may also occur in the military, in research laboratories, in other industries using radiography",
+     "locator": "Occupational Exposures Overview"
+    }
+   ],
+   "issues": [
+    "'how' (en and zh) says 'industrial radiography can give higher doses'. No cited source says that; Vol. 100D Table 1.3 gives a lower average for industrial uses (0.5 mSv) than for the nuclear fuel cycle (1.8 mSv). Delete the clause in both languages or add a source.",
+    "zh_matches_en = no because the zh contains the same unsupported clause plus nothing else; fix both together.",
+    "Prevalence figure for 'nuclear fuel cycle' row includes uranium mining; level 'sector' is right."
+   ]
+  },
+  {
+   "job": "radiation-worker",
+   "agent": "Radon-222 & decay products",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "derived largely from cohort studies of underground miners that had been exposed to high levels of radon in the past",
+     "locator": "Sect. 2.1 (intro)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/radon/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The highest exposed workers are those involved in underground mining, especially for uranium.",
+     "locator": "Occupational Exposures Overview"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Above-ground workplaces (radon) 1250 thousand monitored workers, 4.8 mSv; Mining (other than coal) 760, 2.7",
+     "locator": "Table 1.3"
+    }
+   ],
+   "issues": [
+    "Prevalence: the 1.25 million / 4.8 mSv row is 'above-ground workplaces (radon)' (spas, caves, offices etc.), not the nuclear industry or uranium mining, so the 'setting: nuclear and radiation industries' label is wrong. Uranium mining sits in the 'nuclear fuel cycle (incl. uranium mining)' row (800 thousand, 1.8 mSv). Correct the basis or drop the figure.",
+    "Link itself (uranium mining/milling) is supported by CAREX and Vol. 100D."
+   ]
+  },
+  {
+   "job": "radiation-worker",
+   "agent": "Uranium, mixture of isotopes",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposure to natural uranium happens in the civil nuclear industry and the atomic weapons industry",
+     "locator": "Sect. 2.2.4 Uranium"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "There is limited evidence in humans for the carcinogenicity of mixtures of uranium isotopes.",
+     "locator": "Sect. 5 Evaluation"
+    }
+   ],
+   "issues": [
+    "Group 1 status derives from the class 'internalized radionuclides that emit alpha-particles' (Vol. 100D); the classification list (Vols 1-123) has no separate uranium row. D3 note is fair. Confidence medium appropriate."
+   ]
+  },
+  {
+   "job": "radiation-worker",
+   "agent": "Plutonium",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Most of the exposure to plutonium is among workers involved in chemical or mechanical processing of plutonium",
+     "locator": "Sect. 2.2.3"
+    },
+    {
+     "url": "https://monographs.iarc.who.int/wp-content/uploads/2019/02/List_of_Classifications.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Plutonium 1 78, 100D 2012",
+     "locator": "Classification list row"
+    }
+   ],
+   "issues": [
+    "No change."
+   ]
+  }
+ ]
+}

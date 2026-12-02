@@ -1,0 +1,154 @@
+{
+ "_about": "Reconciler, batch construction, painter, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/painter.json, v1-painter.json, v2-painter.json.",
+ "job": "painter",
+ "items": [
+  {
+   "agent": "Painter (occupational)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1 past_and_current high"
+   ]
+  },
+  {
+   "agent": "Painter (maternal occupational)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 type_or_tier: Separate explorer entry; I did not derive it blind. Fine as T1 provided wording stays about the child's cancer, as D3 notes."
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "fixed locator of the Vol. 100C source to Section 1.5 (Williams 2007a)",
+    "band few -> not_quantified (AWES unchecked; WES sector band, painters not a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past medium"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band most -> not_quantified (V2: sector figure overstates; painters not a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: task_specific T2 past_and_current low",
+    "V2 extra_in_d3: Link supported by Vol 98/100F (sanding, sandblasting) but band 'most' is a construction-sector WES figure; overstates painters. Suggest not_quantified."
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2 past_and_current medium"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past low"
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "replaced the aircraft zinc-chromate quote with the red lead and chromate pigments sentence (V1)",
+    "band some -> not_quantified (WES sector band, painters not a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 past_and_current medium"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (WES sector band, painters not a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: task_specific T3 mainly_past medium",
+    "V2 type_or_tier: Agree after rule check: measurements are IARC-cited (Vol 87 Table 73, Vol 98). Not a disagreement."
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "rescoped how (en, zh) to industrial painting and coating as V1 proposed"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past low"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=no, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Only Vol 98 Table 1.1 (use in amino-resin varnishes, declining) and a CAREX remark; no measurement in painters. Suggest drop."
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=no, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Band 'most' rests on an Australian construction-sector figure (86%); IARC/CAREX name outdoor/construction groups, not painters; D3 itself says interior painters have little. Suggest drop or not_quantified/low."
+   ]
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "added from V2, pending its own V1 check",
+    "period mainly_past -> past_and_current (Vol. 98 present tense)",
+    "PAH quote replaced by Vol. 98 paint-constituent table and pipeline coal-tar enamel measurement",
+    "how reworded to pitch (en, zh)"
+   ],
+   "basis": [
+    "V2: derived, IARC Vol. 98 Section 1.4.1 names painters using coal-tar paints (shipyard PAH measurement)",
+    "Rule 5: IARC Monograph exposure section naming the job; marked added_from_v2, pending V1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,463 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EU directives were read in the consolidated Publications Office text; HSE, osha.gov and EPA pages were not reachable, so those citations are verified:false. ",
+ "job": "fuel-handler",
+ "job_name": {
+  "en": "Fuel handler (petrol station, depot)",
+  "zh": "加油员、油库工人"
+ },
+ "top3": [
+  {
+   "en": "Vapour recovery at filling and at tanker unloading keeps petrol vapour (and benzene) out of your breathing air.",
+   "zh": "加油和卸油时用油气回收，能减少你吸入汽油蒸气（含苯）。",
+   "level": "engineering",
+   "source": {
+    "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+    "locator": "(b) vapor control system definition",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Work upwind and out of the vapour cloud; keep exhaust from waiting vehicles and tankers away from where you stand.",
+   "zh": "站在上风向、避开油气；让等候车辆和油罐车的尾气远离你的工位。",
+   "level": "administrative",
+   "source": {
+    "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+    "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+    "locator": "Overview: five levels, elimination to PPE",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer must tell you what is in the fuels and train you; spills should be cleaned up with a set procedure, not with bare hands.",
+   "zh": "用人单位必须告知你燃油的成分和危害并培训你；溢油要按规程清理，不要徒手。",
+   "level": "administrative",
+   "source": {
+    "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+    "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Automotive gasoline",
+     "Benzene",
+     "Engine exhaust, diesel"
+    ],
+    "task": "refuelling"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Self-service filling by customers removes handler exposure for that task where the site allows it.",
+      "zh": "在条件允许的站点，由顾客自助加油，可减少加油员接触（此措施依据一般控制原则，未找到专门来源）。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Nozzles with vapour recovery; keep the system maintained.",
+      "zh": "使用带油气回收的加油枪，并保持系统完好。"
+     },
+     {
+      "en": "Canopy and layout that let air move through the forecourt.",
+      "zh": "站台布局和顶棚设计应利于空气流通。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Stand upwind, do not breathe over the nozzle, close the tank cap quickly.",
+      "zh": "站在上风向，不要把脸凑近加油口，加完迅速盖好油箱盖。"
+     },
+     {
+      "en": "Rotate heavy-traffic shifts where possible.",
+      "zh": "车流高峰岗位尽量轮换。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fuel-resistant gloves if you handle nozzles with wet hands. Masks do not stop petrol vapour.",
+      "zh": "手上沾油时戴耐油手套。口罩挡不住汽油蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2)(i): retail dispensing excluded from the US benzene standard unless indoors more than 4 h a day",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Self-service entry has no source read; marked as a design option only.",
+   "verified": false
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Automotive gasoline",
+     "Benzene",
+     "Engine exhaust, diesel"
+    ],
+    "task": "tanker-unloading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Closed, vapour-balanced unloading, with the vapour line connected before the product line is opened.",
+      "zh": "采用密闭、气相平衡卸油，先接油气管再开油管。"
+     },
+     {
+      "en": "Overfill alarms on tanks.",
+      "zh": "油罐设防溢报警。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep other people away; turn off engines of waiting vehicles; stand upwind.",
+      "zh": "无关人员远离；等候车辆熄火；站上风向。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and eye protection for hose connection.",
+      "zh": "连接软管时戴手套和护目镜。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(b) vapor control system",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Automotive gasoline",
+     "Benzene"
+    ],
+    "task": "tank-dipping-sampling"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use automatic tank gauges so the cap need not be opened.",
+      "zh": "使用自动液位计，不必打开罐盖量油。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Closed sampling devices.",
+      "zh": "使用密闭取样装置。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Dip from upwind, keep the hatch open only briefly, wait before opening after delivery.",
+      "zh": "站上风向量油，开盖时间尽量短，卸油后稍等再开盖。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fuel-resistant gloves. A suitable respirator only if no other way exists. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "耐油手套。仅在别无办法时才用合适的呼吸器。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(f),(g) methods of compliance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Automotive gasoline",
+     "Benzene"
+    ],
+    "task": "depot-loading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Bottom loading with vapour collection and recovery.",
+      "zh": "底部装车，配油气收集回收。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Check the vapour system before each loading; keep people out of the vapour path.",
+      "zh": "每次装车前检查油气回收系统；人员避开油气扩散路径。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves; respirator only for emergencies.",
+      "zh": "手套；呼吸防护用品仅限应急。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2)(ii): wholesale loading with vapor control outside most of the standard",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Automotive gasoline",
+     "Benzene"
+    ],
+    "task": "spill-cleanup"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Spill kits and absorbent material kept at the dispenser; drain systems to hold spills.",
+      "zh": "加油点备吸附材料和应急用品；设集油排水设施。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Written spill procedure; stop the source first; no ignition sources; ventilate.",
+      "zh": "有书面溢油处置规程：先止漏，禁火源，保持通风。"
+     },
+     {
+      "en": "Wash skin soaked with fuel at once; change soaked clothing.",
+      "zh": "皮肤沾油立即清洗；浸湿衣服马上更换。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fuel-resistant gloves and eye protection. For large spills, a respirator chosen by a competent person. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "耐油手套和护目镜。大量溢油时由有资质的人选用呼吸器。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "Benzene standard, 29 CFR 1910.1028",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). The US benzene standard does not cover retail fuel dispensing (unless indoors over 4 hours a day) or wholesale loading that uses vapour control; the general duty clause and hazard communication still apply (29 CFR 1910.1028(a)(2)).",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。美国苯标准不适用于零售加油（室内每天超过4小时除外）和全程采用油气控制的批发装卸，但一般义务条款和危害告知仍适用（29 CFR 1910.1028(a)(2)）。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "locator": "whole section",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text of 8 April 2024 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 2 (definition of carcinogen: Annex I processes and category 1A/1B); Art. 4 (reduction and replacement); Art. 5 (closed system, exposure as low as technically possible); Art. 10 (hygiene and individual protection); Art. 11 (information and training); Art. 14 (Member States arrange health surveillance); Annex I items 7 and 8; Annex III",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+   "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+   "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Self-service option has no control-specific source. No Chinese vapour-recovery rule read (GB 20952 gas-station standard exists but was not read). HSE SR16 (fuel) exists per HSE listing but was not reachable."
+}

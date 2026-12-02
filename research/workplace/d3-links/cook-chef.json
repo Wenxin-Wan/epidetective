@@ -1,0 +1,212 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "cook-chef",
+ "job_note": "Chinese kitchen data come from Vol. 95 (Shenzhen, Beijing) and two peer-reviewed measurement papers; no Chinese official exposure source verified.",
+ "tasks": [
+  {
+   "id": "wok-stir-frying",
+   "en": "wok frying and stir-frying at high heat",
+   "zh": "大火爆炒"
+  },
+  {
+   "id": "deep-frying",
+   "en": "deep frying",
+   "zh": "油炸"
+  },
+  {
+   "id": "grilling-barbecue",
+   "en": "grilling and barbecue",
+   "zh": "烧烤"
+  },
+  {
+   "id": "solid-fuel-stoves",
+   "en": "cooking over gas, coal or wood stoves",
+   "zh": "燃气、煤、柴灶具烹饪"
+  },
+  {
+   "id": "kitchen-cleaning",
+   "en": "kitchen cleaning with chemicals",
+   "zh": "厨房清洁剂清洁"
+  }
+ ],
+ "items": [
+  {
+   "job": "cook-chef",
+   "agent": "Frying, high-temperature emissions",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Vol. 95: 'Neither occupational nor non-occupational exposure to emissions from cooking has been characterized systematically.' Measurements by kitchen are in Table 1.11. WES 2022-23: 13.0% of workers in 'Food and beverage service activities' probably exposed to at least one of 24 surveyed carcinogens (not cooking fumes specific).",
+    "source": {
+     "citation": "IARC Monographs Vol. 95 (2010), Household Use of Solid Fuels and High-temperature Frying: Emissions from high-temperature frying",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Section 1.4 Human exposure",
+     "quote": "Neither occupational nor non-occupational exposure to emissions from cooking has been characterized systematically",
+     "verified": true
+    },
+    "level": null,
+    "setting": "food and beverage service"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "wok-stir-frying",
+     "en": "wok frying and stir-frying at high heat",
+     "zh": "大火爆炒"
+    },
+    {
+     "id": "deep-frying",
+     "en": "deep frying",
+     "zh": "油炸"
+    },
+    {
+     "id": "grilling-barbecue",
+     "en": "grilling and barbecue",
+     "zh": "烧烤"
+    }
+   ],
+   "products": [
+    {
+     "en": "cooking oils heated to high temperature",
+     "zh": "加热到高温的食用油"
+    }
+   ],
+   "how": {
+    "en": "Heating oil to frying and stir-frying temperatures makes fumes of fine particles, aldehydes and PAHs that the cook breathes at the stove.",
+    "zh": "油烧到爆炒、油炸的高温会冒油烟，里面有细颗粒物、醛类、多环芳烃，灶台前的厨师直接吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 95 (2010), Household Use of Solid Fuels and High-temperature Frying: Emissions from high-temperature frying",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Section 1.4 and Table 1.11 Occupational exposures to emissions from high-temperature frying (restaurant kitchens in Finland, Norway, Shenzhen, Beijing, Taiwan and Korea)",
+     "quote": "Neither occupational nor non-occupational exposure to emissions from cooking has been characterized systematically",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 95 (2010), Household Use of Solid Fuels and High-temperature Frying: Emissions from high-temperature frying",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Emissions from high-temperature frying are probably carcinogenic to humans (Group 2A).",
+     "verified": true
+    },
+    {
+     "citation": "Risk assessment of personal exposure to polycyclic aromatic hydrocarbons and aldehydes in three commercial cooking workplaces. Sci Rep 2019 (full text checked by V1)",
+     "url": "https://doi.org/10.1038/s41598-018-38082-5",
+     "locator": "Personal sampling in three kitchen types in Kaohsiung, Taiwan: western fast food kitchens, Chinese-style cafeteria kitchens and street food carts",
+     "quote": "Street food cart workers had high personal exposure to aldehyde probably due to lack of effective exhaust systems.",
+     "verified": true
+    },
+    {
+     "citation": "Characteristics and risk assessment of occupational exposure to ultrafine particles generated from cooking in the Chinese restaurant. Sci Rep 2021 (full text checked by V1; ultrafine particles, not PAH or aldehydes)",
+     "url": "https://doi.org/10.1038/s41598-021-95038-y",
+     "locator": "Abstract",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Group 2A: limited human evidence (lung, mostly women cooking at home in Asia) plus animal and mechanistic evidence. Vol. 95 includes a case-control result of increased adenocarcinoma risk in professional cooks (OR 5.54, 95% CI 1.49-20.65; few women, undefined exposure). Exposure much reduced where exhaust hoods are used; street and small kitchens highest."
+  },
+  {
+   "job": "cook-chef",
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of cooks reported. Measured in kitchens: Vol. 95 Table 1.11 (Finland grill kitchens 0.24 and 0.75 mg/m3); personal sampling in Taiwan kitchens, means about 8-35 ug/m3. CAREX Canada: about 117 000 Canadians exposed at work; cooks are listed first among the largest occupational groups.",
+    "source": null,
+    "level": null,
+    "setting": "food and beverage service"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "wok-stir-frying",
+     "en": "wok frying and stir-frying at high heat",
+     "zh": "大火爆炒"
+    },
+    {
+     "id": "deep-frying",
+     "en": "deep frying",
+     "zh": "油炸"
+    },
+    {
+     "id": "grilling-barbecue",
+     "en": "grilling and barbecue",
+     "zh": "烧烤"
+    }
+   ],
+   "products": [
+    {
+     "en": "heated cooking oils and cooking fumes",
+     "zh": "加热的食用油和油烟"
+    }
+   ],
+   "how": {
+    "en": "Formaldehyde and other aldehydes form when cooking oil and food are heated at high temperature and come off in kitchen fumes.",
+    "zh": "油和食物在高温下会产生甲醛等醛类，随油烟散在厨房里。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Formaldehyde profile",
+     "url": "https://www.carexcanada.ca/profile/formaldehyde/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "the largest groups of workers exposed to formaldehyde are cooks, motor vehicle assemblers, inspectors and testers",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 95 (2010), Household Use of Solid Fuels and High-temperature Frying: Emissions from high-temperature frying",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Table 1.11 Occupational exposures to emissions from high-temperature frying (formaldehyde in Finnish grill kitchens, 0.24 and 0.75 mg/m3)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 95 (2010), Household Use of Solid Fuels and High-temperature Frying: Emissions from high-temperature frying",
+     "url": "https://publications.iarc.who.int/download/mono95-7.pdf",
+     "locator": "Section 1.2 (Ho et al. 2006, 15 restaurants in Hong Kong)",
+     "quote": "The most prevalent compounds were formaldehyde (in all but four of the restaurants), acrolein, acetaldehyde and nonanal",
+     "verified": true
+    },
+    {
+     "citation": "Risk assessment of personal exposure to polycyclic aromatic hydrocarbons and aldehydes in three commercial cooking workplaces. Sci Rep 2019 (full text checked by V1)",
+     "url": "https://doi.org/10.1038/s41598-018-38082-5",
+     "locator": "PMC6367358: personal sampling in three kitchen types in Kaohsiung, Taiwan; formaldehyde personal means about 8-35 ug/m3",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Formaldehyde is Group 1 (nasopharynx, leukaemia). Part of the cooking-fume mixture; do not add to the frying evaluation. Measured in kitchens (Vol. 95 Table 1.11; Taiwan personal sampling). Levels are far lower than in embalming or pathology work."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Coal, indoor emissions from household combustion / Biomass fuel (wood), indoor combustion emissions",
+   "reason": "Vol. 95 and 100E evaluations concern household stoves; no exposure data for commercial kitchens or cooks using coal or wood were found in the sources read. Open for Chinese rural restaurants; owner may commission a Chinese-language search."
+  },
+  {
+   "agent": "Tobacco smoke, secondhand",
+   "reason": "Vol. 100E gives workplace shares in general; no cook- or restaurant-specific figure retrieved. Many jurisdictions have smoke-free restaurants."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "Cooking fumes contain benzene (Taiwan military cooks study), but no exposure level for cooks retrieved."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "No cook-specific source."
+  },
+  {
+   "agent": "Acetaldehyde (from alcoholic beverages) / Alcoholic beverages",
+   "reason": "These explorer agents concern drinking, not kitchen work."
+  },
+  {
+   "agent": "PAHs and heterocyclic aromatic amines (not in explorer)",
+   "reason": "Part of cooking fumes and charbroiling; not explorer agents; heterocyclic amines were below detection limits in the Finnish study in Vol. 95 Table 1.11."
+  }
+ ]
+}

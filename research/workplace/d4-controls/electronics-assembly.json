@@ -1,0 +1,435 @@
+{
+ "_about": "D4 controls for this job. Research agent D4-manufacturing, 2 December 2026. Tasks and agents follow research/workplace/d3-links/electronics-assembly.json. Built from sources read in this session: NIOSH Hierarchy of Controls and engineering-control pages, EU-OSHA Directive 2004/37/EC summary, US eCFR 29 CFR 1910 standards, the PRC Occupational Diseases Law (2018 text) and the NHC Workplace Occupational Health Management Provisions. HSE (UK), stopcarcinogensatwork.eu, NEPSI, EUR-Lex, osha.gov and cecc.gov were not reachable from this session, so anything resting only on them is marked verified false. Task-level measures are the writer's plain-language synthesis of the cited general guidance, not copied text.",
+ "job": "electronics-assembly",
+ "job_name": {
+  "en": "Electronics assembly and semiconductor worker",
+  "zh": "电子装配、半导体工人"
+ },
+ "top3": [
+  {
+   "en": "Your employer should not use benzene, trichloroethylene or dichloromethane for cleaning and gluing, and should check every board-cleaning product's safety data sheet.",
+   "zh": "用人单位不应用含苯、三氯乙烯或二氯甲烷的洗板水或胶，并应核查每种洗板水的安全技术说明书。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+    "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Cleaning and gluing should be in closed machines or at stations with local exhaust.",
+   "zh": "清洗和点胶应在密闭设备或有局部排风的工位进行。",
+   "level": "engineering",
+   "source": {
+    "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+    "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+    "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+    "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+    "verified": true
+   }
+  },
+  {
+   "en": "You are entitled to know what your cleaning solvents contain, to be trained, to see air measurements and to health checks paid by the employer.",
+   "zh": "你有权知道洗板水成分、接受培训、查看空气检测结果，并由用人单位出钱做健康检查。",
+   "level": "administrative",
+   "source": {
+    "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+    "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+    "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+    "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "An ordinary dust mask does not stop vapours or fine dust. A respirator must be the right type for the hazard, fitted to your face and used with training. It comes last, after the measures above.",
+  "zh": "普通口罩挡不住有机蒸气和细微粉尘。呼吸防护器要选对类型、做适合性检验（密合测试）并经过培训，而且排在前面各项措施之后，不能代替它们。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Lead compounds, inorganic"
+    ],
+    "task": "solder"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Lead fume and dust should be controlled at the source, for example by local exhaust at the soldering station, before anyone relies on a respirator.",
+      "zh": "铅烟、铅尘应先从源头控制，例如在焊锡工位装局部排风；不能一上来就靠呼吸防护用品。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "No eating, drinking or smoking where lead solder is used. Wash your hands and face before you eat, drink or smoke.",
+      "zh": "用含铅焊料的地方不吃东西、不喝水、不吸烟。吃饭、喝水、吸烟前先洗手洗脸。"
+     },
+     {
+      "en": "Your employer should find out how much lead is in the air where lead solder is used and, where the level calls for it, offer blood lead tests at no cost to you.",
+      "zh": "用含铅焊料的地方，用人单位应查明空气中的铅有多少；达到规定水平的，应免费为劳动者检测血铅。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "US eCFR, 29 CFR 1910.1025 Lead (read 2 December 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+     "locator": "(d)(2) initial determination; (e)(1) engineering and work practice controls; (i)(1) and (i)(4)(iii) hygiene; (j)(1)(iii) and (j)(2)(i) medical surveillance and blood lead",
+     "quote": "wash their hands and face prior to eating, drinking, smoking or applying cosmetics",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Added in the editorial pass of 2 December 2026: the job page listed soldering with lead and gave no measure. Wording is ours; the duties are those of the US general-industry lead standard. No source was read for lead-free solder as a substitute, so none is given."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Trichloroethylene",
+     "Benzene",
+     "Dichloromethane"
+    ],
+    "task": "solvent-clean"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do not use degreasers or board-cleaning solvents containing benzene, trichloroethylene or dichloromethane. Ask for the SDS; many board cleaners are mixtures with unclear labels.",
+      "zh": "不要使用含苯、三氯乙烯或二氯甲烷的除油剂和洗板水。要看安全技术说明书；不少洗板水是成分不明的混合物。"
+     },
+     {
+      "en": "Switch to aqueous or less hazardous cleaners where the process allows; check the replacement for its own hazards.",
+      "zh": "工艺允许时改用水基或危害较小的清洗剂，并核查替代品自身的危害。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Clean boards in a closed machine or at a station with local exhaust; do not wipe boards with solvent-soaked cloths in open rooms.",
+      "zh": "在密闭设备或有局部排风的工位清洗电路板；不要在敞开的房间里用浸了溶剂的布擦板。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep solvent containers closed; use small amounts; employers should measure the air and offer health checks (blood tests when benzene is possible).",
+      "zh": "溶剂容器要盖好、少量取用；用人单位应检测空气，并在可能有苯时提供健康检查（含血液检查）。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Solvent-resistant gloves. Only when other measures are not enough: a respirator with an organic-vapour cartridge, fitted and trained. A dust mask does not stop vapours.",
+      "zh": "耐溶剂手套。其他措施不足时才用带有机蒸气滤盒的呼吸防护器，需密合测试和培训。防尘口罩挡不住蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1052 Methylene chloride",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1052",
+     "locator": "(f)(1) engineering and work-practice controls; (j) medical surveillance; (l) information and training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    },
+    {
+     "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+     "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "US OSHA has standards for benzene (1910.1028) and methylene chloride (1910.1052); trichloroethylene is covered by 1910.1000 tables and hazard communication. Chinese cases of benzene poisoning in electronics are reported in the D3 file."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene"
+    ],
+    "task": "glue-pot"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose benzene-free, solvent-free or low-solvent adhesives and potting compounds.",
+      "zh": "选不含苯、无溶剂或低溶剂的胶粘剂和灌封胶。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Dispense in a ventilated station with local exhaust.",
+      "zh": "点胶、灌封在有局部排风的工位进行。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Read the SDS; keep containers closed; wash hands before breaks.",
+      "zh": "看安全技术说明书；容器盖好；休息前洗手。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves suited to the adhesive.",
+      "zh": "适合所用胶的手套。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Arsenic & inorganic arsenic compounds"
+    ],
+    "task": "wafer-wet"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Wet benches and process tools should be closed and exhausted; gas cabinets and monitoring for toxic gases.",
+      "zh": "湿法工艺台应密闭并设排风；气体柜及有毒气体监测。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Strict hygiene and change of clothing; medical surveillance; no compressed air for cleaning.",
+      "zh": "严格卫生和更衣；医学监护；不用压缩空气清扫。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Protective clothing and, for maintenance on contaminated equipment, suitable respirators within a respirator programme.",
+      "zh": "防护服；维修被污染设备时，在呼吸防护计划下使用合适的呼吸防护器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1018 Inorganic arsenic",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1018",
+     "locator": "(g)(1) controls; (k) housekeeping; (m) hygiene; (n) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "D3 flags this link as low confidence (industry named only). The measures follow the OSHA inorganic arsenic standard, not a semiconductor-specific source."
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "Benzene (29 CFR 1910.1028), methylene chloride/dichloromethane (29 CFR 1910.1052) and inorganic arsenic (29 CFR 1910.1018) each have a standard requiring engineering and work-practice controls first, exposure monitoring and medical surveillance; trichloroethylene falls under the 29 CFR 1910.1000 tables and 29 CFR 1910.1200 hazard communication.",
+   "zh": "苯（29 CFR 1910.1028）、二氯甲烷（29 CFR 1910.1052）和无机砷（29 CFR 1910.1018）各有专门标准，要求先用工程控制和工作方法控制、接触监测和医学监护；三氯乙烯适用 29 CFR 1910.1000 表和 29 CFR 1910.1200 危害告知标准。"
+  },
+  "cn": {
+   "en": "The employer must use effective protective facilities and supply suitable personal protective equipment (Occupational Diseases Law (2018 text), Art. 22), prefer and gradually switch to less harmful technology and materials (Art. 23), monitor workplace hazards (Art. 26), tell workers the hazards and protections in the labour contract (Art. 33), train workers (Art. 34) and pay for health examinations before, during and on leaving the job (Art. 35); workers may demand protective facilities and refuse work without protection (Art. 39).",
+   "zh": "用人单位必须采用有效的职业病防护设施并提供合格的个人防护用品（《职业病防治法》（2018年修正文本）第二十二条）；优先采用有利于保护健康的新技术、新材料并逐步替代危害严重的（第二十三条）；监测工作场所职业病危害因素（第二十六条）；在劳动合同中如实告知危害和防护措施（第三十三条）；上岗前和在岗期间培训（第三十四条）；组织上岗前、在岗期间和离岗时的职业健康检查，费用由用人单位承担（第三十五条）。劳动者有权要求提供防护设施和用品，并拒绝没有职业病防护措施的作业（第三十九条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1052 Methylene chloride",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1052",
+   "locator": "(f)(1) engineering and work-practice controls; (j) medical surveillance; (l) information and training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1018 Inorganic arsenic",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1018",
+   "locator": "(g)(1) controls; (k) housekeeping; (m) hygiene; (n) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+   "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+   "verified": true
+  },
+  {
+   "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+   "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+   "verified": true
+  },
+  {
+   "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+   "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1025 Lead (read 2 December 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+   "locator": "(d)(2) initial determination; (e)(1) engineering and work practice controls; (i)(1) and (i)(4)(iii) hygiene; (j)(1)(iii) and (j)(2)(i) medical surveillance and blood lead",
+   "quote": "wash their hands and face prior to eating, drinking, smoking or applying cosmetics",
+   "verified": true
+  }
+ ],
+ "notes": "substitution_examples is empty: the only candidate (NIOSH 1993 evaluation of a citrus cleaner) concerned a metal-parts shop, not electronics, and the substitute caused skin problems, so it was not used. n-Hexane (washing solvent, not IARC-classified) is a main neurotoxic hazard in Chinese electronics; not in scope here. Editorial pass 2026-12-02 (prototype): measures for soldering added from 29 CFR 1910.1025 (read today); the arsenic task is now named 'making semiconductor wafers and chips' in both files."
+}

@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from datetime import date
 from urllib.parse import quote
 
@@ -39,6 +40,17 @@ CANCER_NET_SVG = os.path.join(HERE, "assets", "network.svg")
 CHRONIC_NET_SVG = os.path.join(HERE, "assets", "chronic-network.svg")
 ATLAS_SVG = os.path.join(HERE, "assets", "atlas-map.svg")      # scripts/make_atlas_svg.py
 ATLAS_URL = "https://epidetective.com/exposure-atlas/"
+
+# Work and cancer (the job-centred section, en and zh only): data assembled by
+# scripts/workplace/build_workplace_data.py, pages written by scripts/workplace/site_pages.py,
+# strings in i18n/workplace/{en,zh}.json. While WORKPLACE_PUBLISHED is False every
+# workplace page carries noindex and none is in sitemap.xml; flip it only on the
+# owner's go (then pages drop noindex and enter the sitemap with en/zh alternates).
+WORKPLACE_PUBLISHED = True
+WORKPLACE_LANGS = ("en", "zh")
+WORKPLACE_JSON = os.path.join(HERE, "data", "workplace", "workplace.json")
+WORKPLACE_I18N = os.path.join(I18N, "workplace")
+WORKPLACE_ASSETS = os.path.join(HERE, "assets", "workplace")
 
 # en first: it is the source of truth for key parity
 LANGS = ["en", "zh", "fr", "es", "ru"]
@@ -1002,7 +1014,7 @@ def lastmod(path, dirty):
     return day or date.today().isoformat()
 
 
-def write_sitemap(posts=()):
+def write_sitemap(posts=(), workplace_pages=()):
     """One <url> per page per language, each with its <lastmod> and every
     language as an alternate. Search engines want the alternates repeated inside
     every entry, not only on the page that happens to be canonical."""
@@ -1026,6 +1038,12 @@ def write_sitemap(posts=()):
     for page in list(PAGES) + [post_page(p["slug"]) for p in posts]:
         alternates = {l: abs_url(l, page) for l in LANGS}
         for lang in LANGS:
+            path = page if lang == "en" else "%s/%s" % (lang, page)
+            entry(alternates[lang], lastmod(path, dirty), alternates)
+    # Work and cancer pages (WORKPLACE_PUBLISHED only; the hub is a regular PAGES entry above)
+    for page in workplace_pages:
+        alternates = {l: abs_url(l, page) for l in WORKPLACE_LANGS}
+        for lang in WORKPLACE_LANGS:
             path = page if lang == "en" else "%s/%s" % (lang, page)
             entry(alternates[lang], lastmod(path, dirty), alternates)
     # The two tools stay out of the sitemap (decision 1: noindex while in preview).
@@ -1113,6 +1131,36 @@ def main():
     with open(WORK_JSON, encoding="utf-8") as fh:
         work = json.load(fh)
 
+    # Work and cancer: data, strings (key parity between en and zh) and the page module
+    sys.path.insert(0, os.path.join(HERE, "scripts", "workplace"))
+    import site_pages
+    with open(WORKPLACE_JSON, encoding="utf-8") as fh:
+        wp = json.load(fh)
+    wstr = {}
+    for l in WORKPLACE_LANGS:
+        with open(os.path.join(WORKPLACE_I18N, "%s.json" % l), encoding="utf-8") as fh:
+            wstr[l] = json.load(fh)
+    wprob = []
+    if set(wstr["en"]) != set(wstr["zh"]):
+        wprob.append("workplace strings: en/zh keys differ: %s" % sorted(set(wstr["en"]) ^ set(wstr["zh"]))[:8])
+    wprob += ["workplace strings: %s/%s is empty" % (l, k) for l in WORKPLACE_LANGS for k, v in wstr[l].items() if not str(v).strip()]
+    if wprob:
+        raise SystemExit("Translation key problems:\n  " + "\n  ".join(wprob))
+    wtemplates = {}
+    for name in os.listdir(TPL):
+        if name.startswith("work-"):
+            with open(os.path.join(TPL, name), encoding="utf-8") as fh:
+                wtemplates[name] = fh.read()
+    wp_urls = []
+    wp_helpers = {"esc": esc, "swatch": swatch, "group_code": group_code, "vol_text": vol_text, "fill": fill,
+                  "GROUP_KEY": GROUP_KEY, "LIST_SEP": LIST_SEP, "TITLE_SEP": TITLE_SEP, "abs_url": abs_url,
+                  "tool_link": tool_link, "PERSON_ID": PERSON_ID, "OG_IMAGES": OG_IMAGES, "OG_BASE": OG_BASE,
+                  "OG_W": OG_W, "OG_H": OG_H, "OG_TYPE": OG_TYPE, "OG_LOCALE": OG_LOCALE,
+                  "PREVENTION_PATH": PREVENTION_PATH, "mailto_report": mailto_report,
+                  "rec9": work["ecac5_rec9"]}
+    for l in WORKPLACE_LANGS:        # clean slate: a job that left the data must not leave a page behind
+        shutil.rmtree(os.path.join(HERE if l == "en" else os.path.join(HERE, l), "work"), ignore_errors=True)
+
     # same pictures in every language (see CHRONIC_NET_SVG)
     thumb_cancer = "background-image:url(&quot;%s&quot;)" % svg_data_url(CANCER_NET_SVG)
     thumb_chronic = "background-image:url(&quot;%s&quot;)" % svg_data_url(CHRONIC_NET_SVG)
@@ -1160,6 +1208,8 @@ def main():
             shared["GRP_" + g] = group_code(d, g)
 
         for page in PAGES:
+            if page == "work.html" and lang in WORKPLACE_LANGS:
+                continue                     # the hub of en and zh is written by site_pages (below)
             # language switcher: plain links, no JavaScript required. Built per
             # page so switching language keeps you on the same page rather than
             # dumping you back to the home page.
@@ -1202,6 +1252,8 @@ def main():
             ctx["URL_TIMELINE"] = (ctx["PREFIX"] + "timeline/"
                                    + ("?lang=zh" if lang == "zh" else ""))
             ctx["URL_NOTE1"] = NOTE1_URL
+            ctx["URL_WORK_EN"] = url("en", "work.html", lang)
+            ctx["URL_WORK_ZH"] = url("zh", "work.html", lang)
             ctx["CANONICAL"] = abs_url(lang, page)
             og = OG_IMAGES[page]
             ctx["OG_IMAGE"] = OG_BASE + og["file"].replace("{lang}", lang)
@@ -1219,6 +1271,20 @@ def main():
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(fill(templates[page], ctx, "%s/%s" % (lang, page)))
             written.append(os.path.relpath(path, HERE))
+
+        if lang in WORKPLACE_LANGS:
+            built, search = site_pages.build_pages(wp_helpers, wp, wstr, data, lang, WORKPLACE_PUBLISHED, shared, wtemplates)
+            for rel, text in built:
+                path = os.path.join(outdir, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(text)
+                written.append(os.path.relpath(path, HERE))
+                if rel != "work.html" and lang == "en":
+                    wp_urls.append(rel)
+            os.makedirs(WORKPLACE_ASSETS, exist_ok=True)
+            with open(os.path.join(WORKPLACE_ASSETS, "search-%s.json" % lang), "w", encoding="utf-8") as fh:
+                fh.write(search + "\n")
 
         # The posts, one level down (blog/<slug>.html): every link to a page of
         # the same language takes one ../, and the assets one more than the
@@ -1280,7 +1346,7 @@ def main():
                 fh.write(fill(post_tpl, ctx, "%s/%s" % (lang, page)))
             written.append(os.path.relpath(path, HERE))
 
-    write_sitemap(posts)
+    write_sitemap(posts, wp_urls if WORKPLACE_PUBLISHED else ())
     write_robots()
 
     print("Built %d pages across %d languages:" % (len(written), len(LANGS)))

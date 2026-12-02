@@ -1,0 +1,153 @@
+{
+ "_about": "V2 blind re-derivation for glass-ceramics-worker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing. Diff against D3 added after the derivation was saved.",
+ "job": "glass-ceramics-worker",
+ "derived": [
+  {
+   "agent": "Art glass / glass containers / pressed ware manufacture",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Exposures in the glass manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Sect. 1",
+     "quote": "Exposures in the glass manufacturing industry",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica",
+     "url": "https://publications.iarc.who.int/download/mono100C-14.pdf",
+     "locator": "Sect. 1.5.2",
+     "quote": "manufacture of pottery, china and earthenware (n = 96000)",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993)",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Sect. 1",
+     "quote": "including silica dust and certain metallic compounds",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Sect. 1.4.3",
+     "quote": "leaded-glass workers ... ceramics workers ... pottery-glaze producers ... stained-glass producers",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993)",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Sect. 1 (fining agents, workers' exposures)",
+     "quote": "Sodium sulfate or arsenic and antimony trioxides are generally used",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic",
+     "url": "https://publications.iarc.who.int/download/mono100C-6.pdf",
+     "locator": "Sect. 1.5.2",
+     "quote": "glass and glass-product manufacturing",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Trivalent antimony",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993)",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Sect. 1 (batch area antimony study, Lüdersdorf et al.)",
+     "quote": "Other elements to which workers are exposed include antimony, arsenic, cadmium",
+     "opened": true
+    }
+   ],
+   "why": "Fining agent; period mainly past."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993)",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Sect. 1",
+     "quote": "arsenic, cadmium ... manganese, selenium, nickel and chromium",
+     "opened": true
+    }
+   ],
+   "why": "Pigments/glazes; low confidence."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29.pdf",
+     "locator": "Sect. 1.4, Table 1.1 (EU workers exposed above background)",
+     "quote": "Manufacture of glass and glass products 8000; other non-metallic mineral products 23000",
+     "opened": true
+    }
+   ],
+   "why": "Low numbers; weak link."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Formaldehyde",
+    "why": "Vol. 100F Table 1.1: EU glass and glass products 8000, non-metallic mineral products 23000 workers. Sector count only; D3's exclusion as minor is reasonable.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+      "url": "https://publications.iarc.who.int/download/mono100F-29.pdf",
+      "locator": "Sect. 1.4, Table 1.1 (EU workers exposed above background)",
+      "quote": "Manufacture of glass and glass products 8000; other non-metallic mineral products 23000",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "d3": "T2 task_specific (low)",
+    "v2": "T2 exposure_sources (low)",
+    "why": "Vol. 58 lists cadmium among elements to which glass workers are exposed; Vol. 100C notes cadmium pigments in glass and glazes. Agrees on tier; confidence low is right."
+   },
+   {
+    "agent": "Asbestos (all forms)",
+    "d3": "T2 task_specific, mainly_past",
+    "v2": "T2 exposure_sources, mainly_past",
+    "why": "Not in my derived list, but Vol. 58 Sect. 1 (lines on asbestos thermal insulation and protective clothing) supports it as historical. Keep; D3 is more complete than V2 here."
+   }
+  ]
+ }
+}

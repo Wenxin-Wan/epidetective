@@ -1,0 +1,118 @@
+{
+ "_about": "Reconciler, batch health-outdoor, forestry-sawmill, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/forestry-sawmill.json, v1-forestry-sawmill.json, v2-forestry-sawmill.json.",
+ "job": "forestry-sawmill",
+ "items": [
+  {
+   "agent": "Wood dust",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence kept as a list with a 'setting' label on each object: Sawmilling (76%, most), Forestry (33%, some), Forestry and logging, EU-OSHA survey (52.7%, most); all level sector",
+    "removed the task 'felling and chainsaw work' (V1: IARC does not count chainsaw lumberjacks as exposed)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T3",
+    "V2 type_or_tier: T3 exposure_sources - Agreement; D3's WOODEX/EU-OSHA WES figures are stronger. Note the 'most' band for forestry mixes sawmill 76% (WOODEX) and forestry 33%/WES 52.7%; check consistency of band 'most' for a combined job.",
+    "V2 coded T3 exposure_sources; agrees on type, D3's IARC/WES figures stronger; V2 asked for a consistency check of the 'most' band for a combined job, hence separate settings"
+   ]
+  },
+  {
+   "agent": "Pentachlorophenol",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - Agreement; my source is 1991 chlorophenolate lumber treatment (past).",
+    "V1 note: link is at wood-treatment work, shown as a task; V2 derived it (T3, 1991 sawmill study, mainly past); D3 keeps past_and_current from Vol. 117"
+   ]
+  },
+  {
+   "agent": "Creosotes",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: V1: Vol. 92 summary only lists creosote as a wood preservative industry; how (impregnation, skin and fumes) not supported by the opened section (occurs=partly); V2 doubtful."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=partly)",
+    "V2 doubtful: No source of mine; D3 medium."
+   ]
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: V1: WES Table 38 (CCA) is for all arsenic-exposed workers, not forestry; the task link is an inference (occurs=partly); V2 doubtful; the 3.5% forestry figure is a sector figure with no named circumstance."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=partly)",
+    "V2 doubtful: Chromated copper arsenate timber treatment: no source of mine; 'few' band needs figure."
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: V1: exposure documented for wood-board and plywood factories, a different job from forestry-sawmill (occurs=partly); V2 doubtful."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=yes)",
+    "V2 doubtful: Wood-panel manufacture not sawmill/forestry; no source of mine; D3 medium."
+   ]
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: V1 type_tier=no: WES covers mineral oil mists without naming untreated/mildly treated oils, and only 3% of exposed workers were in the forestry circumstance; V2 doubtful; D3 low confidence."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=yes)",
+    "V2 doubtful: D3 low confidence; no source of mine; suggest drop."
+   ]
+  },
+  {
+   "agent": "Glyphosate",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: 'can get' instead of 'get' (V1); notes: IARC remark on urinary levels"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Forestry herbicide spraying: no source of mine; D3 medium.",
+    "V2 doubtful but V1 occurs=yes (IARC names forestry workers in Canada and Finland), so kept"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "added task_specific T3, current, task felling and chainsaw work, confidence low (abstract read: 80 personal air samples for BTEX in forest operators, Neri 2016)"
+   ],
+   "basis": [
+    "V2 candidate: Neri 2016, PMID 27614911, T3 task_specific",
+    "reconciler opened the PubMed abstract (efetch) and confirmed the measurement; rule 5 (measurement study naming the job)"
+   ]
+  },
+  {
+   "agent": "iarc_notes: Engine exhaust, gasoline (power chain saws)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "group '2B' set to null until confirmed from an opened source (decision 13); 'Group 2B' removed from the en and zh note text"
+   ],
+   "basis": [
+    "V1: supported (exposure sentence and loggers' CO quote confirmed); group not shown in the file read",
+    "V2: not derived"
+   ]
+  }
+ ]
+}

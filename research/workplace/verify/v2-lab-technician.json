@@ -1,0 +1,241 @@
+{
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/lab-technician.json.",
+ "job": "lab-technician",
+ "derived": [
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Exposure data; PDF p.5",
+     "quote": "Short-term exposures to high levels (3 ppm and higher; ≥ 3.7 mg/m3) have been reported for embalmers, pathologists, and paper workers.",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.6, Table 34; PDF p.41",
+     "quote": "Handling formaldehyde, specimens preserved in formaldehyde solution (formalin) or waste containing formaldehyde when working in a pathology lab",
+     "verified": true
+    }
+   ],
+   "note": "Histology/pathology labs; WES also lists generic lab work (6%)."
+  },
+  {
+   "agent": "ortho-Toluidine",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.7, Table 36; PDF p.43",
+     "quote": "Handling or coming in contact with ortho-toluidine during lab work tasks",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), ortho-Toluidine",
+     "url": "https://publications.iarc.who.int/download/mono100F-11_new.pdf",
+     "locator": "Exposure data; PDF p.3",
+     "quote": "Medical and laboratory personnel also are potentially exposed to ortho-toluidine, although air concentrations are reportedly low",
+     "verified": true
+    }
+   ],
+   "note": "64% of WES exposed workers were in lab work."
+  },
+  {
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.2, Table 22; PDF p.32",
+     "quote": "Using trichloroethylene during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ],
+   "note": "27% of exposed workers."
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational exposures overview",
+     "quote": "Other occupations such as steel workers, printers, rubber workers, shoemakers, laboratory technicians, and gas station employees were also identified as exposed.",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "Ethylene oxide",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.5, Table 32; PDF p.40",
+     "quote": "Handling or coming in contact with ethylene oxide during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ],
+   "note": "15% of exposed workers; sterilisation is a separate task."
+  },
+  {
+   "agent": "1,3-Butadiene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.1, Table 24; PDF p.34",
+     "quote": "Handling or coming in contact with 1,3-butadiene during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ],
+   "note": "15% of exposed workers."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.1, Table 38; PDF p.44",
+     "quote": "Using or coming in contact with arsenic or compounds during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ],
+   "note": "18% of exposed workers."
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.5, Table 18; PDF p.28",
+     "quote": "Handling or coming in contact with mineral oils during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ],
+   "note": "27% of exposed workers; low confidence that oils are untreated/mild."
+  },
+  {
+   "agent": "N,N-Dimethylformamide",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
+     "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Laboratory A",
+     "verified": true
+    }
+   ],
+   "note": "Chinese laboratories mean 1.2 and 0.6 mg/m3 airborne DMF (Cai 1992). Low confidence."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Ethylene oxide",
+    "why": "WES Table 32: lab work is 15% of exposed workers, a named circumstance. D3 excluded all WES lab circumstances that are not the leading one; schemas.md only requires an authoritative exposure assessment, so WES qualifies as T2. Optional (shares are of exposed workers).",
+    "sources": [
+     {
+      "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+      "locator": "Section 3.7.5, Table 32; PDF p.40",
+      "quote": "Handling or coming in contact with ethylene oxide during lab work tasks (in any type of scientific laboratory)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "1,3-Butadiene",
+    "why": "WES Table 24: lab work is the second most common circumstance (15% of exposed). Optional, same logic.",
+    "sources": [
+     {
+      "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+      "locator": "Section 3.7.1, Table 24; PDF p.34",
+      "quote": "Handling or coming in contact with 1,3-butadiene during lab work tasks (in any type of scientific laboratory)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why": "WES Table 38: lab work is 18% of exposed workers (second most common). Optional.",
+    "sources": [
+     {
+      "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+      "locator": "Section 3.8.1, Table 38; PDF p.44",
+      "quote": "Using or coming in contact with arsenic or compounds during lab work tasks (in any type of scientific laboratory)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Mineral oils, untreated/mildly treated",
+    "why": "WES Table 18: lab work is 27% of exposed (third circumstance); but WES does not say whether oils are untreated/mildly treated, so V2 rates this doubtful; do not add unless the explorer's agent is confirmed.",
+    "sources": [
+     {
+      "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+      "locator": "Section 3.5, Table 18; PDF p.28",
+      "quote": "Handling or coming in contact with mineral oils during lab work tasks (in any type of scientific laboratory)",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Benzene",
+    "why_doubtful": "D3's source is a table row 'Laboratory technicians' whose values D3 says it could not read; CAREX Canada (opened by V2) also lists laboratory technicians as exposed, but no figure. Keep at low confidence; the 'how' sentence says refinery lab technicians, which is narrower than the job."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "4-Chloro-ortho-toluidine",
+    "d3": "task_specific T2, past_and_current",
+    "v2": "(not derived)",
+    "why": "Supported: Vol 99 says research-laboratory workers use it as a biological stain or in colorimetry. V2 missed it. Likely rare today; consider mainly_past or low confidence (already low)."
+   },
+   {
+    "agent": "Formaldehyde / o-toluidine / trichloroethylene",
+    "d3": "task_specific T2",
+    "v2": "task_specific T2",
+    "why": "Agree. Remember WES percentages (6%, 64%, 27%) are shares of exposed workers, not prevalence among lab technicians; D3 says so."
+   }
+  ],
+  "agreements": "Formaldehyde, o-toluidine, TCE, benzene match. The main disagreement is the WES lab-work rule: V2 would also list EtO, 1,3-butadiene and arsenic (and possibly DMF, Vol 115 laboratory means 0.6-1.2 mg/m3, low confidence) under the schemas.md T2 definition; D3 chose a stricter internal rule. Owner/coordinator decision."
+ }
+}

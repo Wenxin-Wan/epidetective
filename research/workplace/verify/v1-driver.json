@@ -1,0 +1,141 @@
+{
+ "_about": "V1 source check, verifier V1-energy-services, 2 December 2026. Every cited source was opened by the verifier (IARC PDFs and CAREX/WES pages read from the downloaded text; Europe PMC full text for the T3 measurement papers unless stated). doi.org is blocked in this session, so DOIs were resolved through Europe PMC. Chinese 'how' text compared with the English by the verifier. D3 files not edited.",
+ "job": "driver",
+ "items": [
+  {
+   "job": "driver",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/diesel_engine_exhaust/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The largest occupational groups exposed are transport truck drivers, bus drivers, subway operators and other transit operators",
+     "locator": "Occupational Exposures Overview; 966,000 confirmed"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "professional drivers are exposed on average to lower levels of around 2 ug/m3",
+     "locator": "Sect. 5 exposure summary"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The main exposure circumstance is driving, maintaining or travelling in diesel-powered vehicles as 71% of workers exposed to DEE were doing this task.",
+     "locator": "Sect. 3.2, Table 7"
+    }
+   ],
+   "issues": [
+    "Notes overstate: D3 says cohorts 'including heavy-duty, bus and taxi drivers contributed to the Group 1 evaluation'. Vol. 105 says the Working Group 'gave less weight' to studies of occupations (heavy-duty vehicle, bus and taxi drivers, railroad workers, mechanics); the informative cohorts were miners, railroad workers and transport-industry (trucking) workers. Reword the note. Link and tier stand."
+   ]
+  },
+  {
+   "job": "driver",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupations at risk of benzene exposure include automotive service technicians and mechanics, delivery and courier drivers, taxi and limousine drivers",
+     "locator": "Occupational Exposures Overview"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Working in an area with petrol-powered vehicles running (not specific) 30%; Driving a petrol-fuelled vehicle inside a building 3%",
+     "locator": "Table 20"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "bus drivers in Genoa (20 ug/m3) ... referents ... (8 ug/m3)",
+     "locator": "Sect. 1.4.2(v)"
+    }
+   ],
+   "issues": [
+    "Fine. Vol. 138 says taxi drivers 200-300 ug/m3 (Bahrami 2007), higher than D3's 'low-level' note; consider adding."
+   ]
+  },
+  {
+   "job": "driver",
+   "agent": "Automotive gasoline",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Gasoline tanker drivers are exposed to vapour released during the transfer of gasoline from tanker trucks to storage tanks.",
+     "locator": "Sect. 1.4.2(a)(ii); Lovreglio 2010 comparison confirmed"
+    }
+   ],
+   "issues": [
+    "No change; sub-group (tanker drivers) correctly flagged."
+   ]
+  },
+  {
+   "job": "driver",
+   "agent": "Night shift work",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.iarc.who.int/wp-content/uploads/2019/07/QA_Monographs_Volume124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Higher percentages of night shift workers are seen in the manufacturing, medical, retail, service ... and transportation sectors.",
+     "locator": "Q&A, first paragraph"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/124-12-Section6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Night shift work is probably carcinogenic to humans (Group 2A).",
+     "locator": "Sect. 6.4"
+    }
+   ],
+   "issues": [
+    "Only a sector-level statement; nothing shows that drivers work nights (decision 10). A T2 'exposure_sources' tier is not met. I did not find a job-level source in this pass. Proposed fix: drop for now, or keep as confidence low with sector label and no tier claim until Eurostat/Eurofound night-work shares for drivers (ISCO 83) are added."
+   ]
+  }
+ ]
+}

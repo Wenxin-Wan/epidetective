@@ -1,0 +1,113 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/fuel-handler.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
+ "job": "fuel-handler",
+ "derived": [
+  {
+   "agent": "Automotive gasoline",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(i)-(iii)",
+     "quote": "Service station attendants are exposed to gasoline vapour released during fuelling and to spills and leaks when handling fuel pumps",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(ii)",
+     "quote": "Gasoline tanker drivers are exposed to vapour released during the transfer of gasoline from tanker trucks to storage tanks",
+     "verified": true
+    }
+   ],
+   "note": "Tasks: refuelling, tanker unloading, tank dipping/inspection. Much lower with vapour recovery."
+  },
+  {
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(b)(i)",
+     "quote": "the benzene concentrations in service stations were 0.3–428 μg/m3, depending on the region and sampling conditions",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(v)",
+     "quote": "service station attendants in Milan had the highest level of exposure (70 µg/m3)",
+     "verified": true
+    }
+   ],
+   "note": "Benzene is the regulated proxy for gasoline vapour."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, columns service station attendants and tanker drivers (JEM CANJEM)",
+     "quote": "Engine exhaust emissions 1 (diesel) / 2A (gasoline): exposure recorded",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Summary of data (5.1)",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "5.1 ranking of gasoline-exhaust exposure",
+     "quote": "car mechanics > service station attendants",
+     "verified": true
+    }
+   ],
+   "note": "Co-exposure from waiting vehicles and tanker engines."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10 footnote b",
+     "quote": "Historical exposure to lead when leaded gasoline was used.",
+     "verified": true
+    }
+   ],
+   "note": "Leaded-petrol era only; organic lead mainly."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Engine exhaust, diesel",
+    "d3": "T2 exposure_sources, period current",
+    "v2": "T2 exposure_sources, period past_and_current",
+    "why": "Minor: Vol. 138 Table 1.10 JEM listing has no date; D3 'current' is fine because WES is 2022-23."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Automotive gasoline T2",
+  "Benzene T2",
+  "Engine exhaust, diesel T2 medium"
+ ],
+ "exclusions_note": "Lead (D3 argues tetraethyl lead is organic, not the explorer's inorganic lead): I derived it at low confidence from Table 1.10 footnote b and agree with D3's exclusion."
+}

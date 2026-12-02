@@ -1,0 +1,209 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/car-mechanic.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
+ "job": "car-mechanic",
+ "derived": [
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Summary of data (5.1)",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "5.1 Exposure data",
+     "quote": "Dock workers, diesel mechanics and maintenance personnel are exposed on average to levels between 20 and 40 µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, automobile mechanics column",
+     "quote": "Exhaust fumes are a common co-exposure, in addition to gasoline, experienced by automobile mechanics while testing engines",
+     "verified": true
+    }
+   ],
+   "note": "Elemental carbon, workshop engine running."
+  },
+  {
+   "agent": "Automotive gasoline",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(iv)",
+     "quote": "Automobile mechanics may repair fuel systems, when they would have direct contact with gasoline",
+     "verified": true
+    }
+   ],
+   "note": "Fuel-system repair, draining tanks, cleaning spills."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, Section 1.3",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Occupational exposure, brake maintenance",
+     "quote": "During brake repair of trucks or buses, the estimated 8-hour time-weighted average exposure to asbestos was 0.1–0.2 [f/mL].",
+     "verified": true
+    }
+   ],
+   "note": "Brake and clutch work; asbestos friction parts now banned in EU/US, but still found on old vehicles and in some imports."
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2016), Dichloromethane, Section 1.4",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Occupational exposure table",
+     "quote": "Automotive industry, technicians (USA): Chemical paint stripping 26–120 ppm TWA (Enander et al., 2004)",
+     "verified": true
+    }
+   ],
+   "note": "Paint stripping and degreasing in body repair; EU restricted DCM paint strippers."
+  },
+  {
+   "agent": "1,1,1-Trichloroethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane, Section 1.4.4",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Occupational exposure",
+     "quote": "automotive and electric-tool repair shops, automobile dealers, and service stations",
+     "verified": true
+    }
+   ],
+   "note": "Montreal-Protocol phase-out; pre-2000 exposure."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, automobile mechanics column (JEM CANJEM)",
+     "quote": "Chromium(VI) 1 ✓ Vitayavirasuk et al. (2005); NIOSH (2018b); JEMa (CANJEM)",
+     "verified": true
+    }
+   ],
+   "note": "Paint pigments/primers in body shops."
+  },
+  {
+   "agent": "Nickel compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, automobile mechanics column",
+     "quote": "Nickel compounds 1 ✓ Ikese et al. (2021); JEMa (MatEmESp)",
+     "verified": true
+    }
+   ],
+   "note": "Co-exposure listed by IARC."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, automobile mechanics column",
+     "quote": "Cadmium 1 ✓ Khan et al. (2023b)",
+     "verified": true
+    }
+   ],
+   "note": "Co-exposure listed by IARC."
+  },
+  {
+   "agent": "Welding fumes",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, automobile mechanics column",
+     "quote": "Welding fumes 1 ✓ Menicagli et al. (2018); JEMa (MatEmESp)",
+     "verified": true
+    }
+   ],
+   "note": "Only for mechanics who weld (exhaust, body repair)."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10 footnote b",
+     "quote": "Historical exposure to lead when leaded gasoline was used.",
+     "verified": true
+    }
+   ],
+   "note": "Leaded petrol era; batteries."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Tetrachloroethylene",
+    "why_doubtful": "Product-use documentation only (aerosol automotive cleaners were 12% of US use in 2004; Vol. 106 lists vehicle repair among occupations studied). No measurement or JEM for mechanics. D3 marks it low. I did not derive it. Tier T2 needs exposure data, so recommend downgrade to a note under considered_not_included or keep low with the wording 'products can contain'."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Asbestos (all forms)",
+    "d3": "T2 task_specific past_and_current",
+    "v2": "T2 task_specific mainly_past",
+    "why": "Vol. 100C brake-service data are mostly 1970s-2000s; present exposure depends on old vehicles and non-compliant parts. D3's period is defensible if the how-sentence says so."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Engine exhaust, diesel T2",
+  "Automotive gasoline T2",
+  "Asbestos T2",
+  "Dichloromethane T2 task_specific",
+  "1,1,1-Trichloroethane T2 mainly_past low",
+  "Welding fumes, Chromium(VI), Nickel, Cadmium T2 low (Vol. 138 Table 1.10 JEM listings)"
+ ],
+ "comparison_note": "Benzene (in D3, high): my blind list omitted it although the Vol. 138 text I had open says 'Studies of workers in automotive repair shops yielded a wider range of benzene concentrations, from 0.01 to 3160 μg/m3'. On comparison I support D3's benzene link (my omission, not a D3 problem). Painter (occupational), lead and used engine oil: D3 considered_not_included reasons are sound; I had derived painter and lead at low confidence and withdraw them."
+}

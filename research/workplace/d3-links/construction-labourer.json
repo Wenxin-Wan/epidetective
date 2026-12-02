@@ -1,0 +1,430 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-construction-labourer.json): dropped, rescoped or re-banded links as recorded there.",
+ "job": {
+  "id": "construction-labourer",
+  "name": {
+   "en": "Construction labourer",
+   "zh": "建筑普工、小工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "mix-concrete",
+   "en": "mixing and pouring concrete and mortar",
+   "zh": "搅拌、浇筑混凝土砂浆"
+  },
+  {
+   "id": "cut-drill",
+   "en": "cutting and drilling concrete and bricks",
+   "zh": "切割、钻凿混凝土砖墙"
+  },
+  {
+   "id": "carry",
+   "en": "loading and carrying materials",
+   "zh": "搬运材料"
+  },
+  {
+   "id": "clean-site",
+   "en": "site clean-up and sweeping dust",
+   "zh": "清扫工地"
+  },
+  {
+   "id": "outdoors",
+   "en": "working outdoors in sun and traffic",
+   "zh": "户外日晒、车辆尾气"
+  }
+ ],
+ "items": [
+  {
+   "job": "construction-labourer",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "basis": "EU WES 2022-23: 57.5% of construction workers probably exposed to RCS (any level), against 8.4% of all workers. Sector figure.",
+    "source": {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences, paragraph before Table 50",
+     "quote": "exposure to RCS (57.5% vs 8.4%)",
+     "verified": true
+    },
+    "level": "sector"
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "mix-concrete",
+     "en": "mixing and pouring concrete and mortar",
+     "zh": "搅拌、浇筑混凝土砂浆"
+    },
+    {
+     "id": "cut-drill",
+     "en": "cutting and drilling concrete and bricks",
+     "zh": "切割、钻凿混凝土砖墙"
+    },
+    {
+     "id": "clean-site",
+     "en": "site clean-up and sweeping dust",
+     "zh": "清扫工地"
+    }
+   ],
+   "products": [
+    {
+     "en": "concrete, mortar, brick and stone",
+     "zh": "混凝土、砂浆、砖、石"
+    }
+   ],
+   "how": {
+    "en": "Cutting, drilling, mixing and sweeping dusty material on site puts respirable silica in the air labourers breathe.",
+    "zh": "切割、钻凿、搅拌、清扫工地上的粉尘,工人会吸入含二氧化硅的粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Silica (crystalline): occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/silica_crystalline-occupational-exposures/",
+     "locator": "Prevalence estimate",
+     "quote": "the largest exposed groups are construction trades labourers (133,000 workers exposed)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.3, Woskie et al. 2002 (USA) (Labourers 0.026 (5.9) mg/m3 geometric mean respirable crystalline silica; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 12 (Drilling or making holes in walls (in construction trades): 16%; Mixing concrete or cement: 13%; sand dust on site: 20% of RCS-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Highest-ranked occupational group in CAREX Canada. Task-level exposures vary widely (dry cutting and grinding highest)."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "outdoors",
+     "en": "working outdoors in sun and traffic",
+     "zh": "户外日晒、车辆尾气"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Labourers work outdoors for much of the day; CAREX Canada ranks construction trades helpers and labourers among the largest solar-exposed groups.",
+    "zh": "普工大部分时间在户外作业;加拿大CAREX把建筑业辅助工和普工列为日晒接触人数最多的群体之一。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Solar UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Quick summary / occupational exposures",
+     "quote": "The largest occupational groups exposed are construction trades helpers and labourers",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and ultraviolet radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1 (exposure)",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Table 1 (Working outside during the day in the open: 63% of solar-UV-exposed workers; transcribed from table/rows, not a verbatim quote)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "WES fieldwork ran September to February, so its solar figures are understated; the sector share used is AWES."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is an Australian construction-industry figure (AWES) that could not be checked from the paper.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "outdoors",
+     "en": "working outdoors in sun and traffic",
+     "zh": "户外日晒、车辆尾气"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Excavators, lorries, generators and compressors on site run on diesel, and labourers work beside them.",
+    "zh": "挖掘机、货车、发电机、空压机多用柴油,普工在旁边干活会吸入尾气。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "are exposed to levels of elemental carbon of around 10",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "Exposure to diesel engine exhaust occurs in many different occupational settings, including the mining, railroad, construction and transport industries.",
+     "verified": true
+    }
+   ],
+   "notes": "Tunnel construction workers are higher (over 100 µg/m3 elemental carbon)."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "The only EU survey figure (6.7%, EU-OSHA WES 2022-23) is for civil-engineering workers, not this trade, so no band is shown.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cut-drill",
+     "en": "cutting and drilling concrete and bricks",
+     "zh": "切割、钻凿混凝土砖墙"
+    },
+    {
+     "id": "clean-site",
+     "en": "site clean-up and sweeping dust",
+     "zh": "清扫工地"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos-containing building materials in older buildings",
+     "zh": "旧建筑中的含石棉建材"
+    }
+   ],
+   "how": {
+    "en": "Labourers disturb old asbestos-containing materials when they break out, clear or sweep up on renovation and demolition sites.",
+    "zh": "在旧建筑翻新、拆除现场破拆、清理、清扫时,会接触旧的含石棉材料。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Asbestos: occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
+     "locator": "Occupational exposures overview",
+     "quote": "the largest exposed groups are carpenters (36,000 workers exposed), construction trades helpers and labourers (36,000 workers exposed), electricians (21,000 workers exposed)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.5, Williams et al. 2007a",
+     "quote": "estimated 8h-TWA exposure estimates for labourers were approximately one-fifth to one-tenth of those of insulators",
+     "verified": true
+    }
+   ],
+   "notes": "Legacy exposure; today mainly when old materials are disturbed during renovation and demolition."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Chromium(VI) compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No band shown: the only figure is a construction-sector survey figure (EU-OSHA WES 2022-23) and this job is not a core exposed group for the agent.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "mix-concrete",
+     "en": "mixing and pouring concrete and mortar",
+     "zh": "搅拌、浇筑混凝土砂浆"
+    },
+    {
+     "id": "cut-drill",
+     "en": "cutting and drilling concrete and bricks",
+     "zh": "切割、钻凿混凝土砖墙"
+    }
+   ],
+   "products": [
+    {
+     "en": "Portland cement and wet concrete",
+     "zh": "波特兰水泥、湿混凝土"
+    }
+   ],
+   "how": {
+    "en": "Cement can contain chromium(VI), so mixing and handling it exposes labourers.",
+    "zh": "水泥里可能含六价铬,搅拌、搬运水泥会接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "an impurity in Portland cement",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (Cavet, Matsushima, Sanchez 2025), Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey (2022-23)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section on sector differences",
+     "quote": "hexavalent chromium (21.4% vs 4.7%)",
+     "verified": true
+    }
+   ],
+   "notes": "WES attributes the chromium(VI) excess to building and specialised construction; the cement route is IARC's, the survey does not say which task."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Welding fumes",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No figure for this job or its sector in the sources read.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "carry",
+     "en": "loading and carrying materials",
+     "zh": "搬运材料"
+    },
+    {
+     "id": "clean-site",
+     "en": "site clean-up and sweeping dust",
+     "zh": "清扫工地"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "CAREX Canada counts construction labourers among the larger groups exposed to welding fume.",
+    "zh": "加拿大CAREX把建筑业普工列入焊接烟尘接触人数较多的群体。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Welding fumes profile",
+     "url": "https://www.carexcanada.ca/profile/welding-fumes/",
+     "locator": "Occupational exposures",
+     "quote": "The largest occupational groups exposed to welding fumes are welders and related machine operators, construction trades helpers and labourers",
+     "verified": true
+    }
+   ],
+   "notes": "Not evaluated as an occupation; share not reported."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Creosotes",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "CAREX Canada ranks construction trades helpers and labourers among the occupational groups with the most workers exposed to creosote; no share given.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "carry",
+     "en": "loading and carrying materials",
+     "zh": "搬运材料"
+    },
+    {
+     "id": "clean-site",
+     "en": "site clean-up and sweeping dust",
+     "zh": "清扫工地"
+    }
+   ],
+   "products": [
+    {
+     "en": "creosote-treated timber (railway sleepers, poles, posts)",
+     "zh": "煤焦油防腐处理的木材(枕木、电杆、木桩)"
+    }
+   ],
+   "how": {
+    "en": "Handling creosote-treated timber, for example in rail track, fence and bridge construction, brings skin and fume contact.",
+    "zh": "接触经杂酚油处理的木材(如铁路轨道、围栏和桥梁施工)时,皮肤和烟气都会接触到。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Creosote profile",
+     "url": "https://www.carexcanada.ca/profile/creosote/",
+     "locator": "Occupational exposures",
+     "quote": "construction trades helpers and labourers, electrical power line and cable workers, labourers in wood, pulp and paper processing",
+     "verified": true
+    }
+   ],
+   "notes": "Creosote Group 2A (lung, skin: limited). Quote is part of a list sentence."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Bitumens (hard, mastic asphalt work) / (oxidized, roofing)",
+   "reason": "CAREX Canada ranks labourers first for bitumen exposure (22,000 workers), but only in asphalt and roofing crews; covered under roofer and road-paver."
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "reason": "As above, helpers on roofing or paving crews."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "AWES 14% for the sector; no job-level source."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "AWES 15% for the sector; no job-level source."
+  },
+  {
+   "agent": "Trichloroethylene, Arsenic, Nickel",
+   "reason": "AWES shows 4-6% in construction, no job-level source."
+  },
+  {
+   "agent": "Tobacco, secondhand",
+   "reason": "Left out on purpose in version 1 (decision 4): workplace secondhand smoke (AWES 59% in construction) is covered in the explorer as a general exposure."
+  },
+  {
+   "agent": "Wood dust",
+   "reason": "V1: occurs only 'partly'; no source names labourers (IARC Vol. 100C says only that the construction sector has the highest wood dust levels); inference from sector alone."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "V1: occurs only 'partly'; WES Table 46 'stripping old paint' is a general lead circumstance, no source names labourers; V2 doubtful."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "roofer",
+ "derived": [
+  {
+   "agent": "Bitumens (oxidized, roofing)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens, 1.4 Coexposures and Synopsis",
+     "url": "https://publications.iarc.who.int/download/mono103.pdf",
+     "locator": "Section 1.4 (c)-(d), p. 87",
+     "quote": "The highest exposures to fume and vapours have been described for mastic-asphalt workers and roofers applying hot bitumen",
+     "verified": true
+    }
+   ],
+   "note": "Vol 103 evaluated occupational exposure during roofing (2A)."
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch, paving and roofing evaluation (Vol. 92)",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Coal-tar pitch, Section 4/5",
+     "quote": "there is sufficient evidence in humans for the carcinogenicity of occupational exposures during paving and roofing with coal-",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch (paving and roofing), Section 1",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Coal-tar pitch / paving and roofing, Section 1.1-1.3",
+     "quote": "Roofers are primarily exposed to PAHs. Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens, Use of coal tar for road paving and roofing",
+     "url": "https://publications.iarc.who.int/download/mono103.pdf",
+     "locator": "Section 1 (Exposure) 'Use of coal tar for road paving and roofing'",
+     "quote": "Roofers may also be exposed to coal tar during the process of tearing off old roofing materials made with coal tar.",
+     "verified": true
+    }
+   ],
+   "note": "IARC Vol 92/100F evaluated paving and roofing with coal-tar pitch (Group 1); tear-off of old coal-tar roofs."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch (paving and roofing), Section 1",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Coal-tar pitch / paving and roofing, Section 1.1-1.3",
+     "quote": "Roofers are primarily exposed to PAHs. Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Asbestos profile, Uses",
+     "url": "https://www.carexcanada.ca/profile/asbestos/",
+     "locator": "Overview",
+     "quote": "Found in roofing, thermal and electrical insulation, cement pipe and sheets",
+     "verified": true
+    }
+   ],
+   "note": "Asbestos in old roofing and cement sheets (removal)."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch (paving and roofing), Section 1",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Coal-tar pitch / paving and roofing, Section 1.1-1.3",
+     "quote": "Roofers are primarily exposed to PAHs. Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    }
+   ],
+   "note": "Named in Vol 100F as roofers' other exposure; also tile/sheet cutting (not measured in sources opened)."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch (paving and roofing), Section 1",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Coal-tar pitch / paving and roofing, Section 1.1-1.3",
+     "quote": "Roofers are primarily exposed to PAHs. Other exposures include silica, diesel exhaust, asbestos and organic solvents.",
+     "verified": true
+    }
+   ],
+   "note": "Named in Vol 100F as roofers' other exposure; no measurement."
+  },
+  {
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Solar UV radiation profile, Occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Occupational Exposures overview",
+     "quote": "The largest occupational groups exposed are construction trades helpers and labourers, farmers and farm managers, landscaping and ground maintenance labourers",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and UV radiation, Section 1 and 2.x",
+     "url": "https://publications.iarc.who.int/121",
+     "locator": "Section 1 (exposure to solar UVR, occupational dose); Section 2 ocular melanoma (Håkansson 2001, Swedish construction cohort)",
+     "quote": "annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    }
+   ],
+   "note": "Outdoor work; CAREX Canada gives construction sector, not roofer specifically (sector-level)."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Lead compounds, inorganic",
+    "why_doubtful": "Only an EU WES sector figure (specialised construction); no IARC/CAREX source names roofers for lead. Suggest drop."
+   },
+   {
+    "agent": "Solar radiation",
+    "why_doubtful": "Sector-level only (construction); plausible but no roofer-specific source; keep at low confidence or not_quantified."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Asbestos (all forms)",
+    "d3": "task_specific T2",
+    "v2": "exposure_sources T2",
+    "why": "Minor: depends whether old-roof tear-off is treated as a task."
+   },
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "d3": "task_specific T2, band 'most'",
+    "v2": "exposure_sources T2 low",
+    "why": "Vol 100F only names silica for roofers in passing; 'most' is the construction-sector WES figure and overstates."
+   }
+  ]
+ }
+}

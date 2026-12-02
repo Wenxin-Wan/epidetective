@@ -1,0 +1,548 @@
+{
+ "_about": "Research agent D4-chemicals-mining, 2 December 2026.  Controls per task (hierarchy of controls: eliminate/substitute, engineering, administrative, PPE last), plain wording by the agent, not copied. Read: eCFR (29 and 30 CFR), NIOSH pages and reports, EU Directive 2004/37/EC (Cellar), Chinese NHC, State Council and work-safety regulations on gov.cn. Not reachable: eur-lex, osha.gov, hse.gov.uk, nhc.gov.cn; those citations are verified:false. Chinese text is a draft for native review.",
+ "job": "underground-miner",
+ "job_name": "Underground miner",
+ "top3": [
+  {
+   "en": "The mine operator must use feasible engineering controls (wet drilling, water sprays, ventilation) to keep silica dust down; rotating miners does not count as a control.",
+   "zh": "矿山经营者必须采用可行的工程控制（湿式凿岩、喷雾、通风）降低硅尘；让矿工轮换不算作控制措施。",
+   "level": "engineering",
+   "source": {
+    "citation": "30 CFR 60.11 Methods of compliance (silica) (eCFR, read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.11",
+    "locator": "(a) feasible engineering controls first; (b) rotation not an acceptable control",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Underground air must be ventilated and tested for radon decay products and diesel particulates, with limits on exposure.",
+   "zh": "井下必须通风，并检测氡子体和柴油颗粒物，接触有限值规定。",
+   "level": "engineering",
+   "source": {
+    "citation": "30 CFR 57.5039 Radon daughter limits (underground M/NM) (eCFR, read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5039",
+    "locator": "1.0 WL maximum; 57.5038 annual 4 WLM; 57.5037 monitoring",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "The operator should offer medical examinations and a transfer, without pay loss, if you cannot wear a respirator.",
+   "zh": "矿山经营者应提供体检；如你无法佩戴呼吸器，应转岗且不减薪。",
+   "level": "administrative",
+   "source": {
+    "citation": "30 CFR 60.14 Respiratory protection (silica) (eCFR, read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.14",
+    "locator": "respirators temporary at metal/nonmetal mines; transfer if unable to wear one, with no pay cut",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Haematite mining (underground)"
+    ],
+    "task": "rock-drilling"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Wet drilling on face and jumbo drills, maintained as the maker says; dust-collection systems and enclosed cabs with upgraded filtration for drill operators.",
+      "zh": "面钻和钻车采用湿式凿岩并按厂家要求维护；司机用带升级过滤的密闭驾驶室，并配粉尘收集系统。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Dust sampling and corrective action if sampling shows the limit is exceeded; medical surveillance.",
+      "zh": "粉尘采样，超限时采取纠正措施；医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator is temporary only while controls are developed; right type, fit test and training.",
+      "zh": "呼吸器只是在控制措施建立前的临时措施；要选对类型、适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Engineering Controls Database: Underground Drilling Operations",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail83.html",
+     "locator": "Description of control: wet drilling on face/jumbo drills; enclosed cabs with upgraded filtration",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 60.11 Methods of compliance (silica) (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.11",
+     "locator": "(a) feasible engineering controls first; (b) rotation not an acceptable control",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 60.14 Respiratory protection (silica) (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.14",
+     "locator": "respirators temporary at metal/nonmetal mines; transfer if unable to wear one, with no pay cut",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 60.15 Medical surveillance (silica) (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.15",
+     "locator": "medical surveillance for metal and nonmetal mines",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Mining and Silicosis (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/mining/topics/silicosis.html",
+     "locator": "Overview; Reducing risk of silicosis",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Engine exhaust, diesel",
+     "Radon-222 & decay products"
+    ],
+    "task": "blasting-charging"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Ventilate and spray water before and after blasting; re-enter only when air is cleared (China coal rule: high-pressure spray during blasting, wetting of walls).",
+      "zh": "爆破前后通风并喷水；空气清洁后再进入（中国煤矿规定：爆破时高压喷雾、冲洗巷帮）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Radon daughter monitoring in exhaust air and working areas; records of exposure above the set levels.",
+      "zh": "在回风和作业区监测氡子体；超过规定水平时记录个人接触量。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 57.5039 Radon daughter limits (underground M/NM) (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5039",
+     "locator": "1.0 WL maximum; 57.5038 annual 4 WLM; 57.5037 monitoring",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 57.5005 Control of exposure to airborne contaminants (underground M/NM; amendment delayed) (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5005",
+     "locator": "control by prevention, exhaust ventilation or dilution; respirators when controls not developed",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Blasting spray bullet is from the Chinese coal-mine rule applied by analogy to underground mining generally."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Engine exhaust, diesel",
+     "Radon-222 & decay products"
+    ],
+    "task": "mucking-loading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Wet the broken rock before loading; ventilation to dilute diesel and dust; limit on diesel particulate in underground mines (US).",
+      "zh": "装岩前洒水；通风稀释柴油废气和粉尘；美国对井下柴油颗粒物有限值。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Sample diesel particulates and dust; keep records.",
+      "zh": "采样监测柴油颗粒物和粉尘并保存记录。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator only as back-up; fitted and trained.",
+      "zh": "呼吸器只作后备；须适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 57.5060 Limit on exposure to diesel particulate matter (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5060",
+     "locator": "limit on diesel particulate matter in underground mines",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Mining and Other Respiratory Hazards (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/mining/topics/respiratory-hazards.html",
+     "locator": "Interventions: evaluate engineering controls for diesel emissions",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "30 CFR 60.11 Methods of compliance (silica) (eCFR, read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.11",
+     "locator": "(a) feasible engineering controls first; (b) rotation not an acceptable control",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "roof-bolting"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Wet drilling of bolt holes or an effective dust collector on the drill; stay upwind of other dust sources.",
+      "zh": "锚杆孔湿式钻孔或钻机配有效集尘器；站在其他尘源的上风侧。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Maintain and check collectors and sprays.",
+      "zh": "维护检查集尘器和喷雾装置。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+     "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+     "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "shotcrete"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use wet-mix (wet) shotcrete rather than dry-mix; China coal rule requires wet or damp spraying.",
+      "zh": "用湿喷代替干喷；中国煤矿规定须潮喷或湿喷。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Dust capture at the spraying machine and spray point, plus water curtains downwind.",
+      "zh": "喷射机和喷浆点设捕尘装置，下风向设水幕。"
+     }
+    ],
+    "administrative": [],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Chinese coal rule applied by analogy to tunnel/underground metal mine shotcrete."
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Wet drilling instead of dry drilling is the standard dust control on face and jumbo drills.",
+   "zh": "湿式凿岩代替干式凿岩是面钻和钻车的基本防尘措施。",
+   "source": {
+    "citation": "NIOSH Engineering Controls Database: Underground Drilling Operations",
+    "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail83.html",
+    "locator": "Description of control: wet drilling on face/jumbo drills; enclosed cabs with upgraded filtration",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH Mining",
+   "title": "Mining topics: silicosis, black lung, other respiratory hazards",
+   "url": "https://www.cdc.gov/niosh/mining/topics/silicosis.html",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Engineering Controls Database: mining (crushing, drilling, continuous mining)",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail80.html",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "MSHA (via eCFR)",
+   "title": "Respirable crystalline silica in mines, 30 CFR Part 60",
+   "url": "https://www.ecfr.gov/current/title-30/part-60",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家标准全文公开系统 (std.samr.gov.cn)",
+   "title": "GB 16423-2020 金属非金属矿山安全规程（标准信息页）",
+   "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=B187EEDE6C2916D1E05397BE0A0A3342",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国家安全生产监督管理总局 (via 中国政府网)",
+   "title": "煤矿作业场所职业病危害防治规定 (令第73号)",
+   "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies. Ionising radiation falls under Directive 2013/59/Euratom: doses must be kept as low as reasonably achievable (Art. 5), and the dose limit for workers is 20 mSv in a single year (Art. 9(2); a higher value can be authorised in special circumstances).",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。电离辐射另受第2013/59/Euratom号指令约束：剂量须保持在可合理达到的最低水平（第5条），工作人员剂量限值为每年20毫希沃特（第9(2)条；特殊情况下可批准更高数值）。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards)",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5 and 9(2)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "Under the Mine Act the operator must install and use feasible engineering controls, supplemented by administrative controls, and must not use rotation as the compliance measure (30 CFR 60.11); underground limits include diesel particulate (30 CFR 57.5060) and radon daughters (57.5037-57.5039). Mines are regulated by MSHA under the Mine Act, not by the OSHA general-industry standards (30 CFR 60.1(a)). MSHA's silica rule (30 CFR Part 60, 50 micrograms per cubic metre) carries compliance dates (coal 14 April 2025; metal and nonmetal 8 April 2026), but MSHA announced in April 2026 that metal/nonmetal compliance is delayed pending a court stay and that existing standards (30 CFR 56/57.5001, 5005) stay in force; check the current status.",
+   "zh": "依《矿山法》，经营者必须安装和使用可行的工程控制，辅以管理控制，不得以轮换作为达标措施（30 CFR 60.11）；井下另有柴油颗粒物（57.5060）和氡子体（57.5037-57.5039）限值。矿山由MSHA依据《矿山法》监管，而不是适用OSHA一般行业标准（30 CFR 60.1(a)）。MSHA硅尘规则（30 CFR第60部分，50微克/立方米）设有合规日期（煤矿2025年4月14日；金属非金属矿2026年4月8日），但MSHA于2026年4月宣布金属非金属矿的合规因法院中止令而延期，现行标准（30 CFR 56/57.5001、5005）继续有效，请核实最新状况。"
+  },
+  "cn": {
+   "en": "The employer is responsible for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and pay for occupational health examinations (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH Engineering Controls Database: Underground Drilling Operations",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail83.html",
+   "locator": "Description of control: wet drilling on face/jumbo drills; enclosed cabs with upgraded filtration",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 57.5039 Radon daughter limits (underground M/NM) (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5039",
+   "locator": "1.0 WL maximum; 57.5038 annual 4 WLM; 57.5037 monitoring",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 57.5060 Limit on exposure to diesel particulate matter (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5060",
+   "locator": "limit on diesel particulate matter in underground mines",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+   "locator": "第三十八至五十条（防尘措施）",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 60.11 Methods of compliance (silica) (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.11",
+   "locator": "(a) feasible engineering controls first; (b) rotation not an acceptable control",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 60.14 Respiratory protection (silica) (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.14",
+   "locator": "respirators temporary at metal/nonmetal mines; transfer if unable to wear one, with no pay cut",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 60.15 Medical surveillance (silica) (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.15",
+   "locator": "medical surveillance for metal and nonmetal mines",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Mining and Silicosis (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/mining/topics/silicosis.html",
+   "locator": "Overview; Reducing risk of silicosis",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Mining and Other Respiratory Hazards (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/mining/topics/respiratory-hazards.html",
+   "locator": "Interventions: evaluate engineering controls for diesel emissions",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 60.1 Scope; compliance dates (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.1",
+   "locator": "(b) compliance dates: coal 14 Apr 2025, metal/nonmetal 8 Apr 2026 (but see notes on the court stay)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 57.5005 Control of exposure to airborne contaminants (underground M/NM; amendment delayed) (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-57/section-57.5005",
+   "locator": "control by prevention, exhaust ventilation or dilution; respirators when controls not developed",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC consolidated text 02004L0037-20240408, Annex I (as recorded by the D5 limits agent; not re-read here)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Annex I rows 1, 4, 6, 8",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "MSHA silica rule delay: commentary summarised from search results (SGS, Squire Patton Boggs, Safety+Health); eCFR note at 30 CFR 57.5005 cites 91 FR 17143 (6 Apr 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/section-57.5005",
+   "locator": "editorial note 'amendment was delayed indefinitely at 91 FR 17143'; status after Nov 2026 not checked",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十二、十五、十六、十八、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Arsenic and asbestos (low) have no items. Blasting and shotcrete bullets borrow from Chinese coal-mine rules; GB 16423 not read. Radon control = ventilation per 57.5005 plus monitoring; no radon-specific engineering source beyond that."
+}

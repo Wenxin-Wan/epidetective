@@ -1,0 +1,92 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "plumber-pipefitter",
+ "derived": [
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, Section 1.3 (Williams et al. 2007a,b)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Asbestos, 1.3 Occupational exposure, p. 226",
+     "quote": "(insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers",
+     "verified": true
+    },
+    {
+     "citation": "Italian Mesothelioma Register by job title in construction (Med Lav 2023)",
+     "url": "https://europepmc.org/article/PMC/PMC10281067",
+     "locator": "Abstract",
+     "quote": "certain exposure, in descending order, insulator, plumbing, carpenter, mechanic, bricklayer, electrician, machine operator, plasterer, building contractor, painter, and laborer",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, Section 2.x (ovary) mentioning plumbers",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Asbestos, cancer of the ovary (plumbers paragraph)",
+     "quote": "[female] plumbers, a group with known occupational [asbestos exposure]",
+     "verified": true
+    }
+   ],
+   "note": "Lagging on pipes/boilers; Italian register: plumbing second after insulators among construction jobs with certain exposure."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Crystalline silica profile, Occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/silica_crystalline/",
+     "locator": "Occupational Exposures overview",
+     "quote": "the largest occupational groups exposed to silica are construction trades labourers, heavy equipment operators, plasterers and drywallers, and plumbers",
+     "verified": true
+    }
+   ],
+   "note": "CAREX Canada lists plumbers among the largest occupational groups exposed; drilling through masonry/concrete."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Lead compounds, 1.x Solders",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Section 1, 'Solders', p. 69",
+     "quote": "The use of lead solder in plumbing has declined with the replacement of lead piping by copper tubing",
+     "verified": true
+    }
+   ],
+   "note": "Lead solder/pipes historically; Vol 87 describes the use only, no worker measurement quoted."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Welding fumes",
+    "why_doubtful": "IARC Vol 118 states welding frequency in plumbers/pipefitters is 'not normally clear' and excludes them; Table 1.5 does not report plumbers. Link rests on task description. Suggest drop, or low confidence not_quantified (D3 says medium)."
+   },
+   {
+    "agent": "Lead compounds, inorganic",
+    "why_doubtful": "Supported by CAREX Canada (plumbers 26,000 exposed) but period 'past_and_current' and confidence 'high' look too strong given the decline of lead pipe and lead solder (Vol 87). Suggest mainly_past or medium."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Lead compounds, inorganic",
+    "d3": "exposure_sources T2, past_and_current, high",
+    "v2": "exposure_sources T2, mainly_past, low",
+    "why": "Vol 87 describes the use only and says it declined; CAREX is the better source D3 found."
+   }
+  ]
+ }
+}

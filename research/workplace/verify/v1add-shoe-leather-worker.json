@@ -1,0 +1,87 @@
+{
+ "_about": "V1 re-check of links added by the reconcilers after the first two passes (added_from_v2). Sources opened from IARC PDFs (publications.iarc.who.int, fetched via the redirect page), Europe PMC full text and CAREX Canada HTML. Period 'no' means the source gives no support for the stated period, with a proposed value.",
+ "job": "shoe-leather-worker",
+ "items": [
+  {
+   "job": "shoe-leather-worker",
+   "agent": "Dichloromethane",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Full-shift exposures to dichloromethane at concentrations exceeding 100 mg/m3 were thought to have occurred in ... certain jobs in the aeronautical, pharmaceutical, plastic, and footwear industries",
+     "locator": "Section 1.3.2 (citing IARC 1999)"
+    }
+   ],
+   "issues": [
+    "Supported: sector-level, jobs not named, 'thought to have occurred' (the how says so). The elided quote joins 'furniture-stripping shops, and in' out of the sentence; that is a fair ellipsis. Period 'mainly_past' fits the 1999 statement and the 1980s-90s exposure estimates; Vol. 110 also says use declined since the 1970s."
+   ]
+  },
+  {
+   "job": "shoe-leather-worker",
+   "agent": "iarc_note: Boot and shoe manufacture and repair",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "n/a",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://webapi.iarc.who.int/loc/loc.app.js",
+     "opened": true,
+     "supports": "yes",
+     "quote": "{name:\"Boot and shoe manufacture and repair (see Leather dust, Benzene)\",volume:[\"25\",\"Sup 7\"],year:1987}",
+     "locator": "Live IARC list of classifications data (loaded by monographs.iarc.who.int/list-of-classifications): the entry has NO group field"
+    },
+    {
+     "url": "https://webapi.iarc.who.int/loc/loc.app.js",
+     "opened": true,
+     "supports": "yes",
+     "quote": "{name:\"Leather dust\",group:\"1\",volume:[\"100C\"]} ; {name:\"Benzene\",group:\"1\",...,volume:[\"29\",\"Sup 7\",\"100F\",\"120\"]}",
+     "locator": "Live list: the two agents the entry points to"
+    },
+    {
+     "url": "https://webapi.iarc.who.int/loc/loc.app.js",
+     "opened": true,
+     "supports": "partly",
+     "quote": "{name:\"Leather goods manufacture (see also Leather dust)\",group:\"3\",volume:[\"25\",\"Sup 7\"]}",
+     "locator": "Live list: different entry, Group 3, not the boot and shoe entry"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Employment in the boot and shoe industry is causally associated with the development of nasal adenocarcinomas",
+     "locator": "Vol. 100C Leather dust, Section 2 (also: 're-reviewed ... Supplement 7 (IARC, 1987)')"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
+     "opened": true,
+     "supports": "no",
+     "quote": "(no boot and shoe entry in this file)",
+     "locator": "Suppl. 7 excerpt Suppl7-163.pdf, pp. 378 ff: carpentry and joinery, furniture and cabinet-making only"
+    }
+   ],
+   "issues": [
+    "GROUP NOT CONFIRMED AS A GROUP OF THE OCCUPATION. IARC's live list shows 'Boot and shoe manufacture and repair' with no group of its own, only the cross-reference '(see Leather dust, Benzene)'. The agents it points to are Group 1 (Leather dust, Vol. 100C; Benzene, Vol. 29/Suppl. 7/100F/120). The Suppl. 7 page for this entry was not reachable, so a Suppl. 7 'Group 1' label for the occupation itself cannot be quoted.",
+    "Proposed fix: do not publish 'Group 1' for the occupation. Say 'IARC lists boot and shoe manufacture and repair under Leather dust and Benzene, both Group 1', and drop the numeric group from the note's group field or set it to null with that text. Verified_group wording should read 'cross-reference only in the live list'.",
+    "Same pattern in the list for 'Furniture and cabinet making (see Wood dust)': no group in the live list, although the Suppl. 7 PDF heading reads 'FURNITURE AND CABINET-MAKING (Group 1)'. Coordinator may want to apply the same wording check to furniture-woodworker.json iarc_notes (out of scope here).",
+    "The en/zh note text (causal link with nasal adenocarcinoma, leather dust; benzene leukaemia) is consistent with Vol. 100C; the leukaemia sentence was not re-read here."
+   ]
+  }
+ ]
+}

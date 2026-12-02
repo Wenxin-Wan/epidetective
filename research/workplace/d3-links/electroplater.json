@@ -1,0 +1,322 @@
+{
+ "_about": "D3 job x agent links for 'electroplater'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-electroplater.json.",
+ "job": "electroplater",
+ "job_name": {
+  "en": "Electroplater and metal finisher",
+  "zh": "电镀工、表面处理工"
+ },
+ "tasks": [
+  {
+   "id": "chrome-plating",
+   "en": "chrome plating baths",
+   "zh": "镀铬槽作业"
+  },
+  {
+   "id": "nickel-plating",
+   "en": "nickel plating",
+   "zh": "镀镍"
+  },
+  {
+   "id": "pickling-acid",
+   "en": "pickling in acids",
+   "zh": "酸洗"
+  },
+  {
+   "id": "anodising",
+   "en": "anodising aluminium",
+   "zh": "铝阳极氧化"
+  },
+  {
+   "id": "blasting-polishing",
+   "en": "sandblasting and polishing before plating",
+   "zh": "镀前喷砂、抛光"
+  },
+  {
+   "id": "other-plating",
+   "en": "cadmium and other metal plating",
+   "zh": "镀镉及其他电镀"
+  },
+  {
+   "id": "degreasing",
+   "en": "degreasing parts before plating",
+   "zh": "镀前除油脱脂"
+  }
+ ],
+ "iarc_notes": [],
+ "items": [
+  {
+   "job": "electroplater",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4 occupational exposure",
+     "quote": "chromium trioxide during chrome plating",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "chrome-plating",
+     "en": "chrome plating baths",
+     "zh": "镀铬槽作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "chromic acid (chromium trioxide) plating solutions",
+     "zh": "铬酸（三氧化铬）镀液"
+    }
+   ],
+   "how": {
+    "en": "Gas bubbling off chrome baths carries a mist of chromic acid that is breathed in and settles on skin.",
+    "zh": "镀铬槽冒泡时带出铬酸雾，被吸入，也沾在皮肤上。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "Industries and processes in which exposure to chromium (VI) occurs include: production, use and welding of chromium-containing metals and alloys (e.g. stainless steels, high-chromium steels); electroplating",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Chromium (hexavalent) profile",
+     "url": "https://www.carexcanada.ca/profile/chromium_hexavalent/",
+     "locator": "Description",
+     "quote": "leather tanning and metal finishing (chrome plating)",
+     "verified": true
+    },
+    {
+     "citation": "Mitochondrial DNA hypomethylation in chrome plating workers. Toxicol Lett 2016",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26656300/",
+     "locator": "Abstract (chrome plating workers; blood chromium higher than controls)",
+     "quote": "The blood Cr ion concentration and micronucleus frequency of the Cr-exposed group were higher than those of the control group",
+     "verified": true
+    }
+   ],
+   "notes": "The T3 study (blood chromium in chrome plating workers) is from Shenzhen, China (Europe PMC affiliation); abstract only."
+  },
+  {
+   "job": "electroplater",
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "CAREX Canada, Nickel profile",
+     "url": "https://www.carexcanada.ca/profile/nickel/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "Occupations that involve producing nickel alloy and stainless steel, welding, electroplating, grinding, and cutting operations may be exposed as well",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "nickel-plating",
+     "en": "nickel plating",
+     "zh": "镀镍"
+    }
+   ],
+   "products": [
+    {
+     "en": "nickel salt plating solutions",
+     "zh": "镍盐镀液"
+    }
+   ],
+   "how": {
+    "en": "Nickel plating baths and the neutralising of nickel solutions give nickel mist and splashes.",
+    "zh": "镀镍槽和镍液处理会产生镍雾和溅液。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Nickel and nickel compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-10-new.pdf",
+     "locator": "Section 1.3.4 Nickel salts",
+     "quote": "Nickel acetate is used in electroplating",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "electroplater",
+   "agent": "Acid mists, strong inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "sector",
+    "basis": "No share of electroplaters given. CAREX (EU 1990-93) estimates 67,800 workers exposed in fabricated metal products manufacture (sector count, not a share).",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "locator": "Section 1.2.1",
+     "quote": "pickling and other acid treatment of metals",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "pickling-acid",
+     "en": "pickling in acids",
+     "zh": "酸洗"
+    }
+   ],
+   "products": [
+    {
+     "en": "sulfuric acid pickling baths",
+     "zh": "硫酸酸洗槽"
+    }
+   ],
+   "how": {
+    "en": "Mist rises from pickling tanks when hydrogen and steam leave the acid surface.",
+    "zh": "酸洗槽里氢气和蒸汽冒出，带出酸雾。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "locator": "Section 1.2.1 and Table 1.1 (CAREX EU)",
+     "quote": "mist may escape from tanks filled with acid",
+     "verified": true
+    }
+   ],
+   "notes": "Cancer: larynx (established), lung (suspected). Sector figure in basis is not a share of workers."
+  },
+  {
+   "job": "electroplater",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "mechanical plating",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "other-plating",
+     "en": "cadmium and other metal plating",
+     "zh": "镀镉及其他电镀"
+    }
+   ],
+   "products": [
+    {
+     "en": "cadmium plating",
+     "zh": "镀镉"
+    }
+   ],
+   "how": {
+    "en": "Cadmium plating handles cadmium salts and parts coated with cadmium.",
+    "zh": "镀镉时接触镉盐和镀了镉的零件。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "locator": "Section 1.4",
+     "quote": "coatings and plating, 7%",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Cadmium profile",
+     "url": "https://www.carexcanada.ca/profile/cadmium/",
+     "locator": "Description",
+     "quote": "coatings and plating",
+     "verified": true
+    }
+   ],
+   "notes": "Cadmium use in plating has fallen in the EU."
+  },
+  {
+   "job": "electroplater",
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2",
+     "quote": "before final surface treatments, such as galvanizing, electroplating",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "degreasing",
+     "en": "degreasing parts before plating",
+     "zh": "镀前除油脱脂"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing solvents",
+     "zh": "除油脱脂溶剂"
+    }
+   ],
+   "how": {
+    "en": "Parts are degreased in solvent before plating.",
+    "zh": "镀前用溶剂给零件除油。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2",
+     "quote": "before final surface treatments",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Preliminary lead (some baths) had no source in IARC Vol. 100C."
+  },
+  {
+   "agent": "Cobalt (not in explorer)",
+   "reason": "Electroplating use (Vol. 131) but cobalt without tungsten carbide is not an explorer agent."
+  },
+  {
+   "agent": "Nitrate/Lead",
+   "reason": "No plating-specific source read for lead anodes."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "reason": "Both sources list 'sandblasting of metal surfaces' as an industry with silica exposure; neither connects blasting to electroplating. Blasting before plating was the D3 author's inference."
+  }
+ ]
+}

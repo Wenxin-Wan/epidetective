@@ -1,0 +1,135 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "road-paver",
+ "derived": [
+  {
+   "agent": "Bitumens (hard, mastic asphalt work)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens, Section 1.4",
+     "url": "https://publications.iarc.who.int/download/mono103.pdf",
+     "locator": "Section 1.4, Fig. 1.3 paving crew (paver, raker, roller operators)",
+     "quote": "mixing-plant workers and pavers are exposed at lower concentrations.",
+     "verified": true
+    }
+   ],
+   "note": "Vol 103 evaluated occupational exposure in road paving/mastic asphalt (2B; explorer entry is for mastic asphalt, proxy for paving)."
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch, paving and roofing evaluation (Vol. 92)",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Coal-tar pitch, Section 4/5",
+     "quote": "there is sufficient evidence in humans for the carcinogenicity of occupational exposures during paving and roofing with coal-",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens, coal tar in paving",
+     "url": "https://publications.iarc.who.int/download/mono103.pdf",
+     "locator": "Use of coal tar for road paving and roofing",
+     "quote": "coal tars were used as such or mixed with bitumens until the early 1960s in many European countries",
+     "verified": true
+    }
+   ],
+   "note": "IARC evaluated paving with coal-tar pitch (Group 1); coal tar largely ceased in paving (Europe 1960s-1996)."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens, 1.4 Coexposures",
+     "url": "https://publications.iarc.who.int/download/mono103.pdf",
+     "locator": "Section 1.4 (c) Coexposures, p. 87",
+     "quote": "Road-paving workers are exposed to diesel exhaust because paving machines are usually powered by diesel fuel.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Section 1.2 (viii) Construction, Table 1.17",
+     "url": "https://publications.iarc.who.int/download/mono105.pdf",
+     "locator": "Section 1.2 Construction; Table 1.17 (Woskie 2002 heavy/highway EC 13 µg/m3)",
+     "quote": "Construction workers above ground are exposed to much lower",
+     "verified": true
+    }
+   ],
+   "note": "Diesel-powered paving machines, rollers; Woskie 2002 highway construction EC 13 ug/m3."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens, 1.4 (c)",
+     "url": "https://publications.iarc.who.int/download/mono103.pdf",
+     "locator": "Section 1.4 (c) Coexposures, p. 87",
+     "quote": "Mineral dusts including crystalline silica from gravel or sand may occur in air in mixing plants, paving sites and during milling of existing asphalt roads.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, Table 1.2",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.2, p. 359",
+     "quote": "Construction: Masonry, concrete work, demolition; Quarrying: monumental stone cutting and abrasive blasting",
+     "verified": true
+    }
+   ],
+   "note": "Aggregate dust at mixing plants, paving sites and milling of old asphalt roads."
+  },
+  {
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Solar UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Occupational Exposures overview",
+     "quote": "Other job categories with a potential for exposure to solar UVR include logging, fishing, open-pit mining, road building, and maintenance",
+     "verified": true
+    }
+   ],
+   "note": "Road building listed as outdoor job with potential solar UV exposure."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Bitumens, straight-run (road paving)",
+    "why": "Vol 103 evaluated road paving (2B); explorer has no straight-run paving entry, only the mastic-asphalt entry, which is the wrong agent for pavers. D3 records the evaluation in iarc_notes; I agree with that handling and withdraw my link to the mastic entry.",
+    "sources": []
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Lead compounds, inorganic",
+    "why_doubtful": "Only an EU WES sector figure (specialised construction); no road-paving source. Suggest drop."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Solar radiation",
+    "d3": "exposure_sources T2, band 'most'",
+    "v2": "exposure_sources T2",
+    "why": "Supported by CAREX Canada listing road building; the 'most' band is the Australian construction-sector figure, not paver-specific."
+   }
+  ]
+ }
+}

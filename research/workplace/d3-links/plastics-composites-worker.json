@@ -1,0 +1,288 @@
+{
+ "_about": "D3 job x agent links for 'plastics-composites-worker'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-plastics-composites-worker.json.",
+ "job": "plastics-composites-worker",
+ "job_name": "Plastics and composites worker",
+ "tasks": [
+  {
+   "id": "moulding",
+   "en": "injection and blow moulding",
+   "zh": "注塑吹塑"
+  },
+  {
+   "id": "hand-layup",
+   "en": "hand lay-up with resin",
+   "zh": "手糊树脂"
+  },
+  {
+   "id": "gelcoat-spray",
+   "en": "spraying gel coat",
+   "zh": "喷胶衣"
+  },
+  {
+   "id": "sand-trim",
+   "en": "sanding and trimming composites",
+   "zh": "打磨修边"
+  },
+  {
+   "id": "pvc-polymerisation",
+   "en": "polymerisation plant work (PVC)",
+   "zh": "聚合生产"
+  }
+ ],
+ "items": [
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Styrene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "hand-layup",
+     "en": "hand lay-up with resin",
+     "zh": "手糊树脂"
+    },
+    {
+     "id": "gelcoat-spray",
+     "en": "spraying gel coat",
+     "zh": "喷胶衣"
+    }
+   ],
+   "products": [
+    {
+     "en": "unsaturated polyester resin (about 40% styrene) and gel coat",
+     "zh": "不饱和聚酯树脂（约含40%苯乙烯）、胶衣"
+    }
+   ],
+   "how": {
+    "en": "Styrene in polyester resin evaporates into the air when you lay up, brush, roll or spray fibreglass parts.",
+    "zh": "玻璃钢手糊、刷涂、滚压和喷胶衣时，树脂中的苯乙烯挥发到空气中被吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 121 (2019), Styrene",
+     "url": "https://publications.iarc.who.int/download/121-007-Mono01.pdf",
+     "locator": "Section 1.4.2(a)",
+     "quote": "occupational exposure to styrene is greatest in the fabrication of objects from fibreglass-reinforced polyester composite plastics",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 121 (2019), Styrene",
+     "url": "https://publications.iarc.who.int/download/121-007-Mono01.pdf",
+     "locator": "Section 1.4.2(a), Pfäffli et al. 1979 (Finland)",
+     "quote": "hand lay-up and 130.2 ± 68.8 ppm [554 ± 293 mg/m3] for spray application",
+     "verified": true
+    }
+   ],
+   "notes": "Finnish levels are from the 1970s; modern levels are lower but not quantified here. Limited evidence (leukaemia, lymphoma, myeloma). Check the safety data sheet (SDS / 安全技术说明书)."
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Vinyl chloride",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "moulding",
+     "en": "injection and blow moulding",
+     "zh": "注塑吹塑"
+    },
+    {
+     "id": "pvc-polymerisation",
+     "en": "polymerisation plant work (PVC)",
+     "zh": "聚合生产"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "In PVC polymerisation you can breathe vinyl chloride; PVC processing exposes you to much less.",
+    "zh": "PVC聚合装置可吸入氯乙烯；PVC加工中接触少得多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 31 (Vinyl chloride)",
+     "url": "https://publications.iarc.who.int/download/mono100F-31_new.pdf",
+     "locator": "Section 1.3.1(a)-(b); Table 1.1",
+     "quote": "Measured concentrations of VCM in PVC-processing plants were considerably lower than those in plants where vinyl chloride and PVC were produced",
+     "verified": true
+    }
+   ],
+   "notes": "CAREX: 9,100 EU workers in plastic products n.e.c. Closed-loop polymerisation since late 1970s cut exposure; Chinese plant measured 0.3-17.8 ppm (2005)."
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Resins and some plastics release formaldehyde during production and processing.",
+    "zh": "树脂和部分塑料生产、加工中会释放甲醛。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 29 (Formaldehyde)",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.3.2; Table 1.1",
+     "quote": "A very wide range of exposure levels has been observed in the production of resins and plastic products",
+     "verified": true
+    }
+   ],
+   "notes": "CAREX table (read from extracted text): about 16,000 EU workers in plastic products n.e.c.; row alignment inferred."
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Dichloromethane was measured at very high levels in plastics and synthetic-fibre manufacture in the 1980s-90s, and at about 8 ppm (8-hour average) when mixing and heating ingredients in polyurethane manufacture.",
+    "zh": "20世纪八九十年代塑料、合成纤维生产中曾测到很高浓度的二氯甲烷；聚氨酯生产中混合、加热原料时测得约8 ppm（8小时平均）。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Section 1.4",
+     "quote": "exceeding 1000 mg/m3 were recorded in paint stripping, in the printing industry, and in the manufacture of plastics and synthetic fibres",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Polyurethane manufacture",
+     "verified": true
+    }
+   ],
+   "notes": "Manufacture of plastics and polyurethane, not necessarily moulding or composites. The polyurethane measurement (Fairfax & Porter 2006, Vol 110 Table 1.2) comes from V2 and has not had a V1 check. Confidence stays low."
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Cadmium compounds can be present in PVC compounding.",
+    "zh": "PVC配料混炼中可能接触镉化合物。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Cadmium",
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "locator": "Section 1.5.2",
+     "quote": "cadmium alloy production, mechanical plating, zinc smelting, brazing with a silver–cadmium–silver alloy solder, and polyvinylchloride compounding",
+     "verified": true
+    }
+   ],
+   "notes": "Source names PVC compounding in a list of occupations with highest potential exposure; it gives no period or compounds. V2 doubted the link (cadmium PVC stabilisers largely phased out); kept at low confidence."
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "N,N-Dimethylformamide",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [
+    {
+     "en": "polyurethane and synthetic leather",
+     "zh": "聚氨酯、合成革"
+    }
+   ],
+   "how": {
+    "en": "DMF was measured in the air of polyurethane production, with a mean of 11.9 mg/m3 in a Chinese plant.",
+    "zh": "在聚氨酯生产的空气中测到二甲基甲酰胺，中国一家工厂平均为11.9 mg/m3。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
+     "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Polyurethane production",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2; awaiting its own V1 check. Measurement dates from 1992 (Cai 1992, per V2), so the period is mainly_past until a recent measurement is found. Production plants, not all foam makers.",
+   "added_from_v2": true
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "1,3-Butadiene",
+   "reason": "IARC: not usually detectable when finished plastic products are made; CAREX lists ~7,000 EU plastics workers; conflicting, left out (see chemical-plant-operator)."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "reason": "CAREX 1,100 EU workers only; no task evidence."
+  },
+  {
+   "agent": "Dust from sanding composites (glass fibre, epoxy, isocyanates)",
+   "reason": "No matching explorer agent."
+  },
+  {
+   "agent": "Trivalent antimony",
+   "reason": "Plastics/PET catalyst plausible; Vol 131 exposure data not checked."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "No plastics-specific source."
+  },
+  {
+   "agent": "Acrylonitrile",
+   "reason": "Dropped at reconciliation: The Vol. 136 sources cover production of acrylonitrile and of polymers; the only measurement in plastics fabrication (ABS plastic moulding, 12 Italian factories) found acrylonitrile non-detectable (< 0.01 mg/m3). Polymer-plant exposure belongs on chemical-plant-operator."
+  }
+ ],
+ "iarc_notes": []
+}

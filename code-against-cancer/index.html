@@ -308,6 +308,7 @@
     <div class="top-right">
       <nav class="menu" id="siteNav">
         <a href="../index.html#instruments">Tools</a>
+        <a href="../work.html">Work and cancer</a>
         <a href="./" aria-current="page">Code Against Cancer</a>
         <a href="../games.html">Games</a>
         <a href="../blog.html">Blog</a>
@@ -386,11 +387,11 @@ var LANG_LIST = [["en","English"],["zh","中文"],["fr","Français"],["es","Espa
 /* The site menu, as it reads on every other page: tools, this page, games, blog, about, contact.
    (The reading guide left the menu on 9 Nov 2026; reading.html stays, linked from the tools' About pages.) */
 var SITE_NAV = {
-  en:["Tools","Code Against Cancer","Games","Blog","About","Contact"],
-  zh:["工具","防癌守则","小游戏","博客","关于","联系"],
-  fr:["Outils","Code contre le cancer","Jeux","Blog","À propos","Contact"],
-  es:["Herramientas","Código contra el cáncer","Juegos","Blog","Acerca de","Contacto"],
-  ru:["Инструменты","Кодекс против рака","Игры","Блог","Об авторе","Контакты"]
+  en:["Tools","Code Against Cancer","Games","Blog","About","Contact","Work and cancer"],
+  zh:["工具","防癌守则","小游戏","博客","关于","联系","工作与癌症"],
+  fr:["Outils","Code contre le cancer","Jeux","Blog","À propos","Contact","Travail et cancer"],
+  es:["Herramientas","Código contra el cáncer","Juegos","Blog","Acerca de","Contacto","Trabajo y cáncer"],
+  ru:["Инструменты","Кодекс против рака","Игры","Блог","Об авторе","Контакты","Работа и рак"]
 };
 /* the name of the language list, for screen readers (ui_language on the site) */
 var LANG_LABEL = {en:"Language", zh:"语言", fr:"Langue", es:"Idioma", ru:"Язык"};
@@ -1498,6 +1499,7 @@ function build(lang){
   document.getElementById("homeLink").setAttribute("href", base + "index.html");
   document.getElementById("siteNav").innerHTML =
     '<a href="'+base+'index.html#instruments">'+esc(labels[0])+'</a>'+
+    '<a href="'+base+'work.html">'+esc(labels[6])+'</a>'+
     '<a href="'+selfUrl(lang)+'" aria-current="page">'+esc(labels[1])+'</a>'+
     '<a href="'+base+'games.html">'+esc(labels[2])+'</a>'+
     '<a href="'+base+'blog.html">'+esc(labels[3])+'</a>'+

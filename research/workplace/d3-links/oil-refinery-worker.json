@@ -1,0 +1,444 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "oil-refinery-worker",
+ "job_note": "Refinery worker (Vol. 45, 1988) is among the oldest IARC occupational evaluations; no Chinese refinery exposure source was verified in this pass.",
+ "tasks": [
+  {
+   "id": "unit-operation",
+   "en": "distillation and cracking unit operation",
+   "zh": "常减压、催化裂化操作"
+  },
+  {
+   "id": "sampling",
+   "en": "sampling product streams",
+   "zh": "取样"
+  },
+  {
+   "id": "tank-gauging-cleaning",
+   "en": "tank gauging and cleaning",
+   "zh": "罐区计量清罐"
+  },
+  {
+   "id": "loading-terminals",
+   "en": "loading terminals (road tanker, rail car, ship)",
+   "zh": "装车装船"
+  },
+  {
+   "id": "turnaround-maintenance",
+   "en": "turnaround maintenance",
+   "zh": "大检修"
+  }
+ ],
+ "items": [
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Petroleum refining (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No source gives the share of refinery workers exposed to specific carcinogens; Vol. 45 says nearly all refinery workers are exposed to aliphatic hydrocarbons, which is not the carcinogenic fraction.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [
+    {
+     "en": "crude oil, gasoline, distillates, residues",
+     "zh": "原油、汽油、馏分油、渣油"
+    }
+   ],
+   "how": {
+    "en": "Working in a refinery means breathing vapours and handling many petroleum streams; IARC judged the occupation as a whole, not one single chemical.",
+    "zh": "在炼油厂上班，会接触到各种油品的蒸气和油品本身；国际癌症研究机构评估的是炼油这个行业的整体接触，不是某一种化学品。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 4.5 Evaluation (Overall evaluation)",
+     "quote": "There is limited evidence that working in petroleum refineries entails a carcinogenic risk.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs List of Classifications (Petroleum refining, occupational exposures in: Group 2A, Vol. 45, 1989)",
+     "url": "https://monographs.iarc.who.int/wp-content/uploads/2019/02/List_of_Classifications.pdf",
+     "locator": "list row for petroleum refining",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Evaluation dates from 1988 (Vol. 45); limited human evidence for skin cancer (melanoma, non-melanoma) and leukaemia only; refinery practice, benzene limits and asbestos use changed after the studied periods. The Group 2A row of the classification list was checked by the D1 agent (not re-read here); the Vol. 45 PDF text is OCR and prints the group as 'lA'."
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Vol. 45 reports concentrations by job (group averages 0.3-1 mg/m3 for production and maintenance workers, higher individual values above 10 mg/m3) but not the share of workers exposed. EU-OSHA WES 2022-23: 59.3% of workers in 'Manufacture of coke and refined petroleum products' probably exposed to at least one of the 24 surveyed carcinogens (sector level, not benzene specific).",
+    "source": null,
+    "level": null,
+    "setting": "petroleum refining"
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "loading-terminals",
+     "en": "loading terminals (road tanker, rail car, ship)",
+     "zh": "装车装船"
+    },
+    {
+     "id": "sampling",
+     "en": "sampling product streams",
+     "zh": "取样"
+    },
+    {
+     "id": "turnaround-maintenance",
+     "en": "turnaround maintenance",
+     "zh": "大检修"
+    },
+    {
+     "id": "unit-operation",
+     "en": "distillation and cracking unit operation",
+     "zh": "常减压、催化裂化操作"
+    }
+   ],
+   "products": [
+    {
+     "en": "gasoline and reformate streams",
+     "zh": "汽油和重整油"
+    }
+   ],
+   "how": {
+    "en": "Benzene is in crude oil and gasoline, so it escapes as vapour in process units, sampling and especially when gasoline is loaded into tankers, rail cars and drums.",
+    "zh": "原油和汽油里含苯，苯会变成蒸气散出来，在装置区、取样，特别是往油罐车、火车槽车、油桶里装汽油的时候接触最多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 2.3 Aromatic hydrocarbons",
+     "quote": "Gasoline loading operations, in general, give rise to average 8-h levels of about 1-5 mg/m3, depending on the type of operation",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational Exposures Overview (citing US Department of Labor)",
+     "quote": "benzene exposure is also likely during petrochemical production, petroleum refining",
+     "verified": true
+    }
+   ],
+   "notes": "Measurements in Vol. 45 are from the 1970s-1980s; later exposure is lower in most refineries (Vol. 45 itself notes most 8-h TWA values below 1 ppm in a 1978-84 industry study). Highest values: gasoline drumming and loading without local exhaust."
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Automotive gasoline",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Vol. 45 Table 6 gives 8-h average total hydrocarbons (not gasoline alone): on-site production workers 53 mg/m3 (range 0.7-1820), drumming of gasoline 858 mg/m3.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "loading-terminals",
+     "en": "loading terminals (road tanker, rail car, ship)",
+     "zh": "装车装船"
+    },
+    {
+     "id": "tank-gauging-cleaning",
+     "en": "tank gauging and cleaning",
+     "zh": "罐区计量清罐"
+    },
+    {
+     "id": "sampling",
+     "en": "sampling product streams",
+     "zh": "取样"
+    }
+   ],
+   "products": [
+    {
+     "en": "gasoline",
+     "zh": "汽油"
+    }
+   ],
+   "how": {
+    "en": "Gasoline is blended, stored and loaded at the refinery, so operators and loaders breathe the vapour during blending, sampling and tank work, and most of all when loading and drumming.",
+    "zh": "汽油在炼油厂里调和、储存、装车，操作工和装车工在调和、取样、清罐时会吸入油气，装车、灌桶时最多。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5 (Fuels: blending, storage, loading) and Table 6",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Gasoline profile",
+     "url": "https://www.carexcanada.ca/profile/gasoline/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "Those at an increased risk of exposure to gasoline vapours include service station attendants, gasoline tank truck drivers, mechanics",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, column 'Petroleum product manufacturing workers'; Section 1.4.2",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 138 (2025) evaluates gasoline (Group 1, bladder and acute myeloid leukaemia) and lists refinery work as a related setting; it gives no refinery-specific breakdown. CAREX Canada excerpt in quote field is from the sentence listing 'refinery workers' at the end of the list. Reconcile: 'on their hands' removed (Vol. 45 has no data on skin exposure); Vol. 138 Table 1.10 is a co-exposure list and is supporting only."
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Not quantified as a share. Vol. 45: 8-h TWA 0.1-0.9 fibres/ml for employees working with pipe insulation; 0.01-0.15 fibres/ml during turnaround removal of lagging and gaskets.",
+    "source": null,
+    "level": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "turnaround-maintenance",
+     "en": "turnaround maintenance",
+     "zh": "大检修"
+    }
+   ],
+   "products": [
+    {
+     "en": "pipe insulation, gaskets, valve seals",
+     "zh": "管道保温材料、垫片、阀门密封件"
+    }
+   ],
+   "how": {
+    "en": "Old pipe insulation and gaskets in refineries contained asbestos; stripping lagging or repacking valves during turnarounds released the fibres.",
+    "zh": "炼油厂老的管道保温层和垫片含石棉，大检修时拆保温、换垫片、重新填阀门密封，石棉纤维就会飞出来。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 2.5(b) Asbestos",
+     "quote": "Asbestos has been used extensively in petroleum refineries, mainly as a thermal insulator and gasket material",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 2.5(b): 'Since the mid-to-late 1960s, most refineries have begun to replace asbestos with other materials.'",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive Gasoline and Some Oxygenated Gasoline Additives, Monograph 1: Automotive gasoline",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10 (petroleum product manufacturing workers: asbestos)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Mainly past: replacement began in the mid-to-late 1960s; remaining insulation can still be disturbed in old plants during demolition and turnarounds."
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Listed as a substance workers may be exposed to in oil and grease units (Vol. 45 Table 5); no exposure measurements or shares given for this agent.",
+    "source": null,
+    "level": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [
+    {
+     "en": "lubricating oil base stocks, oils and greases",
+     "zh": "润滑油基础油、油脂"
+    }
+   ],
+   "how": {
+    "en": "In the past, pressmen in a refinery wax-manufacturing unit (studied 1937-56) had an excess of scrotal cancer, linked to skin contact with mineral oils; skin exposure in refineries has since fallen sharply.",
+    "zh": "过去（1937-56年的研究）炼油厂蜡生产车间的压榨工人阴囊癌偏多，与皮肤接触矿物油有关；此后炼油厂的皮肤接触已大幅减少。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5, row 'Mineral oils (e.g., lubricating oils)*: Oil and grease units' (asterisk = evaluated by IARC)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mineral oils, untreated or mildly treated",
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "locator": "Section 2.2 Cancer of the skin/scrotum",
+     "quote": "Pressmen working in a wax-manufacturing department in an oil refinery in the USA had a marked excess of scrotal cancer",
+     "verified": true
+    }
+   ],
+   "notes": "Low confidence, mainly past: Vol. 45 lists the substance by unit and says the Working Group had no data on skin exposures; skin exposure fell markedly after the 1950s. The one refinery-specific human evidence is historical (Vol. 100F, wax-unit pressmen, 1937-56). Not shown as a current exposure."
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Vol. 45 Sect. 2.5(p) gives breathing-zone nickel oxide levels for turnaround tasks (<0.01 mg/m3 for some tasks; 0.1-7.5 mg/m3 for removal of scaffolding); it notes no data for catalyst loading and unloading.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "turnaround-maintenance",
+     "en": "turnaround maintenance",
+     "zh": "大检修"
+    }
+   ],
+   "products": [
+    {
+     "en": "residual fuel oil deposits in furnaces",
+     "zh": "加热炉里的重质燃料油积垢"
+    }
+   ],
+   "how": {
+    "en": "Burning heavy fuel oil leaves nickel oxide deposits in furnaces; cleaning furnace boxes and removing scaffolding during turnarounds raises nickel oxide dust.",
+    "zh": "燃烧重质燃料油会在加热炉里留下氧化镍积垢，大检修时清理炉膛、拆脚手架会扬起含氧化镍的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 2.5(p) Vanadium pentoxide and nickel oxides",
+     "quote": "Typical breathing-zone concentrations for these tasks as <2 mg/m3 vanadium oxide and <0.01 mg/m3 nickel oxides ... 0.1-7.5 mg/m3 nickel oxides for removal of scaffolding",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5, row 'Nickel and nickel compounds*: Catalyst (isomerization, hydrotreating, hydrocracking, catalytic reforming), welding, cleaning residual fuel oils, combustion products'",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Reconcile: D3 said Vol. 45 has no measurements; Sect. 2.5(p) does give nickel oxide data for furnace cleaning and scaffolding removal. Catalyst handling is listed in Table 5 but has no data. The Group 1 evaluation (Vol. 100C) concerns nickel compounds in other industries."
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Vol. 45 Sect. 2.5(m) (one refinery, Dynamac 1985): 8-h TWA silica compared with the permissible exposure limit, ratio 1-1.6 for firebrick removal, 5.4 for refractory installation, 30-60 for sandblasting the fractionator.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "turnaround-maintenance",
+     "en": "turnaround maintenance",
+     "zh": "大检修"
+    }
+   ],
+   "products": [
+    {
+     "en": "abrasive blasting grit; demolition and rebuilding of furnace linings; cracking catalyst",
+     "zh": "喷砂磨料；炉衬拆除和重砌；裂化催化剂"
+    }
+   ],
+   "how": {
+    "en": "Abrasive blasting and breaking out refractory linings during turnarounds raise crystalline silica dust.",
+    "zh": "大检修时喷砂除锈、拆炉衬耐火材料，会扬起含结晶二氧化硅的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Section 2.5(m) Silica (turn-round measurements, one refinery)",
+     "quote": "TWA (8-h) concentrations were compared with permissible exposure limits ... sandblasting fractionator, 30-60",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 45 (1989), Occupational Exposures in Petroleum Refining; Crude Oil and Major Petroleum Fuels",
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "locator": "Table 5, row 'Silica, crystalline*: Abrasive blasting, demolition and rebuilding, cracking (catalyst)'",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Reconcile: D3 said Table 5 only; Sect. 2.5(m) gives turnaround measurements from one refinery. Vol. 45 says 'free crystalline silica' without naming quartz or cristobalite."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "1,3-Butadiene",
+   "reason": "Vol. 45 says data are 'given in the monograph on gasoline'; the Vol. 138 occupational section read here gives no 1,3-butadiene data for refinery work."
+  },
+  {
+   "agent": "Bitumens (hard, mastic asphalt work) / Bitumens (oxidized, roofing)",
+   "reason": "Vol. 45 Table 5 lists bitumen fumes at deasphalting, tanker loading and tank cleaning, but the explorer's bitumen entries are for road/mastic asphalt and roofing; refinery bitumen processing is not the evaluated exposure. Owner to decide."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "No refinery-specific source found. AWES manufacturing-industry share (20%) is sector level and not about refineries."
+  },
+  {
+   "agent": "Hydrazine",
+   "reason": "Vol. 45 Table 5 lists it as boiler-water additive; no exposure data."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Listed in Vol. 45 Table 5 (desulfurisation, sweetening) with no data; tetraethyl lead is a different, organic agent."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "Vol. 45 Table 5 lists 'chromium and chromium compounds' (catalyst, welding) without valence; cannot assign Cr(VI)."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Listed in Vol. 45 Table 5 (crude oil, gas scrubbing) without data."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "Refineries run continuous shifts, but no source found that documents night work among refinery workers; expert judgement only."
+  },
+  {
+   "agent": "Polycyclic aromatic hydrocarbons (not in explorer)",
+   "reason": "Vol. 45 Section 2.4 gives PAC data (coker, deasphalting); benzo[a]pyrene etc. are not explorer agents. Listed in summary for the owner."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Vol. 45 Table 5 lists arsenic compounds (crude oil, gas scrubbing) without data; Vol. 138 Table 1.10 has a job-exposure-matrix tick for petroleum manufacturing workers only. V2 itself advised that the exclusion stands."
+  },
+  {
+   "agent": "Dichloromethane",
+   "reason": "Only a job-exposure-matrix tick in Vol. 138 Table 1.10 (petroleum manufacturing workers); Vol. 45 lists chlorinated hydrocarbons generically; no measurement."
+  }
+ ]
+}

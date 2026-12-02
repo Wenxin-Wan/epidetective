@@ -1,0 +1,159 @@
+{
+ "_about": "V2 blind re-derivation (agent health-outdoor), derived BEFORE opening d3-links. 2026-12-02. Sources from PubMed/NCBI efetch, Europe PMC; opened = abstract or PMC full text read.",
+ "job": "farmer-pesticide",
+ "derived": [
+  {
+   "agent": "Non-arsenical insecticides (application)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 53 (1991), Occupational exposures in spraying and application of insecticides",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7681602/",
+     "locator": "PubMed record only; PMID 1842588",
+     "quote": null,
+     "opened": true,
+     "access_note": "Scanned volume, no text. Group 2A confirmed only via secondary Doe & Paddle 1994 (PMID 8090953): 'probably carcinogenic (in category 2A)'."
+    }
+   ]
+  },
+  {
+   "agent": "Glyphosate",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Historical evidence of glyphosate exposure from a US agricultural cohort (2019)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503538/",
+     "locator": "Abstract",
+     "quote": "Of 18 applicator samples tested, 39% showed detectable levels of glyphosate",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Malathion",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Organophosphate insecticide use and cancer incidence among spouses of pesticide applicators, AHS (2015)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4909328/",
+     "locator": "Results",
+     "quote": "The most commonly used OP insecticides were malathion (19.5%) and diazinon (10.3%)",
+     "opened": true,
+     "access_note": "Figure is for spouses of applicators, not applicators."
+    }
+   ]
+  },
+  {
+   "agent": "Diazinon",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Organophosphate insecticide use and cancer incidence among spouses of pesticide applicators, AHS (2015)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4909328/",
+     "locator": "Results",
+     "quote": "The most commonly used OP insecticides were malathion (19.5%) and diazinon (10.3%)",
+     "opened": true,
+     "access_note": "Figure is for spouses of applicators, not applicators."
+    }
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Schmalwieser et al. 2010, Facial solar UV exposure of Austrian farmers, Photochem Photobiol",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21039574/",
+     "locator": "Abstract",
+     "quote": "occupational facial solar erythemally effective exposure of 12 Austrian full-time farmers",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Diesel exhaust exposure during farming activities: black carbon concentrations (Iowa farmers, 2020)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313260/",
+     "locator": "Abstract",
+     "quote": "few studies have quantified exposure levels to diesel exhaust during tractor driving or during other farm activities",
+     "opened": true
+    }
+   ]
+  }
+ ],
+ "derivation_notes": "Not derived: lindane, atrazine, DDT, arsenical pesticides, silica, organic dust (no measurement source opened). Glyphosate source is biomonitoring in 18 applicator samples (small). IARC Vol 53 text not readable (scan); Group 2A via secondary source.",
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "DDT",
+    "why_doubtful": "Mainly past; no source of mine; D3 itself medium confidence."
+   },
+   {
+    "agent": "Dieldrin / aldrin",
+    "why_doubtful": "Mainly past; no source of mine."
+   },
+   {
+    "agent": "Lindane",
+    "why_doubtful": "Not sourced by me; farmer exposure of Group 1 lindane is mostly historical or seed/livestock use; check D3 source."
+   },
+   {
+    "agent": "Atrazine",
+    "why_doubtful": "No source of mine; AHS atrazine use needs source check."
+   },
+   {
+    "agent": "Alachlor",
+    "why_doubtful": "No source of mine."
+   },
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why_doubtful": "D3 low confidence, legacy; no source of mine. Suggest drop or mainly_past with citation."
+   },
+   {
+    "agent": "Benzene",
+    "why_doubtful": "D3 low confidence with prevalence band 'most'; no source of mine; a band 'most' for farmers needs a job-level or sector figure that is defensible. Suggest drop or lower band."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Glyphosate",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My evidence is biomonitoring of 18 US applicators; T2 plausible only with an AHS/survey source."
+   },
+   {
+    "agent": "Malathion",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My evidence is use frequency in AHS spouses (19.5% ever)."
+   },
+   {
+    "agent": "Diazinon",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "As above (10.3%)."
+   },
+   {
+    "agent": "Solar radiation",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 exposure_sources",
+    "why": "D3 uses sector figure AWES 99%; my source is Austrian dosimetry. D3 'most' band is sector-level, not farmer-specific; check labelling."
+   },
+   {
+    "agent": "Engine exhaust, diesel",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 task_specific",
+    "why": "My Iowa black-carbon farmer study is task-based (tractor driving)."
+   }
+  ]
+ }
+}

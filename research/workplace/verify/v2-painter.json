@@ -1,0 +1,297 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "painter",
+ "derived": [
+  {
+   "agent": "Painter (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Section 1.4 Occupational exposure",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1 Inhalation exposure, Construction painters, p. 143",
+     "quote": "Removing old paint and preparing surfaces in general may involve the use of paint strippers containing solvents such as dichloromethane",
+     "verified": true
+    }
+   ],
+   "note": "IARC Vol 98/100F evaluated the occupation (Group 1)."
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Section 1.4 Occupational exposure",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1 Inhalation exposure, Construction painters, p. 143",
+     "quote": "Removing old paint and preparing surfaces in general may involve the use of paint strippers containing solvents such as dichloromethane",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Table 1.1",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Paint strippers; task: removing old paint."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (chromium/lead)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1 (metals), p. 143-144",
+     "quote": "average exposure concentration of painters to hexavalent chromium and nickel were reported as 180 µg/m3 and 100 µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (metals)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 143",
+     "quote": "employees working in and around the paint booth were exposed to hexavalent chromium at mean concentrations of 0.23 mg/m3 and to lead at mean concentrations of 0.78 mg/m3",
+     "verified": true
+    }
+   ],
+   "note": "Chromate pigments/primers; spray painting, removal of chromate paint; measured 2.4-327 ug/m3 in studies."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "mainly_past",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds, Table 73 (blood/air lead by industry)",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Table 73: bridge, tunnel and highway construction: deleading/repainting",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (metals)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 143",
+     "quote": "employees working in and around the paint booth were exposed to hexavalent chromium at mean concentrations of 0.23 mg/m3 and to lead at mean concentrations of 0.78 mg/m3",
+     "verified": true
+    }
+   ],
+   "note": "Lead pigments/paint; blasting, scraping old lead paint (bridge repainting)."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (asbestos)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 145",
+     "quote": "painters (classified as bystanders) were assigned a relative exposure intensity of 3 on a 1–4 scale, where 4 was highest",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, Section 1.3 (Williams et al. 2007a,b)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Asbestos, 1.3 Occupational exposure, p. 226",
+     "quote": "(insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers",
+     "verified": true
+    },
+    {
+     "citation": "Italian Mesothelioma Register by job title in construction (Med Lav 2023)",
+     "url": "https://europepmc.org/article/PMC/PMC10281067",
+     "locator": "Abstract",
+     "quote": "certain exposure, in descending order, insulator, plumbing, carpenter, mechanic, bricklayer, electrician, machine operator, plasterer, building contractor, painter, and laborer",
+     "verified": true
+    }
+   ],
+   "note": "Bystander exposure on building sites, asbestos in old coatings/fillers."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 accessory tasks",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 143",
+     "quote": "polishing, sanding or sandblasting operations, which may generate aerosols of old paint, quartz, concrete, plaster, wood, and metal dusts",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Table 1.1",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Sanding, sand/abrasive blasting of old paint and substrates."
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Section 1.2 (paint formulation history)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.2, p. 79",
+     "quote": "thinners and solvents were employed in the formulation – white spirits, benzene and solvent naphtha.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Table 1.1",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Benzene in older thinners/solvents; Vol 98 does not give a current exposure measurement."
+  },
+  {
+   "agent": "Trichloroethylene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Table 1.1",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Chlorinated solvent in paint removers/degreasers (listed in Table 1.1; no measurement quoted)."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Table 1.1",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (Thai autobody study)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 143-144",
+     "quote": "cadmium (nd–5.7 µg/m3) and chromium (0.25–3.1 µg/m3) were reported (Vitayavirasuk et al., 2005)",
+     "verified": true
+    }
+   ],
+   "note": "Cadmium pigments; low measured levels in spray painters."
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "mainly_past",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (coal-tar paints)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 144-145",
+     "quote": "In a shipyard in the Republic of Korea, painters using coal-tar paints were exposed to concentrations of total polycyclic aromatic hydrocarbons",
+     "verified": true
+    }
+   ],
+   "note": "Coal-tar paints/enamels (shipyard, pipeline coating); niche task."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "why": "Vol 98 lists cadmium pigments and quotes Thai spray-painter measurements (nd-5.7 ug/m3); D3 says 'Table 1.1 only'. Marginal: levels low, low confidence; optional.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+      "url": "https://publications.iarc.who.int/download/mono98.pdf",
+      "locator": "Table 1.1",
+      "quote": null,
+      "verified": true
+     },
+     {
+      "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (Thai autobody study)",
+      "url": "https://publications.iarc.who.int/download/mono98.pdf",
+      "locator": "1.4.1, p. 143-144",
+      "quote": "cadmium (nd–5.7 µg/m3) and chromium (0.25–3.1 µg/m3) were reported (Vitayavirasuk et al., 2005)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Coal-tar pitch",
+    "why": "Vol 98 quotes PAH measurements in painters using coal-tar paints/enamel (Korean shipyard) and pipeline coating. Niche task; D3 says 'Table 1.1 only'. Optional, low confidence.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (coal-tar paints)",
+      "url": "https://publications.iarc.who.int/download/mono98.pdf",
+      "locator": "1.4.1, p. 144-145",
+      "quote": "In a shipyard in the Republic of Korea, painters using coal-tar paints were exposed to concentrations of total polycyclic aromatic hydrocarbons",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Solar radiation",
+    "why_doubtful": "Band 'most' rests on an Australian construction-sector figure (86%); IARC/CAREX name outdoor/construction groups, not painters; D3 itself says interior painters have little. Suggest drop or not_quantified/low."
+   },
+   {
+    "agent": "Formaldehyde",
+    "why_doubtful": "Only Vol 98 Table 1.1 (use in amino-resin varnishes, declining) and a CAREX remark; no measurement in painters. Suggest drop."
+   },
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "why_doubtful": "Link supported by Vol 98/100F (sanding, sandblasting) but band 'most' is a construction-sector WES figure; overstates painters. Suggest not_quantified."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Lead compounds, inorganic",
+    "d3": "task_specific T2",
+    "v2": "task_specific T2 (T3 initially)",
+    "why": "Agree after rule check: measurements are IARC-cited (Vol 87 Table 73, Vol 98). Not a disagreement."
+   },
+   {
+    "agent": "Painter (maternal occupational)",
+    "d3": "iarc_occupation T1",
+    "v2": "not derived (blind)",
+    "why": "Separate explorer entry; I did not derive it blind. Fine as T1 provided wording stays about the child's cancer, as D3 notes."
+   }
+  ]
+ }
+}

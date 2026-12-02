@@ -1,0 +1,87 @@
+{
+ "_about": "Reconciliation of V1 and V2 into the final D3 file for plastics-composites-worker, 2 December 2026, under verify/BRIEF-RECONCILE.md. final: confirmed = keep or fix, rejected = drop (moved to considered_not_included), pending_v1 = added from V2, awaiting its own V1 check.",
+ "job": "plastics-composites-worker",
+ "items": [
+  {
+   "agent": "Styrene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (both quotes confirmed; 1970s Finnish data)",
+    "V2: derived independently"
+   ]
+  },
+  {
+   "agent": "Vinyl chloride",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived; type exposure_sources suggested as minor alternative, task_specific kept (PVC polymerisation is a listed task)"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived independently"
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period mainly_past -> past_and_current (recent polyurethane-manufacture measurement)",
+    "how extended with the polyurethane figure; V2 source added",
+    "confidence stays low"
+   ],
+   "basis": [
+    "V1: partly_supported; plastics/fibre production, not moulding; keep low",
+    "V2: Vol 110 Table 1.2 gives a recent polyurethane-manufacture measurement (8 ppm TWA)"
+   ]
+  },
+  {
+   "agent": "Acrylonitrile",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported, type_tier 'no': source covers polymer production, not moulding or lay-up; proposed drop",
+    "V2: exposure_sources low at most; resin production has the lowest exposures",
+    "Reconciler read Vol 136 exposure text: ABS moulding non-detectable"
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "notes: V2 doubt recorded"
+   ],
+   "basis": [
+    "V1: supported (Vol 100C 1.5.2 lists PVC compounding)",
+    "V2: doubtful (list entry only, no period or job data); kept because V1's occurs check is a plain yes; low confidence stays"
+   ]
+  },
+  {
+   "agent": "N,N-Dimethylformamide",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link from V2"
+   ],
+   "basis": [
+    "V2: IARC Vol 115 exposure table lists airborne DMF in polyurethane production (T2)",
+    "Rule 5: IARC exposure table naming the industry; pending V1"
+   ]
+  }
+ ]
+}

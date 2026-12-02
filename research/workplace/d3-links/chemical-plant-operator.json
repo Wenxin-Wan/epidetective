@@ -1,0 +1,642 @@
+{
+ "_about": "D3 job x agent links for 'chemical-plant-operator'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-chemical-plant-operator.json.",
+ "job": "chemical-plant-operator",
+ "job_name": "Chemical plant operator",
+ "tasks": [
+  {
+   "id": "charge-weigh",
+   "en": "charging reactors and weighing raw materials",
+   "zh": "投料称量"
+  },
+  {
+   "id": "sampling-checks",
+   "en": "sampling and process checks",
+   "zh": "取样巡检"
+  },
+  {
+   "id": "tank-loading",
+   "en": "tank and tanker loading",
+   "zh": "储罐槽车装卸"
+  },
+  {
+   "id": "cleaning-reactors",
+   "en": "cleaning reactors and filters",
+   "zh": "清釜清滤"
+  },
+  {
+   "id": "maintenance-shutdown",
+   "en": "maintenance shutdowns",
+   "zh": "检修停车"
+  }
+ ],
+ "items": [
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Vinyl chloride",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [
+    {
+     "en": "vinyl chloride monomer, PVC resin",
+     "zh": "氯乙烯单体、聚氯乙烯树脂"
+    }
+   ],
+   "how": {
+    "en": "You breathe vinyl chloride gas in plants making the monomer or PVC.",
+    "zh": "在生产氯乙烯单体或聚氯乙烯的工厂里会吸入氯乙烯气体。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 31 (Vinyl chloride)",
+     "url": "https://publications.iarc.who.int/download/mono100F-31_new.pdf",
+     "locator": "Section 1.3.1; Table 1.1 (CAREX)",
+     "quote": "occurs primarily in vinyl chloride/PVC plants and in PVC-processing plants",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 31 (Vinyl chloride)",
+     "url": "https://publications.iarc.who.int/download/mono100F-31_new.pdf",
+     "locator": "Section 1.3.1(a), Zhu et al. 2005 (China plant)",
+     "quote": "Concentrations in air of VCM at different worksites in the plant ranged from 0.3 to 17.8 ppm",
+     "verified": true
+    }
+   ],
+   "notes": "CAREX (1990-93): 10,400 EU workers exposed in manufacture of industrial chemicals (top industry). Closed-loop polymerisation from late 1970s greatly cut exposure, but high levels still reported in some countries. Exposure depends on the product made in your plant."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Benzene is a raw material and solvent in chemical manufacturing; you breathe it or absorb it through skin.",
+    "zh": "苯是化工原料和溶剂，通过呼吸和皮肤接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 24 (Benzene)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "It also occurs during crude-oil refining and chemical manufacturing",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1",
+     "quote": "commonly used as a solvent in chemical and pharmaceutical industries",
+     "verified": true
+    }
+   ],
+   "notes": "IARC cites Chinese data (Liang 2005): highest benzene in leather, electronics, machinery and shoe industries; chemical plants not separately reported. Exposure depends on the product made in your plant."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "1,3-Butadiene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "sampling-checks",
+     "en": "sampling and process checks",
+     "zh": "取样巡检"
+    },
+    {
+     "id": "tank-loading",
+     "en": "tank and tanker loading",
+     "zh": "储罐槽车装卸"
+    },
+    {
+     "id": "cleaning-reactors",
+     "en": "cleaning reactors and filters",
+     "zh": "清釜清滤"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "In butadiene and synthetic-rubber plants you breathe it at tank farms, when sampling and when cleaning reactors.",
+    "zh": "在丁二烯和合成橡胶装置，储罐区、取样和清釜时会吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 26 (1,3-Butadiene)",
+     "url": "https://publications.iarc.who.int/download/mono100F-26_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "production of purified butadiene monomer, production of various butadiene-based rubber and plastic polymers",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.1, Tables 24-25",
+     "quote": "Working in a tank farm in a rubber, plastics or resins industry 5%; cleaning out reactors 4%; working on samples in the laboratory 6% (of exposed workers)",
+     "verified": true
+    }
+   ],
+   "notes": "IARC: median levels 8-20 mg/m3 in earlier decades of SBR production, below 2 mg/m3 in modern western plants, ~4 mg/m3 reported from China; some tasks still ~200 mg/m3 briefly."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Ethylene oxide",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "tank-loading",
+     "en": "tank and tanker loading",
+     "zh": "储罐槽车装卸"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Loading and distributing ethylene oxide gives the highest exposures in production plants.",
+    "zh": "环氧乙烷装卸、分装环节接触最高。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 28 (Ethylene oxide)",
+     "url": "https://publications.iarc.who.int/download/mono100F-28_new.pdf",
+     "locator": "Section 1.3.1(a)",
+     "quote": "workers involved in loading and distribution of ethylene oxide have the highest exposure",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.5, Table 32",
+     "quote": "Working with ethylene oxide in chemical or pharmaceutical products manufacturing 8% of exposed",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Acrylonitrile",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cleaning-reactors",
+     "en": "cleaning reactors and filters",
+     "zh": "清釜清滤"
+    },
+    {
+     "id": "tank-loading",
+     "en": "tank and tanker loading",
+     "zh": "储罐槽车装卸"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Exposure peaks in manual reactor cleaning and in loading or unloading acrylonitrile; levels are lowest in resin and chemical production.",
+    "zh": "人工清釜和装卸丙烯腈时接触最高；树脂和化学品生产中最低。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 136 (2024), Acrylonitrile",
+     "url": "https://publications.iarc.who.int/download/C02-Mono02-Acrylonitrile-136.pdf",
+     "locator": "Section 1.3 (exposure data), occupational exposure by industry; PDF p.22",
+     "quote": "workers performing manual tasks that involve handling large quantities of acrylonitrile have the highest exposures",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 136 (2024), Q&A, Talc and acrylonitrile",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2024/07/QA-Mono-Vol136.pdf",
+     "locator": "Q&A 2 \"Who is exposed to acrylonitrile?\"",
+     "quote": "Occupational exposure may occur in the production of acrylonitrile and its use in polymer production.",
+     "verified": true
+    }
+   ],
+   "notes": "Monograph text read by the reconciler (V2 source): unloading/loading about 71.6 mg/m3 and manual reactor cleaning about 20-65 mg/m3 (Cicolella 1981, pre-2000); chemical-production averages 0.2 mg/m3 and levels after about 2000 mostly not above 0.5 mg/m3. The Vol 136 Q&A is kept as a second source."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Formaldehyde is made and used in resin production.",
+    "zh": "甲醛生产和树脂生产中会接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 29 (Formaldehyde)",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.3.2; Table 1.1",
+     "quote": "A very wide range of exposure levels has been observed in the production of resins and plastic products",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Styrene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Styrene is breathed where styrene, polystyrene and styrene plastics or rubbers are made, at lower levels than in fibreglass work.",
+    "zh": "在苯乙烯、聚苯乙烯等装置接触，浓度通常低于玻璃钢作业。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 121 (2019), Styrene",
+     "url": "https://publications.iarc.who.int/download/121-007-Mono01.pdf",
+     "locator": "Section 1.4.2",
+     "quote": "exposures are generally lower in the production of styrene, polystyrene, and styrene-based plastics and rubbers",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Dichloromethane exposure was documented in certain jobs in the pharmaceutical and plastics industries, mostly in the 1980s-90s.",
+    "zh": "20世纪八九十年代，制药和塑料行业的某些岗位有二氯甲烷接触的记录。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Section 1.2 and 1.4",
+     "quote": "Full-shift exposures to dichloromethane at concentrations exceeding 100 mg/m3 were thought to have occurred",
+     "verified": true
+    }
+   ],
+   "notes": "Quantitative data are from the 1980s-90s; the source does not describe a chemical-plant process role."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Trichloroethylene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Trichloroethylene is handled in chemical and pharmaceutical manufacturing.",
+    "zh": "化工、制药生产中会接触三氯乙烯。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.2, Table 22",
+     "quote": "Working with trichloroethylene in chemical or pharmaceutical products manufacturing 22% of exposed workers",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Bis(chloromethyl)ether; chloromethyl methyl ether",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "It can still form as a contaminant when certain chemicals are made, mostly in closed systems.",
+    "zh": "在个别化学品生产中可能作为杂质产生，多为密闭操作。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 25 (BCME/CMME)",
+     "url": "https://publications.iarc.who.int/download/mono100F-25_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "The most likely source of exposure to BCME is during the production or use of chemicals in which it may be present as a contaminant",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "ortho-Toluidine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "You can be exposed where o-toluidine is made and where dyes, pigments and rubber chemicals are made from it.",
+    "zh": "在邻甲苯胺及其染料、颜料、橡胶助剂的生产中可接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 11 (o-Toluidine)",
+     "url": "https://publications.iarc.who.int/download/mono100F-11_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Occupational exposure to ortho-toluidine can occur by inhalation or skin contact during its production",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.7, Table 36",
+     "quote": "Working with ortho-toluidine in chemical or pharmaceutical products manufacturing 13% of exposed",
+     "verified": true
+    }
+   ],
+   "notes": "Historic plant: 25-28.6 mg/m3 during distillation and extraction."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "2-Naphthylamine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Exposure occurred mainly where this aromatic amine was produced and made into dyes; production is now mostly stopped or closed.",
+    "zh": "主要发生在该芳香胺及染料的生产中；现多已停产或在密闭系统内生产。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 10 (2-Naphthylamine)",
+     "url": "https://publications.iarc.who.int/download/mono100F-10_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "In the past, occupational exposure to 2-naphthylamine mainly occurred during its production",
+     "verified": true
+    }
+   ],
+   "notes": "Dye-intermediate production. Benzidine may be made only for captive use in closed systems (IARC)."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "4-Aminobiphenyl",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Exposure occurred mainly where this aromatic amine was produced and made into dyes; production is now mostly stopped or closed.",
+    "zh": "主要发生在该芳香胺及染料的生产中；现多已停产或在密闭系统内生产。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 6 (4-Aminobiphenyl)",
+     "url": "https://publications.iarc.who.int/download/mono100F-6_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Historically, occupational exposure to 4-aminobiphenyl mainly occurred during its production",
+     "verified": true
+    }
+   ],
+   "notes": "Dye-intermediate production. Benzidine may be made only for captive use in closed systems (IARC)."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Acid mists, strong inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Mists of sulfuric and other strong acids form in acid and chemical plants.",
+    "zh": "硫酸等强酸生产和使用中会产生酸雾。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 33 (Strong inorganic acid mists)",
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "locator": "Section 1.2.1; Table 1.1 (CAREX)",
+     "quote": "Major industries with exposure to strong inorganic acid mists include those that manufacture phosphate fertilizer, isopropanol",
+     "verified": true
+    }
+   ],
+   "notes": "CAREX: 78,400 EU workers in manufacture of industrial chemicals (largest group). Exposure declined from the early 1970s."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Isopropyl alcohol manufacture (strong acids)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "charge-weigh",
+     "en": "charging reactors and weighing raw materials",
+     "zh": "投料称量"
+    },
+    {
+     "id": "cleaning-reactors",
+     "en": "cleaning reactors and filters",
+     "zh": "清釜清滤"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "In the strong-acid process for isopropanol, workers are exposed to sulfuric acid mists and process chemicals.",
+    "zh": "强酸法生产异丙醇时，工人接触硫酸雾和工艺化学品。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 32 (Isopropyl alcohol manufacture)",
+     "url": "https://publications.iarc.who.int/download/mono100F-32_new.pdf",
+     "locator": "Section 1.1-1.2",
+     "quote": "potential exposures from the indirect-hydration process include propylene, sulfuric acid, isopropanol",
+     "verified": true
+    }
+   ],
+   "notes": "No exposure measurements in IARC; how widely the strong-acid process is still used is not documented in the source."
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "4-Chloro-ortho-toluidine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [
+    {
+     "en": "dyes and organic colorants (via 4-chloro-o-toluidine)",
+     "zh": "染料和有机着色剂"
+    }
+   ],
+   "how": {
+    "en": "Exposure occurs mainly among workers who produce 4-chloro-o-toluidine or use it to make organic colorants.",
+    "zh": "接触主要见于生产4-氯邻甲苯胺或用其生产有机着色剂的工人。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
+     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+     "locator": "Exposure data; PDF p.21",
+     "quote": "Occupational exposures to 4-chloro-ortho-toluidine occur predominantly among workers involved in its production or use in the manufacture of organic colorants",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2; awaiting its own V1 check. Plant-type specific (dye and pigment intermediates). Exposure reported mainly in the past; also on dye-pigment-worker and lab-technician.",
+   "added_from_v2": true
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Lagging in older plants is plausible but no exposure data for plant operators found."
+  },
+  {
+   "agent": "Chromium(VI) compounds / Nickel compounds",
+   "reason": "AWES manufacturing shows 19% / 16% but this is the whole manufacturing sector, too broad."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "Process operators work rotating shifts, but no job-level source reached; suggest EWCS."
+  },
+  {
+   "agent": "Hydrazine; N,N-Dimethylformamide; 1,2-Dichloropropane; Pentachlorophenol; Polychlorinated biphenyls; Tetrachloroethylene",
+   "reason": "Process-specific chemicals; exposure sections not read in this pass."
+  },
+  {
+   "agent": "Petroleum refining; Coal gasification; Coke production; Aluminium production",
+   "reason": "Different plant types, covered by other jobs."
+  },
+  {
+   "agent": "Diesel exhaust",
+   "reason": "No source for tank farm or loading work."
+  },
+  {
+   "agent": "Benzidine",
+   "reason": "Dropped at reconciliation: The cited CAREX table (Vol. 100F ch. 7, Table 1.1) lists no chemical manufacturing (textiles, education, research, medical only), and the link had no quote; the only manufacture-related text (Section 2) is a cohort of benzidine manufacturers (epidemiology, not exposure data). Benzidine production is prohibited in the EU and many countries."
+  }
+ ],
+ "iarc_notes": []
+}

@@ -1,0 +1,86 @@
+{
+ "_about": "V1 source check, batch health-outdoor, verification agent V1-health-outdoor, 2 December 2026. All sources opened and read as full text (PDF text or Europe PMC abstract where stated). D3 file not edited. ",
+ "job": "radiology-staff",
+ "items": [
+  {
+   "job": "radiology-staff",
+   "agent": "X- and gamma-radiation",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposure to radiation occurs during nuclear power production and fuel recycling, military activities, industrial operations, flying and medical procedures",
+     "locator": "Section 1, Occupational exposures; mean doses to US radiation technologists 100 mSv/yr before 1940 to 2.3 mSv/yr 1977-84"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Working with or near machines that used X-rays for interventional radiography in a medical facility (e.g. fluoroscopy, angioplasty) (not specific to any job)",
+     "locator": "Table 5 (12% of exposed workers; 2.5% of all workers exposed to ionising radiation)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13485746/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Interventional radiology staff consistently had the highest mean doses among all categories in both hospitals.",
+     "locator": "Abstract, Results (mean annual doses 0.24-0.69 mSv)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11194154/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational doses corresponding to assistance with FGIP were generally low but varied with exposure frequency, procedure type, and proximity to patients.",
+     "locator": "Abstract, Conclusions"
+    }
+   ],
+   "issues": [
+    "Minor: the notes say 'mean annual doses of US radiologic technologists'; IARC says 'mean doses to medical radiation technologists in the US'. The Chongqing abstract also shows radiotherapy staff with the highest single dose (45.42 mSv in 2017), which could be mentioned. The how says 'higher in the past' - supported by the 100 to 2.3 mSv series."
+   ]
+  },
+  {
+   "job": "radiology-staff",
+   "agent": "Radioiodines, incl. iodine-131",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13638693/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Healthcare workers are often exposed to external radiation from patients who have been administered radionuclides for nuclear medicine",
+     "locator": "Abstract (phantom dose-rate measurements incl. I-131)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Working with radioisotopes or caring for patients who received radioisotopes (not specific to any job)",
+     "locator": "Table 5 (17% of exposed workers)"
+    }
+   ],
+   "issues": [
+    "The sources show external gamma dose rates from patients given radionuclides (I-131 gamma factor 0.721 uSv/h/MBq at 30 cm) in a phantom experiment, not exposure of staff. The 'how' sentence ('staff who prepare ... iodine-131 are near its radiation') goes beyond this: tracer preparation, internal uptake and the radioiodine agent as evaluated by IARC are not documented. Task 'nuclear medicine tracer preparation' is not what the study measures.",
+    "Propose: drop (confidence is already low; X- and gamma-radiation link covers external radiation), or downgrade and reword to 'external dose from patients given radioiodine' with the cancer link caveated."
+   ]
+  }
+ ],
+ "iarc_notes": []
+}

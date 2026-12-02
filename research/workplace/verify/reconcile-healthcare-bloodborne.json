@@ -1,0 +1,41 @@
+{
+ "_about": "Reconciler, batch health-outdoor, healthcare-bloodborne, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/healthcare-bloodborne.json, v1-healthcare-bloodborne.json, v2-healthcare-bloodborne.json.",
+ "job": "healthcare-bloodborne",
+ "items": [
+  {
+   "agent": "Hepatitis B virus (chronic)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2",
+    "V2 full agreement (exposure_sources T2)"
+   ]
+  },
+  {
+   "agent": "Hepatitis C virus (chronic)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "removed the clause 'there is no vaccine' (no cited source; V1), en and zh"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2",
+    "V2 full agreement (exposure_sources T2)"
+   ]
+  },
+  {
+   "agent": "Human immunodeficiency virus type 1",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2",
+    "V2 full agreement (exposure_sources T2); V1 optional: IARC transmission risks 0.3% percutaneous, 0.1% mucosal, not added"
+   ]
+  }
+ ]
+}

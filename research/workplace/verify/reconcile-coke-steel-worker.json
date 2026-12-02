@@ -1,0 +1,93 @@
+{
+ "_about": "Reconciler, batch metal, coke-steel-worker, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/coke-steel-worker.json, v1-coke-steel-worker.json, v2-coke-steel-worker.json, summary-v2-metal.md (summary-v1-metal.md was missing; its recommendations were passed on by the coordinator and checked here against the v1 files).",
+ "job": "coke-steel-worker",
+ "items": [
+  {
+   "agent": "Coke production",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: iarc_occupation T1, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Coal-tar distillation",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, type_tier=no, prevalence=n/a, period=yes, how=yes)",
+    "V2 extra_in_d3: Cited Vol. 100F coal-tar distillation s.5 (evaluation: skin cancer) shows carcinogenicity, not that coke/steel workers do tar distillation. Coal-tar distillation is a separate industry; by-product tar handling at the coke plant is already inside the T1 Coke production link. Recommend drop, or keep only with a source showing coke-plant by-product workers handle distilled tar/pitch."
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "'tapping' removed from how (not in IARC)",
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level job -> sector (CAREX EU count is for the sector)",
+    "added Vol. 100C Table 1.2 (iron and steel mills: refractory preparation and furnace repair) as a better source (V2)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific vs V2 T2 task_specific. Agree; I also found Vol. 100C Table 1.2 (iron and steel mills: refractory preparation and furnace repair), a better source than the Vol. 100F coke sentence alone."
+   ]
+  },
+  {
+   "agent": "Acid mists, strong inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level job -> sector (CAREX EU count is for the sector)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: not_supported (occurs=partly, type_tier=no, prevalence=n/a, period=yes, how=no)",
+    "V2 extra_in_d3: Only the generic list sentence in Vol. 100F coke s.1.2 ('including asbestos, silica, amines'); no data. Low confidence/mainly_past is the most that can be said."
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link added from V2, marked added_from_v2; removed the matching considered_not_included entry"
+   ],
+   "basis": [
+    "V1: not checked (new link)",
+    "V2: Vol. 120 s.1.3 gives coke-oven (USA 1978-83 average 8.46 ppm) and by-product (UK 1986, 0.31-1.32 ppm) measurements; rule 5 applies (IARC exposure section naming the industry and task).",
+    "Coordinator note: qualifies under rule 5."
+   ]
+  }
+ ]
+}

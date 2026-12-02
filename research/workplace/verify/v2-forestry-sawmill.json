@@ -1,0 +1,102 @@
+{
+ "_about": "V2 blind re-derivation (agent health-outdoor), derived BEFORE opening d3-links. 2026-12-02. Sources from PubMed/NCBI efetch, Europe PMC; opened = abstract or PMC full text read.",
+ "job": "forestry-sawmill",
+ "derived": [
+  {
+   "agent": "Wood dust",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Straumfors et al. 2020, Exposure determinants of wood dust, microbial components, resin acids and terpenes in the saw- and planer mill industry, Ann Work Expo Health",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7064270/",
+     "locator": "Abstract",
+     "quote": "measurements of dust, resin acids, fungal spores ... were conducted in 10 departments of 11 saw- and planer mills in Norway in 2013–2016",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Pentachlorophenol",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Pekari et al. 1991, Urinary excretion of chlorinated phenols in saw-mill workers, IAOEH",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/1856025/",
+     "locator": "Abstract",
+     "quote": "two different saw mills in which sodium chlorophenolate was used for treatment of lumber",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Neri et al. 2016, Determining exhaust fumes exposure in chainsaw operations, Environ Pollut",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27614911/",
+     "locator": "Abstract",
+     "quote": "inhalation exposure of forest operators to PAHs and BTEX (benzene, toluene, ethylbenzene and total xylenes) contained in the exhaust fumes released from chainsaws",
+     "opened": true
+    }
+   ]
+  }
+ ],
+ "derivation_notes": "Not derived: formaldehyde (wood panels) and diesel exhaust: the diesel chipper study (PMID 24163210) found no measurable BTEX and very low PAH, so diesel is NOT supported by what I read. Creosote/other preservatives not sourced. PCP source is 1991 chlorophenolate mix (2,4,6-tri-, tetra-, pentachlorophenol): mainly_past.",
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Benzene",
+    "why": "Chainsaw two-stroke exhaust: personal air sampling for BTEX and PAHs in forest operators",
+    "sources": [
+     {
+      "citation": "Neri et al. 2016, Determining exhaust fumes exposure in chainsaw operations, Environ Pollut",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27614911/",
+      "locator": "Abstract",
+      "quote": "inhalation exposure of forest operators to PAHs and BTEX (benzene, toluene, ethylbenzene and total xylenes) contained in the exhaust fumes released from chainsaws",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Creosotes",
+    "why_doubtful": "No source of mine; D3 medium."
+   },
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why_doubtful": "Chromated copper arsenate timber treatment: no source of mine; 'few' band needs figure."
+   },
+   {
+    "agent": "Formaldehyde",
+    "why_doubtful": "Wood-panel manufacture not sawmill/forestry; no source of mine; D3 medium."
+   },
+   {
+    "agent": "Mineral oils, untreated/mildly treated",
+    "why_doubtful": "D3 low confidence; no source of mine; suggest drop."
+   },
+   {
+    "agent": "Glyphosate",
+    "why_doubtful": "Forestry herbicide spraying: no source of mine; D3 medium."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Wood dust",
+    "d3": "T2 exposure_sources",
+    "v2": "T3 exposure_sources",
+    "why": "Agreement; D3's WOODEX/EU-OSHA WES figures are stronger. Note the 'most' band for forestry mixes sawmill 76% (WOODEX) and forestry 33%/WES 52.7%; check consistency of band 'most' for a combined job."
+   },
+   {
+    "agent": "Pentachlorophenol",
+    "d3": "T2 task_specific",
+    "v2": "T3 task_specific",
+    "why": "Agreement; my source is 1991 chlorophenolate lumber treatment (past)."
+   }
+  ]
+ }
+}

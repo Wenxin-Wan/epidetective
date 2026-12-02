@@ -1,0 +1,210 @@
+{
+ "_about": "V1 source check, batch construction, job road-paver. Written 2 Dec 2026 by verification agent V1-construction (independent of D3). Every cited source was opened (IARC PDFs, WES PDF, CAREX Canada pages, Fazio 2025 via Europe PMC XML, AWES abstract via Europe PMC); every quote field was machine-matched against the source text. AWES industry-table figures could not be opened and are flagged. D3 file not edited.",
+ "job": "road-paver",
+ "items": [
+  {
+   "job": "road-paver",
+   "agent": "Coal-tar pitch",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal-tar pitch as encountered in paving and roofing.",
+     "locator": "Section 5 (Evaluation)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "workers in road paving have continued to be exposed to this substance due to the use of recycled coal-tar asphalt in some countries",
+     "locator": "Section 1.2(b) Paving"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to benzo[a]pyrene by inhalation among road pavers was estimated to be a factor of five higher when coal tar was present",
+     "locator": "Section 1.4(c) Coexposures"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "road-paver",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Road-paving workers are exposed to diesel exhaust because paving machines are usually powered by diesel fuel.",
+     "locator": "Section 1.4(c) Coexposures"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Diesel engine exhaust 37% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  },
+  {
+   "job": "road-paver",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Ground construction, or preparing road surface for paving: 5%; Road paving and/or sealing: 4%; Mixing asphalt, tarmac or bitumen: 3% of RCS-exposed workers",
+     "locator": "Table 12 (Ground construction, or preparing road surface for paving: 5%; Road paving and/or sealing: 4%; Mixing asphalt, tarmac or bitumen: 3% of RCS-exposed workers"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Highway and tunnel construction",
+     "locator": "Table 1.2 (Construction)"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "road-paver",
+   "agent": "Solar radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "locator": "Section 1 (exposure)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "The largest occupational groups exposed are construction trades helpers and labourers, farmers and farm managers",
+     "locator": "Quick summary / occupational exposures"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "No cited source names road pavers' sun exposure (CAREX lists 'road building and maintenance' only as other categories with potential exposure); band rests on AWES only (unverified).",
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  },
+  {
+   "job": "road-paver",
+   "agent": "Lead compounds, inorganic",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "no",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Removing lead-based road markings (in jobs related to road construction and maintenance): 3% of lead-exposed workers",
+     "locator": "Table 46 (Removing lead-based road markings (in jobs related to road construction and maintenance): 3% of lead-exposed workers"
+    }
+   ],
+   "issues": [
+    "Period 'mainly_past' conflicts with the evidence: WES Table 46 is a 2022-23 survey result (current practice). Proposed: past_and_current."
+   ]
+  }
+ ],
+ "iarc_notes": [
+  {
+   "evaluation": "Occupational exposures to straight-run bitumens and their emissions during road paving",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "n/a",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures to straight-run bitumens and their emissions during road paving are possibly carcinogenic to humans (Group 2B).",
+     "locator": "Section 6.4 Overall evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "There is inadequate evidence in humans for the carcinogenicity of occupational exposures to bitumens and bitumen emissions during road paving.",
+     "locator": "Section 6.1 Cancer in humans"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposures have decreased by a factor of two to three each decade since 1970",
+     "locator": "Section 1.4 (synopsis)"
+    }
+   ],
+   "issues": [
+    "Group 2B, inadequate human evidence for road paving and mechanistic rationale (DNA damage, SCE, micronuclei, aberrations in pavers) confirmed in Vol. 103 Sections 6.1, 6.4, 6.5; the statement that pavers' exposure is lower than roofers' and mastic-asphalt workers' is confirmed in Section 1.4. Chinese text matches."
+   ]
+  }
+ ]
+}

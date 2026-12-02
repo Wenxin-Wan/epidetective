@@ -1,0 +1,177 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "hairdresser",
+ "job_note": "Vol. 99 states modern hair dyes differ from older formulations; the IARC occupational evaluation is largely based on cohorts that started work decades ago.",
+ "tasks": [
+  {
+   "id": "colouring-bleaching",
+   "en": "colouring and bleaching hair",
+   "zh": "染发漂发"
+  },
+  {
+   "id": "perming-straightening",
+   "en": "perming and straightening",
+   "zh": "烫发拉直"
+  },
+  {
+   "id": "shampooing-wet-work",
+   "en": "shampooing (wet work)",
+   "zh": "洗头(湿手作业)"
+  },
+  {
+   "id": "cutting-blow-drying",
+   "en": "cutting and blow-drying",
+   "zh": "剪发吹风"
+  },
+  {
+   "id": "cleaning-disinfecting",
+   "en": "cleaning and disinfecting tools",
+   "zh": "清洁消毒工具"
+  }
+ ],
+ "items": [
+  {
+   "job": "hairdresser",
+   "agent": "Hairdresser or barber (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Not applicable; the evaluation is of the occupation. Vol. 99 gives no share exposed.",
+    "source": null,
+    "level": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [
+    {
+     "en": "hair dyes and bleaches, perm and straightening solutions, hair sprays",
+     "zh": "染发剂、漂粉、烫发水、拉直产品、发胶"
+    }
+   ],
+   "how": {
+    "en": "Hairdressers breathe vapours and touch dyes, bleaches, perm solutions and sprays many times a day; the evaluation covers the occupation as a whole.",
+    "zh": "理发师每天多次接触染发剂、漂粉、烫发水和发胶，会吸入蒸气，手也会沾到；评估的是这个职业整体的接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), Some Aromatic Amines, Organic Dyes, and Related Exposures: Occupational exposures of hairdressers and barbers and personal use of hair colourants",
+     "url": "https://publications.iarc.who.int/download/mono99-17.pdf",
+     "locator": "Section 6.3 Overall evaluation",
+     "quote": "Occupational exposures as a hairdresser or barber are probably carcinogenic to humans (Group 2A).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), Some Aromatic Amines, Organic Dyes, and Related Exposures: Occupational exposures of hairdressers and barbers and personal use of hair colourants",
+     "url": "https://publications.iarc.who.int/download/mono99-17.pdf",
+     "locator": "Section 1.6.1 Airborne exposure in hairdressing salons",
+     "quote": "The exposure to organic solvents is generally highest in the hairdressers’ breathing zone during the mixing and application of chemicals to the hair.",
+     "verified": true
+    }
+   ],
+   "notes": "Limited human evidence; bladder cancer is the main finding (Vol. 99, 2008 meeting; earlier evaluation in Vol. 57, 1993). The evaluation concerns the OCCUPATION. Personal use of hair colourants was evaluated separately as Group 3 (not classifiable): 'Personal use of hair colourants is not classifiable as to its carcinogenicity to humans (Group 3).' Do not mix the two on the page. Vol. 99 notes dyes of the 1970s and earlier differed from today's products (some then-used aromatic amines were removed after 1975 mutagenicity findings)."
+  },
+  {
+   "job": "hairdresser",
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of hairdressers reported. Kumasi (60 mixed-service beauty salons, area samples): mean salon formaldehyde by sub-metro 88.67-170.67 ug/m3; 36 of 60 salons above the WHO 100 ug/m3 value. Pierce 2011: simulated use of four professional keratin smoothing products, 8-h TWA 0.02-0.75 ppm.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "perming-straightening",
+     "en": "perming and straightening",
+     "zh": "烫发拉直"
+    }
+   ],
+   "products": [
+    {
+     "en": "some keratin and hair-smoothing treatments",
+     "zh": "部分角蛋白（柔顺）拉直产品"
+    }
+   ],
+   "how": {
+    "en": "Some hair-smoothing and straightening products release formaldehyde when heated, so stylists doing these treatments breathe it.",
+    "zh": "有些拉直、柔顺产品含甲醛，加热时会释放出来，做这类项目的发型师会吸入。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Formaldehyde Exposure and Its Potential Health Risk in Some Beauty Salons in Kumasi Metropolis. J Toxicol 2020 (full text checked by V1)",
+     "url": "https://doi.org/10.1155/2020/8875167",
+     "locator": "Results: 60 salons offering hair, nail and make-up services; area samples at salon centre",
+     "quote": "The mean levels of formaldehyde concentrations ranged from 88.67 to 170.67 ug/m3",
+     "verified": true
+    },
+    {
+     "citation": "Pierce JS et al. Characterization of formaldehyde exposure resulting from the use of four professional hair straightening products. J Occup Environ Hyg 2011;8:686-699 (abstract read)",
+     "url": "https://doi.org/10.1080/15459624.2011.626259",
+     "locator": "Abstract: simulated salon use of four keratin smoothing products; 8-h TWAs 0.02-0.75 ppm",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Impact of occupational exposure to formaldehyde in Keratin hair treatments on lung function among salon workers. J Public Health Res 2026 (abstract read; spirometry study, no air measurement)",
+     "url": "https://doi.org/10.1177/22799036261441337",
+     "locator": "Abstract Background",
+     "quote": "these treatments often contain formaldehyde",
+     "verified": true
+    }
+   ],
+   "notes": "T3 only, low confidence: Kumasi is an area-sampling study in mixed beauty salons; Pierce 2011 is a simulation of keratin smoothing products; the keratin paper measures lung function. No IARC or CAREX document ties formaldehyde to hairdressing. Product content varies and has been regulated in the EU. Formaldehyde is Group 1 (nasopharynx, leukaemia)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Benzene",
+   "reason": "Measured in beauty salons (Gonabad, Lahijan, Iran) but the studies mix hair and beauty salons and the source of benzene (traffic vs products) is unclear; kept for beautician only at low confidence."
+  },
+  {
+   "agent": "2-Naphthylamine / 4-Aminobiphenyl",
+   "reason": "Vol. 99 discusses historical colouring agents and 2-naphthylamine as impurity in dyes (Geneva brilliantines 1900-1950) and 4-aminobiphenyl adducts in hair-dye users (consumer); no measurement in hairdressers; historical."
+  },
+  {
+   "agent": "Dichloromethane",
+   "reason": "Vol. 110 lists hair sprays among aerosol uses (declined); no hairdresser measurements."
+  },
+  {
+   "agent": "1,1,1-Trichloroethane",
+   "reason": "Vol. 130 mentions hair sprays as a downstream product; pre-Montreal era; no hairdresser measurements."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Vol. 99 describes traditional lead-acetate hair darkeners (consumer product); no hairdresser exposure data."
+  },
+  {
+   "agent": "Night shift work / Solar radiation",
+   "reason": "No hairdresser-specific source found."
+  }
+ ],
+ "iarc_notes": [
+  {
+   "evaluation": "Personal use of hair colourants",
+   "group": "3",
+   "volume": "Vol. 99 (2010)",
+   "note": {
+    "en": "Evaluated separately from the occupation: not classifiable as to carcinogenicity to humans (Group 3). Not a work exposure of hairdressers and not to be mixed with the occupational evaluation.",
+    "zh": "个人使用染发剂单独评估：对人类致癌性无法分类（3类）；与理发师职业接触的评估是两回事，不能混在一起。"
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), Section 6.3",
+     "url": "https://publications.iarc.who.int/download/mono99-17.pdf",
+     "locator": "Section 6.3 Overall evaluation",
+     "quote": "Personal use of hair colourants is not classifiable as to its carcinogenicity to humans (Group 3).",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "_about": "V1 source check, verifier V1-energy-services, 2 December 2026. Every cited source was opened by the verifier (IARC PDFs and CAREX/WES pages read from the downloaded text; Europe PMC full text for the T3 measurement papers unless stated). doi.org is blocked in this session, so DOIs were resolved through Europe PMC. Chinese 'how' text compared with the English by the verifier. D3 files not edited.",
+ "job": "oil-refinery-worker",
+ "items": [
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Petroleum refining (occupational)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "There is limited evidence that working in petroleum refineries entails a carcinogenic risk.",
+     "locator": "Sect. 4.5 Evaluation"
+    },
+    {
+     "url": "https://monographs.iarc.who.int/wp-content/uploads/2019/02/List_of_Classifications.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Petroleum refining (occupational exposures in) 2A 45 1989",
+     "locator": "Group 2A list row"
+    }
+   ],
+   "issues": [
+    "Minor: Vol. 45 limited evidence is for skin cancer and leukaemia (confirmed). Group 2A confirmed from the classification list (OCR of Vol. 45 prints it garbled)."
+   ]
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Gasoline loading operations, in general, give rise to average 8-h levels of about 1-5 mg/m3",
+     "locator": "Sect. 2.3 / benzene exposure paragraph (group averages 0.3-1 mg/m3, individual values above 10 mg/m3 confirmed)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "benzene exposure is also likely during petrochemical production, petroleum refining",
+     "locator": "Occupational Exposures Overview"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Manufacture of coke and refined petroleum products 122 59.3% 1.0",
+     "locator": "Annex table by economic activity: share exposed to at least one cancer risk factor"
+    }
+   ],
+   "issues": [
+    "Sector figure 59.3% is 'exposure to at least one of the cancer risk factors', not benzene; D3 wording already says so. OK."
+   ]
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Automotive gasoline",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Fuels (e.g., gasoline, diesel oil, jet fuel, heating oil): Fuel blending, storage, loading",
+     "locator": "Table 5; Table 6 (total hydrocarbons 53 mg/m3 on-site, 858 mg/m3 drumming of gasoline, confirmed)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/gasoline/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Those at an increased risk of exposure to gasoline vapours include ... and refinery workers.",
+     "locator": "Occupational Exposures Overview"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Table 1.10 lists 'Petroleum product manufacturing workers' among workers co-exposed to gasoline and other agents",
+     "locator": "Table 1.10 (no gasoline-specific refinery data)"
+    }
+   ],
+   "issues": [
+    "'how' says workers get gasoline 'on their hands during sampling and tank work'. Vol. 45 states there are 'no data on skin exposures'; drop the skin clause (en and zh) or find a source.",
+    "Vol. 138 Table 1.10 is a co-exposure list for gasoline-exposed workers; it does not itself document refinery gasoline exposure. Keep as supporting only.",
+    "Prevalence basis figures (53 and 858 mg/m3) are total hydrocarbons, not gasoline; relabel as 'total hydrocarbons'."
+   ]
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Asbestos has been used extensively in petroleum refineries, mainly as a thermal insulator and gasket material",
+     "locator": "Sect. 2.5(b); 0.1-0.9 f/ml pipe insulation, 0.01-0.15 f/ml turn-round removal; replacement from mid-to-late 1960s"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Asbestos: tick for petroleum product manufacturing workers (IARC 1989)",
+     "locator": "Table 1.10"
+    }
+   ],
+   "issues": [
+    "Fibre counts are 'fibres less than 5 um in length per ml' in the monograph; fine as stated. No change."
+   ]
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Mineral oils (e.g., lubricating oils)*: Oil and grease units",
+     "locator": "Table 5 (tick only); Sect. 2.5(l) oil mists 0.1-0.34 mg/m3 in a lubricating-oil blending plant (not stated as untreated/mildly treated)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Pressmen working in a wax-manufacturing department in an oil refinery in the USA had a marked excess of scrotal cancer",
+     "locator": "Sect. 2.2 Cancer of the skin/scrotum (not 'Section 1' as cited)"
+    }
+   ],
+   "issues": [
+    "Vol. 45 only lists the substance by unit and says the Working Group had 'no data on skin exposures'; it also says skin exposure fell markedly after the 1950s. The one refinery-specific human evidence is historical (Vol. 100F: wax-unit pressmen, 1937-56).",
+    "Proposed fix: keep at confidence low, set period to mainly_past, correct locator to Vol. 100F Sect. 2.2 and add that sentence as the source; or drop if the job page should show only current exposure.",
+    "Prevalence 'period' mismatch: 'past_and_current' not supported for current practice."
+   ]
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Nickel compounds",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Typical breathing-zone concentrations for these tasks as <2 mg/m3 vanadium oxide and <0.01 mg/m3 nickel oxides ... 0.1-7.5 mg/m3 nickel oxides for removal of scaffolding",
+     "locator": "Sect. 2.5(p) Vanadium pentoxide and nickel oxides; also Table 5 nickel row"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Personal 8-h TWA measurements of iron oxide, chromium, nickel, lead and manganese fumes have been reported covering 15 cutting and welding activities during turn-round",
+     "locator": "Sect. 2.5(k)"
+    }
+   ],
+   "issues": [
+    "D3 says 'no measurements or shares'. Vol. 45 Sect. 2.5(p) does give nickel-oxide measurements (cleaning furnace boxes, scaffolding removal, 8-h TWA) and notes 'no data' only for catalyst loading/unloading. Correct the prevalence basis; the link is better supported than D3 states (suggest medium confidence).",
+    "'how' attributes exposure to handling nickel catalysts when units are opened; Vol. 45 says no data exist for catalyst handling. Rewrite how around cleaning/maintenance of furnaces burning heavy fuel oil (nickel oxide deposits). zh to match."
+   ]
+  },
+  {
+   "job": "oil-refinery-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "TWA (8-h) concentrations were compared with permissible exposure limits ... sandblasting fractionator, 30-60",
+     "locator": "Sect. 2.5(m) Silica (ratios to PEL 1-1.6 firebrick removal, 5.4 refractory install, 30-60 sandblasting; one refinery, Dynamac 1985)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono45-6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Silica, crystalline*: Abrasive blasting, demolition and rebuilding, cracking (catalyst)",
+     "locator": "Table 5"
+    }
+   ],
+   "issues": [
+    "D3 says Table 5 only and 'no measurement'. Sect. 2.5(m) has turn-round measurements (one refinery). Correct prevalence basis and locator; confidence can be medium.",
+    "Silica agent: Vol. 45 does not state the silica is quartz/cristobalite beyond 'free crystalline silica'; acceptable."
+   ]
+  }
+ ]
+}

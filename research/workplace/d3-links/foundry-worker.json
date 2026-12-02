@@ -1,0 +1,523 @@
+{
+ "_about": "D3 job x agent links for 'foundry-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-foundry-worker.json.",
+ "job": "foundry-worker",
+ "job_name": {
+  "en": "Foundry worker",
+  "zh": "铸造工"
+ },
+ "tasks": [
+  {
+   "id": "moulding-coremaking",
+   "en": "making moulds and cores with sand and binders",
+   "zh": "造型制芯（砂、树脂黏结剂）"
+  },
+  {
+   "id": "melting-pouring",
+   "en": "melting and pouring metal",
+   "zh": "熔炼浇注"
+  },
+  {
+   "id": "shakeout-fettling",
+   "en": "shake-out and fettling castings",
+   "zh": "落砂清砂、打磨铸件"
+  },
+  {
+   "id": "grinding-shotblasting",
+   "en": "finishing by grinding and shot blasting",
+   "zh": "打磨、抛丸"
+  },
+  {
+   "id": "furnace-relining",
+   "en": "furnace and ladle relining",
+   "zh": "炉衬、浇包修砌"
+  }
+ ],
+ "iarc_notes": [],
+ "items": [
+  {
+   "job": "foundry-worker",
+   "agent": "Iron and steel founding",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given; IARC evaluated the industry itself.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Occupational exposures during iron and steel founding are carcinogenic to humans (Group 1)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "moulding-coremaking",
+     "en": "making moulds and cores with sand and binders",
+     "zh": "造型制芯（砂、树脂黏结剂）"
+    },
+    {
+     "id": "melting-pouring",
+     "en": "melting and pouring metal",
+     "zh": "熔炼浇注"
+    },
+    {
+     "id": "shakeout-fettling",
+     "en": "shake-out and fettling castings",
+     "zh": "落砂清砂、打磨铸件"
+    },
+    {
+     "id": "grinding-shotblasting",
+     "en": "finishing by grinding and shot blasting",
+     "zh": "打磨、抛丸"
+    },
+    {
+     "id": "furnace-relining",
+     "en": "furnace and ladle relining",
+     "zh": "炉衬、浇包修砌"
+    }
+   ],
+   "products": [
+    {
+     "en": "foundry sand, coal dust and organic resin binders",
+     "zh": "铸造用砂、煤粉和有机树脂黏结剂"
+    }
+   ],
+   "how": {
+    "en": "Foundry work mixes dust, fumes, binder vapours and combustion products, from moulding through pouring to cleaning castings.",
+    "zh": "铸造从造型、浇注到清砂，空气中同时有粉尘、烟尘、黏结剂蒸气和燃烧产物。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Occupational exposures during iron and steel founding cause cancer of the lung",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2 Human exposures, Table 1.1 (includes a study in Taiwan, China)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Cancer: lung. Includes Chinese (Taiwan) exposure data in Table 1.1."
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "IARC Vol. 100F: 'nearly all production workers' in iron and steel foundries are exposed (qualitative statement, no percentage).",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.1 Respirable dust and respirable quartz",
+     "quote": "Nearly all production workers in iron and steel foundries are exposed to silica dust",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "moulding-coremaking",
+     "en": "making moulds and cores with sand and binders",
+     "zh": "造型制芯（砂、树脂黏结剂）"
+    },
+    {
+     "id": "shakeout-fettling",
+     "en": "shake-out and fettling castings",
+     "zh": "落砂清砂、打磨铸件"
+    },
+    {
+     "id": "grinding-shotblasting",
+     "en": "finishing by grinding and shot blasting",
+     "zh": "打磨、抛丸"
+    },
+    {
+     "id": "furnace-relining",
+     "en": "furnace and ladle relining",
+     "zh": "炉衬、浇包修砌"
+    }
+   ],
+   "products": [
+    {
+     "en": "foundry moulding sand",
+     "zh": "铸造型砂"
+    },
+    {
+     "en": "refractory linings",
+     "zh": "耐火炉衬"
+    }
+   ],
+   "how": {
+    "en": "Moulding sand and refractory linings are broken up during shake-out, fettling, blasting and furnace repair, making fine silica dust.",
+    "zh": "落砂、清砂、抛丸和修炉时，型砂和耐火炉衬被打碎，产生细小的硅尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.1",
+     "quote": "the ‘furnace and ladle repair workers’ and fettlers",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4 occupational exposure",
+     "quote": "foundry processes, such as casting, furnace installation and repair",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Silica (crystalline) profile",
+     "url": "https://www.carexcanada.ca/profile/silica_crystalline/",
+     "locator": "Exposure overview",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.3 Binder compounds",
+     "quote": "core-makers had higher average exposure to formaldehyde",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "moulding-coremaking",
+     "en": "making moulds and cores with sand and binders",
+     "zh": "造型制芯（砂、树脂黏结剂）"
+    },
+    {
+     "id": "melting-pouring",
+     "en": "melting and pouring metal",
+     "zh": "熔炼浇注"
+    }
+   ],
+   "products": [
+    {
+     "en": "phenol-formaldehyde, furan and urea-formaldehyde resin binders for cores and moulds",
+     "zh": "酚醛、呋喃、脲醛树脂黏结剂"
+    }
+   ],
+   "how": {
+    "en": "Resin binders in cores and moulds give off formaldehyde when they are mixed, cured and when hot metal is poured.",
+    "zh": "芯和型里的树脂黏结剂在混制、硬化和浇注受热时会放出甲醛。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.3 Binder compounds",
+     "quote": "furan and phenolic resins may emit formalde",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Table 1.1 (core makers, formaldehyde)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Organic binders in use since the late 1950s."
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.1",
+     "quote": "fettlers) are exposed to airborne chromium and nickel compounds",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "shakeout-fettling",
+     "en": "shake-out and fettling castings",
+     "zh": "落砂清砂、打磨铸件"
+    },
+    {
+     "id": "grinding-shotblasting",
+     "en": "finishing by grinding and shot blasting",
+     "zh": "打磨、抛丸"
+    }
+   ],
+   "products": [
+    {
+     "en": "alloy steel castings",
+     "zh": "合金钢铸件"
+    }
+   ],
+   "how": {
+    "en": "Fettlers who grind, cut and weld alloy-steel castings breathe nickel-containing fume and dust.",
+    "zh": "清理合金钢铸件时打磨、切割、焊补，会吸入含镍的烟尘和粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "fettlers are exposed to metal fumes and dusts from grinding, welding and flame-cutting operations",
+     "verified": true
+    }
+   ],
+   "notes": "Steel foundries."
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4 chemical and physical properties / sources",
+     "quote": "it can be generated and given off during casting, welding, and cutting operations",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "melting-pouring",
+     "en": "melting and pouring metal",
+     "zh": "熔炼浇注"
+    },
+    {
+     "id": "shakeout-fettling",
+     "en": "shake-out and fettling castings",
+     "zh": "落砂清砂、打磨铸件"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless and chromium alloy steel",
+     "zh": "不锈钢、铬合金钢"
+    }
+   ],
+   "how": {
+    "en": "Melting chromium steel and cutting or welding castings makes chromium VI in the fume.",
+    "zh": "熔炼铬合金钢，以及切割、焊补铸件时会产生六价铬烟尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.1",
+     "quote": "airborne chromium and nickel compounds",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "locator": "Section 1.4 occupational exposure",
+     "quote": "alkaline chromates during steel smelting and welding",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Vol. 100F names chromium and nickel compounds for fettlers without specifying valence; Vol. 100C gives Cr(VI) in casting."
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Welding fumes",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "fettlers are exposed to metal fumes and dusts from grinding, welding and flame-cutting operations",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "shakeout-fettling",
+     "en": "shake-out and fettling castings",
+     "zh": "落砂清砂、打磨铸件"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "IARC notes that fettlers are exposed to fumes from grinding, welding and flame-cutting operations on castings.",
+    "zh": "IARC 指出，清理铸件的工人在打磨、焊接和气割时会接触烟尘。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "fettlers are exposed to metal fumes and dusts from grinding, welding and flame-cutting operations",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
+     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
+     "locator": "Section 6.1",
+     "quote": "Welding fumes cause cancer of the lung",
+     "verified": true
+    }
+   ],
+   "notes": "Only a sentence in Vol. 100F; no measurements for foundry welding."
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "locator": "Section 1.4 (c) Cadmium alloy production",
+     "quote": "521 iron and brass foundry workers in England and Wales",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "melting-pouring",
+     "en": "melting and pouring metal",
+     "zh": "熔炼浇注"
+    }
+   ],
+   "products": [
+    {
+     "en": "non-ferrous (brass, copper-cadmium) alloys",
+     "zh": "有色合金（黄铜、铜镉合金）"
+    }
+   ],
+   "how": {
+    "en": "Melting non-ferrous alloys can give cadmium oxide fume.",
+    "zh": "熔炼有色合金时可能产生氧化镉烟。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "cadmium in workers with non-ferrous metals and lead in all workers",
+     "verified": true
+    }
+   ],
+   "notes": "Historic UK data, non-ferrous foundries."
+  },
+  {
+   "job": "foundry-worker",
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "lead in all workers",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "melting-pouring",
+     "en": "melting and pouring metal",
+     "zh": "熔炼浇注"
+    },
+    {
+     "id": "shakeout-fettling",
+     "en": "shake-out and fettling castings",
+     "zh": "落砂清砂、打磨铸件"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Lead-containing dust was found in foundries, raising blood lead in steel and non-ferrous foundry workers.",
+    "zh": "铸造车间粉尘中含铅，使钢铁和有色铸造工人血铅升高。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "The only elements that showed significantly elevated levels in whole blood were cadmium in workers with non-ferrous metals",
+     "verified": true
+    }
+   ],
+   "notes": "Single UK blood study dated 1989 (Vol. 100F); stomach cancer link is limited."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Benzo[a]pyrene (not in explorer)",
+   "reason": "PAHs in foundry sand and binders (Vol. 100F-34 1.2.4) are covered by the T1 foundry link; benzo[a]pyrene itself is not an explorer agent. Listed in batch summary."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Furnace linings historically, but no foundry source found in IARC 100C asbestos chapter or CAREX."
+  },
+  {
+   "agent": "Furfuryl alcohol and isocyanates (not in explorer)",
+   "reason": "Binder emissions (Vol. 100F-34 1.2.3); not explorer agents."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "Only generic sector figures."
+  }
+ ]
+}

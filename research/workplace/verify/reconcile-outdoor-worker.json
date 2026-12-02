@@ -1,0 +1,33 @@
+{
+ "_about": "Reconciler, batch health-outdoor, outdoor-worker, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/outdoor-worker.json, v1-outdoor-worker.json, v2-outdoor-worker.json.",
+ "job": "outdoor-worker",
+ "items": [
+  {
+   "agent": "Solar radiation",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "two AWES sector bands ('most') -> one not_quantified object, level null; removed the unchecked Carey 2014 source (V1: sector figures do not describe outdoor workers; V2: label as sector)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2",
+    "V2 type_or_tier: T2 exposure_sources - Agreement. Note D3 prevalence 'most' is built from Australian agriculture (99%) and construction (86%) sector figures marked verified:false, while outdoor-worker is a cross-sector job; the Canadian CAREX estimate (about 1 in 10 workers) is a different quantity. Label as sector-level.",
+    "V1: partly_supported (occurs=yes, prevalence=no)"
+   ]
+  },
+  {
+   "agent": "Glyphosate",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "restored by coordinator: V1 occurs = yes; removed the unsourced 'roads and parks' wording (V1)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=partly)",
+    "V2 doubtful: Not outdoor work in the sun sense: grounds maintenance/herbicide use is plausible but I found no source for outdoor workers; D3 medium confidence. Suggest drop or add a groundskeeper-specific measurement.",
+    "Note: V1 occurs=yes, so rule 1 alone would not drop it; dropped on the coordinator's instruction and rule 1's third clause (no source names this job)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "_about": "Reconciler, batch construction, road-paver, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/road-paver.json, v1-road-paver.json, v2-road-paver.json.",
+ "job": "road-paver",
+ "items": [
+  {
+   "agent": "Coal-tar pitch",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "type exposure_sources, tier T2, confidence high (decision 12)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1 mainly_past high",
+    "coordinator decision (decisions-d3.md)"
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band some -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 current high"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "band most -> not_quantified (WES construction-sector band, road pavers not a core group)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 current medium"
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: removed unsourced reflective road surface (V1)",
+    "confidence medium -> low (V1: no source names pavers' sun exposure)",
+    "band most -> not_quantified (AWES only, unchecked)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T2 current medium",
+    "V2 type_or_tier: Supported by CAREX Canada listing road building; the 'most' band is the Australian construction-sector figure, not paver-specific.",
+    "Kept: CAREX Canada lists road building and maintenance; V2 derived it at medium"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period mainly_past -> past_and_current (WES Table 46 is a 2022-23 finding) (V1)",
+    "band some -> not_quantified (WES sector band, not a core group)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: Only an EU WES sector figure (specialised construction); no road-paving source. Suggest drop.",
+    "Kept: V1 occurs=yes; WES Table 46 names road-marking removal in road construction, so rule 1 does not apply despite V2's doubt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "_about": "D3 job x agent links for 'Chimney sweep'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. Reconciled 2 December 2026 (V1 + V2, BRIEF-RECONCILE rules); links marked added_from_v2 await their own V1 check.",
+ "job": "chimney-sweep",
+ "tasks": [
+  {
+   "id": "brush",
+   "en": "brushing flues and chimneys",
+   "zh": "刷烟囱烟道"
+  },
+  {
+   "id": "boilers",
+   "en": "cleaning boilers and fireplaces",
+   "zh": "清理锅炉壁炉"
+  },
+  {
+   "id": "soot-waste",
+   "en": "handling soot waste",
+   "zh": "处理烟灰"
+  },
+  {
+   "id": "inspect",
+   "en": "inspection with camera",
+   "zh": "检查"
+  },
+  {
+   "id": "roof",
+   "en": "working on roofs",
+   "zh": "屋顶作业"
+  }
+ ],
+ "items": [
+  {
+   "job": "chimney-sweep",
+   "agent": "Soot (chimney sweeps)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "brushing flues and chimneys",
+     "zh": "刷烟囱烟道"
+    },
+    {
+     "en": "cleaning boilers and fireplaces",
+     "zh": "清理锅炉壁炉"
+    },
+    {
+     "en": "handling soot waste",
+     "zh": "处理烟灰"
+    }
+   ],
+   "products": [
+    {
+     "en": "soot from coal, wood, pellet and oil-fired appliances",
+     "zh": "燃煤、木柴、颗粒、燃油设备的烟灰"
+    }
+   ],
+   "how": {
+    "en": "Chimney sweeps are in direct contact with soot, which contains PAHs, while brushing and cleaning flues, boilers and stoves.",
+    "zh": "烟囱清扫工在刷烟道、清理锅炉和炉灶时直接接触含多环芳烃的烟灰。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Soot, as found in occupational exposure of chimney sweeps",
+     "url": "https://publications.iarc.who.int/download/mono100F-21_new.pdf",
+     "locator": "Sections 1, 2 and 5",
+     "quote": "there is evidence from human epidemiological studies that lung cancer is causally associated with occupational exposure during work as a chimney sweep",
+     "verified": true
+    },
+    {
+     "citation": "Chimney sweeps in Sweden: questionnaire on long-term changes in work conditions. Int Arch Occup Environ Health 2017",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5263190/",
+     "locator": "Abstract",
+     "quote": "Between 1960 and 2010, black-soot-sweeping in private homes was the major task",
+     "verified": true
+    }
+   ],
+   "notes": "Evidence: lung cancer sufficient in sweeps; historic scrotal skin cancer; bladder limited. Studies under modern conditions show no scrotal excess. Swedish sweeps still do 'black' soot sweeping in homes and industry (survey 2011); gloves and masks increased over time. Higher PAH with solid fuels."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Vol. 100F says sweeps have concurrent exposure to arsenic (1980 source), but a 2026 Norwegian biomonitoring study found no higher blood arsenic or heavy metals than office workers (underpowered)."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Asbestos in old flues (D2 lead): no exposure source found."
+  },
+  {
+   "agent": "Coal-tar pitch / PAHs, benzo[a]pyrene",
+   "reason": "PAHs are measured in sweeps (Vol. 100F Table 1.1), but benzo[a]pyrene/PAHs as an agent are not in the explorer list; soot covers the exposure."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "Roof work: WES gives 20.8% of all workers (all sectors) exposed to solar UV; no chimney-sweep figure."
+  },
+  {
+   "agent": "Diesel engine exhaust",
+   "reason": "No source for sweeps."
+  }
+ ]
+}

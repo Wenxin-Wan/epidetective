@@ -1,0 +1,183 @@
+{
+ "_about": "Reconciler, batch health-outdoor, farmer-pesticide, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/farmer-pesticide.json, v1-farmer-pesticide.json, v2-farmer-pesticide.json.",
+ "job": "farmer-pesticide",
+ "items": [
+  {
+   "agent": "Non-arsenical insecticides (application)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1",
+    "V1: IARC evaluated spraying and application as a setting, so T1 applies to the spraying task"
+   ]
+  },
+  {
+   "agent": "Glyphosate",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how: 'reach' -> 'can reach' (V1: urinary levels mostly below detection); notes added, en and zh"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - My evidence is biomonitoring of 18 US applicators; T2 plausible only with an AHS/survey source.",
+    "V2 derived it as task_specific T3; V1 confirms IARC Section 1.4.1(a) (T2)"
+   ]
+  },
+  {
+   "agent": "Malathion",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how softened: removed 'mainly through skin' (not in the quoted IARC passage; V1), en and zh"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - My evidence is use frequency in AHS spouses (19.5% ever).",
+    "V2 derived it as task_specific T3; V1 confirms IARC Section 1.4.1(a) (T2)"
+   ]
+  },
+  {
+   "agent": "Diazinon",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "notes: removed the unverified 'EU withdrew authorisation in 2006', replaced with the Vol. 112 wording (V1)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - As above (10.3%).",
+    "V2 derived it as task_specific T3; V1 confirms IARC Section 1.4.1(a) (T2)"
+   ]
+  },
+  {
+   "agent": "DDT",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Mainly past; no source of mine; D3 itself medium confidence.",
+    "V2 doubtful (mainly past, no source of its own) but V1 occurs=yes with an IARC exposure sentence, so kept (rule 1 needs V1 not a plain yes)"
+   ]
+  },
+  {
+   "agent": "Lindane",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Not sourced by me; farmer exposure of Group 1 lindane is mostly historical or seed/livestock use; check D3 source.",
+    "V2 doubtful (mainly past, no source of its own) but V1 occurs=yes with an IARC exposure sentence, so kept (rule 1 needs V1 not a plain yes)"
+   ]
+  },
+  {
+   "agent": "Dieldrin / aldrin",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Mainly past; no source of mine.",
+    "V2 doubtful (mainly past, no source of its own) but V1 occurs=yes with an IARC exposure sentence, so kept (rule 1 needs V1 not a plain yes)"
+   ]
+  },
+  {
+   "agent": "Atrazine",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: No source of mine; AHS atrazine use needs source check.",
+    "V2 doubtful but V1 occurs=yes (Vol. 140 Q&A); open point: only the Q&A was readable, monograph unpublished, T2 nominal, re-check when Vol. 140 appears"
+   ]
+  },
+  {
+   "agent": "Alachlor",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period current -> past_and_current (IARC Q&A: use declined sharply since the 1990s bans; V1)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: No source of mine.",
+    "V2 doubtful but V1 occurs=yes; same Q&A-only limit as atrazine"
+   ]
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: IARC Vol. 100C Section 1.3 documents the historic use of arsenic pesticides, not worker exposure in farming (V1 partly_supported, occurs=partly; V2 doubtful; D3 low confidence)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=yes)",
+    "V2 doubtful: D3 low confidence, legacy; no source of mine. Suggest drop or mainly_past with citation."
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence 'most' (AWES agriculture, 99%) -> not_quantified, level null; removed the unchecked Carey 2014 source"
+   ],
+   "basis": [
+    "V1: source_unreachable (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: exposure_sources T3",
+    "V2 type_or_tier: T3 exposure_sources - D3 uses sector figure AWES 99%; my source is Austrian dosimetry. D3 'most' band is sector-level, not farmer-specific; check labelling.",
+    "V1: source_unreachable for the AWES figure; occurrence itself supported by IARC Vol. 100D Section 1.3.1",
+    "V2: solar derived as exposure_sources T3; sector label advised"
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence 'most' (AWES agriculture, 94%) -> not_quantified, level null; removed the unchecked Carey 2014 source"
+   ],
+   "basis": [
+    "V1: source_unreachable (occurs=yes, prevalence=no, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - My Iowa black-carbon farmer study is task-based (tractor driving).",
+    "V1: source_unreachable for the AWES figure; WES 3.2 supports farm equipment generically",
+    "V2: derived as task_specific T3 (D3 keeps exposure_sources T2; V1 type_tier=yes)"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: WES Table 20 circumstances are 'not specific to any job'; the farm source of benzene is inferred, the only band was an unchecked AWES figure (82%); V1 type_tier=no, occurs=partly; V2 doubtful; D3 low confidence."
+   ],
+   "basis": [
+    "V1: source_unreachable (occurs=partly, prevalence=no, how=partly)",
+    "V2 doubtful: D3 low confidence with prevalence band 'most'; no source of mine; a band 'most' for farmers needs a job-level or sector figure that is defensible. Suggest drop or lower band."
+   ]
+  },
+  {
+   "agent": "iarc_notes: 2,4-D / parathion / tetrachlorvinphos",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "group '2B' set to null until confirmed from an opened source (decision 13); 'Group 2B' removed from the en and zh note text",
+    "volume string made consistent: Vol. 112 (2017), Vol. 113 (2018) (was 'Vol. 113, 2015' and '(2018)')"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly): Vol. 112 page confirms parathion and tetrachlorvinphos were evaluated, groups not stated; Vol. 113 groups not opened",
+    "V2: not derived"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "_about": "Reconcile record for shoe-leather-worker, 2 December 2026, reconciler for batch manufacturing; applies V1 (v1-shoe-leather-worker.json) and V2 (v2-shoe-leather-worker.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop, pending_v1 for add.",
+ "job": "shoe-leather-worker",
+ "items": [
+  {
+   "agent": "Leather dust",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "type exposure_sources -> iarc_occupation",
+    "tier T2 -> T1"
+   ],
+   "basis": [
+    "V1: supported",
+    "V2: T1 iarc_occupation (boot and shoe industry evaluated, Vol. 100C Section 2)"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "added V2's Vol. 100F Table 1.4 and CAREX Canada sources (extra evidence only)"
+   ],
+   "basis": [
+    "V1: supported, three independent sources",
+    "V2: agrees (T2 exposure_sources)"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: not_supported (tick-in-table case, wrong quotes, task not the job's)",
+    "V2: weak link, sector count only"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "removed 'glue-related' and the adhesive task; task now cleaning and degreasing",
+    "how reworded (en, zh) to measured, low level",
+    "added Table 2 shoe-maker row as source"
+   ],
+   "basis": [
+    "V1: partly supported; occurs=yes, how partly, adhesive task unsupported",
+    "V2: doubtful (no source found), but V1's occurs check is a plain yes, so rule 1 does not apply"
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, T2, low, mainly_past, added_from_v2"
+   ],
+   "basis": [
+    "V2: Vol. 110 Section 1.3.2 names the footwear industry"
+   ]
+  },
+  {
+   "agent": "IARC note: Boot and shoe manufacture and repair",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "verified_group text updated: group number still needs the Suppl. 7 citation"
+   ],
+   "basis": [
+    "V1: partly supported; content matches Vol. 100C Section 2, group not shown in any source opened"
+   ]
+  }
+ ]
+}

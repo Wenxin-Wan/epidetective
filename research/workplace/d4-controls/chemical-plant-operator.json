@@ -1,0 +1,577 @@
+{
+ "_about": "Research agent D4-chemicals-mining, 2 December 2026.  Controls per task (hierarchy of controls: eliminate/substitute, engineering, administrative, PPE last), plain wording by the agent, not copied. Read: eCFR (29 and 30 CFR), NIOSH pages and reports, EU Directive 2004/37/EC (Cellar), Chinese NHC, State Council and work-safety regulations on gov.cn. Not reachable: eur-lex, osha.gov, hse.gov.uk, nhc.gov.cn; those citations are verified:false. Chinese text is a draft for native review.",
+ "job": "chemical-plant-operator",
+ "job_name": "Chemical plant operator",
+ "top3": [
+  {
+   "en": "Your employer must replace a cancer-causing substance with a safer one where that is technically possible, and if not, run the process in a closed system.",
+   "zh": "用人单位在技术上可行时必须用危害较小的物质或工艺替代致癌物；不能替代时，要在密闭系统中进行。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+    "locator": "Art 4(1); Art 5(2)",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Sampling, charging and loading should be done through closed systems with local exhaust where lines or vessels are opened; for the strongest carcinogens US rules ban open-vessel work.",
+   "zh": "取样、投料和装卸应通过密闭系统进行，需要打开管线或容器的地方要有局部排风；对最强的致癌物，美国规定禁止敞口作业。",
+   "level": "engineering",
+   "source": {
+    "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+    "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer should measure the air you breathe, tell you the results, and offer health examinations before and during the work.",
+   "zh": "用人单位应检测你呼吸区的空气、告知结果，并在上岗前和在岗期间提供职业健康检查。",
+   "level": "administrative",
+   "source": {
+    "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+    "locator": "Art 14(1)-(2), (6) health surveillance; Art 5(5)(e) measurement",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Vinyl chloride",
+     "Benzene",
+     "Isopropyl alcohol manufacture (strong acids)",
+     "ortho-Toluidine",
+     "2-Naphthylamine",
+     "4-Aminobiphenyl"
+    ],
+    "task": "charge-weigh"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Ask whether the carcinogenic raw material can be replaced or its use cut (EU duty).",
+      "zh": "询问能否替代致癌原料或减少其用量（欧盟规定的雇主义务）。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Charge through closed lines or sealed containers; where a closed system is opened or charged, continuous local exhaust must pull air away from you (US rule for the 13 listed carcinogens, e.g. benzidine, 2-naphthylamine).",
+      "zh": "通过密闭管线或密封容器投料；需打开或向密闭系统加料时，须有连续局部排风使空气流向远离你的方向（美国对13种列管致癌物如联苯胺、2-萘胺的规定）。"
+     },
+     {
+      "en": "Vinyl chloride: engineering and work-practice controls must be used first, respirators only in addition.",
+      "zh": "氯乙烯：必须先采用工程和作业方式控制，呼吸防护只是补充。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Only authorised people enter the regulated area; wash hands, face and neck on leaving; no eating, drinking or smoking there.",
+      "zh": "只有获授权人员可进入管控区；离开时洗手、脸和颈；区内禁止饮食和吸烟。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Clean full-body clothing and gloves; for the listed amines a fitted half-mask with particulate filters is the US minimum. A dust mask is not enough.",
+      "zh": "穿戴干净的全身防护服和手套；对列管芳香胺，美国规定至少使用带颗粒过滤器的半面罩并经适合性检验。普通口罩不够。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 4(1) reduction and replacement",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(2)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1017 Vinyl chloride (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+     "locator": "(a)(2) scope; (f) engineering and work practice controls; (h) vessel entry; (d) monitoring; (k) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "1,3-Butadiene"
+    ],
+    "task": "sampling-checks"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Take samples through closed sampling points rather than open vessels or sample bottles opened in the work area (design measure; the standards require engineering controls where feasible).",
+      "zh": "通过密闭取样点取样，而不是在作业区打开容器取样（设计措施；标准要求在可行时采用工程控制）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Employer sets up a regulated area, monitors the air and offers medical screening.",
+      "zh": "用人单位应划定管控区、监测空气并提供医学筛查。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirators only to supplement controls; right type, fit test, training.",
+      "zh": "呼吸防护只作补充；要选对类型、做适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(2)-(3), 5(5)(c)-(d): closed system, minimise release, evacuation at source",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1051 1,3-Butadiene (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1051",
+     "locator": "(a)(2) scope; (f) methods of compliance; (e) regulated areas",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Closed sampling is a design measure inferred from Directive Art 5(2) and 1910.1051(f); no butadiene-specific sampling source read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "1,3-Butadiene",
+     "Ethylene oxide"
+    ],
+    "task": "tank-loading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use closed loading with the vapour returned or vented to a treatment unit, not open hatches (follows from the duty to use a closed system).",
+      "zh": "采用密闭装卸，油气回收或排至处理装置，而不是打开舱口（由密闭系统义务推出）。"
+     },
+     {
+      "en": "US butadiene and ethylene oxide standards require feasible engineering controls to be used first to reach the limits.",
+      "zh": "美国丁二烯和环氧乙烷标准要求先采用可行的工程控制来达到限值。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Exposure monitoring and medical surveillance for exposed workers; emergency procedures for leaks.",
+      "zh": "对接触者做暴露监测和医学监护；备有泄漏应急程序。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirators only where controls are not yet enough; right type, fit test, training.",
+      "zh": "只有控制措施尚不足时才用呼吸防护；要选对类型、适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(2)-(3)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1051 1,3-Butadiene (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1051",
+     "locator": "(a)(2) scope; (f) methods of compliance; (e) regulated areas",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1047 Ethylene oxide (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1047",
+     "locator": "(a)(2) scope; (f) methods of compliance; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Isopropyl alcohol manufacture (strong acids)",
+     "Acid mists, strong inorganic",
+     "Vinyl chloride"
+    ],
+    "task": "cleaning-reactors"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Strong-acid process for isopropyl alcohol is itself listed as a carcinogenic process in the EU Directive: replace it where technically possible.",
+      "zh": "强酸法生产异丙醇本身被列入欧盟指令的致癌工艺：技术上可行时应替代。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Drain, purge and isolate reactors and lines before anyone enters (reduces what is left to breathe).",
+      "zh": "进入前先排空、吹扫并隔离反应釜和管线（减少残留）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Vessel entry to clean PVC residue counts as a hazardous operation: monitoring, written emergency plan, training.",
+      "zh": "进入釜内清除聚氯乙烯残渣属于危险作业：须有监测、书面应急预案和培训。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Vessel entry: respirator that suits the exposure plus protective garments against skin contact; fit test and training.",
+      "zh": "进釜作业：按暴露情况配备合适的呼吸器和防皮肤接触的防护服；适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC consolidated text 02004L0037-20240408, Annex I (as recorded by the D5 limits agent; not re-read here)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Annex I rows 1, 4, 6, 8",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "29 CFR 1910.1017 Vinyl chloride (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+     "locator": "(a)(2) scope; (f) engineering and work practice controls; (h) vessel entry; (d) monitoring; (k) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Drain/purge/isolate step is general practice with no source read; flagged."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Vinyl chloride",
+     "ortho-Toluidine"
+    ],
+    "task": "maintenance-shutdown"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Before opening equipment that held a listed carcinogen, use the maintenance and decontamination procedures: clean impervious garments and an air-supplied hood in the US rule for the 13 carcinogens; shower afterwards.",
+      "zh": "打开装过列管致癌物的设备前，执行检修与去污程序：美国规则要求清洁的不透水服和供气头罩，结束后淋浴。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Written emergency plan, quarterly or six-monthly air monitoring while above the action level, medical examinations.",
+      "zh": "书面应急预案；超过行动水平时每季度或每半年监测空气；定期体检。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Supplied-air hood for contaminated maintenance (13-carcinogen rule); other work: fitted respirator, trained.",
+      "zh": "受污染设备检修用供气头罩（13种致癌物规则）；其他作业用经适合性检验、受过培训的呼吸器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1017 Vinyl chloride (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+     "locator": "(a)(2) scope; (f) engineering and work practice controls; (h) vessel entry; (d) monitoring; (k) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2) scope exclusions; (f) methods of compliance; (e) monitoring; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Benzidine manufacture is prohibited in the EU and some other countries, so it has been removed as a raw material there (benzidine and its dyes remain a concern where made elsewhere).",
+   "zh": "联苯胺的生产在欧盟及一些国家被禁止，因而不再作为原料（在其他地方生产的联苯胺及其染料仍需关注）。",
+   "source": {
+    "citation": "IARC Monographs Vol. 100F (2012), Benzidine",
+    "url": "https://publications.iarc.who.int/download/mono100F-7_new.pdf",
+    "locator": "Section 1.1.2: manufacture prohibited in several countries and via EU legislation",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "13 carcinogens standard, 29 CFR 1910.1003",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "Vinyl chloride standard, 29 CFR 1910.1017",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国务院 (via 中国政府网)",
+   "title": "使用有毒物品作业场所劳动保护条例 (国务院令第352号)",
+   "url": "https://www.gov.cn/gongbao/content/2002/content_61500.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1)) and follow the substance standards that apply, e.g. 29 CFR 1910.1003 (13 carcinogens), 1910.1017 (vinyl chloride), 1910.1028 (benzene), 1910.1051 (butadiene), 1910.1047 (ethylene oxide). Scope notes: OSHA's butadiene and ethylene oxide standards do not apply where objective data show the product cannot release the substance above the action level, and the benzene standard excludes some operations (29 CFR 1910.1051(a)(2), 1910.1047(a)(2), 1910.1028(a)(2)).",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条），并遵守适用的物质标准，如29 CFR 1910.1003、1910.1017、1910.1028、1910.1051、1910.1047。适用范围提示：若客观数据显示产品不会释放出超过行动水平的丁二烯或环氧乙烷，OSHA对应标准不适用；苯标准也排除部分作业（29 CFR 1910.1051(a)(2)、1910.1047(a)(2)、1910.1028(a)(2)）。"
+  },
+  "cn": {
+   "en": "The employer is responsible for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and pay for occupational health examinations (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text). For toxic substances the employer must use non-toxic substances where possible and otherwise prefer low-toxicity ones, and provide ventilation and isolation of high-toxicity work (State Council Order 352, Arts 4, 11).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。使用有毒物品时，应尽可能使用无毒物品，需要使用的优先选择低毒物品，并设置通风装置、隔离高毒作业（国务院令第352号第四、十一条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+   "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+   "locator": "Arts 4, 5, 10, 11, 14",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC consolidated text 02004L0037-20240408, Annex I (as recorded by the D5 limits agent; not re-read here)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Annex I rows 1, 4, 6, 8",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+   "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1017 Vinyl chloride (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+   "locator": "(a)(2) scope; (f) engineering and work practice controls; (h) vessel entry; (d) monitoring; (k) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1028 Benzene (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "locator": "(a)(2) scope exclusions; (f) methods of compliance; (e) monitoring; (i) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1051 1,3-Butadiene (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1051",
+   "locator": "(a)(2) scope; (f) methods of compliance; (e) regulated areas",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1047 Ethylene oxide (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1047",
+   "locator": "(a)(2) scope; (f) methods of compliance; (i) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1045 Acrylonitrile (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1045",
+   "locator": "(a)(2) scope; (g) methods of compliance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十二、十五、十六、十八、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国务院令第352号《使用有毒物品作业场所劳动保护条例》(2002年公报文本；2024年12月修订，修订后文本未核对)",
+   "url": "https://www.gov.cn/gongbao/content/2002/content_61500.htm",
+   "locator": "第四条（优先选用低毒物品）、第十一条（通风、隔离）、第十九至二十一条（培训、设备维护、防护用品）",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "section 5(a)(1) (osha.gov not reachable from this session; not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Acrylonitrile, formaldehyde, styrene, dichloromethane, trichloroethylene, BCME and other low/medium links are not given their own task items (no task tie in D3); the same closed-system duty applies. Closed sampling and drain/purge steps are design practice without a source read. OSHA 29 CFR 1910.1003 covers 13 listed carcinogens (benzidine, 2-naphthylamine, 4-aminodiphenyl, BCME, CMME); o-toluidine is not on that list. Strong-acid isopropanol alternative process not sourced."
+}

@@ -1,0 +1,67 @@
+{
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/coal-miner.json.",
+ "job": "coal-miner",
+ "derived": [
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, metals, fibres and dusts: Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Exposure data; PDF p.6",
+     "quote": "mines (metal and non-metal, coal)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, metals, fibres and dusts: Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Exposure data; PDF p.8",
+     "quote": "underground coal mining",
+     "verified": true
+    }
+   ],
+   "note": "Measured RCS in coal mines is lower than in hard-rock mining (Tanzania 0.027 mg/m3 geometric mean overall) but real."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "Rumchev K et al. (2020), Trends in exposure to diesel particulate matter ... Western Australian miners. Int J Environ Res Public Health 17:8435 (PMC7697845)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7697845/",
+     "locator": "Introduction (secondary citation)",
+     "quote": "EC levels among miners ranged between 10 and 420",
+     "verified": true
+    }
+   ],
+   "note": "Low confidence: coal-mine EC range is quoted second-hand (AIOH 2013); no coal-specific IARC/CAREX source found."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Radon-222 & decay products",
+    "why_doubtful": "Single Brazilian mine (Figueira) with an unusually high radon concentration; not representative of coal mining in general, and D3 itself says 'Single mine'. T3 is formally met, but the 'how' sentence 'Some coal mines have high radon' should not be read as typical. Suggest keep only as low confidence or move to notes."
+   },
+   {
+    "agent": "Engine exhaust, diesel",
+    "why_doubtful": "D3 source is an abstract on the TC/EC correlation in Australian coal mines; it shows elemental carbon is measured there, not an exposure level or the share of miners exposed. V2 found only a second-hand range (EC 10-420 ug/m3 in coal mines, quoting AIOH 2013) in a Western Australian miners paper. Same T3, low confidence; no China coal-mine data."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "d3": "task_specific T2",
+    "v2": "exposure_sources T2",
+    "why": "Vol 100C Table 1.2 lists coal mines at the industry level, and Table 1.3 gives Tanzanian underground coal-mine data by team (development team highest, 0.073 mg/m3). Task-level wording (heading, drilling) matches the development team; either type is defensible."
+   }
+  ],
+  "agreements": "Silica and diesel (T3, low) match V2. Coal dust is correctly handled in iarc_notes (Group 3, not in explorer)."
+ }
+}

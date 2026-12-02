@@ -1,0 +1,165 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-outdoor-worker.json).",
+ "job": {
+  "id": "outdoor-worker",
+  "name": {
+   "en": "Outdoor worker",
+   "zh": "户外作业者"
+  }
+ },
+ "tasks": [
+  {
+   "id": "summer-outdoor",
+   "en": "outdoor work in summer",
+   "zh": "夏季户外作业"
+  },
+  {
+   "id": "reflected-uv",
+   "en": "working at high altitude or on snow or water (reflected UV)",
+   "zh": "高原、水面、雪地作业"
+  },
+  {
+   "id": "delivery-rounds",
+   "en": "outdoor delivery rounds",
+   "zh": "户外投递配送"
+  },
+  {
+   "id": "grounds-maintenance",
+   "en": "grounds maintenance",
+   "zh": "绿化养护"
+  },
+  {
+   "id": "street-sweeping",
+   "en": "sweeping streets",
+   "zh": "环卫清扫"
+  }
+ ],
+ "items": [
+  {
+   "job": "outdoor-worker",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share of outdoor workers is given. EU-OSHA WES Table 1 shows 63% of exposed workers work outside during the day, which is a circumstance share, not a prevalence. The AWES sector figures (agriculture 99%, construction 86%) are not shown: the paper could not be checked and they do not describe outdoor workers in general.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "summer-outdoor",
+     "en": "outdoor work in summer",
+     "zh": "夏季户外作业"
+    },
+    {
+     "id": "reflected-uv",
+     "en": "working at high altitude or on snow or water (reflected UV)",
+     "zh": "高原、水面、雪地作业"
+    },
+    {
+     "id": "delivery-rounds",
+     "en": "outdoor delivery rounds",
+     "zh": "户外投递配送"
+    },
+    {
+     "id": "grounds-maintenance",
+     "en": "grounds maintenance",
+     "zh": "绿化养护"
+    },
+    {
+     "id": "street-sweeping",
+     "en": "sweeping streets",
+     "zh": "环卫清扫"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Work in the open means hours of direct and reflected sun on skin and eyes.",
+    "zh": "在户外作业，皮肤和眼睛长时间受到直射和反射的阳光。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and Ultraviolet Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1.3.1 Natural sources",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.1, Table 1",
+     "quote": "Working with or near reflective surfaces (sand, glass, roofing iron, water, concrete or cement, plastic, snow)",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.1",
+     "quote": "Working outside during the day in the open",
+     "verified": true
+    }
+   ],
+   "notes": "WES fieldwork Sept-Feb, so sun exposure is understated. IARC notes outdoor workers are not at substantially increased risk of melanoma (self-selection by skin type), while non-melanoma skin cancer is linked to sun. Previously two AWES sector bands (agriculture 99%, construction 86%), removed."
+  },
+  {
+   "job": "outdoor-worker",
+   "agent": "Glyphosate",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "IARC names municipal weed-control workers without a share.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "grounds-maintenance",
+     "en": "grounds maintenance",
+     "zh": "绿化养护"
+    }
+   ],
+   "products": [
+    {
+     "en": "glyphosate weed killers",
+     "zh": "草甘膦除草剂"
+    }
+   ],
+   "how": {
+    "en": "Municipal weed-control workers spray glyphosate weed killers.",
+    "zh": "市政除草作业人员喷洒草甘膦除草剂。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 112 (2017), Glyphosate",
+     "url": "https://publications.iarc.who.int/download/mono112-C04-Glyphosate.pdf",
+     "locator": "Section 1.4.1(a) Occupational exposure",
+     "quote": "municipal weed-control workers in the United Kingdom",
+     "verified": true
+    }
+   ],
+   "notes": "Coordinator: restored after reconciliation. V1 confirmed the exposure occurs (IARC Vol. 112 names municipal weed-control workers) and asked only to remove the unsourced 'roads and parks' wording; under the reconciliation rules a link V1 confirms is not dropped on V2's doubt alone."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "Delivery and street cleaning plausible but no source naming these tasks read."
+  },
+  {
+   "agent": "Outdoor air pollution",
+   "reason": "Vol. 109 text not read for workers."
+  },
+  {
+   "agent": "Gasoline engine exhaust",
+   "reason": "Not in explorer; IARC Vol. 105 names street workers (Group 2B), see summary."
+  }
+ ],
+ "iarc_notes": []
+}

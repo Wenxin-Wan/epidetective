@@ -1,0 +1,272 @@
+{
+ "_about": "V1 source check, batch health-outdoor, verification agent V1-health-outdoor, 2 December 2026. All sources opened and read as full text (PDF text or Europe PMC abstract where stated). D3 file not edited. ",
+ "job": "forestry-sawmill",
+ "items": [
+  {
+   "job": "forestry-sawmill",
+   "agent": "Wood dust",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Exposure levels above 1 mg/m3 have also been measured ... in the workroom air of sawmills and planer mills near chippers, saws, and planers",
+     "locator": "Section 1.2.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Sawmilling 76; Forestry 33 (% of employed exposed, EU-25, 2000-03)",
+     "locator": "Table 1.2 (WOODEX, Kauppinen 2006)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "wood dust (52.7% vs 3.2%)",
+     "locator": "Section 4.1.1 (forestry and logging vs all workers)"
+    }
+   ],
+   "issues": [
+    "Task 'felling and chainsaw work' is attached to this link, but IARC says lumberjacks using chainsaws were not considered exposed in a US survey, and the strongest evidence is for sawmills/planing. Keep sawing and planing tasks; remove or justify the felling task (forestry 33% in WOODEX and 52.7% in WES are sector figures that include sawing and handling).",
+    "Both prevalence objects are labelled sector; correct. Note WES 52.7% is for 'forestry and logging' only, not sawmills."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Pentachlorophenol",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/117-008-Pentachlorophenol.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "during treatment of wood products with pentachlorophenol-containing formulations, or during handling of or contact with the treated wood products",
+     "locator": "Section 1.4.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/117-008-Pentachlorophenol.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Dermal contact with pentachlorophenol formulations and treated products is expected to be a main exposure route.",
+     "locator": "Section 1.4.1"
+    }
+   ],
+   "issues": [
+    "Link is at wood-treatment plants, which are often separate from sawmills; the page should present it as a task. The EU 2009 and China production notes were not checked."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Creosotes",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono92-10.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Industries and occupations for which exposures are reviewed ... include ... the use of creosote as a wood preservative",
+     "locator": "Section 5.1 Exposure data"
+    }
+   ],
+   "issues": [
+    "Vol. 92 summary names creosote use as a wood preservative only as a listed industry; it gives no detail on impregnation, handling treated timber, skin and fumes. The 'how' is therefore not directly supported by the opened section (only the summary was read; the full creosote chapter in Vol. 92 or 100F would be needed). Keep with a better locator (Vol. 92 Section 1 creosote occupational exposure) or mark medium/low."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Applying chromated copper arsenate (CCA) (gives wood a green-brown colour) themselves, as a preservative for wood",
+     "locator": "Section 3.8.1, Table 38 (10% of arsenic-exposed workers, not specific to forestry)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Inorganic arsenic is an active component of chromated copper arsenate",
+     "locator": "Section 1.3"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "arsenic (3.5% vs 0.5%)",
+     "locator": "Section 4.1.1 (forestry and logging)"
+    }
+   ],
+   "issues": [
+    "The 3.5% for forestry and logging is correct but the survey does not say forestry workers are exposed through CCA; Table 38 is for all arsenic-exposed workers. The task link (treating timber with preservatives) is an inference. Reword how to 'workers who apply or cut CCA-treated wood can be exposed'; confidence medium is generous, suggest low."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Formaldehyde",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Phenolic, urea, and melamine resins have wide uses as adhesives and binders in the wood-production, pulp-and-paper",
+     "locator": "Section 1.2 Uses"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "working with plywood, particle or MDF board or marine ply (9% of the exposed workers)",
+     "locator": "Section 3.7.6, Table 34"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Workers (n = 151; low-exposed, 62; highexposed, 89) in two plywood factories",
+     "locator": "Table 4.1, TWA 0.10-7.88 mg/m3 (Yu 2005, China)"
+    }
+   ],
+   "issues": [
+    "Exposure is documented for wood-board/plywood factories, not for forestry or sawmills. Task 'wood-board pressing' belongs to a different job (board manufacture) than 'forestry-sawmill'; keep only if the job page defines it as including panel production. The 'hot-pressing' detail is not in the sources; Chinese plywood study was read only via the 100F table."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Doing maintenance on forestry machinery while working in a forest location 3%",
+     "locator": "Table 18 (3% of mineral-oil-exposed workers)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "mineral oils (23.4% vs 2.0%)",
+     "locator": "Section 4.1.1 (forestry and logging)"
+    }
+   ],
+   "issues": [
+    "WES covers 'mineral oils (as mists)' without saying whether untreated/mildly treated oils (the explorer's IARC agent) are meant. Only 3% of exposed workers EU-wide were in the forestry circumstance. Recommend drop (low confidence; decisions-d3 item 8), or keep as exposure_sources 'sector' with an explicit caveat."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Glyphosate",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono112-C04-Glyphosate.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "forestry workers in Canada and Finland",
+     "locator": "Section 1.4.1(a); Table 1.2 lists Canadian forestry crew air measurements (signaller, operator, mixer)"
+    }
+   ],
+   "issues": [
+    "IARC also notes urinary glyphosate was mostly below the limit of detection in several earlier forestry-worker studies; 'spraying herbicide on planted stands' is a fair paraphrase of the ground-spraying studies. The explorer task text should say 'can get'."
+   ]
+  }
+ ],
+ "iarc_notes": [
+  {
+   "job": "forestry-sawmill",
+   "agent": "iarc_notes: Engine exhaust, gasoline (power chain saws)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "n/a",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to gasoline engine exhaust may also occur during the use of gasoline engine-powered portable equipment, such as power chain saws",
+     "locator": "Section 5.1 Exposure data"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The highest exposures, measured as carbon monoxide, are generally incurred by professional drivers, car mechanics, tollbooth workers and loggers.",
+     "locator": "Section 5.1"
+    }
+   ],
+   "issues": [
+    "Group 2B for gasoline engine exhaust is not shown in the summary-sections file I opened (S5-S6 only); confirm from the Vol. 105 summary or the classification list. Chain saws also appear in Vol. 105 Section 1 as hand-held equipment."
+   ]
+  }
+ ]
+}

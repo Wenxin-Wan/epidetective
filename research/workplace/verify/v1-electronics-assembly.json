@@ -1,0 +1,154 @@
+{
+ "_about": "V1 source check by verification agent V1-manufacturing, 2 December 2026. All cited sources were opened and read in full text (IARC PDFs from publications.iarc.who.int, EU-OSHA WES PDF, CAREX Canada pages, PMC full text). D3 file checked as it stood at 12:00 on 2 December 2026. Electronics-assembly: 1 supported, 3 partly (benzene, dichloromethane, arsenic; all downgrade to low or reword).",
+ "job": "electronics-assembly",
+ "items": [
+  {
+   "job": "electronics-assembly",
+   "agent": "Trichloroethylene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Trichloroethylene has been used in degreasing operations in five main industrial groups: furniture and fixtures, fabricated metal products, electric and electronic equipment",
+     "locator": "Section 1.2.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Table 1.6: China, Lan et al. 2010, degreasing in metal manufacturing, optical lenses, circuit boards manufacturing; Gilles & Philbin: electronic cleaning",
+     "locator": "Table 1.6"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Electronic-equipment assemblers (8283): task-based mean 171.8 mg/m3 (201 measurements); full-shift 127.5 mg/m3 (640)",
+     "locator": "Table 2"
+    }
+   ],
+   "issues": [
+    "Supported at T2. The third D3 source (quote about footwear 29% and electronics 17%) is correct but indirect; the Table 2 row and abstract ('electronic-equipment assemblers ... high risks') are the better citations. D3 note refers to PMC13738068, which is not in the source list; add it or remove the mention.",
+    "Table 1.6 quote is a description of the table, not a sentence: label as table content."
+   ]
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Benzene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081900/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "A total of 62 cases (8.9% of all BIL cases) were reported in the computer/electronics manufacturing",
+     "locator": "Results, Figure 1"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Table 6: benzene present at <10% of OEL in enterprises A, B, H, I, J (5 of 10 electronics plants)",
+     "locator": "Table 6"
+    }
+   ],
+   "issues": [
+    "Full text confirms benzene exposure occurs in Chinese electronics plants (five of ten plants had benzene present, always below 10% of the OEL; 62 benzene-induced leukaemia cases). The D3 notes say '2 plants'; Table 6 shows 5.",
+    "Not supported: the 'how' (benzene as component of cleaning solvents, thinners and glues on electronics lines). No source read states which products carry benzene, and the tasks 'cleaning boards' and 'dispensing glue' are not tied to benzene. Measured levels were low; BIL counts are disease surveillance, not exposure data, and cannot give T3 measurement tier on their own.",
+    "Proposal: keep as low confidence (downgrade from medium), reword how to what is documented ('benzene was detected in about half of ten surveyed Chinese electronics plants, below 10% of the limit; benzene-induced leukaemia cases are reported in the industry'), and drop the product and task claims. If the coordinator wants only measurement-supported links, drop."
+   ]
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Dichloromethane",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Hazards with concentrations exceeding OEL were methylene chloride, 1,2-dichloroethane, and noise.",
+     "locator": "Results, Table 6"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "one chemical factor, methylene chloride, exceeded the OEL, with an 8 h time-weighted average concentration (C-TWA) of 331.84 mg/m3",
+     "locator": "Results, Table 7"
+    }
+   ],
+   "issues": [
+    "DCM was above the limit in one plant (enterprise D) of ten; present in two more (A, J) below 10% of OEL. 'In some electronics plants' (en and zh '部分电子厂') overstates it: say 'in one of ten plants surveyed'.",
+    "The paper does not say DCM is used as a cleaning solvent on boards; the task 'cleaning boards with solvent' and 'degreasing and cleaning solvents' are an inference. Single small study, 2021-22 sampling: T3 ok, confidence should be low, not medium.",
+    "Vol. 110 DCM is Group 2A; the link makes no claim about the group, fine."
+   ]
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Other industries or industrial activities where workers are or were exposed to arsenic include: ... glass-manufacturing, and the electronics industry.",
+     "locator": "Section 1.5.2 Occupational exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Gallium arsenide and arsine are widely used in the semiconductor and electronics industries.",
+     "locator": "Section 1.3"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "glass and glass-product manufacturing, semiconductor manufacturing, and basic chemical manufacturing (industries with exposed workers)",
+     "locator": "Section 1.5.2"
+    }
+   ],
+   "issues": [
+    "Confirmed from full text, but it is a one-line sector statement: IARC says workers 'are or were exposed' in the electronics industry and lists semiconductor manufacturing, with no levels, tasks or numbers. Keep low; this is the weakest kind of T2.",
+    "Wrong locators: the occupational section is 1.5.2 (not 1.4, which is environmental occurrence). 'wafer fabrication wet processes' and 'current' are not supported: the text says 'are or were'; propose period 'past_and_current' and task 'semiconductor and electronics manufacturing' (type exposure_sources, not task_specific). The how statement that GaAs/arsine use exposes workers is an inference; IARC states only the uses."
+   ]
+  }
+ ]
+}

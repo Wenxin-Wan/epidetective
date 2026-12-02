@@ -1,0 +1,406 @@
+{
+ "_about": "Research agent D4-chemicals-mining, 2 December 2026.  Controls per task (hierarchy of controls: eliminate/substitute, engineering, administrative, PPE last), plain wording by the agent, not copied. Read: eCFR (29 and 30 CFR), NIOSH pages and reports, EU Directive 2004/37/EC (Cellar), Chinese NHC, State Council and work-safety regulations on gov.cn. Not reachable: eur-lex, osha.gov, hse.gov.uk, nhc.gov.cn; those citations are verified:false. Chinese text is a draft for native review.",
+ "job": "plastics-composites-worker",
+ "job_name": "Plastics and composites worker",
+ "top3": [
+  {
+   "en": "Reduce styrene at the source: low-styrene resins, non-spraying application, closed moulding instead of open moulds.",
+   "zh": "从源头减少苯乙烯：选用低苯乙烯树脂、非雾化施工、用闭模工艺代替开模。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "NIOSH Engineering Controls Database: Styrene exposure, fibreglass-reinforced plastic boat manufacturing",
+    "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail191.html",
+    "locator": "'Description of control': low-styrene resins, non-atomizing spray equipment, pressure-driven rollers, closed molding, improved ventilation",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "PVC plant: closed polymerisation and engineering controls first, respirators only in addition; US rules require monitoring and medical surveillance.",
+   "zh": "聚氯乙烯装置：先用密闭聚合和工程控制，呼吸防护只是补充；美国规定须监测并提供医学监护。",
+   "level": "engineering",
+   "source": {
+    "citation": "29 CFR 1910.1017 (eCFR, current text read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+    "locator": "(f) methods of compliance; (d) monitoring; (k) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer should give ventilation at the mould and booth, tell you the results of air measurements, and offer health checks.",
+   "zh": "用人单位应在模具和喷涂间提供通风，告知空气检测结果并提供体检。",
+   "level": "administrative",
+   "source": {
+    "citation": "NIOSH Engineering Controls Database: Styrene exposure, fibreglass-reinforced plastic boat manufacturing",
+    "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail191.html",
+    "locator": "'Description of control': low-styrene resins, non-atomizing spray equipment, pressure-driven rollers, closed molding, improved ventilation",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Vinyl chloride"
+    ],
+    "task": "moulding"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Local exhaust at processing machines; note: the US vinyl chloride standard does not cover handling or use of fabricated PVC products, so check what your plant is covered by.",
+      "zh": "加工机器处设局部排风；注意：美国氯乙烯标准不适用于已成型的PVC制品的处理和使用，应了解本厂适用什么规定。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Ask for the SDS of resin and additives.",
+      "zh": "索取树脂和助剂的安全技术说明书。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1017 (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+     "locator": "(a)(2) scope excludes fabricated PVC products",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1200 Hazard Communication (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(g) safety data sheets; (h) employee training",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Moulding of finished PVC: D3 link rests on VCM residues; local exhaust is general practice (no source read, flagged)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Styrene",
+     "Formaldehyde"
+    ],
+    "task": "hand-layup"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Low-styrene-emission resins.",
+      "zh": "低苯乙烯挥发树脂。"
+     },
+     {
+      "en": "Closed moulding (e.g. closed mould processes) instead of open hand lay-up.",
+      "zh": "用闭模工艺代替开放式手糊。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Pressure-driven rollers and improved general and local exhaust ventilation.",
+      "zh": "压力供料滚涂和改进的整体与局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep resin containers closed; maintain ventilation regularly.",
+      "zh": "树脂容器加盖；定期维护通风系统。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Organic-vapour respirator fitted and trained when controls are not enough.",
+      "zh": "控制不足时戴经适合性检验的有机蒸气呼吸器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Engineering Controls Database: Styrene exposure, fibreglass-reinforced plastic boat manufacturing",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail191.html",
+     "locator": "'Description of control': low-styrene resins, non-atomizing spray equipment, pressure-driven rollers, closed molding, improved ventilation",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Styrene"
+    ],
+    "task": "gelcoat-spray"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Non-atomizing (non-spraying) application equipment.",
+      "zh": "非雾化（不喷雾）的施工设备。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Spray in an enclosed, ventilated booth.",
+      "zh": "在密闭、通风的喷涂间内作业。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Maintain booth ventilation and check it regularly.",
+      "zh": "定期维护和检查喷涂间通风。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Organic-vapour respirator, fitted and trained; a dust mask does not stop vapours.",
+      "zh": "有机蒸气呼吸器，经适合性检验和培训；防尘口罩挡不住蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH Engineering Controls Database: Styrene exposure, fibreglass-reinforced plastic boat manufacturing",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail191.html",
+     "locator": "'Description of control': low-styrene resins, non-atomizing spray equipment, pressure-driven rollers, closed molding, improved ventilation",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Vinyl chloride"
+    ],
+    "task": "pvc-polymerisation"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Closed reactors and transfers; feasible engineering and work-practice controls must be used first (US vinyl chloride and acrylonitrile standards).",
+      "zh": "密闭反应釜和转料；美国氯乙烯和丙烯腈标准要求先采用可行的工程和作业方式控制。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Regulated area, air monitoring, emergency plan, training, medical surveillance (vinyl chloride).",
+      "zh": "管控区、空气监测、应急预案、培训和医学监护（氯乙烯）。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Vessel entry for PVC residue: respirator plus protective garments; fit test and training.",
+      "zh": "进釜清除PVC残渣：呼吸器加防护服；适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1017 (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+     "locator": "(f), (h), (j), (k)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1045 Acrylonitrile (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1045",
+     "locator": "(a)(2) scope; (g) methods of compliance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(2)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Low-styrene resins, non-atomizing spray equipment, pressure-driven rollers and closed moulding have been introduced in fibreglass boat plants to cut styrene exposure.",
+   "zh": "玻璃钢造船厂已采用低苯乙烯树脂、非雾化喷涂设备、压力供料滚涂和闭模工艺来降低苯乙烯接触。",
+   "source": {
+    "citation": "NIOSH Engineering Controls Database: Styrene exposure, fibreglass-reinforced plastic boat manufacturing",
+    "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail191.html",
+    "locator": "'Description of control': low-styrene resins, non-atomizing spray equipment, pressure-driven rollers, closed molding, improved ventilation",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "Vinyl chloride standard, 29 CFR 1910.1017",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国务院 (via 中国政府网)",
+   "title": "使用有毒物品作业场所劳动保护条例 (国务院令第352号)",
+   "url": "https://www.gov.cn/gongbao/content/2002/content_61500.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1)). 29 CFR 1910.1017 covers vinyl chloride and PVC resin but not fabricated PVC products (1910.1017(a)(2)); 1910.1045 covers acrylonitrile but not finished polymers such as ABS/SAN resins (1910.1045(a)(2)). No OSHA standard specific to styrene was found.",
+   "zh": "雇主须使工作场所没有已知的严重危害（第5(a)(1)条）。29 CFR 1910.1017适用于氯乙烯和PVC树脂，不适用于成型PVC制品；1910.1045适用于丙烯腈，不适用于ABS/SAN等成品聚合物。未找到苯乙烯的专门标准。"
+  },
+  "cn": {
+   "en": "The employer is responsible for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and pay for occupational health examinations (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH Engineering Controls Database: Styrene exposure, fibreglass-reinforced plastic boat manufacturing",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail191.html",
+   "locator": "'Description of control': low-styrene resins, non-atomizing spray equipment, pressure-driven rollers, closed molding, improved ventilation",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+   "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+   "locator": "Arts 4, 5",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1017 (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1017",
+   "locator": "(a)(2), (f)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1045 Acrylonitrile (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1045",
+   "locator": "(a)(2) scope; (g) methods of compliance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十二、十五、十六、十八、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "section 5(a)(1) (osha.gov not reachable from this session; not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "No item for sand-trim (no agent link in D3). Dichloromethane, cadmium, formaldehyde low/medium links have no own item. Styrene EU limit row not re-read; US styrene PEL not checked in eCFR. NIOSH boat-building evidence is from US fibreglass boat plants, applied to composites generally. Editorial pass 2026-12-02 (rollout): notes about the research session taken out of reader-facing text; the US general duty clause is cited as restated in 29 CFR 1903.1 (read 2 December 2026)."
+}

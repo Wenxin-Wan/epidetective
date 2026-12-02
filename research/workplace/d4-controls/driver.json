@@ -1,0 +1,383 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EU directives were read in the consolidated Publications Office text; HSE, osha.gov and EPA pages were not reachable, so those citations are verified:false. ",
+ "job": "driver",
+ "job_name": {
+  "en": "Driver (truck, bus, taxi, delivery)",
+  "zh": "驾驶员（货运、客运、出租、配送）"
+ },
+ "top3": [
+  {
+   "en": "Your employer should keep exhaust away from you: no idling in closed depots, exhaust extraction or outdoor engine running, and well-maintained vehicles with exhaust filters.",
+   "zh": "用人单位应让尾气远离你：封闭场站不怠速，设尾气排放抽排或在室外发动，车辆保养好并配尾气过滤装置。",
+   "level": "engineering",
+   "source": {
+    "citation": "EU-OSHA, Stop carcinogens at work (Roadmap on Carcinogens 3.0, 2025-2027)",
+    "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+    "locator": "Page overview",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Rosters should allow rest and limit night driving where possible; night work is something to plan, not just accept.",
+   "zh": "排班应保证休息，尽量限制夜间驾驶；夜班要有计划安排，不能只靠个人硬扛。",
+   "level": "administrative",
+   "source": {
+    "citation": "EU-OSHA, Stop carcinogens at work (Roadmap on Carcinogens 3.0, 2025-2027)",
+    "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+    "locator": "Page overview",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Loading, unloading and refuelling should be done in the open air or with extraction, away from running engines and with fuel vapour controlled.",
+   "zh": "装卸货和加油最好在露天或有抽排的地方进行，远离运转的发动机，并控制燃油蒸气。",
+   "level": "administrative",
+   "source": {
+    "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+    "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+    "locator": "Overview: five levels, elimination to PPE",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel"
+    ],
+    "task": "long-distance-driving"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose newer or cleaner vehicles with exhaust after-treatment when buying or leasing.",
+      "zh": "采购或租赁时选用较新、尾气后处理较好的车辆。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Keep the cab sealed with a working cabin air filter; service the exhaust system so it does not leak into the cab.",
+      "zh": "驾驶室保持密封并装好空调滤芯；检修排气系统，避免漏入驾驶室。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not run the engine for long in closed places; plan routes to avoid slow, heavy traffic when possible.",
+      "zh": "不要在封闭处长时间开着发动机；尽量避开拥堵路段。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Masks do not replace the measures above. Ordinary dust masks do not stop diesel fumes.",
+      "zh": "口罩不能代替以上措施；普通口罩挡不住柴油尾气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "EU-OSHA, Stop carcinogens at work (Roadmap on Carcinogens 3.0, 2025-2027)",
+     "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+     "locator": "Page overview",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "No control source specific to cab filters read; listed as general engineering control. Combined with D3 note: diesel exposure differs by vehicle type.",
+   "verified": false
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Automotive gasoline"
+    ],
+    "task": "loading-unloading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use dock layouts and booking that avoid engines running in loading areas.",
+      "zh": "通过码头布局和预约避免在装卸区让发动机长时间运转。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Exhaust extraction at loading docks; open doors and good ventilation.",
+      "zh": "装卸平台设尾气抽排；开门保持通风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Engines off while loading; for petrol tankers, closed, vapour-controlled connections and trained drivers.",
+      "zh": "装卸时熄火；运输汽油的油罐车使用密闭、油气控制的接口，司机经培训。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fuel-resistant gloves for hose work.",
+      "zh": "接卸软管时戴耐油手套。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2)(ii) vapor control for wholesale loading",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Benzene",
+     "Automotive gasoline"
+    ],
+    "task": "depot-refuelling"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Refuel with vapour-recovery nozzles; ventilated or open-air depot, exhaust capture where vehicles run indoors.",
+      "zh": "用带油气回收的加油枪；场站通风或露天，室内试车时设尾气捕集。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Stand upwind; no idling in the depot; keep fuel off skin and clothes.",
+      "zh": "站上风向；场站内不怠速；避免燃油沾到皮肤和衣服。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fuel-resistant gloves if you handle nozzles. A mask does not stop petrol vapour.",
+      "zh": "接触加油枪时戴耐油手套；口罩挡不住汽油蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2)(i) retail dispensing excluded from the benzene standard",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Benzene"
+    ],
+    "task": "urban-delivery"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Plan routes and delivery windows to avoid heavy traffic.",
+      "zh": "规划路线和送货时段，避开拥堵。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Recirculate cab air in heavy traffic if the cab filter is good; keep vehicle exhaust system leak-free.",
+      "zh": "拥堵时若驾驶室滤芯良好可开内循环；保持排气系统不漏气。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Reduce time stopped in queues; avoid idling next to other vehicles.",
+      "zh": "减少排队停车时间；不要紧挨着其他车辆怠速。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "EU-OSHA, Stop carcinogens at work (Roadmap on Carcinogens 3.0, 2025-2027)",
+     "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+     "locator": "Page overview",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Recirculation advice is a general practice, no control-specific source read.",
+   "verified": false
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200).",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "EU-OSHA, Stop carcinogens at work (Roadmap on Carcinogens 3.0, 2025-2027)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "locator": "Page overview",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1028 Benzene (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "locator": "(a)(2)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text of 8 April 2024 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 2 (definition of carcinogen: Annex I processes and category 1A/1B); Art. 4 (reduction and replacement); Art. 5 (closed system, exposure as low as technically possible); Art. 10 (hygiene and individual protection); Art. 11 (information and training); Art. 14 (Member States arrange health surveillance); Annex I items 7 and 8; Annex III",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Driver is the weakest job for task-level control sources: no driver-specific control guidance read (HSE SR14 vehicle exhaust sheet is for repair workers). Self-employed and platform drivers: employer duties may not apply; not addressed. Directive 2004/37/EC Annex I item 8 (diesel engine exhaust emissions) read; no Annex III limit value found for it."
+}

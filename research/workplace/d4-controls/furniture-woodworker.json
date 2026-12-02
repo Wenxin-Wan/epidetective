@@ -1,0 +1,561 @@
+{
+ "_about": "D4 controls for this job. Research agent D4-manufacturing, 2 December 2026. Tasks and agents follow research/workplace/d3-links/furniture-woodworker.json. Built from sources read in this session: NIOSH Hierarchy of Controls and engineering-control pages, EU-OSHA Directive 2004/37/EC summary, US eCFR 29 CFR 1910 standards, the PRC Occupational Diseases Law (2018 text) and the NHC Workplace Occupational Health Management Provisions. HSE (UK), stopcarcinogensatwork.eu, NEPSI, EUR-Lex, osha.gov and cecc.gov were not reachable from this session, so anything resting only on them is marked verified false. Task-level measures are the writer's plain-language synthesis of the cited general guidance, not copied text.",
+ "job": "furniture-woodworker",
+ "job_name": {
+  "en": "Furniture maker, wood-machinist, furniture sprayer and sander",
+  "zh": "家具制造、木工机械、喷漆打磨工"
+ },
+ "top3": [
+  {
+   "en": "Your employer should fit dust extraction to every saw, edge-bander and sander, at the point where the dust is made, and keep it working.",
+   "zh": "用人单位应在每台锯、封边机、砂光机的出尘点安装集尘，并保持有效。",
+   "level": "engineering",
+   "source": {
+    "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Table Saws",
+    "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail50.html",
+    "locator": "Description of control; 'How well does this control work?' (page last reviewed 16 Nov 2018)",
+    "quote": "reduces wood dust emissions by greater than 90 percent",
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer must replace harmful materials with less harmful ones where possible and, where not, keep exposure as low as it can be; spraying and mixing belong in an exhausted booth.",
+   "zh": "用人单位应尽可能用危害较小的材料替代，做不到的要把接触降到最低；喷漆、调漆应在有排风的房间里进行。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+    "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+    "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+    "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+    "verified": true
+   }
+  },
+  {
+   "en": "You are entitled to training, to know the hazards of what you use, and to health checks paid by the employer.",
+   "zh": "你有权接受培训、了解所用材料的危害，并由用人单位出钱做职业健康检查。",
+   "level": "administrative",
+   "source": {
+    "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+    "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+    "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+    "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "An ordinary dust mask does not stop vapours or fine dust. A respirator must be the right type for the hazard, fitted to your face and used with training. It comes last, after the measures above.",
+  "zh": "普通口罩挡不住有机蒸气和细微粉尘。呼吸防护器要选对类型、做适合性检验（密合测试）并经过培训，而且排在前面各项措施之后，不能代替它们。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Wood dust",
+     "Formaldehyde"
+    ],
+    "task": "cut-edgeband"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use machines that are already built with dust extraction and enclosed cutting zones when you buy or replace equipment.",
+      "zh": "买或换设备时，选带集尘和封闭切削区的机器。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Connect every saw, router and edge-bander to dust extraction at the point where dust is made. A hood over the saw blade, as well as extraction below the table, cut dust by more than 90% in NIOSH tests.",
+      "zh": "每台锯、铣、封边机都要在出尘点接上集尘。锯片上方加罩、台面下方也抽风，美国NIOSH试验中粉尘减少90%以上。"
+     },
+     {
+      "en": "Keep the extraction working: check filters, ducts and fans on a schedule.",
+      "zh": "集尘系统要保持有效：按计划检查滤袋、风管和风机。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean with a vacuum, not a broom or compressed air, so dust is not thrown back into the air.",
+      "zh": "用吸尘器清扫，不要用扫帚或压缩空气吹，免得灰尘再扬起来。"
+     },
+     {
+      "en": "Ask what the dust level is: employers should measure it, and tell you the result.",
+      "zh": "问问粉尘浓度是多少：用人单位应当检测并告知结果。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Only where the measures above cannot bring dust down: a respirator that suits fine dust, fitted and trained. A paper dust mask is not enough.",
+      "zh": "只有上述措施仍压不下来时才用：适合细粉尘的呼吸防护器，经过密合测试和培训。普通纸口罩不够。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Table Saws",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail50.html",
+     "locator": "Description of control; 'How well does this control work?' (page last reviewed 16 Nov 2018)",
+     "quote": "reduces wood dust emissions by greater than 90 percent",
+     "verified": true
+    },
+    {
+     "citation": "HSE (UK), Wood dust: what you need to know",
+     "url": "https://www.hse.gov.uk/woodworking/wooddust.htm",
+     "locator": "extraction (LEV) at machines; vacuum not brush; health surveillance. HSE not reachable from this session; known only from a search summary",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Wood dust is Group 1 (IARC). Extraction wording follows NIOSH table-saw work; the same principle (capture at source) applies to edge-banders but no source for that machine was read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Wood dust",
+     "Formaldehyde"
+    ],
+    "task": "sanding"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use sanders with built-in extraction, connected to a vacuum or collector; for hand sanders an extra exhaust and a slotted sanding pad cut dust by about 90% in NIOSH tests.",
+      "zh": "用自带集尘的砂光机并接上吸尘器或集尘系统；手持砂光机加大抽风、用开槽砂纸托盘，NIOSH试验中粉尘减少约90%。"
+     },
+     {
+      "en": "Sand lacquered or painted surfaces in a booth or at a downdraft table, not in the open workshop.",
+      "zh": "漆面打磨放在打磨房或下吸式打磨台，不要在敞开的车间里打。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Rotate or limit time on dusty sanding where you can, but this does not replace extraction.",
+      "zh": "尽量轮换或缩短粉尘大的打磨时间，但这不能代替集尘。"
+     },
+     {
+      "en": "Wash hands and face before eating; do not blow dust off clothes with air.",
+      "zh": "吃东西前洗手洗脸；不要用压缩空气吹衣服上的灰。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Sanding is where a respirator is most often needed in addition to extraction: choose one rated for fine dust, fitted to you, and replace filters on time.",
+      "zh": "打磨是除了集尘之外最常需要呼吸防护器的工序：选适合细粉尘的类型，做密合测试，按时换滤芯。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH Engineering Controls Database, Control of Dust Exposure for Random Orbital Hand Sanders",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail46.html",
+     "locator": "Description of control: extra exhaust and slotted sanding pad; about 90% less dust in tests",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "HSE (UK), Wood dust: what you need to know",
+     "url": "https://www.hse.gov.uk/woodworking/wooddust.htm",
+     "locator": "extraction (LEV) at machines; vacuum not brush; health surveillance. HSE not reachable from this session; known only from a search summary",
+     "quote": null,
+     "verified": false
+    }
+   ],
+   "verified": true,
+   "notes": "NIOSH figure is a laboratory result."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde"
+    ],
+    "task": "spraying"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose finishes with less hazardous ingredients where the product allows it, and ask for the safety data sheet (SDS).",
+      "zh": "在产品允许的情况下选用有害成分较少的涂料，并索取安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Spray only in an exhausted spray booth, with air drawn away from your face; do not spray in the open workshop.",
+      "zh": "只在有排风的喷漆房里喷，气流要从你面前往外抽；不要在敞开车间里喷。"
+     },
+     {
+      "en": "Keep the booth filters and fans working and checked.",
+      "zh": "喷漆房的过滤棉和风机要保持有效并定期检查。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Employers must tell you in writing which hazards the products carry, train you, and measure the air; ask to see the results.",
+      "zh": "用人单位须如实告知所用产品的危害、培训你并检测空气；可以要求查看结果。"
+     },
+     {
+      "en": "Keep lids on containers; label everything.",
+      "zh": "容器盖好，所有容器贴标签。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "If a respirator is needed for vapours, it needs a cartridge for organic vapours, fitting and training. A dust mask does not stop vapours.",
+      "zh": "需要防蒸气时，要用带有机蒸气滤盒的呼吸防护器，并做密合测试和培训。防尘口罩挡不住蒸气。"
+     },
+     {
+      "en": "Gloves and overalls suited to the product.",
+      "zh": "耐所用产品的手套和工作服。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+     "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1200 Hazard communication",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(b)(1) labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Formaldehyde is released from some lacquers and resin glues; US OSHA has a formaldehyde standard (29 CFR 1910.1048) with monitoring and medical surveillance. Booth wording is general hygiene practice; no booth-specific source was read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde"
+    ],
+    "task": "mixing-paint"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Ask your employer to buy ready-to-use products so that you mix less by hand.",
+      "zh": "请用人单位尽量采购可直接使用的产品，减少手工调配。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Mix at a bench with local exhaust or inside the booth, not at the open drum.",
+      "zh": "在有局部排风的台面或喷漆房内调配，不要在敞开的桶边。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Read the SDS before mixing; follow the mixing ratio; close containers; keep unused thinner away from the work area.",
+      "zh": "调配前看安全技术说明书；按比例调；容器盖好；暂不用的稀释剂放离工位远一点。"
+     },
+     {
+      "en": "Wash hands before eating or smoking.",
+      "zh": "吃东西、抽烟前洗手。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Chemical-resistant gloves and eye protection; a respirator with the right cartridge only if exposure cannot otherwise be kept down.",
+      "zh": "耐化学品的手套和护目镜；只有其他办法仍压不下来时才用带合适滤盒的呼吸防护器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1200 Hazard communication",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(b)(1) labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Task wording is general; thinner products can contain other solvents not covered by the D3 links."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde",
+     "Wood dust"
+    ],
+    "task": "glue-assembly"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose glues and boards with lower formaldehyde release where the job allows it, and ask for the SDS.",
+      "zh": "在工艺允许时选甲醛释放少的胶和板材，并索取安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Ventilate gluing and pressing areas with local exhaust; extract at hot presses.",
+      "zh": "涂胶、压贴区做局部排风；热压机处单独抽风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep glue pots covered; store glue away from where you eat; employers should measure formaldehyde and offer health checks if exposure is likely.",
+      "zh": "胶桶加盖；胶放在远离吃饭的地方；可能接触甲醛时，用人单位应检测空气并提供健康检查。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves suited to the glue. A respirator only if the air cannot otherwise be kept low, and it must have a formaldehyde cartridge.",
+      "zh": "适合所用胶的手套；只有空气仍压不下来时才用呼吸防护器，且须带甲醛滤盒。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+     "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "No source on specific glue brands was used and none is named."
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Engineering Controls Database: Control of Wood Dust for Table Saws",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail50.html",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "Wood dust: what you need to know",
+   "url": "https://www.hse.gov.uk/woodworking/wooddust.htm",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "No limit for wood dust is listed in the 29 CFR 1910.1000 tables; formaldehyde has its own standard requiring engineering and work-practice controls, exposure monitoring and medical surveillance (29 CFR 1910.1048), and hazard communication applies to all products (29 CFR 1910.1200); the OSH Act s.5(a)(1) general duty clause covers the rest.",
+   "zh": "29 CFR 1910.1000 的表中没有木粉尘限值；甲醛有专门标准，要求工程控制和工作方法控制、接触监测和医学监护（29 CFR 1910.1048）；所有产品适用危害告知标准（29 CFR 1910.1200）；其余适用《职业安全与健康法》第5(a)(1)条一般义务条款。"
+  },
+  "cn": {
+   "en": "The employer must use effective protective facilities and supply suitable personal protective equipment (Occupational Diseases Law (2018 text), Art. 22), prefer and gradually switch to less harmful technology and materials (Art. 23), monitor workplace hazards (Art. 26), tell workers the hazards and protections in the labour contract (Art. 33), train workers (Art. 34) and pay for health examinations before, during and on leaving the job (Art. 35); workers may demand protective facilities and refuse work without protection (Art. 39).",
+   "zh": "用人单位必须采用有效的职业病防护设施并提供合格的个人防护用品（《职业病防治法》（2018年修正文本）第二十二条）；优先采用有利于保护健康的新技术、新材料并逐步替代危害严重的（第二十三条）；监测工作场所职业病危害因素（第二十六条）；在劳动合同中如实告知危害和防护措施（第三十三条）；上岗前和在岗期间培训（第三十四条）；组织上岗前、在岗期间和离岗时的职业健康检查，费用由用人单位承担（第三十五条）。劳动者有权要求提供防护设施和用品，并拒绝没有职业病防护措施的作业（第三十九条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH Engineering Controls Database, Control of Wood Dust for Table Saws",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail50.html",
+   "locator": "Description of control; 'How well does this control work?' (page last reviewed 16 Nov 2018)",
+   "quote": "reduces wood dust emissions by greater than 90 percent",
+   "verified": true
+  },
+  {
+   "citation": "NIOSH Engineering Controls Database, Control of Dust Exposure for Random Orbital Hand Sanders",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail46.html",
+   "locator": "Description of control: extra exhaust and slotted sanding pad; about 90% less dust in tests",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+   "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+   "verified": true
+  },
+  {
+   "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+   "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+   "verified": true
+  },
+  {
+   "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+   "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+   "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1000 Air contaminants (Tables Z-1 to Z-3)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1000",
+   "locator": "searched full text: no entry for wood dust; entries for oil mist (mineral), propylene dichloride, antimony, trichloroethylene",
+   "quote": null,
+   "verified": true
+  }
+ ],
+ "notes": "IARC evaluated furniture and cabinet-making as Group 1 (see D3 iarc_notes); no source for substitution of wood itself exists, so substitution_examples is empty. EU: work involving hardwood dusts is listed in Annex I of Directive 2004/37/EC (read in the original text); softwood dust is not listed there. HSE and stopcarcinogensatwork.eu hardwood-dust sheets were not reachable."
+}

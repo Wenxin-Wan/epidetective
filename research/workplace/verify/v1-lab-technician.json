@@ -1,0 +1,145 @@
+{
+ "_about": "V1 source check of D3 links for lab-technician. Verifier V1-chemicals-mining, 2 December 2026. Sources were re-downloaded and opened independently (IARC PDFs text-extracted and searched; EU-OSHA WES PDF; CAREX Canada pages; PMC via NCBI efetch). Verdict rules: supported = source states the claim; partly_supported = occurrence or part of the how/tier/period is supported but a component is not; not_supported = source does not support the link.",
+ "job": "lab-technician",
+ "items": [
+  {
+   "job": "lab-technician",
+   "agent": "Formaldehyde",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Short-term exposures to high levels (3 ppm and higher; ≥ 3.7 mg/m3) have been reported for embalmers, pathologists, and paper workers",
+     "locator": "Section 1.3.2"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Handling formaldehyde, specimens preserved in formaldehyde solution (formalin) or waste containing formaldehyde when working in a pathology lab 5%",
+     "locator": "Table 34 (WES)"
+    }
+   ],
+   "issues": [
+    "Confirmed for pathology/anatomy labs (WES Table 34: pathology lab 5%, grossing 4%, gross anatomy 6%). Setting-limited; D3 notes say so."
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "ortho-Toluidine",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-11_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Laboratory and medical personnel may be exposed when using ortho-toluidine for staining tissues",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Handling or coming in contact with ortho-toluidine during lab work tasks (in any type of scientific laboratory) 64%",
+     "locator": "Table 36 (WES)"
+    }
+   ],
+   "issues": [
+    "Confirmed: IARC 1.3.1 (laboratory personnel, tissue staining) and 1.2 (glucose reagent, tissue staining); WES 64% of exposed work in lab tasks."
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "4-Chloro-ortho-toluidine",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "workers in research laboratories who use this amine as a biological stain or in colorimetry",
+     "locator": "Section 1 summary"
+    }
+   ],
+   "issues": [
+    "Confirmed in Vol 99 summary section 5.1: 'workers in research laboratories who use this amine as a biological stain or in colorimetry'. This is the only sentence; no period, no data, research labs only. The source gives no basis for 'past_and_current'. Keep at low or drop; if kept, period should be 'unknown'."
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Benzene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-24_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Laboratory technicians",
+     "locator": "Table 1.3 (Capleton & Levy 2005)"
+    }
+   ],
+   "issues": [
+    "Full text opened: Table 1.3 lists 'Laboratory technicians' under 'Refinery' (CONCAWE data 1993-98), so refinery laboratory technicians do appear with measured benzene values, but the PDF text extraction scrambles the numbers and they cannot be read, so no level is confirmed. Data are 1990s refinery. 'how' is accurate but narrow (refinery); period 'past_and_current' not supported (mainly_past). Propose: keep only if page says 'refinery laboratory technicians, 1990s', else drop (decision 8)."
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Trichloroethylene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Using trichloroethylene during lab work tasks (in any type of scientific laboratory) 27%",
+     "locator": "Table 22 (WES)"
+    }
+   ],
+   "issues": [
+    "WES Table 22: using trichloroethylene during lab work tasks 27% of exposed workers, the most common circumstance (chem/pharma manufacturing 22%). Confirmed from full text. It is a share of exposed workers doing lab tasks in any scientific lab, not of lab technicians; wording already says so."
+   ]
+  }
+ ]
+}

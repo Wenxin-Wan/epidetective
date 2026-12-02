@@ -1,0 +1,479 @@
+{
+ "_about": "Research agent D4-chemicals-mining, 2 December 2026.  Controls per task (hierarchy of controls: eliminate/substitute, engineering, administrative, PPE last), plain wording by the agent, not copied. Read: eCFR (29 and 30 CFR), NIOSH pages and reports, EU Directive 2004/37/EC (Cellar), Chinese NHC, State Council and work-safety regulations on gov.cn. Not reachable: eur-lex, osha.gov, hse.gov.uk, nhc.gov.cn; those citations are verified:false. Chinese text is a draft for native review.",
+ "job": "dye-pigment-worker",
+ "job_name": "Dye and pigment worker",
+ "top3": [
+  {
+   "en": "Your employer must replace cancer-causing amines and dyes where technically possible; benzidine manufacture is banned in the EU.",
+   "zh": "在技术上可行时，用人单位必须替代致癌芳香胺和染料；联苯胺的生产在欧盟被禁止。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+    "locator": "Art 4(1)",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Weighing and charging powders should be done in closed systems or with continuous local exhaust; open-vessel work with the listed amines is banned in the US.",
+   "zh": "称量和投放粉料应在密闭系统中或在连续局部排风下进行；美国禁止对列管芳香胺敞口作业。",
+   "level": "engineering",
+   "source": {
+    "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+    "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer must provide clean protective clothing, washing and changing facilities, and health examinations, and you should not eat or drink in the work area.",
+   "zh": "用人单位必须提供干净的防护服、盥洗和更衣设施及健康检查；作业区内不得饮食。",
+   "level": "administrative",
+   "source": {
+    "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+    "locator": "Art 10(1)-(2); Art 14",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzidine",
+     "Chromium(VI) compounds",
+     "Cadmium & cadmium compounds",
+     "Textile manufacturing industry"
+    ],
+    "task": "weigh-mix-dyes"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use dyes and pigments that do not contain or release the listed carcinogens; check the safety data sheet (SDS / 安全技术说明书).",
+      "zh": "选用不含、不释放列管致癌物的染料和颜料；查看安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust at weighing and mixing points; charge from closed containers.",
+      "zh": "称量、配料点设局部排风；从密闭容器投料。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Wash hands, forearms, face and neck on leaving areas with the listed amines; no food or drink there.",
+      "zh": "离开接触列管芳香胺的区域时洗手、前臂、脸和颈；区内不得饮食。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Clean protective clothing and gloves; fitted respirator with particulate filter for powders, trained.",
+      "zh": "干净的防护服和手套；粉料作业用带颗粒过滤器、经适合性检验的呼吸器，并受培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 4(1) reduction and replacement",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1200 Hazard Communication (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(g) safety data sheets; (h) employee training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Cadmium and chromium(VI) pigment controls rest on general duty (Directive Art 5); no pigment-specific source read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzidine",
+     "Textile manufacturing industry"
+    ],
+    "task": "vat-jet-dyeing"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do not use benzidine-based dyes; some dyes carry benzidine as a contaminant, so buy from suppliers who can show it is absent.",
+      "zh": "不要使用以联苯胺为基础的染料；有些染料含联苯胺杂质，应选能证明不含的供应商。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Automatic dosing of dye liquors and covered vats reduce splashing and powder handling (design measure).",
+      "zh": "自动加料和有盖染缸可减少飞溅和接触粉料（设计措施）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Training on the hazards and on safe handling; health surveillance, including for bladder-cancer symptoms, is for the employer's doctor to set.",
+      "zh": "进行危害和安全操作培训；健康监护由用人单位的医生安排。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and splash protection when handling liquors.",
+      "zh": "处理染液时戴手套并防溅。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzidine",
+     "url": "https://publications.iarc.who.int/download/mono100F-7_new.pdf",
+     "locator": "Section 1.1.2 and 1.3.2: manufacture prohibited; benzidine-based dyes can contain benzidine",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 11 training; Art 14",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Automatic dosing and covered vats are not backed by a source read; flagged verified false for that bullet."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzidine",
+     "2-Naphthylamine",
+     "4-Aminobiphenyl",
+     "ortho-Toluidine",
+     "4-Chloro-ortho-toluidine",
+     "Auramine production",
+     "Magenta production"
+    ],
+    "task": "dye-synthesis"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Auramine manufacture is itself a listed carcinogenic process in the EU: replace it where technically possible.",
+      "zh": "金胺生产本身被列入欧盟致癌工艺：技术上可行时应替代。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Closed system for all steps; transfers and charging under continuous local exhaust; open-vessel work with the listed amines is prohibited (US).",
+      "zh": "所有步骤采用密闭系统；转料和投料在连续局部排风下进行；美国禁止对列管芳香胺敞口作业。"
+     },
+     {
+      "en": "Regulated area kept under negative pressure.",
+      "zh": "管控区保持负压。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Pre-assignment and yearly medical examinations; emergency showers and decontamination after any release.",
+      "zh": "上岗前和每年体检；发生泄漏后立即淋浴和去污。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Impervious clothing and fitted respirator or supplied air as set by the standard; shower at the end of the day.",
+      "zh": "按标准配不透水防护服和适合性检验合格的呼吸器或供气装置；下班淋浴。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC consolidated text 02004L0037-20240408, Annex I (as recorded by the D5 limits agent; not re-read here)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Annex I rows 1, 4, 6, 8",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(2)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Chromium(VI) compounds",
+     "Cadmium & cadmium compounds",
+     "Textile manufacturing industry"
+    ],
+    "task": "handle-powders"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Enclose and exhaust powder handling at source; clean up by wet methods or HEPA vacuum, not dry sweeping or compressed air.",
+      "zh": "粉料操作在源头密闭并排风；清扫用湿法或高效过滤吸尘，不要干扫或用压缩空气吹。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Exposure monitoring and information on the dust hazard.",
+      "zh": "暴露监测和粉尘危害告知。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fitted respirator with particulate filter, trained; not an ordinary dust mask.",
+      "zh": "适合性检验合格的颗粒物呼吸器并经培训；不是普通口罩。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(5)(c)-(d)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Wet cleaning/HEPA vacuum is from the silica standard (1910.1053(h)) used as an analogy for dust; no dye-powder source read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzidine",
+     "2-Naphthylamine",
+     "Chromium(VI) compounds"
+    ],
+    "task": "clean-vessels"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Maintenance and cleaning of contaminated vessels follows a decontamination procedure with a shower afterwards.",
+      "zh": "清洗受污染容器须按去污程序，结束后淋浴。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Impervious garments, gloves, boots and supplied-air hood where the listed amines could be contacted.",
+      "zh": "可能接触列管芳香胺时，穿不透水服、戴手套、穿靴并使用供气头罩。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Benzidine manufacture is prohibited in the EU; benzidine-based dyes can still carry benzidine as a contaminant.",
+   "zh": "欧盟禁止生产联苯胺；以联苯胺为基础的染料仍可能含联苯胺杂质。",
+   "source": {
+    "citation": "IARC Monographs Vol. 100F (2012), Benzidine",
+    "url": "https://publications.iarc.who.int/download/mono100F-7_new.pdf",
+    "locator": "Section 1.1.2; 1.3.2",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "13 carcinogens standard, 29 CFR 1910.1003",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国务院 (via 中国政府网)",
+   "title": "使用有毒物品作业场所劳动保护条例 (国务院令第352号)",
+   "url": "https://www.gov.cn/gongbao/content/2002/content_61500.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1)) and follow 29 CFR 1910.1003 for the 13 listed carcinogens (including benzidine, 2-naphthylamine, 4-aminodiphenyl); the standard does not apply to mixtures below 0.1% (1%) of the listed substances (1910.1003(a)(2)). Hazard communication applies (1910.1200).",
+   "zh": "雇主须使工作场所没有已知的严重危害（第5(a)(1)条），并对13种列管致癌物（含联苯胺、2-萘胺、4-氨基联苯）遵守29 CFR 1910.1003；含量低于0.1%（部分1%）的混合物不适用（1910.1003(a)(2)）。危害告知（1910.1200）适用。"
+  },
+  "cn": {
+   "en": "The employer is responsible for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and pay for occupational health examinations (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+   "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+   "locator": "Arts 4, 5, 10, 14",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC consolidated text 02004L0037-20240408, Annex I (as recorded by the D5 limits agent; not re-read here)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Annex I rows 1, 4, 6, 8",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+   "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard Communication (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(g) safety data sheets; (h) employee training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十二、十五、十六、十八、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "section 5(a)(1) (osha.gov not reachable from this session; not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Several bullets are design measures with no dye-specific source read (flagged in item notes). 4-aminobiphenyl link is low confidence in D3. o-Toluidine, 4-chloro-o-toluidine not on the OSHA 13-carcinogens list. No Chinese dye-industry source read."
+}

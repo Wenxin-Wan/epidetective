@@ -1,0 +1,256 @@
+{
+ "_about": "D3 job x agent links for 'lab-technician'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level. Reconciled 2 December 2026 against V1 (source check) and V2 (blind re-derivation); see verify/reconcile-lab-technician.json.",
+ "job": "lab-technician",
+ "job_name": "Laboratory technician",
+ "tasks": [
+  {
+   "id": "prepare-solvents",
+   "en": "preparing and handling solvents",
+   "zh": "配制使用有机溶剂"
+  },
+  {
+   "id": "fixation-staining",
+   "en": "tissue fixation and staining",
+   "zh": "甲醛固定、染色"
+  },
+  {
+   "id": "cytostatics",
+   "en": "handling cytostatics and mutagens",
+   "zh": "处理细胞毒药物、致突变物"
+  },
+  {
+   "id": "radiochemistry",
+   "en": "radiochemistry work",
+   "zh": "放射化学操作"
+  },
+  {
+   "id": "fume-cupboard-waste",
+   "en": "fume-cupboard work and waste",
+   "zh": "通风橱操作、废液处理"
+  }
+ ],
+ "items": [
+  {
+   "job": "lab-technician",
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "fixation-staining",
+     "en": "tissue fixation and staining",
+     "zh": "甲醛固定、染色"
+    }
+   ],
+   "products": [
+    {
+     "en": "formalin (formaldehyde solution) for tissue specimens",
+     "zh": "福尔马林（甲醛溶液）固定标本"
+    }
+   ],
+   "how": {
+    "en": "Fixing and grossing tissue in formalin in pathology and anatomy labs releases formaldehyde vapour.",
+    "zh": "病理、解剖实验室用福尔马林固定、取材时会释放甲醛蒸气。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 29 (Formaldehyde)",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.3.2",
+     "quote": "Short-term exposures to high levels (3 ppm and higher; ≥ 3.7 mg/m3) have been reported for embalmers, pathologists, and paper workers",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.6, Table 34",
+     "quote": "Handling formaldehyde ... when working in a pathology lab 5%; grossing 4%; gross anatomy lab 6% (of exposed workers)",
+     "verified": true
+    }
+   ],
+   "notes": "Applies to pathology/anatomy settings, not every lab. WES shares are of exposed workers."
+  },
+  {
+   "job": "lab-technician",
+   "agent": "ortho-Toluidine",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "fixation-staining",
+     "en": "tissue fixation and staining",
+     "zh": "甲醛固定、染色"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "o-Toluidine is used in tissue stains and a glucose reagent; air levels are reported low.",
+    "zh": "邻甲苯胺用于组织染色和血糖试剂，空气浓度报告较低。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 11 (o-Toluidine)",
+     "url": "https://publications.iarc.who.int/download/mono100F-11_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Laboratory and medical personnel may be exposed when using ortho-toluidine for staining tissues",
+     "verified": true
+    },
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.7, Table 36",
+     "quote": "Handling o-toluidine during lab work tasks 64% of those exposed",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "lab-technician",
+   "agent": "4-Chloro-ortho-toluidine",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "unknown",
+   "tasks": [
+    {
+     "id": "fixation-staining",
+     "en": "tissue fixation and staining",
+     "zh": "甲醛固定、染色"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Research-laboratory workers use it as a biological stain or in colorimetry; the source gives no period and no measurements.",
+    "zh": "研究实验室工作人员将其用作生物染色剂或比色；来源未给出时期和实测数据。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
+     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+     "locator": "Section 1 summary",
+     "quote": "workers in research laboratories who use this amine as a biological stain or in colorimetry",
+     "verified": true
+    }
+   ],
+   "notes": "Single IARC sentence (Vol 99, summary section 5.1); research laboratories only; likely rare today. Period unknown (value 'unknown' is outside the D3 enum, see summary)."
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Laboratory technicians in refineries (CONCAWE data, 1993-98) appear in IARC's table of measured benzene exposures, and CAREX Canada lists laboratory technicians among exposed workers.",
+    "zh": "IARC苯接触实测表列有炼油厂化验员（CONCAWE数据，1993-98年），CAREX加拿大也将化验员列为接触人群。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), chapter 24 (Benzene)",
+     "url": "https://publications.iarc.who.int/download/mono100F-24_new.pdf",
+     "locator": "Table 1.3 (Capleton & Levy 2005)",
+     "quote": "Laboratory technicians",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational exposures overview",
+     "quote": "Other occupations such as steel workers, printers, rubber workers, shoemakers, laboratory technicians, and gas station employees were also identified as exposed.",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Table 1.3 numbers could not be read from the text extraction, so no level is given. Laboratory work is named by both IARC and CAREX Canada, which meets the coordinator's rule for lab-technician."
+  },
+  {
+   "job": "lab-technician",
+   "agent": "N,N-Dimethylformamide",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "IARC's table of airborne DMF includes Chinese laboratories, with means of 1.2 and 0.6 mg/m3 (1992).",
+    "zh": "IARC的二甲基甲酰胺空气浓度表列有中国实验室，平均浓度为1.2和0.6 mg/m3（1992年）。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
+     "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Laboratory A",
+     "verified": true
+    }
+   ],
+   "notes": "Added from V2; awaiting its own V1 check. The quote locates the table row ('Laboratory A'); values are V2's reading of Cai 1992. IARC names laboratory work, which meets the coordinator's rule.",
+   "added_from_v2": true
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Ethylene oxide; 1,3-Butadiene; Arsenic; Cadmium; Chromium(VI); Nickel; Cobalt",
+   "reason": "WES lists lab work as one circumstance (3-18% of exposed) but not the leading one; strict rule: lab work must be the leading WES circumstance or be corroborated by IARC."
+  },
+  {
+   "agent": "Dichloromethane",
+   "reason": "IARC table lists laboratory workers (Japan) with no details."
+  },
+  {
+   "agent": "X- and gamma-radiation",
+   "reason": "WES: 5% of exposed in lab radiation machines; radiochemistry unsourced."
+  },
+  {
+   "agent": "Cyclophosphamide and other cytostatics",
+   "reason": "No laboratory exposure documentation found."
+  },
+  {
+   "agent": "Bis(chloromethyl)ether",
+   "reason": "Only 14 laboratory staff in US 1981-83 survey."
+  },
+  {
+   "agent": "Trichloroethylene",
+   "reason": "Coordinator decision (decisions-d3.md item 14): for laboratory technicians an agent needs IARC or CAREX naming laboratory work; this link rested only on the EU-OSHA WES share of exposed workers doing lab tasks."
+  }
+ ],
+ "iarc_notes": []
+}

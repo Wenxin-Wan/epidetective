@@ -1,0 +1,32 @@
+{
+ "_about": "Reconciler, batch health-outdoor, radiology-staff, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/radiology-staff.json, v1-radiology-staff.json, v2-radiology-staff.json.",
+ "job": "radiology-staff",
+ "items": [
+  {
+   "agent": "X- and gamma-radiation",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "notes: IARC wording 'mean doses to medical radiation technologists in the US'; added the Chongqing radiotherapy/interventional dose remark (V1 minor)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T3",
+    "V2 type_or_tier: T3 exposure_sources - Agreement on agent and type; I used USRT film-badge dosimetry (mean thyroid dose 57 mGy), which would also support T2 if D3 cites IARC/UNSCEAR. D3 gives 'not_quantified', consistent with no job-level prevalence.",
+    "V2 T3 vs D3 T2: V2 says D3 tier acceptable if IARC/UNSCEAR cited; V1 confirmed the IARC Vol. 100D text"
+   ]
+  },
+  {
+   "agent": "Radioiodines, incl. iodine-131",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: V1: the only source is an external dose-rate phantom study; staff exposure, tracer preparation and internal intake not documented (type_tier=no, how partly). No staff exposure data. The X- and gamma-radiation link covers external radiation."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=partly)",
+    "V2 derived blind: task_specific T3"
+   ]
+  }
+ ]
+}

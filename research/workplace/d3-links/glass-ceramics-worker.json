@@ -1,0 +1,418 @@
+{
+ "_about": "D3 job x agent links for 'Glass and ceramics worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of other non-metallic mineral products 78.7% (n=245), sector level, any agent. Reconciled 2 December 2026 (V1 + V2, BRIEF-RECONCILE rules); links marked added_from_v2 await their own V1 check.",
+ "job": "glass-ceramics-worker",
+ "tasks": [
+  {
+   "id": "batch",
+   "en": "batch mixing of silica sand and additives",
+   "zh": "配料混合（石英砂）"
+  },
+  {
+   "id": "furnace",
+   "en": "furnace melting and forming",
+   "zh": "熔炉熔制成型"
+  },
+  {
+   "id": "grind-polish",
+   "en": "grinding and polishing glass",
+   "zh": "磨抛玻璃"
+  },
+  {
+   "id": "kiln",
+   "en": "kiln firing ceramics",
+   "zh": "窑炉烧制"
+  },
+  {
+   "id": "glaze",
+   "en": "glazing and decorating",
+   "zh": "上釉彩绘"
+  }
+ ],
+ "items": [
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Art glass / glass containers / pressed ware manufacture",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "furnace melting and forming",
+     "zh": "熔炉熔制成型"
+    },
+    {
+     "en": "batch mixing of silica sand and additives",
+     "zh": "配料混合（石英砂）"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "IARC judged work in art glass, glass container and pressed-ware manufacture to carry a probable cancer risk (Group 2A), with limited evidence for lung and stomach cancer.",
+    "zh": "IARC 认为艺术玻璃、玻璃容器和压制玻璃制品生产的工作很可能致癌（2A类），肺癌和胃癌证据有限。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Exposures in the glass manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 4.4 Evaluation",
+     "quote": "The manufacture of art glass, glass containers and pressed ware entails exposures that are probably carcinogenic to humans (Group 2A).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Exposures in the glass manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 4.2 Epidemiological studies",
+     "quote": "a reasonably consistent association with lung cancer ... and the finding of an increased risk for stomach cancers in several cohort and case-control studies",
+     "verified": true
+    }
+   ],
+   "notes": "Evaluation does not cover ceramics, flat glass or fibreglass; Vol. 58 exposure data are mainly 1970s-80s in Europe. The evaluation covers art glass, containers and pressed ware only (flat and special glass Group 3; fibre glass excluded); ceramics are not covered, so the T1 link holds for the glass half of the job only."
+  },
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "batch mixing of silica sand and additives",
+     "zh": "配料混合（石英砂）"
+    },
+    {
+     "en": "glazing and decorating",
+     "zh": "上釉彩绘"
+    },
+    {
+     "en": "kiln firing ceramics",
+     "zh": "窑炉烧制"
+    }
+   ],
+   "products": [
+    {
+     "en": "quartz sand, clay, flint, quartzite",
+     "zh": "石英砂、黏土、燧石、石英岩"
+    }
+   ],
+   "how": {
+    "en": "Handling and mixing sand, clay and quartz for glass and ceramics, spraying glaze and finishing release respirable silica dust.",
+    "zh": "搬运、混合玻璃和陶瓷用的石英砂、黏土，以及喷釉、整修时会产生可吸入的二氧化硅粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.5.2, Table 1.2 (main activities)",
+     "quote": "Glass, including fibreglass: raw material processing, sand, crushed quartz; Ceramics: mixing, moulding, glaze or enamel spraying, finishing",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica, Chinese pottery factories (Zhuang et al. 2001): pottery factories 0.116 mg/m3 (54 samples), China, 1988-89",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.5.2, Table 1.3 (arithmetic mean)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Silica (crystalline) profile",
+     "url": "https://www.carexcanada.ca/profile/silica_crystalline/",
+     "locator": "Epidemiology",
+     "quote": "strongest link in quarry and granite workers and workers involved in ceramic, pottery, refractory brick, and diatomaceous earth industries",
+     "verified": true
+    }
+   ],
+   "notes": "Chinese pottery factories 1988-89: mean respirable silica 0.116 mg/m3 (54 samples). Lung cancer risk in Chinese pottery workers partly explained by PAH co-exposure (Chen 2007)."
+  },
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "batch mixing of silica sand and additives",
+     "zh": "配料混合（石英砂）"
+    },
+    {
+     "en": "furnace melting and forming",
+     "zh": "熔炉熔制成型"
+    }
+   ],
+   "products": [
+    {
+     "en": "glass batch with arsenic oxide fining agent",
+     "zh": "含氧化砷澄清剂的玻璃配合料"
+    }
+   ],
+   "how": {
+    "en": "Arsenic oxides are added to glass batch as fining agent, so workers handling batch and furnaces can breathe dust or fume.",
+    "zh": "玻璃配合料中加入砷氧化物作澄清剂，配料和熔炉工人可能吸入粉尘或烟气。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, fining agents",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.2.3 Mixing and melting",
+     "quote": "Typically, about 0.3 wt% arsenic oxides or arsenates are added to the batch",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Exposures in the glass manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Other elements to which workers are exposed include antimony, arsenic, cadmium, manganese, selenium, nickel and chromium",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, arsenic measurements",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.3 (Chrostek et al. 1980)",
+     "quote": "Personal air monitoring of eight workers revealed arsenic concentrations of 2-11 ug/m3 (crystal glassworkers, mix and melt area and batch house)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and inorganic arsenic compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.5.2",
+     "quote": "Other industries or industrial activities where workers are or were exposed to arsenic include: ... glass-manufacturing, and the electronics industry.",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 58: 0.3% to 1.5% arsenic trioxide in batch; arsenic found in blowpipe samples in Sweden. Current share of arsenic-fined glass not documented in sources read."
+  },
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "furnace melting and forming",
+     "zh": "熔炉熔制成型"
+    },
+    {
+     "en": "grinding and polishing glass",
+     "zh": "磨抛玻璃"
+    }
+   ],
+   "products": [
+    {
+     "en": "lead crystal glass (about 30% lead)",
+     "zh": "铅晶质玻璃（含铅约30%）"
+    }
+   ],
+   "how": {
+    "en": "Lead crystal making and grinding or polishing of lead glass expose workers to lead dust and fume.",
+    "zh": "铅晶质玻璃生产和磨抛会使工人接触铅粉尘和铅烟。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, lead",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.1 and 1.3.2",
+     "quote": "In the production of heavy crystal glass (about 30% lead) and semi-crystal glass (< 10% lead), lead is an important source of occupational exposure.",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 58: blood lead measured in grinders/polishers and crystal plants; lead glazes in ceramics not read here (D2 lead)."
+  },
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Trivalent antimony",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "batch mixing of silica sand and additives",
+     "zh": "配料混合（石英砂）"
+    }
+   ],
+   "products": [
+    {
+     "en": "antimony trioxide fining agent",
+     "zh": "三氧化二锑澄清剂"
+    }
+   ],
+   "how": {
+    "en": "Antimony trioxide is used with arsenic as a fining agent, so batch handlers may be exposed.",
+    "zh": "三氧化二锑与砷一起作澄清剂，配料工人可能接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, fining agents",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.2.3",
+     "quote": "Sodium sulfate or arsenic and antimony trioxides are generally used (fining agents)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Exposures in the glass manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Other elements to which workers are exposed include antimony, arsenic, cadmium, manganese, selenium, nickel and chromium",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, antimony measurements",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.3 (Luedersdorf et al. 1987)",
+     "quote": "The airborne concentrations in the batch area exceeded the German technical exposure limit value of 300 ug/m3",
+     "verified": true
+    }
+   ],
+   "notes": "Explorer agent is trivalent antimony (Vol. 131, 2022, Group 2A); Vol. 58 exposure text predates it and gives no levels. German glassworks: batch-area air above 300 ug/m3, highest blood and urine antimony in batch workers (V1)."
+  },
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "batch mixing of silica sand and additives",
+     "zh": "配料混合（石英砂）"
+    }
+   ],
+   "products": [
+    {
+     "en": "cadmium-based glass colourants",
+     "zh": "镉系玻璃着色剂"
+    }
+   ],
+   "how": {
+    "en": "Cadmium compounds are used as colourants in glass.",
+    "zh": "镉化合物用作玻璃的着色剂。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, colouring agents",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.2.3 (colouring agents)",
+     "quote": "Common transition-metal oxides used in the glass industry include cobalt, nickel, chromium, iron, manganese, copper, vanadium and cadmium.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Exposures in the glass manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Other elements to which workers are exposed include antimony, arsenic, cadmium, manganese, selenium, nickel and chromium",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 58 lists cadmium among metals workers are exposed to; no concentrations. Glazes and the glazing task removed: Vol. 58 covers glass only (V1); a ceramics source would be needed."
+  },
+  {
+   "job": "glass-ceramics-worker",
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "en": "furnace maintenance, repair and insulation work",
+     "zh": "炉窑维修、保温作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos furnace insulation and protective clothing",
+     "zh": "炉体石棉保温材料、防护服"
+    }
+   ],
+   "how": {
+    "en": "Asbestos was used in glassworks to insulate hot furnaces and in protective clothing; the most exposed were probably construction and maintenance workers rather than production workers.",
+    "zh": "过去玻璃厂的炉体保温和防护服用石棉；接触最多的可能是建筑和维修工人，而不是生产工人。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 58 (1993), Glass manufacturing, asbestos",
+     "url": "https://publications.iarc.who.int/download/mono58-9.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "The workers who were exposed to the largest quantities of asbestos were probably construction and maintenance workers rather than those engaged in the actual production of glass",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 58 Section 1.3.1: exposure was greatest among construction and maintenance workers rather than production workers; this link therefore concerns furnace maintenance, not glass production jobs (V1)."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Nickel compounds",
+   "reason": "Found in Swedish blowpipe samples (Vol. 58) but no exposure levels."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "Chromium oxides as colourants; Cr(VI) not documented."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "CAREX EU glass products 8000 workers; minor."
+  },
+  {
+   "agent": "Coal-tar pitch / PAHs",
+   "reason": "PAHs in some glass processes and Chinese pottery (Vol. 58, 100C); PAHs not an explorer agent."
+  },
+  {
+   "agent": "Refractory ceramic fibres",
+   "reason": "Not an explorer agent."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "Continuous furnace operation: no source."
+  }
+ ]
+}

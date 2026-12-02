@@ -1,0 +1,236 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. `derived` was written and saved from jobs.json, explorer_agents.json and IARC Monograph PDFs (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120) that I downloaded and read before d3-links was opened; `diff` was added afterwards. Locators with '~' or '?' are approximate positions in the extracted PDF text; quotes are from the text. Entries with tier null are candidates I rejected.",
+ "job": "shipyard-worker",
+ "derived": [
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Asbestos, Section 1.? occupational exposure (Williams 2007b: shipyards ~2-fold greater than non-shipyard insulators)",
+     "quote": "Average fibre concentrations in US shipyards were about 2-fold greater",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 118 (2018), Welding, Molybdenum Trioxide, and Indium Tin Oxide",
+     "url": "https://publications.iarc.who.int/download/Vol118.pdf",
+     "locator": "Table 1.1",
+     "quote": "Shipyard welding",
+     "verified": true
+    }
+   ],
+   "note": "Mainly past; legacy asbestos still in repair/refit and ship breaking."
+  },
+  {
+   "agent": "Welding fumes",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2018), Welding, Molybdenum Trioxide, and Indium Tin Oxide",
+     "url": "https://publications.iarc.who.int/download/Vol118.pdf",
+     "locator": "Table 1.1 and Section 1.3 (shipyard personal/area measurements, e.g. Akbar-Khanzadeh 1993; Karlsen 1994)",
+     "quote": "Equipment repair, shipbuilding",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "UV emissions from welding",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2018), Welding, Molybdenum Trioxide, and Indium Tin Oxide",
+     "url": "https://publications.iarc.who.int/download/Vol118.pdf",
+     "locator": "Table 1.1",
+     "quote": "Arcs from welding guns",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Chromium (VI), Section 1.3, p. 151-152 (NIOSH: metal cutting on chromium-containing materials in ship breaking; welding)",
+     "quote": "metal cutting operations on chromium-containing materials in ship breaking; chromate-paint removal with abrasive blasting",
+     "verified": true
+    }
+   ],
+   "note": "Ship breaking and chromate paint removal; shipbuilding welding of stainless."
+  },
+  {
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Nickel compounds, Section 1.5.2 (Stridsklev 2007): grinders of stainless steel in a shipyard hall",
+     "quote": "Mean levels of airborne nickel were 18.9 ug/m3 (range, 1.8-88.6 ug/m3) in the shipyard",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Painter (occupational)",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Section 1.? Occupational exposure as a painter - Shipyards (Mikulski 1972; Cherry 1985)",
+     "quote": "shipyard painters working in small spaces of superstructures and in large holds were exposed to levels of benzene ranging from undetectable to 11 ppm",
+     "verified": true
+    }
+   ],
+   "note": "Spray/brush painting of hulls and tanks: solvents incl. benzene (older), dichloromethane paint stripper."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Silica, Table 1.2, p. 358",
+     "quote": "Shipbuilding and repair - Abrasive blasting - Sand",
+     "verified": true
+    }
+   ],
+   "note": "Mainly past with sand; slag/garnet now."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Section 1 (Jarrett 2003, shipyard paint removal; Booher 1988; Zedd)",
+     "quote": "Shipyard - Paint removal ... Lead ... 824-3187 ug/m3",
+     "verified": true
+    }
+   ],
+   "note": "Removal of old lead paint; abrasive blasting, grinding."
+  },
+  {
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Shipyards paragraph (Poland, Mikulski 1972)",
+     "quote": "benzene ranging from undetectable to 11 ppm",
+     "verified": true
+    }
+   ],
+   "note": "Old painters' solvents; mainly past."
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Shipyards paragraph (UK, Cherry 1985)",
+     "quote": "215 mg/m3 for a worker using paint stripper with dichloromethane as the main solvent",
+     "verified": true
+    }
+   ],
+   "note": "Single worker measurement; low."
+  },
+  {
+   "agent": "Magnetic fields, extremely low-frequency",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2018), Welding, Molybdenum Trioxide, and Indium Tin Oxide",
+     "url": "https://publications.iarc.who.int/download/Vol118.pdf",
+     "locator": "Section 1.3 ELF-EMF, Skotte & Hjollund 1997",
+     "quote": "the mean ELF-EMF exposure for the workday was 7.22 uT",
+     "verified": true
+    }
+   ],
+   "note": "Shipyard welders."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Painter (occupational)",
+    "why": "D3 deliberately replaced it with a cross-reference to the painter job (decisions-d3 item 7), so this is a policy decision, not an error. Vol. 98 gives shipyard-specific data (benzene up to 11 ppm in Polish shipyard painters; UK shipyard painters dichloromethane stripper 215 mg/m3; US shipyard lead paint removal 824-3187 ug/m3). If the policy changes, a T2 task_specific link is supportable.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+      "url": "https://publications.iarc.who.int/download/mono98.pdf",
+      "locator": "Section 1, Shipyards paragraph",
+      "quote": "shipyard painters working in small spaces of superstructures and in large holds were exposed to levels of benzene ranging from undetectable to 11 ppm",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Benzene; Dichloromethane",
+    "why": "Same Vol. 98 shipyard-painter measurements (T3 each, mainly_past for benzene). D3 lists benzene under the painter cross-reference and DCM as having no shipyard data; the Vol. 98 UK shipyard painter sentence is shipyard data.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+      "url": "https://publications.iarc.who.int/download/mono98.pdf",
+      "locator": "Shipyards paragraph (Cherry 1985)",
+      "quote": "215 mg/m3 for a worker using paint stripper with dichloromethane as the main solvent",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Magnetic fields, extremely low-frequency",
+    "why": "Vol. 118 s.1.3 measured shipyard welders at mean 7.22 uT (max 27.5 uT). D3 does not mention it for shipyard. Optional, T3.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 118 (2018), Welding, Molybdenum Trioxide, and Indium Tin Oxide",
+      "url": "https://publications.iarc.who.int/download/Vol118.pdf",
+      "locator": "Section 1.3 ELF-EMF",
+      "quote": "the mean ELF-EMF exposure for the workday was 7.22 uT",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why_doubtful": "Cited sources say arsenic is used in antifouling paints (Vol. 100C s.1.3; Vol. 100F painter table). That is product occurrence, not measured or documented worker exposure in shipyards; no shipyard measurement found. D3 marks low/mainly_past; I would downgrade to considered_not_included unless a shipyard source is found."
+   },
+   {
+    "agent": "Lead compounds, inorganic",
+    "why_doubtful": "Supported (Vol. 98 shipyard lead-paint removal measurements; Vol. 87 s.1.4.3). Low confidence is understated; arguably medium. Not doubtful."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Welding fumes; UV emissions from welding",
+    "d3": "T2 task_specific",
+    "v2": "T2 task_specific",
+    "why": "Agree. Vol. 118 has several shipyard measurement rows (Table 1.9 etc.)."
+   }
+  ]
+ }
+}

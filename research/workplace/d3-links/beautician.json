@@ -1,0 +1,154 @@
+{
+ "_about": "Research agent D3-energy-services, 2026-12-02. Job x agent links for one job, built from IARC Monographs (PDFs read in full text), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey overview report and, for T3 only, abstracts of peer-reviewed measurement studies (Europe PMC). Agent ids are the Cancer Evidence Explorer ids. Prevalence bands are given only where a source gives a figure; none of the sources gives a job-level share for these agents unless stated.",
+ "job": "beautician",
+ "job_note": "STRICT RESULT: No T1 or T2 link exists for beauticians or nail technicians (IARC did not evaluate the occupation; CAREX Canada, CAREX and WES do not name it for any explorer agent). Two T3 links (benzene, formaldehyde) rest on air measurements in beauty and nail salons in Iran, confirmed from full text by V1 at low confidence. Per decisions-d3 item 9 the page shows the 'not evaluated' state, with these measurement findings and their caveats, general protection guidance and a pointer to related jobs.",
+ "tasks": [
+  {
+   "id": "gel-acrylic-nails",
+   "en": "applying gel and acrylic nails",
+   "zh": "做甲油胶、水晶甲"
+  },
+  {
+   "id": "filing-buffing",
+   "en": "filing and buffing",
+   "zh": "打磨甲面"
+  },
+  {
+   "id": "solvents-removers",
+   "en": "using solvents and removers",
+   "zh": "使用卸甲水"
+  },
+  {
+   "id": "chemical-peels",
+   "en": "skin treatments with chemical peels",
+   "zh": "化学焕肤"
+  },
+  {
+   "id": "uv-lamp-curing",
+   "en": "UV lamp curing",
+   "zh": "UV灯固化"
+  }
+ ],
+ "items": [
+  {
+   "job": "beautician",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Tehran nail salons (n=49, technicians' breathing zone): mean benzene 10.58 +/- 9.62 ug/m3, below the NIOSH limit. Lahijan mixed beauty salons (n=15, short-term area samples): mean 20.62 ug/m3. Gonabad mixed beauty salons (n=22, 8-h room-centre samples): 1.96-43.66 ug/m3.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "solvents-removers",
+     "en": "using solvents and removers",
+     "zh": "使用卸甲水"
+    },
+    {
+     "id": "gel-acrylic-nails",
+     "en": "applying gel and acrylic nails",
+     "zh": "做甲油胶、水晶甲"
+    }
+   ],
+   "products": [
+    {
+     "en": "solvent-based nail products and removers",
+     "zh": "溶剂型指甲产品和卸甲水"
+    }
+   ],
+   "how": {
+    "en": "Benzene has been measured in the breathing zone of nail technicians, probably from solvent products and outdoor air in small, poorly ventilated salons.",
+    "zh": "在美甲师呼吸区测到过苯，可能来自溶剂产品和室外空气，小店通风不好时更明显。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Exposure assessment to BTEX in the air of nail salons in Tehran city, Iran. Heliyon 2023 (full text checked by V1)",
+     "url": "https://doi.org/10.1016/j.heliyon.2023.e18195",
+     "locator": "Full text: 49 nail salons, NIOSH 1501, technicians' breathing zone",
+     "quote": "benzene (10.58 ± 9.62µg/m3)",
+     "verified": true
+    },
+    {
+     "citation": "Measurement and health risks assessment of BTEX compounds exposure in beauty Lahijan City salons. Sci Rep 2024 (full text checked by V1)",
+     "url": "https://doi.org/10.1038/s41598-024-74857-9",
+     "locator": "Full text: 15 mixed beauty salons, 15-30 min area samples; indoor/outdoor ratio 3.04",
+     "quote": "the mean concentrations of benzene (20.62 µg/m3)",
+     "verified": true
+    },
+    {
+     "citation": "Beauty salon technicians' exposure to formaldehyde, benzene and acetaldehyde in Gonabad City. Sci Rep 2025 (full text checked by V1)",
+     "url": "https://doi.org/10.1038/s41598-025-24246-7",
+     "locator": "Full text: 22 mixed beauty salons, 8-h centre-of-room samples (units ug/m3)",
+     "quote": "ranged from 1.02 to 41.4, 1.96 to 43.66, and 41.71 to 79.41",
+     "verified": true
+    }
+   ],
+   "notes": "T3, low confidence, confirmed from full text by V1. Only the Tehran study is personal breathing-zone sampling in nail technicians; Lahijan and Gonabad are mixed-service salons with area samples. Levels are below the NIOSH limit. Lahijan's indoor/outdoor ratio of 3.04 suggests indoor sources, but products vs traffic is not established. No IARC, CAREX or job-exposure-matrix source names beauticians for benzene. Shown with 'no evaluated link' framing (decision 9)."
+  },
+  {
+   "job": "beautician",
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "No share of workers reported. Gonabad mixed beauty salons (n=22, 8-h room-centre samples): 1.02-41.4 ug/m3 (mean 22.92); all within the WHO guideline of 100 ug/m3.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Formaldehyde was measured in the air of beauty salons offering hair, nail and skin services; all values in this study were within the WHO guideline, and the source of the formaldehyde was not established.",
+    "zh": "在提供美发、美甲和护肤服务的美容院空气中测到过甲醛；这项研究里所有数值都在世卫组织准则值以内，甲醛的来源没有查明。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Beauty salon technicians' exposure to formaldehyde, benzene and acetaldehyde in Gonabad City. Sci Rep 2025 (full text checked by V1)",
+     "url": "https://doi.org/10.1038/s41598-025-24246-7",
+     "locator": "Full text: 22 mixed beauty salons, 8-h centre-of-room samples (units ug/m3)",
+     "quote": "Formaldehyde in indoor air of all the salons were within the WHO guideline",
+     "verified": true
+    }
+   ],
+   "notes": "T3, low confidence, weak: the study measures mixed beauty salons, not nail technicians separately, and all values were within the WHO guideline. Kumasi (mostly hairdressers) and the CAREX Canada 'nail hardeners < 5%' line (permitted content, not exposure) are not used. Formaldehyde is Group 1 (nasopharynx, leukaemia)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "UV radiation from nail curing lamps (no explorer agent; closest: UV-emitting tanning devices, Solar radiation)",
+   "reason": "Nail lamps are not an IARC-evaluated device. A 2025 scoping review (Int J Dermatol) found mainly UVA emissions complying with safety guidelines, with case reports of hand skin cancer in clients with long UV-nail history; the exposure concerns clients' hands, and no study of technicians' UV dose was found."
+  },
+  {
+   "agent": "Toluene, acetone, ethyl acetate, acrylates / methacrylates",
+   "reason": "Not classified as carcinogenic to humans by IARC (toluene Group 3; no acrylate in the explorer); also no fitting explorer id."
+  },
+  {
+   "agent": "Hairdresser or barber (occupational)",
+   "reason": "Vol. 99 evaluated hairdressers and barbers only; beauticians were not part of the evaluation (Finnish cohort: beauticians' ovarian cancer SIR 1.0, 95% CI 0.2-2.9, 3 cases)."
+  },
+  {
+   "agent": "Dichloromethane, Trichloroethylene, 1,1,1-Trichloroethane",
+   "reason": "No source documents these in beauty therapy or nail work."
+  },
+  {
+   "agent": "Talc (perineal use)",
+   "reason": "Consumer use only; Group 2A refers to perineal use."
+  },
+  {
+   "agent": "Night shift work / Solar radiation",
+   "reason": "No beautician-specific source."
+  },
+  {
+   "agent": "Formaldehyde: Kumasi salons and CAREX Canada 'nail hardeners < 5%'",
+   "reason": "Kumasi salons are mostly hairdressers (area samples), and the CAREX Canada line is a regulated product content, not worker exposure (V1)."
+  }
+ ]
+}

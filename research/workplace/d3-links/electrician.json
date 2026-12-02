@@ -1,0 +1,142 @@
+{
+ "_about": "D3 job x agent links, batch 'construction', written 2 Dec 2026 by research agent D3-construction (Claude) from IARC Monograph texts, EU-OSHA WES 2022-23 (read in full PDF), AWES figures via exposure-atlas/data/sectors.json, CAREX Canada profile pages and peer-reviewed reviews. Sector-level prevalence bands are sector figures, not job figures. Not yet human-reviewed. Reconciled 2 Dec 2026 with V1 and V2 (verify/reconcile-electrician.json): dropped, rescoped or re-banded links as recorded there.",
+ "job": {
+  "id": "electrician",
+  "name": {
+   "en": "Electrician",
+   "zh": "电工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "drill-chase",
+   "en": "drilling and chasing walls and ceilings",
+   "zh": "墙面开槽、顶面钻孔"
+  },
+  {
+   "id": "solder-cable",
+   "en": "soldering and cable work",
+   "zh": "焊锡、电缆接头"
+  },
+  {
+   "id": "old-buildings",
+   "en": "working in old buildings with asbestos-containing boards",
+   "zh": "旧建筑内作业(石棉板)"
+  },
+  {
+   "id": "plant-maint",
+   "en": "maintenance in plants",
+   "zh": "工厂设备维护"
+  },
+  {
+   "id": "line-work",
+   "en": "outdoor line work",
+   "zh": "户外线路作业"
+  }
+ ],
+ "items": [
+  {
+   "job": "electrician",
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "The only EU survey figure (6.7%, EU-OSHA WES 2022-23) is for civil-engineering workers, not this trade, so no band is shown.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "drill-chase",
+     "en": "drilling and chasing walls and ceilings",
+     "zh": "墙面开槽、顶面钻孔"
+    },
+    {
+     "id": "old-buildings",
+     "en": "working in old buildings with asbestos-containing boards",
+     "zh": "旧建筑内作业(石棉板)"
+    },
+    {
+     "id": "plant-maint",
+     "en": "maintenance in plants",
+     "zh": "工厂设备维护"
+    }
+   ],
+   "products": [
+    {
+     "en": "asbestos insulation boards, sprayed coatings and cement sheets in older buildings and plants",
+     "zh": "旧建筑、工厂里的石棉保温板、喷涂层、石棉水泥板"
+    }
+   ],
+   "how": {
+    "en": "Electricians drill, cut and pull cable through old asbestos-containing boards, ceilings and insulation, which releases fibres.",
+    "zh": "电工在旧建筑、旧厂房里钻孔、开槽、穿线,碰到含石棉的板材、顶棚和保温层,会释放石棉纤维。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Asbestos: occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
+     "locator": "Occupational exposures overview",
+     "quote": "the largest exposed groups are carpenters (36,000 workers exposed), construction trades helpers and labourers (36,000 workers exposed), electricians (21,000 workers exposed)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.5, Williams et al. 2007a",
+     "quote": "For all other occupations, with the exception of labourers, estimated 8h-TWA exposure estimates were at least 50- to 100-fold less than that of insulators.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Section 1.5",
+     "quote": "insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers, and maintenance workers",
+     "verified": true
+    }
+   ],
+   "notes": "Exposure was much lower than for insulators, but electricians are in CAREX Canada's top four groups today. Mainly past in new-build work; still possible in old buildings (Chinese building stock not checked)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Magnetic fields, extremely low-frequency",
+   "reason": "Left out on purpose in version 1 (decision 4): the IARC 2B rating rests on residential fields and childhood leukaemia; IARC Vol. 80 found adult occupational evidence inconsistent."
+  },
+  {
+   "agent": "Welding fumes",
+   "reason": "IARC Vol. 118 Table 1.5 shows 36-52% of job periods for 'electrical and electronic equipment mechanics and fitters' (equipment trades, not building electricians) and the category includes soldering fume, which IARC did not evaluate."
+  },
+  {
+   "agent": "Creosotes / Pentachlorophenol",
+   "reason": "Treated utility poles: CAREX Canada names electrical power line and cable workers, a separate job from building electricians. Candidate for a 'line worker' job."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "No job-level source; sector-level only and much work is indoors."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "reason": "D2 lead for solders; no source read."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "No source."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "reason": "V1: occurs only 'partly'; no source names electricians (IARC and CAREX silica rankings omit them); link rests on task inference and a construction-sector figure; V2 doubtful."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "V1: occurs only 'partly', proposed drop; WES Table 46 solder row covers all jobs and nothing links electricians; V2 doubtful."
+  },
+  {
+   "agent": "Polychlorinated biphenyls",
+   "reason": "V1: occurs only 'partly'; IARC Vol. 107 names repair of PCB equipment, not electricians; V2 doubtful."
+  }
+ ]
+}

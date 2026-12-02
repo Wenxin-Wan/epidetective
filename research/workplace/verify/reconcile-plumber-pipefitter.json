@@ -1,0 +1,63 @@
+{
+ "_about": "Reconciler, batch construction, plumber-pipefitter, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/plumber-pipefitter.json, v1-plumber-pipefitter.json, v2-plumber-pipefitter.json.",
+ "job": "plumber-pipefitter",
+ "items": [
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "basis: removed unchecked AWES figure; WES sector band kept (plumbers and pipefitters named by CAREX/IARC)",
+    "prevalence set to not_quantified: WES civil-engineering figure does not describe this trade (decision 11)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past high",
+    "coordinator decision (decisions-d3.md)"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "confidence high -> medium (V2)",
+    "how: removed unsourced 'lead pipes' and lead solder wording (V1); tasks cleared",
+    "period kept past_and_current: WES 2022-23 Table 46 is a current finding, so V2's mainly_past is not adopted"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 mainly_past low",
+    "V2 extra_in_d3: Supported by CAREX Canada (plumbers 26,000 exposed) but period 'past_and_current' and confidence 'high' look too strong given the decline of lead pipe and lead solder (Vol 87). Suggest mainly_past or medium.",
+    "V2 type_or_tier: Vol 87 describes the use only and says it declined; CAREX is the better source D3 found.",
+    "WES band kept: plumbers named a core lead group by CAREX Canada"
+   ]
+  },
+  {
+   "agent": "Welding fumes",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "confidence medium -> low (V2: IARC says frequency of welding in plumbers is unclear)",
+    "removed the CAREX labourers and WES lead-welding sources, which do not concern plumbers (V1)",
+    "how reworded to the IARC Vol. 118 Section 1.1.5 statement"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2: not derived blind",
+    "V2 extra_in_d3: IARC Vol 118 states welding frequency in plumbers/pipefitters is 'not normally clear' and excludes them; Table 1.5 does not report plumbers. Link rests on task description. Suggest drop, or low confidence not_quantified (D3 says medium).",
+    "Kept: V1 occurs=yes (IARC Vol. 118 names plumbers), so rule 1 does not apply despite V2's doubt"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2 current medium"
+   ]
+  }
+ ]
+}

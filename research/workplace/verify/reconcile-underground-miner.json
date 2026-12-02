@@ -1,0 +1,81 @@
+{
+ "_about": "Reconciliation of V1 and V2 into the final D3 file for underground-miner, 2 December 2026, under verify/BRIEF-RECONCILE.md. final: confirmed = keep or fix, rejected = drop (moved to considered_not_included), pending_v1 = added from V2, awaiting its own V1 check.",
+ "job": "underground-miner",
+ "items": [
+  {
+   "agent": "Haematite mining (underground)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (Group 1 evaluation; Chinese cohort SMR 3.7)",
+    "V2: derived independently"
+   ]
+  },
+  {
+   "agent": "Radon-222 & decay products",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: derived independently"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence basis now names the WES sector and says most respondents were quarry workers (coordinator rule b)",
+    "level stays sector"
+   ],
+   "basis": [
+    "V1: supported; sector group is about three quarters quarrying, page must not imply underground",
+    "V2: sector label correct",
+    "Rule 3: silica is a core agent for mining, band kept at sector level"
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence basis now names the WES sector and says most respondents were quarry workers (coordinator rule b)",
+    "level stays sector"
+   ],
+   "basis": [
+    "V1: supported; same sector caveat",
+    "V2: sector label correct",
+    "Rule 3: diesel exhaust for underground miners is the named example of a core group, band kept"
+   ]
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence band 'some' (sector) -> not_quantified (rule 3: not a core exposed group)",
+    "how reworded to match WES (copper or gold mined or quarried is a circumstance)"
+   ],
+   "basis": [
+    "V1: supported; 'how' not literally in WES, suggests rewording",
+    "V2: sector level correct",
+    "Rule 3: WES sector band kept only for core groups"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: supported at sector level; circumstance not given; sector mostly quarrying",
+    "V2: agrees with D3 (sector level)",
+    "Rule 1 (third clause) and rule 3: sector inference only, not a core group. Judgement call, see summary"
+   ]
+  }
+ ]
+}

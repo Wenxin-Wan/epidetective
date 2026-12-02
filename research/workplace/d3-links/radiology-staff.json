@@ -1,0 +1,130 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-radiology-staff.json).",
+ "job": {
+  "id": "radiology-staff",
+  "name": {
+   "en": "Radiographer and radiology staff",
+   "zh": "放射科技师、介入放射人员"
+  }
+ },
+ "tasks": [
+  {
+   "id": "xray-ct",
+   "en": "X-ray and CT imaging",
+   "zh": "X线、CT检查"
+  },
+  {
+   "id": "fluoro-interventional",
+   "en": "fluoroscopy and interventional procedures",
+   "zh": "透视及介入手术"
+  },
+  {
+   "id": "brachy-radiotherapy",
+   "en": "brachytherapy and radiotherapy",
+   "zh": "近距离治疗、放疗"
+  },
+  {
+   "id": "nuclear-medicine",
+   "en": "nuclear medicine tracer preparation",
+   "zh": "核素药物制备"
+  },
+  {
+   "id": "mobile-radiography",
+   "en": "mobile radiography at bedside",
+   "zh": "床旁摄片"
+  }
+ ],
+ "items": [
+  {
+   "job": "radiology-staff",
+   "agent": "X- and gamma-radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "EU-OSHA WES gives 2.5% of all workers exposed to ionising radiation and circumstances, not a share of radiology staff.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "xray-ct",
+     "en": "X-ray and CT imaging",
+     "zh": "X线、CT检查"
+    },
+    {
+     "id": "fluoro-interventional",
+     "en": "fluoroscopy and interventional procedures",
+     "zh": "透视及介入手术"
+    },
+    {
+     "id": "brachy-radiotherapy",
+     "en": "brachytherapy and radiotherapy",
+     "zh": "近距离治疗、放疗"
+    },
+    {
+     "id": "mobile-radiography",
+     "en": "mobile radiography at bedside",
+     "zh": "床旁摄片"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Staff stand near X-ray, CT, fluoroscopy and radiotherapy equipment and get small doses of radiation, higher in interventional work and in the past.",
+    "zh": "工作人员在X光、CT、透视和放疗设备旁工作，会受到小剂量辐射；介入手术中较高，过去更高。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), X- and gamma-radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Section 1 (Exposure data), Occupational exposures",
+     "quote": "Occupational exposure to radiation occurs during nuclear power production and fuel recycling, military activities, industrial operations, flying and medical procedures",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.3, Table 5",
+     "quote": "Working with or near machines that used X-rays for interventional radiography in a medical facility",
+     "verified": true
+    },
+    {
+     "citation": "A 10-year retrospective repeated cross-sectional study of occupational radiation exposure trends among radiology staff in two tertiary hospitals in Chongqing. Front Public Health 2026",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13485746/",
+     "locator": "Abstract, Results",
+     "quote": "Interventional radiology staff consistently had the highest mean doses among all categories in both hospitals.",
+     "verified": true
+    },
+    {
+     "citation": "Occupational Radiation Dose Trends in U.S. Radiologic Technologists Assisting with Fluoroscopically Guided Interventional Procedures, 1980-2020. J Vasc Interv Radiol 2024",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11194154/",
+     "locator": "Abstract, Results",
+     "quote": "Occupational doses corresponding to assistance with FGIP were generally low but varied with exposure frequency, procedure type, and proximity to patients.",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Vol. 100D: mean doses to medical radiation technologists in the US fell from 100 mSv/yr before 1940 to 2.3 mSv/yr (1977-84). The radiographer occupation itself has no IARC group. A Chongqing hospital study (PMC13485746) shows radiotherapy staff with the highest single annual dose (45.42 mSv in 2017) and interventional radiology staff with the highest mean doses."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Phosphorus-32",
+   "reason": "Medical use for patients (IARC 100D); no staff exposure data."
+  },
+  {
+   "agent": "Radium, radon, thorium, plutonium",
+   "reason": "Historical or non-medical settings in the sources read."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "reason": "Sterilisation staff only; not radiology."
+  },
+  {
+   "agent": "Radioiodines, incl. iodine-131",
+   "reason": "V1: the only source is an external dose-rate phantom study; staff exposure, tracer preparation and internal intake not documented (type_tier=no, how partly). No staff exposure data. The X- and gamma-radiation link covers external radiation."
+  }
+ ],
+ "iarc_notes": []
+}

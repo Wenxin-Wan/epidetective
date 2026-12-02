@@ -1,0 +1,124 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "carpenter-joiner",
+ "derived": [
+  {
+   "agent": "Carpentry and joinery",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 25 (1981), Carpentry and joinery",
+     "url": "https://publications.iarc.who.int/download/mono25.pdf",
+     "locator": "Carpentry and joinery, pp. 139-150; Suppl. 7 (1987) p. 378 (Group 2B)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "IARC Vol 25 / Suppl 7 evaluated the occupation (2B)."
+  },
+  {
+   "agent": "Wood dust",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust, Table 1.3 (Spee et al. 2007)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.3, Carpenters, building projects, the Netherlands",
+     "quote": "Task-based exposure survey of 26 carpenters at 13 building projects",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood dust, Table 1.2 (WOODEX)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.2",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Wood dust profile, Occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/wood_dust/",
+     "locator": "Occupational Exposures overview",
+     "quote": "The largest occupational group exposed to wood dust are carpenters.",
+     "verified": true
+    }
+   ],
+   "note": "Sawing, sanding; GM 3.3 mg/m3 on Dutch building projects; joinery industry 71% exposed (EU WOODEX)."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Asbestos profile, Occupational exposures",
+     "url": "https://www.carexcanada.ca/profile/asbestos/",
+     "locator": "Occupational Exposures overview",
+     "quote": "By occupation, the largest exposed groups are carpenters, construction trades helpers and labourers, electricians, and janitors",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, Section 1.3 (Williams et al. 2007a,b)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Asbestos, 1.3 Occupational exposure, p. 226",
+     "quote": "(insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers",
+     "verified": true
+    },
+    {
+     "citation": "Italian Mesothelioma Register by job title in construction (Med Lav 2023)",
+     "url": "https://europepmc.org/article/PMC/PMC10281067",
+     "locator": "Abstract",
+     "quote": "certain exposure, in descending order, insulator, plumbing, carpenter, mechanic, bricklayer, electrician, machine operator, plasterer, building contractor, painter, and laborer",
+     "verified": true
+    }
+   ],
+   "note": "Working in older buildings; CAREX Canada names carpenters first."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde, Table 1.1 (CAREX EU)",
+     "url": "https://publications.iarc.who.int/123",
+     "locator": "Formaldehyde, 1.3 Table 1.1",
+     "quote": "Construction 60000",
+     "verified": true
+    }
+   ],
+   "note": "Board adhesives, varnishing; only sector-level (construction 60,000 EU) in the source opened."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Pentachlorophenol",
+    "why_doubtful": "One 1986 biomonitoring study in furniture joiners; period 'mainly_past' assumed; no source for carpenters in construction. Suggest drop or T3 low."
+   },
+   {
+    "agent": "Solar radiation",
+    "why_doubtful": "Sector-level only; D3 notes joinery workshop carpenters have none. Suggest drop or not_quantified/low."
+   },
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "why_doubtful": "IARC wood-dust text mentions silica only generally; Vol 100C Table 1.3 shows carpenters/painters below detection in an Ontario study. Band 'most' (construction sector) overstates. Suggest not_quantified/low."
+   },
+   {
+    "agent": "Formaldehyde",
+    "why_doubtful": "Plausible and I derived it at low confidence; evidence is sector-level or past varnishing values."
+   }
+  ],
+  "type_or_tier": []
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/beautician.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
+ "job": "beautician",
+ "derived": [
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Exposure of formal and informal nail technicians to organic solvents found in nail products. Front Public Health 2023",
+     "url": "https://europepmc.org/article/PMC/PMC10193029",
+     "locator": "Introduction",
+     "quote": "Some nail polishes contain harmful substances such as toluene, dibutyl phthalate (DBP) and formaldehyde, commonly known as the ‘toxic trio’",
+     "verified": true
+    },
+    {
+     "citation": "Beauty salon technicians' exposure to formaldehyde, benzene and acetaldehyde in Gonabad City. Sci Rep 2025",
+     "url": "https://europepmc.org/article/PMC/PMC12630886",
+     "locator": "Abstract",
+     "quote": "Indoor levels of formaldehyde, benzene and acetaldehyde were measured in 22 randomly selected beauty salons.",
+     "verified": true
+    }
+   ],
+   "note": "The nail study did not measure formaldehyde itself; the Gonabad study measured it in mixed hair and beauty salons (1.02-41.4 ug/m3). Evidence for nail-technician breathing-zone formaldehyde not found in the sources I opened."
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "period": "current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Exposure of formal and informal nail technicians to organic solvents found in nail products. Front Public Health 2023",
+     "url": "https://europepmc.org/article/PMC/PMC10193029",
+     "locator": "Table 2",
+     "quote": "Benzene detected in 17.2% (formal) and 37.9% (informal) of shift samples; GM 0.004 and 0.003 (units ppm)",
+     "verified": true
+    },
+    {
+     "citation": "Beauty salon technicians' exposure to formaldehyde, benzene and acetaldehyde in Gonabad City. Sci Rep 2025",
+     "url": "https://europepmc.org/article/PMC/PMC12630886",
+     "locator": "Abstract",
+     "quote": "benzene ... 1.96 to 43.66 ... μg/m3",
+     "verified": true
+    }
+   ],
+   "note": "Trace levels; source may be product impurities or traffic. Weak link."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Formaldehyde",
+    "d3": "T3 exposure_sources low",
+    "v2": "T3 task_specific low",
+    "why": "Minor. Note for D3: the nail-technician paper I opened (Front Public Health 2023, Johannesburg) did not measure formaldehyde; only the Gonabad mixed-salon study did. The link is weak and should keep its low flag and the 'owner decides' note."
+   },
+   {
+    "agent": "Benzene",
+    "d3": "T3 exposure_sources low",
+    "v2": "T3 exposure_sources low",
+    "why": "Agree: trace levels only (nail technicians GM about 0.003-0.004 ppm in 17-38% of samples)."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Benzene T3 low",
+  "Formaldehyde T3 low"
+ ],
+ "exclusions_note": "No T1/T2 link exists, as D3 states. UV nail lamps and solvents without an IARC carcinogen are correctly left out."
+}

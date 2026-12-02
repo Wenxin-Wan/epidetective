@@ -1,0 +1,66 @@
+{
+ "_about": "V1 re-check of links added by the reconcilers after the first two passes (added_from_v2). Sources opened from IARC PDFs (publications.iarc.who.int, fetched via the redirect page), Europe PMC full text and CAREX Canada HTML. Period 'no' means the source gives no support for the stated period, with a proposed value.",
+ "job": "furniture-woodworker",
+ "items": [
+  {
+   "job": "furniture-woodworker",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Furniture manufacturing | 8 | 618 | 39.3 | 36.6 (2.0-72.0)",
+     "locator": "Table 1.4 (from Liang et al. 2005; text 1.3.1: data published 1960-2003)"
+    }
+   ],
+   "issues": [
+    "Figures and the how sentence match Table 1.4. IARC Working Group caveat in the same section: data come from very short (1-20 min) samples, many from follow-ups of benzene poisonings, 'cannot be considered as representative'. Propose adding this caveat to the how or notes.",
+    "Period 'past_and_current' is not supported: data are 1960-2003 with a 'downward trend over time'. Propose 'mainly_past'.",
+    "Source is a China industry-level table (furniture manufacturing), not woodworkers by task; type exposure_sources / T2 is right."
+   ]
+  },
+  {
+   "job": "furniture-woodworker",
+   "agent": "Dichloromethane",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Furniture stripping (USA) | Stripping and rinsing using tank | 39-332 ppm | Estill et al. (2002)",
+     "locator": "Table 1.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "paint-strippers containing dichloromethane are no longer permitted for professional or consumer use in Europe",
+     "locator": "Section 1.2.2(a)"
+    }
+   ],
+   "issues": [
+    "Supported. Same table also gives 44-647 ppm TWA for spray stripping (Fairfax & Grevenkamp 2007) and 6 ppm / <2 ppm with controls; the 39-332 ppm range is the dip-tank value only, as the how states. Section 1.3.2 adds full-shift >100 mg/m3 'thought to have occurred in furniture-stripping shops'.",
+    "Stripping/refinishing is a niche task, not general furniture woodwork; the link already says so (task_specific). Keep."
+   ]
+  }
+ ]
+}

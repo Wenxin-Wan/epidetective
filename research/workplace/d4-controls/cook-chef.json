@@ -1,0 +1,399 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EU directives were read in the consolidated Publications Office text; HSE, osha.gov and EPA pages were not reachable, so those citations are verified:false. ",
+ "job": "cook-chef",
+ "job_name": {
+  "en": "Cook or chef",
+  "zh": "厨师、炒菜工"
+ },
+ "top3": [
+  {
+   "en": "Your employer should provide an extraction hood over every cooker and fryer, matched to the cooking, kept clean and running.",
+   "zh": "用人单位应在每个灶具和油炸设备上方装排油烟罩，与烹饪方式匹配，保持清洁、正常运行。",
+   "level": "engineering",
+   "source": {
+    "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+    "locator": "第十二条、第十八条",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Keep cooking oil from overheating and avoid reusing oil too long; lower temperatures give off fewer fumes.",
+   "zh": "不要让食用油过热，不要反复使用太久；温度低些，烟气少些。",
+   "level": "administrative",
+   "source": {
+    "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+    "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+    "locator": "Overview: five levels, elimination to PPE",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Rotate the heaviest frying and grilling jobs, and make sure staff are trained to switch the extraction on.",
+   "zh": "最费油烟的爆炒、油炸、烧烤岗位轮换做，并培训员工开启排风。",
+   "level": "administrative",
+   "source": {
+    "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+    "locator": "第十条",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Frying, high-temperature emissions",
+     "Formaldehyde"
+    ],
+    "task": "wok-stir-frying"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use lower-temperature methods where the dish allows; keep oil below smoking point.",
+      "zh": "菜式允许时用较低温度烹饪；油温不要到冒烟。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Hood over the wok sized to capture the flame and fumes; make-up air so the hood works; clean grease filters on schedule.",
+      "zh": "炒灶上方排烟罩要罩得住火焰和烟气；设补风使其有效；按时清洗油烟过滤器。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Switch on extraction before lighting the stove; rotate high-heat stations.",
+      "zh": "点火前先开排风；高火力岗位轮换。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Masks do not replace extraction; ordinary dust masks do not stop cooking fumes.",
+      "zh": "口罩不能代替排风；普通口罩挡不住油烟。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十二条、第十八条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "No cooking-specific control source read for hood design details; listed as engineering practice. Chinese kitchen data from IARC Vol. 95 (D3).",
+   "verified": false
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Frying, high-temperature emissions",
+     "Formaldehyde"
+    ],
+    "task": "deep-frying"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Fry at the lowest effective temperature; use thermostat-controlled fryers.",
+      "zh": "用能达到效果的最低温度；用带恒温控制的油炸设备。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Hood over fryers and a lid on fryers when idle.",
+      "zh": "油炸设备上方装排烟罩，不用时加盖。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Change oil on schedule and filter it; do not top up with old oil.",
+      "zh": "按时换油、过滤；不要用旧油续添。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十二条、第十八条",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Frying, high-temperature emissions"
+    ],
+    "task": "grilling-barbecue"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Move grilling outdoors or to an area with strong extraction.",
+      "zh": "把烧烤移到室外或排风强的地方。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Extraction over the grill; keep fat from dripping on hot surfaces.",
+      "zh": "烤炉上方设排风；避免油脂滴到热源上。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not stand in the smoke; turn food with long tools; rotate staff.",
+      "zh": "不要站在烟里；用长工具翻面；轮换岗位。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "PAH formation in grilling (D3: not in explorer) not a separate control here.",
+   "verified": false
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [],
+    "task": "solid-fuel-stoves"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use gas or electric cookers instead of coal or wood where possible.",
+      "zh": "可行时用燃气或电灶代替煤或柴灶。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Flue or hood that vents the smoke outside; no leaks into the kitchen.",
+      "zh": "烟囱或排烟罩把烟排到室外；厨房内不漏烟。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep doors and windows open when using solid fuel.",
+      "zh": "使用煤、柴时保持门窗开启。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十二条",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "No D3 link: commercial solid-fuel kitchen exposure was not found in sources (D3). Advice is general; not a cancer-specific recommendation.",
+   "verified": false
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [],
+    "task": "kitchen-cleaning"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose the least hazardous cleaner that works; never mix cleaners.",
+      "zh": "选用够用的最低危害清洁剂；不要混用。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Ventilate while cleaning ovens and grills.",
+      "zh": "清洁烤箱和烤炉时通风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Read labels and safety data sheets; train staff on dilution.",
+      "zh": "看标签和安全技术说明书；培训稀释方法。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and eye protection.",
+      "zh": "手套和护目镜。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "No cancer link in D3 for cleaning chemicals; general good practice only.",
+   "verified": false
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "Catering: cooking fumes",
+   "url": "https://www.hse.gov.uk/cooking/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200).",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十条、第十二条、第十八条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text of 8 April 2024 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 2 (definition of carcinogen: Annex I processes and category 1A/1B); Art. 4 (reduction and replacement); Art. 5 (closed system, exposure as low as technically possible); Art. 10 (hygiene and individual protection); Art. 11 (information and training); Art. 14 (Member States arrange health surveillance); Annex I items 7 and 8; Annex III",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Weakest job for sources: no cooking-fume control guidance was reachable (HSE cooking pages, NIOSH had no page). Hood and make-up-air details are standard ventilation practice, not verified against a read source. Chinese 饮食业油烟 environmental standards (GB 18483) were not read and are about outdoor emissions, not worker exposure. Chinese Art. 12 and 18 of the Provisions read: they require effective protective facilities and regular maintenance of them."
+}

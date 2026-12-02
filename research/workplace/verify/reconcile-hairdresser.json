@@ -1,0 +1,41 @@
+{
+ "_about": "Reconciler, batch energy-services, hairdresser, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/hairdresser.json, v1-hairdresser.json, v2-hairdresser.json, decisions-d3.md. All not_quantified prevalence objects have level null.",
+ "job": "hairdresser",
+ "items": [
+  {
+   "agent": "Hairdresser or barber (occupational)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "notes: 'limited evidence for bladder cancer' reworded to 'bladder cancer is the main finding' (V1)"
+   ],
+   "basis": [
+    "V1: supported",
+    "V2: derived, agreed"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "kept T3 low (coordinator: stays low)",
+    "type exposure_sources -> task_specific (V2)",
+    "added Pierce 2011 (V1); Kumasi relabelled as area samples in mixed-service salons; keratin paper labelled as spirometry study; prevalence basis corrected"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly)",
+    "V2: derived (T3 task_specific medium; confidence left low per V1)"
+   ]
+  },
+  {
+   "agent": "Personal use of hair colourants (iarc_note, Group 3)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported"
+   ]
+  }
+ ]
+}

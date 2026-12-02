@@ -1,0 +1,305 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-night-shift-nurse.json).",
+ "job": {
+  "id": "night-shift-nurse",
+  "name": {
+   "en": "Nurse and other night-shift worker",
+   "zh": "护士、夜班工作者"
+  }
+ },
+ "tasks": [
+  {
+   "id": "night-duty-wards",
+   "en": "night duty on wards",
+   "zh": "病房夜班"
+  },
+  {
+   "id": "rotating-shifts",
+   "en": "rotating shift patterns",
+   "zh": "倒班"
+  },
+  {
+   "id": "long-shifts-12h",
+   "en": "long shifts (12 h)",
+   "zh": "12小时班"
+  },
+  {
+   "id": "hazardous-drugs-disinfectants",
+   "en": "handling hazardous drugs and disinfectants",
+   "zh": "接触细胞毒药物和消毒剂"
+  },
+  {
+   "id": "needle-stick-care",
+   "en": "needle-stick risk in care",
+   "zh": "护理中的针刺伤风险"
+  }
+ ],
+ "items": [
+  {
+   "job": "night-shift-nurse",
+   "agent": "Night shift work",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC gives general figures (about 20% of workers outside standard daytime hours) and says night shifts are common in health care, but no share of nurses.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "night-duty-wards",
+     "en": "night duty on wards",
+     "zh": "病房夜班"
+    },
+    {
+     "id": "rotating-shifts",
+     "en": "rotating shift patterns",
+     "zh": "倒班"
+    },
+    {
+     "id": "long-shifts-12h",
+     "en": "long shifts (12 h)",
+     "zh": "12小时班"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Working through the night, often in rotating or 12-hour blocks, disrupts the body clock.",
+    "zh": "夜间工作，常常是倒班或连续12小时班，会打乱生物钟。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.1(b) Industry sector",
+     "quote": "In health-care sectors worldwide, shift work is mainly based on continuous shift systems",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Meeting 124 Questions and Answers (2019)",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2019/07/QA_Monographs_Volume124.pdf",
+     "locator": "What type of exposure is involved?",
+     "quote": "Higher percentages of night shift workers are seen in the manufacturing, medical, retail, service (including information technology), and transportation sectors.",
+     "verified": true
+    }
+   ],
+   "notes": "IARC evaluated night shift work as an exposure (Group 2A, limited evidence for breast, prostate, colon, rectum), not nursing as an occupation; studies of nurses were among those reviewed. Other night workers (factory, transport, retail) share this link."
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Cyclophosphamide",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "some",
+    "level": "job",
+    "basis": "Dutch nurse cohort (n = 59,947, cited in IARC Vol. 124): 27% self-reported work with antineoplastic drugs for at least 6 months (nurses in general, not night-shift nurses specifically).",
+    "source": {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "27% reported work with antineoplastic drugs for at least 6 months, 26% with routine X-rays",
+     "verified": true
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "hazardous-drugs-disinfectants",
+     "en": "handling hazardous drugs and disinfectants",
+     "zh": "接触细胞毒药物和消毒剂"
+    }
+   ],
+   "products": [
+    {
+     "en": "injectable chemotherapy preparations",
+     "zh": "注射用化疗药物"
+    }
+   ],
+   "how": {
+    "en": "Nurses who give chemotherapy can get drug traces on skin and surfaces on the ward.",
+    "zh": "护士给化疗药时，药物残留可能沾到皮肤和病房物品表面。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Connor TH et al. Evaluation of antineoplastic drug exposure of health care workers at three university-based US cancer centers. J Occup Environ Med 2010;52:1019-27",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20881620/",
+     "locator": "Abstract, Results",
+     "quote": "Cyclophosphamide was most commonly detected, followed by 5-fluorouracil.",
+     "verified": true
+    },
+    {
+     "citation": "Sottani C et al. Occupational Exposure Assessment to Antineoplastic Drugs in Nine Italian Hospital Centers over a 5-Year Survey Program. Int J Environ Res Public Health 2022;19:8601",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9321125/",
+     "locator": "Abstract",
+     "quote": "Patient care units had a frequency of positive wipe samples (59%) higher than pharmacies (44%).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "Antineoplastic drugs are handled in hospitals in shipping and receiving areas, pharmacies, care wards, and laundry areas",
+     "verified": true
+    }
+   ],
+   "notes": "Only nurses on oncology or drug-handling wards. See the oncology profile for the other cytotoxic drugs."
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Hepatitis B virus (chronic)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "WHO estimates are for health-care workers overall.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "needle-stick-care",
+     "en": "needle-stick risk in care",
+     "zh": "护理中的针刺伤风险"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "A needle-stick or cut with blood-contaminated sharps can pass the virus to a nurse; long-term HBV or HCV infection can lead to liver cancer.",
+    "zh": "被带血针头或锐器扎伤可能感染病毒；慢性乙肝、丙肝感染可能发展为肝癌。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "Prüss-Üstün A et al. Estimation of the global burden of disease attributable to contaminated sharps injuries among health-care workers. Am J Ind Med 2005;48:482-90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract, Results",
+     "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents, Hepatitis B virus",
+     "url": "https://publications.iarc.who.int/download/mono100B-7_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Chronic infection with HBV causes hepatocellular carcinoma.",
+     "verified": true
+    }
+   ],
+   "notes": "The infection is the link, not the nurse's cancer; vaccination exists for HBV (see healthcare-bloodborne profile)."
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Hepatitis C virus (chronic)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "WHO estimates are for health-care workers overall.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "needle-stick-care",
+     "en": "needle-stick risk in care",
+     "zh": "护理中的针刺伤风险"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "A needle-stick or cut with blood-contaminated sharps can pass the virus to a nurse; long-term HBV or HCV infection can lead to liver cancer.",
+    "zh": "被带血针头或锐器扎伤可能感染病毒；慢性乙肝、丙肝感染可能发展为肝癌。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "Prüss-Üstün A et al. Estimation of the global burden of disease attributable to contaminated sharps injuries among health-care workers. Am J Ind Med 2005;48:482-90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract, Results",
+     "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents, Hepatitis C virus",
+     "url": "https://publications.iarc.who.int/download/mono100B-8_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Chronic infection with HCV causes hepatocellular carcinoma and non-Hodgkin lymphoma.",
+     "verified": true
+    }
+   ],
+   "notes": "The infection is the link, not the nurse's cancer; vaccination exists for HBV (see healthcare-bloodborne profile)."
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Human immunodeficiency virus type 1",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "WHO estimates are for health-care workers overall.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "needle-stick-care",
+     "en": "needle-stick risk in care",
+     "zh": "护理中的针刺伤风险"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "A needle-stick with HIV-infected blood can pass the virus on; HIV infection raises the risk of some cancers.",
+    "zh": "被带有HIV的血液针头扎伤可能感染；HIV感染会增加某些癌症风险。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "Prüss-Üstün A et al. Estimation of the global burden of disease attributable to contaminated sharps injuries among health-care workers. Am J Ind Med 2005;48:482-90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract, Results",
+     "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents, HIV-1",
+     "url": "https://publications.iarc.who.int/download/mono100B-10_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Infection with HIV-1 causes cancer of the cervix, anus, and conjunctiva, and Kaposi sarcoma, non-Hodgkin lymphoma, and Hodgkin lymphoma.",
+     "verified": true
+    }
+   ],
+   "notes": "The infection is the link, not the nurse's cancer; vaccination exists for HBV (see healthcare-bloodborne profile)."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Ethylene oxide; formaldehyde",
+   "reason": "Used in sterilisation and pathology; Vol. 124 mentions them for health care but not as typical for ward nursing."
+  },
+  {
+   "agent": "Cyclophosphamide family beyond cyclophosphamide (melphalan, busulfan, etc.)",
+   "reason": "Handled in oncology pharmacy/nursing; covered in oncology-pharmacy-staff."
+  },
+  {
+   "agent": "Light at night",
+   "reason": "Not an explorer agent."
+  },
+  {
+   "agent": "Hepatitis D virus",
+   "reason": "Vol. 139 text read gives no occupational transmission statement."
+  },
+  {
+   "agent": "X- and gamma-radiation",
+   "reason": "Vol. 124 mentions radiation only as a co-exposure and a self-reported cohort figure (26% routine X-rays); no nurse dose data, T2 not met, mapped task (hazardous drugs) does not match; V1 and V2 both recommend dropping. Radiology-staff page covers the exposure."
+  }
+ ],
+ "iarc_notes": []
+}

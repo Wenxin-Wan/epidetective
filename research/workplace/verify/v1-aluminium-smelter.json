@@ -1,0 +1,152 @@
+{
+ "_about": "V1 source check, batch metal, job aluminium-smelter. Written 2 Dec 2026 by verification agent V1-metal (independent of D3). Every cited source was opened and read in full text (IARC Monograph PDFs, EU-OSHA WES PDF, CAREX Canada pages; Europe PMC XML or abstract for PubMed/PMC items). Every quote field was machine-matched against the source text. The D3 file was not edited.",
+ "job": "aluminium-smelter",
+ "items": [
+  {
+   "job": "aluminium-smelter",
+   "agent": "Aluminium production",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures during aluminium production are carcinogenic to humans (Group 1).",
+     "locator": "Section 5 Evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Workers in aluminium production are primarily exposed to polycyclic aromatic hydrocarbons (PAHs).",
+     "locator": "Section 1.3 Human exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Other potential exposures in these occupational settings include: sulfur dioxide and fluorides",
+     "locator": "Section 1.3 Human exposure"
+    }
+   ],
+   "issues": [
+    "Minor: cancers shown are lung and bladder; IARC says bladder excess is consistent and lung somewhat less consistent (Section 2). Matches the explorer (both Sufficient)."
+   ]
+  },
+  {
+   "job": "aluminium-smelter",
+   "agent": "Carbon electrode manufacture",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono92-10.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures during carbon electrode manufacture are probably carcinogenic to humans (Group 2A).",
+     "locator": "Vol. 92 Section 5 Evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono92-10.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "it is questionable how much of the excess risk may be attributed to exposures in carbon electrode manufacture",
+     "locator": "Vol. 92 Section 5, carbon electrode manufacture (Chinese study)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures during aluminium production are carcinogenic to humans (Group 1).",
+     "locator": "Section 5 Evaluation (context only)"
+    }
+   ],
+   "issues": [
+    "Note for the page text, not a correction: the Chinese study (excess lung cancer) pooled carbon electrode workers and aluminium pot-room workers, and IARC says the share due to electrode manufacture is questionable. Do not present it as electrode-only evidence.",
+    "D3 cites Vol. 100F-22 'Section 1.3 (anode manufacturing)' for this link; the clearer source is Vol. 92 Section 5 (limited evidence, lung)."
+   ]
+  },
+  {
+   "job": "aluminium-smelter",
+   "agent": "Coal-tar pitch",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Pre-baked anodes are produced by moulding petroleum coke and coal-tar pitch binder into blocks",
+     "locator": "Section 1.2 Manufacturing processes"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Coal-tar pitch is used in electrode manufacture, roofing and paving.",
+     "locator": "Vol. 100F coal-tar pitch, Section 1.2.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal-tar pitch as encountered in paving and roofing.",
+     "locator": "Vol. 100F coal-tar pitch, Section 5 Evaluation"
+    }
+   ],
+   "issues": [
+    "Pitch exposure in anode making is documented (occurs: yes). But IARC's Group 1 evaluation of coal-tar pitch is 'as encountered in paving and roofing', not in aluminium production, so the cancer evidence the explorer attaches (lung sufficient, bladder limited) is paving and roofing evidence. Aluminium work was judged under the separate 'aluminium production' evaluation.",
+    "Proposed fix: keep the link only as T2 exposure_sources with a page note that the cancer evidence for pitch comes from paving and roofing and the aluminium evidence is under 'Aluminium production'; or merge it into the first link. Do not describe the type as task_specific with the pitch evaluation's cancers as if evaluated for smelter workers.",
+    "'Handled hot' in the how sentence is not in the source (IARC only says the paste is added to the pots and bakes; PAH emissions are described at Section 1.3). Reword."
+   ]
+  },
+  {
+   "job": "aluminium-smelter",
+   "agent": "Asbestos (all forms)",
+   "verdict": "not_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "various trace metals, such as vanadium, chromium and nickel; asbestos; extreme heat; and high static magnetic fields",
+     "locator": "Section 1.3 Human exposure (list of other potential exposures)"
+    }
+   ],
+   "issues": [
+    "The only support is one word in a list of 'other potential exposures'. No measurement, no task, no statement about pot linings or insulation. 'Old pot linings and insulation could contain asbestos' is the D3 author's inference, not IARC's.",
+    "Rests on a list entry, so under decisions-d3 item 8 it should be dropped. Proposed fix: drop the link (or, at most, move it to considered_not_included with the reason 'listed once in Vol. 100F-22 without data')."
+   ]
+  }
+ ]
+}

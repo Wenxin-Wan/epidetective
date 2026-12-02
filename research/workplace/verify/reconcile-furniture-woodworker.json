@@ -1,0 +1,68 @@
+{
+ "_about": "Reconcile record for furniture-woodworker, 2 December 2026, reconciler for batch manufacturing; applies V1 (v1-furniture-woodworker.json) and V2 (v2-furniture-woodworker.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop, pending_v1 for add.",
+ "job": "furniture-woodworker",
+ "items": [
+  {
+   "agent": "Wood dust",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "type exposure_sources -> iarc_occupation",
+    "tier T2 -> T1",
+    "locator Table 1.2 corrected to Section 1.2.1",
+    "added Vol. 100C Section 2.7 source"
+   ],
+   "basis": [
+    "V1: supported; locator 1.2.2 should be 1.2.1",
+    "V2: T1 iarc_occupation from Vol. 100C Section 2.7 (confirmed by V1 in the iarc_note check)"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "removed task 'cutting and edge-banding boards' and 'cut' from how (en, zh)",
+    "first quote marked as table paraphrase (quote null)",
+    "replaced veneer-panel quote by the wood-products machine operator row"
+   ],
+   "basis": [
+    "V1: supported; cutting not stated in sources, quotes are paraphrase/other industry",
+    "V2: agrees (T2 exposure_sources)"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, T2, low, added_from_v2; removed from considered_not_included",
+    "period past_and_current -> mainly_past (data 1960-2003)",
+    "added IARC representativeness caveat to notes"
+   ],
+   "basis": [
+    "V2: Vol. 100F Table 1.4 furniture manufacturing, median 39.3 mg/m3"
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, task_specific T2, low, added_from_v2; removed from considered_not_included"
+   ],
+   "basis": [
+    "V2: Vol. 110 Table 1.2 furniture stripping"
+   ]
+  },
+  {
+   "agent": "IARC note: Furniture and cabinet-making (Group 1)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (Suppl. 7 and Vol. 100C 2.7)"
+   ]
+  }
+ ]
+}

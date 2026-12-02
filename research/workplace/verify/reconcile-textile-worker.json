@@ -1,0 +1,64 @@
+{
+ "_about": "Reconcile record for textile-worker, 2 December 2026, reconciler for batch manufacturing; applies V1 (v1-textile-worker.json) and V2 (v2-textile-worker.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop, pending_v1 for add.",
+ "job": "textile-worker",
+ "items": [
+  {
+   "agent": "Textile manufacturing industry",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "citations now point to Section 4.5 (evaluation) with its quotes; industry description kept as scope source",
+    "note scopes the link to textile mills, not garment sewing"
+   ],
+   "basis": [
+    "V1: supported; locator/quote pointed at the industry description"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "task reduced to finishing; sewing and garment-fabric wording removed (en, zh)",
+    "wood-panel quote replaced by textile machine-operator rows; CAREX table quote marked as headcounts"
+   ],
+   "basis": [
+    "V1: partly supported; finishing confirmed, sewing only sector headcount",
+    "V2: agrees (T2)"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period past_and_current -> mainly_past",
+    "footwear quote replaced by the textile Vol. 106 sentence and the 8264 row"
+   ],
+   "basis": [
+    "V1: partly supported; period no",
+    "V2: agrees (T2, spot removing/dyeing)"
+   ]
+  },
+  {
+   "agent": "Benzidine",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: agrees; CAREX EU table 'Manufacture of textiles 160' (Vol. 100F) noted"
+   ]
+  },
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported",
+    "V2: agrees"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "_about": "Research agent D4-health-outdoor, 2 December 2026. Controls per task, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Entries marked verified:false rest on common practice or sources that could not be read in this session.",
+ "job": "forestry-sawmill",
+ "job_name": {
+  "en": "Forestry and sawmill worker",
+  "zh": "林业、锯木厂工人"
+ },
+ "top3": [
+  {
+   "en": "Dust must be captured where it is made: local exhaust ventilation on saws, planers and sanders, kept in working order.",
+   "zh": "粉尘必须在产生处捕集：锯、刨、砂光设备装局部排风并保持有效。",
+   "level": "engineering",
+   "source": {
+    "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+    "locator": "Art. 5(2)-(5): closed system, exposure as low as technically possible, source extraction",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Treat timber with preservatives in a closed system, and replace the preservative with a less dangerous one where technically possible.",
+   "zh": "木材防腐处理要在密闭系统中进行，技术上可行时用危害较小的防腐剂代替。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+    "locator": "Art. 4(1): reduce use and replace where technically possible",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Hardwood dust work falls under the EU carcinogens directive: ask for information, training and health surveillance.",
+   "zh": "硬木粉尘作业属欧盟致癌物指令范围：要求提供信息、培训和健康监护。",
+   "level": "administrative",
+   "source": {
+    "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+    "locator": "Art. 10 (hygiene, protective clothing, washing facilities) and Art. 11 (information and training)",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Wood dust"
+    ],
+    "task": "debark-saw"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Capture dust at the source with local exhaust ventilation on saws, planers and sanders, and keep the system maintained.",
+      "zh": "在锯、刨、砂光设备处设局部排风，在源头捕集粉尘，并维护好系统。"
+     },
+     {
+      "en": "Use enclosed or automated process equipment where possible.",
+      "zh": "尽可能用封闭或自动化的加工设备。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean up with a vacuum or wet methods, not dry sweeping or compressed air; limit the number of workers in dusty areas.",
+      "zh": "清扫用吸尘或湿法，不用干扫或压缩空气吹；减少在多尘区作业的人数。",
+      "verified": false,
+      "note": "Limiting the number exposed is in Directive 2004/37/EC Art. 5(5)(b); vacuum versus sweeping is common practice."
+     },
+     {
+      "en": "Hardwood dust work is on the EU carcinogens list: employers must give information, training and health surveillance.",
+      "zh": "硬木粉尘作业列入欧盟致癌物指令：用人单位必须提供信息、培训和健康监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A fitted respirator of the right class for dust, only as the last layer.",
+      "zh": "配戴适合粉尘、经适合性检验的呼吸器，只作最后一层。",
+      "verified": false,
+      "note": "Common practice; not stated in a source read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 2, 4, 5, 10, 11, 14; Annex I item 5 (hardwood dusts)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(2)-(5): closed system, exposure as low as technically possible, source extraction",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Wood dust"
+    ],
+    "task": "planing-sanding"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Capture dust at the source with local exhaust ventilation on saws, planers and sanders, and keep the system maintained.",
+      "zh": "在锯、刨、砂光设备处设局部排风，在源头捕集粉尘，并维护好系统。"
+     },
+     {
+      "en": "Use enclosed or automated process equipment where possible.",
+      "zh": "尽可能用封闭或自动化的加工设备。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean up with a vacuum or wet methods, not dry sweeping or compressed air; limit the number of workers in dusty areas.",
+      "zh": "清扫用吸尘或湿法，不用干扫或压缩空气吹；减少在多尘区作业的人数。",
+      "verified": false,
+      "note": "Limiting the number exposed is in Directive 2004/37/EC Art. 5(5)(b); vacuum versus sweeping is common practice."
+     },
+     {
+      "en": "Hardwood dust work is on the EU carcinogens list: employers must give information, training and health surveillance.",
+      "zh": "硬木粉尘作业列入欧盟致癌物指令：用人单位必须提供信息、培训和健康监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A fitted respirator of the right class for dust, only as the last layer.",
+      "zh": "配戴适合粉尘、经适合性检验的呼吸器，只作最后一层。",
+      "verified": false,
+      "note": "Common practice; not stated in a source read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 2, 4, 5, 10, 11, 14; Annex I item 5 (hardwood dusts)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(2)-(5): closed system, exposure as low as technically possible, source extraction",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Wood dust"
+    ],
+    "task": "felling-chainsaw"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use chainsaws and tools with exhaust directed away from the operator; keep machines maintained.",
+      "zh": "油锯等工具的排气要远离操作者，并保养好机器。",
+      "verified": false,
+      "note": "Common practice; the IARC note names petrol chain-saw exhaust but control not read."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Avoid skin contact with chain oils and wash skin after oil exposure.",
+      "zh": "避免皮肤接触链条油，接触后清洗皮肤。",
+      "verified": false,
+      "note": "Mineral-oil link is low confidence; common practice."
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Dust respirator in dusty cutting; gloves for oils.",
+      "zh": "多尘的锯切用防尘口罩/呼吸器，接触油类戴手套。",
+      "verified": false,
+      "note": "Common practice."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 2, 4, 5, 10, 11, 14; Annex I item 5 (hardwood dusts)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Pentachlorophenol"
+    ],
+    "task": "timber-treatment"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Replace the preservative with a less dangerous one where technically possible (employer duty).",
+      "zh": "在技术上可行时，用危害较小的防腐剂代替（用人单位的义务）。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Treat timber in a closed system (closed vessels or pressure plant) rather than open dipping or spraying.",
+      "zh": "用密闭系统（密闭容器或加压设备）处理木材，而不是开放浸渍或喷涂。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep the number of workers exposed low, use separate clothing storage and washing facilities, provide training and health surveillance, and do not eat, drink or smoke in the work area.",
+      "zh": "减少接触人数，工作服与便服分开存放，设洗浴设施，提供培训和健康监护，工作区内不吃喝、不吸烟。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Chemical-resistant gloves and clothing as the last layer.",
+      "zh": "最后一层才是耐化学品的手套和防护服。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 2, 4, 5, 10, 11, 14; Annex I item 5 (hardwood dusts)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 4(1): reduce use and replace where technically possible",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10 (hygiene, protective clothing, washing facilities) and Art. 11 (information and training)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Glyphosate"
+    ],
+    "task": "forest-herbicide"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use non-chemical pest control first (crop rotation, mechanical or biological methods) and, where a pesticide is needed, pick the product with the lowest risk to health.",
+      "zh": "优先用非化学防治（轮作、机械或生物方法），确需用药时选对健康风险最低的产品。"
+     }
+    ],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Read the label; do not spray when others are close; wash after spraying.",
+      "zh": "读标签；附近有人时不喷药；喷后清洗。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear gloves and clothing as the product label requires.",
+      "zh": "按产品标签要求穿戴手套和防护服。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32009L0128",
+     "locator": "Arts 5, 13, 14 and Annex III reference",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "《农药管理条例》（国务院令第677号，2017年；2022年已再次修订，本条文号按2017年文本）",
+     "url": "https://www.gov.cn/gongbao/content/2017/content_5186961.htm",
+     "locator": "第三十二、三十三、三十四条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA",
+   "title": "Occupational Safety and Health Administration",
+   "url": "https://www.osha.gov/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国家疾控中心职业卫生所",
+   "title": "中华人民共和国职业病防治法全文",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "Under the general duty clause the employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), restated in 29 CFR 1903.1). No OSHA standard specific to wood dust was found.",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条，29 CFR 1903.1 有转述）。未找到 OSHA 专门的木尘标准。"
+  },
+  "cn": {
+   "en": "The employer carries responsibility for occupational disease prevention and must provide effective protective facilities and suitable personal protective equipment, replace hazardous technology or materials step by step, train workers and pay for occupational health examinations (Occupational Diseases Law (2018 text), Arts 5, 22, 23, 34, 35; Workplace Occupational Health Provisions, NHC Order No. 5, Art. 4).",
+   "zh": "用人单位对本单位产生的职业病危害承担责任，必须采用有效的职业病防护设施并为劳动者提供防护用品，逐步替代危害严重的技术、工艺、设备、材料，对劳动者培训，并承担职业健康检查费用（《职业病防治法》（2018年修正文本）第五、二十二、二十三、三十四、三十五条；《工作场所职业卫生管理规定》第四条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024), EU Publications Office",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Arts 2, 4, 5, 10, 11, 14; Annex I item 5 (hardwood dusts)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(2)-(5): closed system, exposure as low as technically possible, source extraction",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 4(1): reduce use and replace where technically possible",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC (consolidated text of 8 April 2024)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 10 (hygiene, protective clothing, washing facilities) and Art. 11 (information and training)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+   "url": "https://publications.europa.eu/resource/celex/32009L0128",
+   "locator": "Arts 5, 13, 14 and Annex III reference",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《农药管理条例》（国务院令第677号，2017年；2022年已再次修订，本条文号按2017年文本）",
+   "url": "https://www.gov.cn/gongbao/content/2017/content_5186961.htm",
+   "locator": "第三十二、三十三、三十四条",
+   "quote": null,
+   "verified": true
+  }
+ ],
+ "notes": "Controls for dust rest on Directive 2004/37/EC text (read) plus common practice; OSHwiki LEV article was reached but not studied for wood. Substitution examples empty: no sourced example for wood preservatives or board resins. Gasoline engine exhaust (2B) is in the D3 iarc_notes, not in the explorer, so not given a hierarchy here. Editorial pass 2026-12-02 (rollout): notes about the research session taken out of reader-facing text; the US general duty clause is cited as restated in 29 CFR 1903.1 (read 2 December 2026)."
+}

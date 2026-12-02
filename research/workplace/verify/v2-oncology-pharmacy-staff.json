@@ -1,0 +1,58 @@
+{
+ "_about": "V2 blind re-derivation (agent health-outdoor), derived BEFORE opening d3-links. 2026-12-02. Sources from PubMed/NCBI efetch, Europe PMC; opened = abstract or PMC full text read.",
+ "job": "oncology-pharmacy-staff",
+ "derived": [
+  {
+   "agent": "Cyclophosphamide",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Ndaw & Remy 2023, Antineoplastic drugs in twelve French healthcare settings, IJERPH",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10049707/",
+     "locator": "Abstract",
+     "quote": "More than 50% of participants, from all exposure groups, were contaminated with either drug",
+     "opened": true
+    },
+    {
+     "citation": "Ramphal et al. 2014, Occupational exposure to cyclophosphamide in nurses, JOEM",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24481248/",
+     "locator": "Abstract",
+     "quote": "More than one third of all nurses and no community controls tested positive for urinary cyclophosphamide",
+     "opened": true
+    }
+   ]
+  }
+ ],
+ "derivation_notes": "Only cyclophosphamide had a measurement study in hand; other IARC antineoplastics (melphalan, etoposide, thiotepa, busulfan, azathioprine) not found in measurement studies via PubMed; ethylene oxide not sourced.",
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Melphalan",
+    "why_doubtful": "No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   },
+   {
+    "agent": "Chlorambucil",
+    "why_doubtful": "No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   },
+   {
+    "agent": "Busulfan",
+    "why_doubtful": "No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   },
+   {
+    "agent": "Etoposide",
+    "why_doubtful": "No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   },
+   {
+    "agent": "Thiotepa",
+    "why_doubtful": "No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   },
+   {
+    "agent": "Treosulfan",
+    "why_doubtful": "No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   }
+  ],
+  "type_or_tier": []
+ }
+}

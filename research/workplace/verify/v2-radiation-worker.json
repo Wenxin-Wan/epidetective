@@ -1,0 +1,86 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/radiation-worker.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
+ "job": "radiation-worker",
+ "derived": [
+  {
+   "agent": "X- and gamma-radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Section 1.2(vii) and Table 1.3",
+     "quote": "Occupational exposure to radiation occurs during nuclear power production and fuel recycling, military activities, industrial operations, flying and medical procedures",
+     "verified": true
+    }
+   ],
+   "note": "Nuclear fuel cycle 800,000 monitored workers, 1.8 mSv average annual dose (UNSCEAR 2000); industrial uses 700,000, 0.5 mSv. Industrial radiography is an industrial use."
+  },
+  {
+   "agent": "Radon-222 & decay products",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Section 2 (uranium miners cohorts)",
+     "quote": "In each of these cohorts, occupational exposure to radon decay products was associated with increased lung cancer risk.",
+     "verified": true
+    }
+   ],
+   "note": "Applies to the uranium-mining part of the job profile, not to reactor work."
+  },
+  {
+   "agent": "Uranium, mixture of isotopes",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Uranium, occupational exposure",
+     "quote": "Uranium millers and individuals involved in other uranium-processing operation may be exposed to α- and β-particles",
+     "verified": true
+    }
+   ],
+   "note": "Milling, enrichment, fuel fabrication; not typical for reactor operators."
+  },
+  {
+   "agent": "Plutonium",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Plutonium, exposure",
+     "quote": "Most of the exposure to plutonium is among workers involved in chemical or mechanical processing of plutonium",
+     "verified": true
+    }
+   ],
+   "note": "Reprocessing/MOX/weapons plants; a minority of 'radiation worker' jobs."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": []
+ },
+ "agreed_with_d3": [
+  "X- and gamma-radiation T2",
+  "Radon-222 & decay products T2 task_specific",
+  "Uranium, mixture of isotopes T2 task_specific",
+  "Plutonium T2 task_specific"
+ ],
+ "exclusions_note": "Thorium-232, radium isotopes, fission products, radioiodines and phosphorus-32 are excluded by D3 with sound reasons; I did not derive them either."
+}

@@ -1,0 +1,245 @@
+{
+ "_about": "V1 source check, batch health-outdoor, verification agent V1-health-outdoor, 2 December 2026. All sources opened and read as full text (PDF text or Europe PMC abstract where stated). D3 file not edited. ",
+ "job": "oncology-pharmacy-staff",
+ "items": [
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Cyclophosphamide",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20881620/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Sixty percent of wipe samples were positive for at least one of the five drugs measured. Cyclophosphamide was most commonly detected",
+     "locator": "Abstract, Results (also: 3 of 68 urine samples positive)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9321125/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Patient care units had a frequency of positive wipe samples (59%) higher than pharmacies (44%).",
+     "locator": "Abstract"
+    },
+    {
+     "url": "https://www.cdc.gov/niosh/healthcare/hazardous-drugs/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "About 8 million U.S. healthcare workers are potentially exposed to hazardous drugs",
+     "locator": "Who is at risk? (page, not the list)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposures can occur during preparation, administration, cleaning, and contact with patient waste products",
+     "locator": "Section 1.3.4(c)"
+    }
+   ],
+   "issues": [
+    "Evidence is surface contamination and a few urine samples; no personal exposure level. T3 is right. The cyclophosphamide-specific statement rests on the Italian and US wipe studies, where cyclophosphamide is the most frequently detected agent; fine."
+   ]
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Melphalan",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "locator": "Section 1.3.4(c), Buschini 2013"
+    },
+    {
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "melphalan (listed as hazardous drug)",
+     "locator": "Table 1; hazard listing, not an exposure measurement"
+    }
+   ],
+   "issues": [
+    "Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'."
+   ]
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Chlorambucil",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "locator": "Section 1.3.4(c), Buschini 2013"
+    },
+    {
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "chlorambucil (listed as hazardous drug)",
+     "locator": "Table 1; hazard listing, not an exposure measurement"
+    }
+   ],
+   "issues": [
+    "Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'."
+   ]
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Busulfan",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "locator": "Section 1.3.4(c), Buschini 2013"
+    },
+    {
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "busulfan (listed as hazardous drug)",
+     "locator": "Table 1; hazard listing, not an exposure measurement"
+    }
+   ],
+   "issues": [
+    "Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'."
+   ]
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Etoposide",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "locator": "Section 1.3.4(c), Buschini 2013"
+    },
+    {
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "etoposide (listed as hazardous drug)",
+     "locator": "Table 1; hazard listing, not an exposure measurement"
+    }
+   ],
+   "issues": [
+    "Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'."
+   ]
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Thiotepa",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "locator": "Section 1.3.4(c), Buschini 2013"
+    },
+    {
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "thiotepa (listed as hazardous drug)",
+     "locator": "Table 1; hazard listing, not an exposure measurement"
+    }
+   ],
+   "issues": [
+    "Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'."
+   ]
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Treosulfan",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "locator": "Section 1.3.4(c), Buschini 2013"
+    }
+   ],
+   "issues": [
+    "Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "Treosulfan is also absent from the NIOSH 2024 List of Hazardous Drugs (checked full text; the other five are listed), so the second source cited for the others does not exist for it."
+   ]
+  }
+ ],
+ "iarc_notes": []
+}

@@ -1,0 +1,415 @@
+{
+ "_about": "Research agent D4-health-outdoor, 2 December 2026. Controls per task, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Entries marked verified:false rest on common practice or sources that could not be read in this session.",
+ "job": "farmer-pesticide",
+ "job_name": {
+  "en": "Farmer and pesticide applicator",
+  "zh": "农民、农药喷洒工"
+ },
+ "top3": [
+  {
+   "en": "Avoid the pesticide where you can: non-chemical pest control first, and if a pesticide is needed, the one with the lowest risk.",
+   "zh": "能不用就不用：先用非化学防治，确需用药时选风险最低的产品。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+    "url": "https://publications.europa.eu/resource/celex/32009L0128",
+    "locator": "Arts 5, 13, 14 and Annex III reference",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Mixing and loading handle the most concentrated product: ask for closed or pre-measured systems, training and washing supplies.",
+   "zh": "配药接触浓度最高的药液：要求密闭或预定量系统、培训和洗消用品。",
+   "level": "engineering",
+   "source": {
+    "citation": "40 CFR Part 170 Worker Protection Standard (eCFR)",
+    "url": "https://www.ecfr.gov/current/title-40/part-170",
+    "locator": "170.309, 170.401, 170.405, 170.411, 170.505, 170.507, 170.601",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Follow the label for dose, safe interval and the protective equipment listed; your employer must provide it and train you.",
+   "zh": "按标签规定的剂量、安全间隔期和防护用品操作；用人单位须提供并培训。",
+   "level": "ppe",
+   "source": {
+    "citation": "40 CFR Part 170 Worker Protection Standard (eCFR)",
+    "url": "https://www.ecfr.gov/current/title-40/part-170",
+    "locator": "170.309, 170.401, 170.405, 170.411, 170.505, 170.507, 170.601",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Non-arsenical insecticides (application)",
+     "Glyphosate",
+     "Malathion",
+     "Diazinon",
+     "DDT",
+     "Lindane",
+     "Dieldrin / aldrin",
+     "Atrazine",
+     "Alachlor"
+    ],
+    "task": "mixing-loading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use non-chemical pest control first (crop rotation, mechanical or biological methods) and, where a pesticide is needed, pick the product with the lowest risk to health.",
+      "zh": "优先用非化学防治（轮作、机械或生物方法），确需用药时选对健康风险最低的产品。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use closed mixing and loading systems or pre-measured packs so you do not pour concentrate by hand.",
+      "zh": "用密闭配药系统或预定量包装，避免徒手倒浓缩药液。",
+      "verified": false,
+      "note": "Closed mixing and loading is widely recommended but no text read in this session states it."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Follow the label: use, dose and safe interval. Banned pesticides must not be used; highly toxic ones are barred from vegetables, fruit and tea (China Pesticide Regulations).",
+      "zh": "严格按标签使用范围、剂量和安全间隔期；禁用农药不得使用，高毒农药不得用于蔬菜、瓜果、茶叶（中国《农药管理条例》）。"
+     },
+     {
+      "en": "Handlers must be trained; the employer must provide decontamination supplies (soap, water, towels) and emergency help (US Worker Protection Standard).",
+      "zh": "施药人员须经培训；雇主须提供洗消用品（肥皂、水、一次性毛巾）和紧急救助（美国《工人保护标准》）。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear exactly the gloves, coverall and respirator the product label lists; the employer must provide them clean and working, and respirators need fit testing and training.",
+      "zh": "必须穿戴标签规定的手套、工作服和呼吸器；雇主须提供清洁完好的防护用品，呼吸器须经适合性检验和培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32009L0128",
+     "locator": "Arts 5, 13, 14 and Annex III reference",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "《农药管理条例》（国务院令第677号，2017年；2022年已再次修订，本条文号按2017年文本）",
+     "url": "https://www.gov.cn/gongbao/content/2017/content_5186961.htm",
+     "locator": "第三十二、三十三、三十四条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "40 CFR Part 170 Worker Protection Standard (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-40/part-170",
+     "locator": "170.309, 170.401, 170.405, 170.411, 170.505, 170.507, 170.601",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Non-arsenical insecticides (application)",
+     "Glyphosate",
+     "Malathion",
+     "Diazinon",
+     "DDT",
+     "Lindane",
+     "Dieldrin / aldrin",
+     "Atrazine",
+     "Alachlor"
+    ],
+    "task": "spraying"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use non-chemical pest control first (crop rotation, mechanical or biological methods) and, where a pesticide is needed, pick the product with the lowest risk to health.",
+      "zh": "优先用非化学防治（轮作、机械或生物方法），确需用药时选对健康风险最低的产品。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Choose application equipment and settings that reduce drift (for example coarser droplets) and keep other people out of the spray zone.",
+      "zh": "选用能减少飘移的施药器械和设置（如较粗的雾滴），并让其他人远离喷洒区。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not apply when anyone is in the application exclusion zone; handlers must stop the application if someone enters (US 40 CFR 170.405, 170.505).",
+      "zh": "有人在喷药隔离区内时不得施药，有人进入时必须停止（美国40 CFR 170.405、170.505）。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Label-required protective clothing, gloves, eye protection and a respirator of the right type; wash before eating and change contaminated clothes.",
+      "zh": "穿戴标签规定的防护服、手套、护目镜和类型正确的呼吸器；进食前洗手，污染的衣服要换掉。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32009L0128",
+     "locator": "Arts 5, 13, 14 and Annex III reference",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "《农药管理条例》（国务院令第677号，2017年；2022年已再次修订，本条文号按2017年文本）",
+     "url": "https://www.gov.cn/gongbao/content/2017/content_5186961.htm",
+     "locator": "第三十二、三十三、三十四条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "40 CFR Part 170 Worker Protection Standard (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-40/part-170",
+     "locator": "170.309, 170.401, 170.405, 170.411, 170.505, 170.507, 170.601",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Non-arsenical insecticides (application)",
+     "Malathion",
+     "Diazinon",
+     "Solar radiation"
+    ],
+    "task": "treated-fields"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Respect the restricted-entry period and warning signs after spraying; the employer must supply decontamination water and soap near the work area.",
+      "zh": "喷药后遵守限制进入期和警示标志；雇主须在作业区附近提供洗消用水和肥皂。"
+     },
+     {
+      "en": "Plan spraying and field work away from midday sun, use shade, long sleeves, a wide-brimmed hat, sunglasses and sunscreen.",
+      "zh": "喷药和田间作业尽量避开正午，用遮阴、长袖、宽边帽、太阳镜和防晒霜。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Long sleeves, gloves and a wide-brimmed hat; early-entry work may need label-listed PPE.",
+      "zh": "穿长袖、戴手套和宽边帽；提前进入作业可能需要标签规定的防护用品。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "40 CFR Part 170 Worker Protection Standard (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-40/part-170",
+     "locator": "170.309, 170.401, 170.405, 170.411, 170.505, 170.507, 170.601",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "OSHwiki (EU-OSHA), Occupational exposure to natural UVR and prevention",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/occupational-exposure-natural-uvr-and-prevention",
+     "locator": "'Additional protective measures' list",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Solar radiation"
+    ],
+    "task": "tractor-diesel"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use a tractor cab with a filtered air supply and keep exhaust away from the operator; keep fuel in closed containers.",
+      "zh": "用带过滤送风的驾驶室，排气远离驾驶员；燃油装在密闭容器中。",
+      "verified": false,
+      "note": "Common practice; no source read."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Plan spraying and field work away from midday sun, use shade, long sleeves, a wide-brimmed hat, sunglasses and sunscreen.",
+      "zh": "喷药和田间作业尽量避开正午，用遮阴、长袖、宽边帽、太阳镜和防晒霜。"
+     },
+     {
+      "en": "Do not run engines in closed sheds; refuel with the engine off.",
+      "zh": "不要在封闭棚内开动发动机；加油时熄火。",
+      "verified": false,
+      "note": "Common practice; no source read."
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "OSHwiki (EU-OSHA), Occupational exposure to natural UVR and prevention",
+     "url": "https://oshwiki.osha.europa.eu/en/themes/occupational-exposure-natural-uvr-and-prevention",
+     "locator": "'Additional protective measures' list",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Integrated pest management and non-chemical methods (Directive 2009/128/EC Art. 14; China Pesticide Regulations Art. 32 on biological and physical control).",
+   "zh": "综合防治和非化学方法（指令2009/128/EC第14条；《农药管理条例》第三十二条生物防治、物理防治）。",
+   "source": {
+    "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+    "url": "https://publications.europa.eu/resource/celex/32009L0128",
+    "locator": "Arts 5, 13, 14 and Annex III reference",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "EPA",
+   "title": "Worker Protection Standard (40 CFR Part 170)",
+   "url": "https://www.ecfr.gov/current/title-40/part-170",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA",
+   "title": "Occupational Safety and Health Administration",
+   "url": "https://www.osha.gov/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "中国政府网",
+   "title": "农药管理条例 (国务院令第677号)",
+   "url": "https://www.gov.cn/gongbao/content/2017/content_5186961.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The EPA Worker Protection Standard (40 CFR 170) requires agricultural employers to train workers and handlers, provide decontamination supplies, emergency help and label-required PPE (170.309, 170.401, 170.411, 170.507). Owners and their immediate family on family-owned farms are exempt from several protections (170.601). Under the general duty clause the employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), restated in 29 CFR 1903.1).",
+   "zh": "美国环保署《工人保护标准》（40 CFR 170）要求农业雇主培训工人和施药人员、提供洗消用品、紧急救助和标签要求的防护用品（170.309、170.401、170.411、170.507）。家庭农场的所有者及其直系亲属对其中多项保护享有豁免（170.601）。雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条，29 CFR 1903.1 有转述）。"
+  },
+  "cn": {
+   "en": "Pesticide users must follow state pesticide safety rules and take necessary protective measures when mixing and spraying, must follow label dose and safe interval, and may not use banned pesticides (Pesticide Regulations 2017 text, Arts 33-34); the state promotes biological and physical control to cut pesticide use (Art. 32). The Occupational Diseases Law (2018 text) applies to employers hiring workers; self-employed farmers are not employees (not further checked).",
+   "zh": "农药使用者应遵守国家农药安全、合理使用制度，在配药、用药过程中采取必要的防护措施，按标签规定的剂量和安全间隔期使用，不得使用禁用农药（《农药管理条例》2017年文本第三十三、三十四条）；国家推广生物防治、物理防治以减少农药用量（第三十二条）。《职业病防治法》（2018年修正文本）适用于雇用劳动者的用人单位；个体农户不属雇员（未进一步核实）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Directive 2009/128/EC (sustainable use of pesticides), EU Publications Office",
+   "url": "https://publications.europa.eu/resource/celex/32009L0128",
+   "locator": "Arts 5, 13, 14 and Annex III reference",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《农药管理条例》（国务院令第677号，2017年；2022年已再次修订，本条文号按2017年文本）",
+   "url": "https://www.gov.cn/gongbao/content/2017/content_5186961.htm",
+   "locator": "第三十二、三十三、三十四条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "40 CFR Part 170 Worker Protection Standard (eCFR)",
+   "url": "https://www.ecfr.gov/current/title-40/part-170",
+   "locator": "170.309, 170.401, 170.405, 170.411, 170.505, 170.507, 170.601",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "OSHwiki (EU-OSHA), Occupational exposure to natural UVR and prevention",
+   "url": "https://oshwiki.osha.europa.eu/en/themes/occupational-exposure-natural-uvr-and-prevention",
+   "locator": "'Additional protective measures' list",
+   "quote": null,
+   "verified": true
+  }
+ ],
+ "notes": "Controls apply to the pesticide class, not agent by agent; individual agents differ in IARC group and use, many (DDT, lindane, dieldrin) are banned or restricted in most countries (not checked here, so not stated on the page). Chinese Pesticide Regulations article numbers are from the 2017 text; the regulation was amended in 2022 and numbers may have shifted. Closed mixing and loading is common in guidance but I did not read a text that states it. The tractor-diesel and fuel controls are common practice. Editorial pass 2026-12-02 (rollout): notes about the research session taken out of reader-facing text; the US general duty clause is cited as restated in 29 CFR 1903.1 (read 2 December 2026)."
+}

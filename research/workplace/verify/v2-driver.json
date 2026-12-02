@@ -1,0 +1,97 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/driver.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
+ "job": "driver",
+ "derived": [
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Summary of data (5.1)",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "5.1 Exposure data",
+     "quote": "professional drivers are exposed on average to lower levels of around 2 µg/m3",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Summary of data (5.1)",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "5.2.1(b) bladder, lung studies",
+     "quote": "Significantly increased standardized incidence rates for urinary bladder cancer were found in two cohorts of bus drivers",
+     "verified": true
+    }
+   ],
+   "note": "Elemental-carbon levels: miners >100, diesel mechanics 20-40, professional drivers ~2 ug/m3. Vol. 105 ranks professional drivers highest for gasoline exhaust."
+  },
+  {
+   "agent": "Automotive gasoline",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(ii)",
+     "quote": "Gasoline tanker drivers are exposed to vapour released during the transfer of gasoline from tanker trucks to storage tanks",
+     "verified": true
+    }
+   ],
+   "note": "Only for fuel-tanker drivers (槽罐车) and refuelling; not for general truck or bus drivers."
+  },
+  {
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(b)(ii) and (a)(v)",
+     "quote": "road tanker drivers had high levels of exposure to many of the agents (benzene, 39.2 mg/m3 ...) for short periods of time (< 1 hour)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 138 (2025), Automotive gasoline and some oxygenated additives, Section 1",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Section 1.4.2(a)(v)",
+     "quote": "bus drivers in Genoa (20 µg/m3)",
+     "verified": true
+    }
+   ],
+   "note": "Short peaks for tanker drivers; traffic-related benzene for bus drivers."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Night shift work",
+    "why_doubtful": "D3 itself says the only support is an IARC Q&A sentence that the transportation sector has higher percentages of night-shift workers; no job-level figure for drivers, and the IARC evidence is rated limited. I could not find a job-level source either (EWCS by occupation was not retrieved). Under the schema, T2 needs an exposure assessment of the job, not a sector statement; recommend drop for v1 or keep as a labelled sector-level link only after an EWCS/Eurostat driver figure is added."
+   },
+   {
+    "agent": "Benzene",
+    "why_doubtful": "Not wrong, but weaker than D3's high-ish framing: Vol. 138 gives bus drivers in Genoa about 20 µg/m3 (Farmer 2005) versus 8 µg/m3 for referents, and tanker-driver peaks; WES figures are circumstance shares of all benzene-exposed workers, not driver prevalence. I support it at T2/T3, medium to low confidence, with tanker driving as the task-specific part."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Benzene",
+    "d3": "T2 exposure_sources",
+    "v2": "T2/T3 task_specific (tanker drivers) plus low-level traffic exposure",
+    "why": "Strong evidence only for tanker drivers; others low-level."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Engine exhaust, diesel T2",
+  "Automotive gasoline T2 task_specific"
+ ],
+ "exclusions_note": "Outdoor air pollution: D3 excludes it as a general-population agent; a systematic review I opened (Int J Environ Res Public Health 2018, PMID 30231523) found mixed evidence that drivers are more exposed, so I did not derive it either."
+}

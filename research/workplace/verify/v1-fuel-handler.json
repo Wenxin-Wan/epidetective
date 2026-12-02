@@ -1,0 +1,109 @@
+{
+ "_about": "V1 source check, verifier V1-energy-services, 2 December 2026. Every cited source was opened by the verifier (IARC PDFs and CAREX/WES pages read from the downloaded text; Europe PMC full text for the T3 measurement papers unless stated). doi.org is blocked in this session, so DOIs were resolved through Europe PMC. Chinese 'how' text compared with the English by the verifier. D3 files not edited.",
+ "job": "fuel-handler",
+ "items": [
+  {
+   "job": "fuel-handler",
+   "agent": "Automotive gasoline",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Service station attendants are exposed to gasoline vapour released during fuelling and to spills and leaks when handling fuel pumps",
+     "locator": "Sect. 1.4.2(a)(i); 2.2-12.2 vs 1.3-50.5 mg/m3 (Concawe 2002) confirmed"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/gasoline/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Service station attendants in particular are exposed to higher levels of gasoline than the general public.",
+     "locator": "Occupational Exposures Overview"
+    }
+   ],
+   "issues": [
+    "Tanker unloading/tank dipping tasks supported by Sect. 1.4.2(a)(ii)-(iii) and the Sri Lanka peak-task data. No change."
+   ]
+  },
+  {
+   "job": "fuel-handler",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "service station attendants (mean, 61 ug/m3)",
+     "locator": "Sect. 1.4.2(b); range 0.3-428 ug/m3, Milan 70 ug/m3 confirmed"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Fuelling vehicle with petrol (not specific to any job) 36%; full-service petrol station 9%; self-service 4%",
+     "locator": "Table 20"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "gas station employees were also identified as exposed",
+     "locator": "Occupational Exposures Overview"
+    }
+   ],
+   "issues": [
+    "WES shares are of exposed workers and 'not specific to any job' for the 36% row; D3 already caveats. Setting label 'retail fuel' acceptable."
+   ]
+  },
+  {
+   "job": "fuel-handler",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Working in a full-service petrol station 6%; self-service petrol station 3%",
+     "locator": "Table 7"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Engine exhaust emissions: tick for automobile mechanics, service station attendants, gasoline tanker drivers",
+     "locator": "Table 1.10"
+    }
+   ],
+   "issues": [
+    "Co-exposure only (confidence medium appropriate). Table 1.10 lists 'engine exhaust' with groups '1 (diesel)' and '2A (gasoline)' in one row, so it does not separately confirm diesel for attendants; WES Table 7 does."
+   ]
+  }
+ ]
+}

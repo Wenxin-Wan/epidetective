@@ -1,0 +1,334 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EU directives were read in the consolidated Publications Office text; HSE, osha.gov and EPA pages were not reachable, so those citations are verified:false. ",
+ "job": "beautician",
+ "job_name": {
+  "en": "Beautician or nail technician",
+  "zh": "美容师、美甲师"
+ },
+ "top3": [
+  {
+   "en": "Ventilation at each work station: portable units that filter or exhaust air outdoors, or a downdraft table, as well as general room ventilation.",
+   "zh": "每个工位都应通风：用过滤或向室外排风的便携式装置、下吸式工作台，并保持整体通风。",
+   "level": "engineering",
+   "source": {
+    "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+    "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+    "locator": "Best practices: reducing chemical exposures",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Keep chemical containers closed and use small dispenser bottles; do not eat or drink where products are used.",
+   "zh": "化学品容器盖好，用开口小的压取瓶；不要在使用产品的地方吃喝。",
+   "level": "administrative",
+   "source": {
+    "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+    "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+    "locator": "Best practices: reducing chemical exposures",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Wear gloves; a filtering respirator may help with dust, but it is not a replacement for ventilation.",
+   "zh": "戴手套；防颗粒物口罩可挡部分粉尘，但不能代替通风。",
+   "level": "ppe",
+   "source": {
+    "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+    "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+    "locator": "Best practices: reducing chemical exposures",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Formaldehyde"
+    ],
+    "task": "gel-acrylic-nails"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose products without the most hazardous ingredients where possible; check the safety data sheet.",
+      "zh": "尽量选不含高危成分的产品；查看安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust at the station (downdraft table or portable unit venting outdoors).",
+      "zh": "工位设局部排风（下吸式工作台或排向室外的便携装置）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Small dispenser bottles, lids on, waste in closed bins.",
+      "zh": "用小口压取瓶，盖好盖，垃圾放入有盖桶。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves suited to the products. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "选耐所用产品的手套。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+     "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+     "locator": "Best practices: reducing chemical exposures",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "D3: no T1/T2 link for this job; both agents are low-confidence T3. Controls are NIOSH nail-technician guidance.",
+   "verified": false
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde"
+    ],
+    "task": "filing-buffing"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Dust capture at the table; keep exhaust systems running.",
+      "zh": "工作台抽尘；排风系统保持开启。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean dust with a damp cloth or HEPA vacuum, not by blowing.",
+      "zh": "用湿布或带高效过滤的吸尘器清理，不要吹。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A filtering facepiece respirator for dust can help; it must fit.",
+      "zh": "防颗粒物口罩可挡部分粉尘，但必须贴合。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+     "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+     "locator": "Best practices: reducing chemical exposures",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene"
+    ],
+    "task": "solvents-removers"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use the least hazardous remover that works; avoid products with unknown or undeclared contents.",
+      "zh": "用能达到效果的最低危害卸甲产品；避免成分不明或未标示的产品。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust at the station; pour small amounts only.",
+      "zh": "工位局部排风；每次只倒少量。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep removers in closed containers; no open bowls left out.",
+      "zh": "卸甲水用密闭容器装，不要敞口放着。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Solvent-resistant gloves. A dust mask does not stop vapours.",
+      "zh": "耐溶剂手套。防尘口罩挡不住蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+     "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+     "locator": "Best practices: reducing chemical exposures",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Nail Technicians: Workplace Safety and Health",
+   "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "OSHA",
+   "title": "Health hazards in nail salons",
+   "url": "https://www.osha.gov/nail-salons/chemical-hazards",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). No OSHA substance standard is specific to nail salons; OSHA publishes good-practice pages.",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。没有专门针对美甲沙龙的OSHA物质标准；OSHA发布有良好做法页面。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases (2018 text).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》（2018年修正文本））。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
+   "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
+   "locator": "Best practices: reducing chemical exposures",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text of 8 April 2024 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 2 (definition of carcinogen: Annex I processes and category 1A/1B); Art. 4 (reduction and replacement); Art. 5 (closed system, exposure as low as technically possible); Art. 10 (hygiene and individual protection); Art. 11 (information and training); Art. 14 (Member States arrange health surveillance); Annex I items 7 and 8; Annex III",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》（2018年修正文本）",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "NIOSH page lists cancer among possible effects of some nail-product chemicals but names no agent; controls are general. Substitution examples not sourced. D3 decision 9: page shows the 'not evaluated' state and general guidance; these controls fit that."
+}

@@ -1,0 +1,467 @@
+{
+ "_about": "Research agent D4-health-outdoor, 2 December 2026. Controls per task, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Entries marked verified:false rest on common practice or sources that could not be read in this session.",
+ "job": "healthcare-bloodborne",
+ "job_name": {
+  "en": "Health-care worker exposed to blood (hepatitis B and C)",
+  "zh": "接触血液的医务人员"
+ },
+ "top3": [
+  {
+   "en": "Hepatitis B vaccination must be offered free of charge to healthcare workers; there is no vaccine for hepatitis C or HIV.",
+   "zh": "必须向医务人员免费提供乙肝疫苗；丙肝和艾滋病没有疫苗。",
+   "level": "administrative",
+   "source": {
+    "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+    "url": "https://publications.europa.eu/resource/celex/32010L0032",
+    "locator": "Clauses 5-10",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Safety-engineered needles and sharps containers at the point of use, and no recapping.",
+   "zh": "在使用点配备带安全装置的针头和锐器盒，禁止回套针帽。",
+   "level": "engineering",
+   "source": {
+    "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+    "url": "https://publications.europa.eu/resource/celex/32010L0032",
+    "locator": "Clauses 5-10",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "After a needle-stick or splash: report at once; the employer must provide confidential evaluation, testing and post-exposure treatment.",
+   "zh": "发生针刺伤或血液溅入：立即报告；用人单位必须提供保密的评估、检测和暴露后治疗。",
+   "level": "administrative",
+   "source": {
+    "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+    "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hepatitis B virus (chronic)",
+     "Hepatitis C virus (chronic)",
+     "Human immunodeficiency virus type 1"
+    ],
+    "task": "blood-injections"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Remove unnecessary sharps: change practice so the needle is not needed (for example needleless systems), and ban recapping.",
+      "zh": "消除不必要的锐器：改变做法使不用针头（如无针系统），禁止回套针帽。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use safety-engineered devices (self-sheathing needles, safer devices) and put sharps containers as close as possible to where sharps are used.",
+      "zh": "使用带安全防护装置的器械（自动回缩或自动护套针头），并把锐器盒放在尽量靠近使用的地方。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Hepatitis B: the employer must offer the vaccine free of charge. There is no vaccine for hepatitis C or HIV, so safe procedures and training matter.",
+      "zh": "乙肝：用人单位必须免费提供疫苗。丙肝和艾滋病没有疫苗，所以靠安全操作规程和培训。"
+     },
+     {
+      "en": "After any needle-stick or blood splash, report at once: the employer must provide confidential evaluation, testing and, where indicated, post-exposure treatment.",
+      "zh": "发生针刺伤或血液溅入后立即报告：用人单位必须提供保密的评估、检测，必要时提供暴露后预防用药。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, eye and face protection and gowns as a last layer, in addition to the controls above.",
+      "zh": "手套、护目镜/面罩和隔离衣作为最后一层，不能代替上述措施。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+     "url": "https://publications.europa.eu/resource/celex/32010L0032",
+     "locator": "Clauses 5-10",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+     "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hepatitis B virus (chronic)",
+     "Hepatitis C virus (chronic)",
+     "Human immunodeficiency virus type 1"
+    ],
+    "task": "surgery-sharps"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Remove unnecessary sharps: change practice so the needle is not needed (for example needleless systems), and ban recapping.",
+      "zh": "消除不必要的锐器：改变做法使不用针头（如无针系统），禁止回套针帽。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use safety-engineered devices (self-sheathing needles, safer devices) and put sharps containers as close as possible to where sharps are used.",
+      "zh": "使用带安全防护装置的器械（自动回缩或自动护套针头），并把锐器盒放在尽量靠近使用的地方。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Hepatitis B: the employer must offer the vaccine free of charge. There is no vaccine for hepatitis C or HIV, so safe procedures and training matter.",
+      "zh": "乙肝：用人单位必须免费提供疫苗。丙肝和艾滋病没有疫苗，所以靠安全操作规程和培训。"
+     },
+     {
+      "en": "After any needle-stick or blood splash, report at once: the employer must provide confidential evaluation, testing and, where indicated, post-exposure treatment.",
+      "zh": "发生针刺伤或血液溅入后立即报告：用人单位必须提供保密的评估、检测，必要时提供暴露后预防用药。"
+     },
+     {
+      "en": "Use hands-free passing of sharps (a tray or neutral zone) and do not bend, recap or break used needles.",
+      "zh": "传递锐器时用托盘或中立区，不徒手传递；不弯折、回套或掰断用过的针头。",
+      "verified": false,
+      "note": "The ban on bending and recapping is in 29 CFR 1910.1030(d)(2)(vii) and Directive 2010/32/EU clause 6; hands-free passing is common practice."
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, eye and face protection and gowns as a last layer, in addition to the controls above.",
+      "zh": "手套、护目镜/面罩和隔离衣作为最后一层，不能代替上述措施。"
+     },
+     {
+      "en": "Double gloves and eye protection for procedures with splashes.",
+      "zh": "有血液飞溅的手术双层手套并保护眼睛。",
+      "verified": false,
+      "note": "Common practice."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+     "url": "https://publications.europa.eu/resource/celex/32010L0032",
+     "locator": "Clauses 5-10",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+     "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hepatitis B virus (chronic)",
+     "Hepatitis C virus (chronic)",
+     "Human immunodeficiency virus type 1"
+    ],
+    "task": "dental"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Remove unnecessary sharps: change practice so the needle is not needed (for example needleless systems), and ban recapping.",
+      "zh": "消除不必要的锐器：改变做法使不用针头（如无针系统），禁止回套针帽。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Use safety-engineered devices (self-sheathing needles, safer devices) and put sharps containers as close as possible to where sharps are used.",
+      "zh": "使用带安全防护装置的器械（自动回缩或自动护套针头），并把锐器盒放在尽量靠近使用的地方。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Hepatitis B: the employer must offer the vaccine free of charge. There is no vaccine for hepatitis C or HIV, so safe procedures and training matter.",
+      "zh": "乙肝：用人单位必须免费提供疫苗。丙肝和艾滋病没有疫苗，所以靠安全操作规程和培训。"
+     },
+     {
+      "en": "After any needle-stick or blood splash, report at once: the employer must provide confidential evaluation, testing and, where indicated, post-exposure treatment.",
+      "zh": "发生针刺伤或血液溅入后立即报告：用人单位必须提供保密的评估、检测，必要时提供暴露后预防用药。"
+     },
+     {
+      "en": "Use instruments and techniques that keep fingers away from the sharp end and sterilise reusable sharps by a written routine.",
+      "zh": "使用能让手指远离锐端的器械和方法，可重复使用的锐器按书面流程消毒。",
+      "verified": false,
+      "note": "Common practice."
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, eye and face protection and gowns as a last layer, in addition to the controls above.",
+      "zh": "手套、护目镜/面罩和隔离衣作为最后一层，不能代替上述措施。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+     "url": "https://publications.europa.eu/resource/celex/32010L0032",
+     "locator": "Clauses 5-10",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+     "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hepatitis B virus (chronic)",
+     "Hepatitis C virus (chronic)",
+     "Human immunodeficiency virus type 1"
+    ],
+    "task": "lab-blood"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use certified biological safety cabinets where aerosols may form, and leak-proof labelled containers for specimens.",
+      "zh": "可能产生气溶胶时用经检定的生物安全柜，标本用防漏、有标识的容器。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "No mouth pipetting; the employer must offer hepatitis B vaccine free and provide post-exposure follow-up.",
+      "zh": "禁止用嘴吸液；用人单位必须免费提供乙肝疫苗和暴露后随访。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, gown and eye protection by task.",
+      "zh": "按任务穿戴手套、隔离衣和护目镜。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+     "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+     "url": "https://publications.europa.eu/resource/celex/32010L0032",
+     "locator": "Clauses 5-10",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hepatitis B virus (chronic)",
+     "Hepatitis C virus (chronic)",
+     "Human immunodeficiency virus type 1"
+    ],
+    "task": "waste-linen"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Closable, leak-proof, labelled or colour-coded containers for regulated waste and for contaminated laundry.",
+      "zh": "医疗废物和被污染布草使用可封闭、防漏、有标识或颜色编码的容器。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Handle contaminated laundry as little as possible, bag it where used, and do not sort or rinse it at the point of use; vaccination and post-exposure follow-up apply to these workers too.",
+      "zh": "尽量少接触被污染的布草，在使用地点装袋，不在使用地点分拣或冲洗；这些工作人员同样适用疫苗接种和暴露后随访。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Puncture-resistant gloves for waste and linen handling.",
+      "zh": "处理废物和布草时戴防刺手套。",
+      "verified": false,
+      "note": "Common practice."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+     "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+     "url": "https://publications.europa.eu/resource/celex/32010L0032",
+     "locator": "Clauses 5-10",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Needleless systems and safety-engineered sharps instead of conventional needles (29 CFR 1910.1030 definitions; Directive 2010/32/EU clause 6).",
+   "zh": "用无针系统和带安全装置的锐器代替普通针头（29 CFR 1910.1030定义；指令2010/32/EU第6条）。",
+   "source": {
+    "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+    "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2010/32/EU on sharps injuries",
+   "url": "https://osha.europa.eu/en/legislation/directives/council-directive-2010-32-eu-prevention-sharp-injuries-hospital-and-healthcare-sector",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "Prevent bloodborne virus exposure",
+   "url": "https://www.hse.gov.uk/biosafety/blood-borne-viruses/prevent-exposure/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA",
+   "title": "Occupational Safety and Health Administration",
+   "url": "https://www.osha.gov/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国家疾控中心职业卫生所",
+   "title": "中华人民共和国职业病防治法全文",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC (consolidated text, including the amendments to 2024 and Directive (EU) 2026/2450 adopted in October 2026) requires employers to replace a carcinogen where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), and to provide hygiene measures and protective equipment (Art. 10) and information and training (Art. 11); member states arrange health surveillance (Art. 14). It applies to the carcinogens and processes it covers: substances classified as carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.",
+   "zh": "在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，附件一陆续纳入产生可吸入结晶二氧化硅粉尘的作业、皮肤接触废机油、柴油发动机尾气，以及2026年起的焊接烟尘。它并不涵盖IARC分类的所有因素。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Arts 4, 5, 10, 11, 14; Annex I",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive (EU) 2026/2450 amending Directive 2004/37/EC (OJ 30 October 2026)",
+     "url": "https://publications.europa.eu/resource/celex/32026L2450",
+     "locator": "Annex I item 9 (welding fumes)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "harmonized": "scripts/workplace/harmonize_d4.py"
+  },
+  "us": {
+   "en": "29 CFR 1910.1030 requires an exposure control plan, engineering controls such as safer sharps, free hepatitis B vaccine and confidential post-exposure follow-up for employees with occupational exposure.",
+   "zh": "29 CFR 1910.1030要求为有职业暴露的雇员制定暴露控制计划、采用更安全的锐器等工程控制、免费提供乙肝疫苗和保密的暴露后随访。"
+  },
+  "cn": {
+   "en": "The employer carries responsibility for occupational disease prevention and must provide effective protective facilities and suitable personal protective equipment, replace hazardous technology or materials step by step, train workers and pay for occupational health examinations (Occupational Diseases Law (2018 text), Arts 5, 22, 23, 34, 35; Workplace Occupational Health Provisions, NHC Order No. 5, Art. 4). Chinese bloodborne guidance exists (GBZ/T 213-2008); this page has not read its text.",
+   "zh": "用人单位对本单位产生的职业病危害承担责任，必须采用有效的职业病防护设施并为劳动者提供防护用品，逐步替代危害严重的技术、工艺、设备、材料，对劳动者培训，并承担职业健康检查费用（《职业病防治法》（2018年修正文本）第五、二十二、二十三、三十四、三十五条；《工作场所职业卫生管理规定》第四条）。中国有《血源性病原体职业接触防护导则》（GBZ/T 213-2008），本页没有读其原文。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Council Directive 2010/32/EU (prevention of sharps injuries in the hospital and healthcare sector), Annex framework agreement",
+   "url": "https://publications.europa.eu/resource/celex/32010L0032",
+   "locator": "Clauses 5-10",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1030 Bloodborne pathogens (eCFR)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1030",
+   "locator": "(c) exposure control plan; (d)(2) engineering and work practice controls; (f) hepatitis B vaccination and post-exposure follow-up",
+   "quote": null,
+   "verified": true
+  }
+ ],
+ "notes": "Good primary sources (eCFR, Directive 2010/32/EU read). China: GBZ/T 213-2008 only known from search metadata; its text was not reached. Hepatitis B vaccination is the only vaccination measure; there is none for HCV or HIV. Editorial pass 2026-12-02 (rollout): notes about the research session taken out of reader-facing text; the US general duty clause is cited as restated in 29 CFR 1903.1 (read 2 December 2026)."
+}

@@ -1,0 +1,91 @@
+{
+ "_about": "Reconcile record for electronics-assembly, 2 December 2026, reconciler for batch manufacturing; applies V1 (v1-electronics-assembly.json) and V2 (v2-electronics-assembly.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop, pending_v1 for add.",
+ "job": "electronics-assembly",
+ "items": [
+  {
+   "agent": "Trichloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "third-source and second-source citations replaced by table rows; stray PMC13738068 mention removed from notes"
+   ],
+   "basis": [
+    "V1: supported; citation tidy-ups only",
+    "V2: agrees (T2)"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "tier T3 -> T2 (Vol. 100F Table 1.4)",
+    "confidence medium -> low",
+    "how reworded; product and task claims removed (en, zh)",
+    "notes corrected to 5 of 10 plants",
+    "added IARC representativeness caveat; Table 1.4 'Electronic circuit manufacturing' row not cited"
+   ],
+   "basis": [
+    "V1: partly supported; how and products unsupported, downgrade to low",
+    "V2: T2 from Vol. 100F Table 1.4"
+   ]
+  },
+  {
+   "agent": "Dichloromethane",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "'some plants' -> 'one of ten plants' (en, zh)",
+    "confidence medium -> low; period current -> past_and_current",
+    "task and type changed to circuit-board production / photoresist stripping, task_specific T2 (Vol. 110 1.2.1(d))",
+    "locator 1.2.1(d) -> 1.2.2(d)",
+    "removed unconfirmed '2021-22' sampling years",
+    "tier kept T2: link rests on the Vol. 110 use statement; 10-plant survey is supporting (T3 alone)"
+   ],
+   "basis": [
+    "V1: partly supported; overstated, use inferred, low confidence",
+    "V2: T2 task_specific; period 'current' wrong (use declining)"
+   ]
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "locator 1.4 -> 1.5.2",
+    "type task_specific -> exposure_sources",
+    "task 'wafer fabrication wet processes' -> semiconductor and electronics manufacturing",
+    "period current -> past_and_current; how reworded (en, zh)"
+   ],
+   "basis": [
+    "V1: partly supported; weakest kind of T2, keep low",
+    "V2: exposure_sources T2"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "add",
+   "final": "pending_v1",
+   "changes": [
+    "new link, task_specific T2, low, added_from_v2; removed from considered_not_included",
+    "period past_and_current -> mainly_past",
+    "locator -> Section 1.4.3 soldering table and text, PDF p. 166"
+   ],
+   "basis": [
+    "V2: Vol. 87 Sections 1.3.1(b) and 1.4.3(e) (soldering)"
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "new link, exposure_sources T2, low, added_from_v2",
+    "moved to considered_not_included (V1 add check: industry list only)"
+   ],
+   "basis": [
+    "V2: optional, weak (industry list, Vol. 100C 1.5.2)"
+   ]
+  }
+ ]
+}
