@@ -51,7 +51,7 @@ us={"en":"No limit for wood dust is listed in the 29 CFR 1910.1000 tables; forma
     "zh":"29 CFR 1910.1000 的表中没有木粉尘限值；甲醛有专门标准，要求工程控制和工作方法控制、接触监测和医学监护（29 CFR 1910.1048）；所有产品适用危害告知标准（29 CFR 1910.1200）；其余适用《职业安全与健康法》第5(a)(1)条一般义务条款。"}
 write(J,"Furniture maker, wood-machinist, furniture sprayer and sander","家具制造、木工机械、喷漆打磨工",ABOUT_PRE%J,top3,items,subs,
  LINKS_COMMON+[LO("NIOSH","Engineering Controls Database: Control of Wood Dust for Table Saws","https://www.cdc.gov/niosh/engcontrols/ecd/detail50.html","en","us",True),LO("HSE (UK, as good practice)","Wood dust: what you need to know","https://www.hse.gov.uk/woodworking/wooddust.htm","en","intl",False)],
- us,"IARC evaluated furniture and cabinet-making as Group 1 (see D3 iarc_notes); no source for substitution of wood itself exists, so substitution_examples is empty. EU: hardwood dust is a listed carcinogenic process in the Directive's Annex I (not re-read on EUR-Lex). HSE and stopcarcinogensatwork.eu hardwood-dust sheets were not reachable.",
+ us,"IARC evaluated furniture and cabinet-making as Group 1 (see D3 iarc_notes); no source for substitution of wood itself exists, so substitution_examples is empty. EU: work involving hardwood dusts is listed in Annex I of Directive 2004/37/EC (read in the original text); softwood dust is not listed there. HSE and stopcarcinogensatwork.eu hardwood-dust sheets were not reachable.",
  [HOC,TS,SA,EUDIR,CNLAW,CNRULE,C1048,C1000])
 
 # ---------- shoe-leather-worker
@@ -100,7 +100,7 @@ write(J,"Shoe, bag and leather worker","制鞋、箱包、皮革工",ABOUT_PRE%J
 # ---------- textile-worker
 J="textile-worker"
 items=[
- item("spin-card",["Mineral oils, untreated/mildly treated"],H(
+ item("spin-card",["Textile manufacturing industry","Mineral oils, untreated/mildly treated"],H(
   el=[("Use clean, highly refined or synthetic lubricants in modern machines instead of untreated mineral oils; ask for the SDS.","新式机器用精制或合成润滑油，不要用未精制矿物油；索取安全技术说明书。")],
   en=[("Enclose spindles and oil mists; fit extraction where oil mist forms.","锭子等部位加罩；有油雾处设抽风。")],
   ad=[("Wash skin with soap and water after contact; do not wipe hands on cloth soaked with oil; keep oil-soaked clothes out of your pocket.","接触油后用肥皂清水洗；不要用浸油的布擦手；不要把浸油的抹布放口袋。")],
@@ -112,7 +112,7 @@ items=[
   ad=[("Employers should measure formaldehyde where resins are used, tell you the result and offer health checks.","使用树脂处，用人单位应检测甲醛、告知结果并提供健康检查。")],
   pp=[("Gloves; a respirator with a formaldehyde cartridge only if the air cannot otherwise be kept low.","手套；只有空气仍压不下来时才用带甲醛滤盒的呼吸防护器。")]),
   [HOC,C1048,EUDIR],""),
- item("dye-print",["Benzidine","Trichloroethylene"],H(
+ item("dye-print",["Textile manufacturing industry","Benzidine","Trichloroethylene"],H(
   el=[("Do not use dyes made from benzidine; they have been controlled as carcinogens for decades. Check the dye's SDS and ask the supplier.","不要使用联苯胺系染料，它作为致癌物已被管制多年。查看染料的安全技术说明书，向供应商询问。"),
       ("Replace trichloroethylene scouring and spot-cleaning solvents with less hazardous cleaners where possible.","尽可能用危害较小的清洗剂代替三氯乙烯等去渍、洗涤溶剂。")],
   en=[("Mix and weigh dyes in closed or ventilated rooms; dosing systems instead of hand scooping powder.","染料称量和调配在密闭或通风的房间里进行；用定量加料代替手舀粉末。"),

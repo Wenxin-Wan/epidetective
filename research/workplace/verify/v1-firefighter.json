@@ -1,0 +1,313 @@
+{
+ "_about": "V1 source check, batch health-outdoor, verification agent V1-health-outdoor, 2 December 2026. All sources opened and read as full text (PDF text or Europe PMC abstract where stated). D3 file not edited. ",
+ "job": "firefighter",
+ "items": [
+  {
+   "job": "firefighter",
+   "agent": "Firefighter (occupational)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C06-Section_6-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposure as a firefighter is carcinogenic to humans (Group 1).",
+     "locator": "Section 6.4"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "firefighters can also be exposed to diesel engine exhaust",
+     "locator": "Section 1.1"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "firefighter",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "benzene (up to 101.1 mg/m3), acrolein (up to 60.6 mg/m3), and formaldehyde (up to 35.2 mg/m3) were reported during training exercises",
+     "locator": "Section 1.3.1/1.4 (simulated residential fires)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "found in almost all fires",
+     "locator": "Section 1.3.1 Composition of fire smoke"
+    }
+   ],
+   "issues": [
+    "Minor: the 101.1 mg/m3 figure is from simulated residential-fire training exercises, not real fires; the locator 'Section 1.4.1' should be checked against the printed section number. Dermal uptake is supported only in general terms (Section 1.3.3)."
+   ]
+  },
+  {
+   "job": "firefighter",
+   "agent": "1,3-Butadiene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "benzene and 1,3-butadiene), oxygenated organic compounds ... are found in almost all fires",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "frontline firefighting with more than half of those exposed to 1,3-butadiene performing this task (51% of those exposed)",
+     "locator": "Section 3.7.1, Table 24"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "firefighter",
+   "agent": "Formaldehyde",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "formaldehyde (up to 35.2 mg/m3) were reported during training exercises",
+     "locator": "Section 1.4 (simulated fires)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "using two-part glue or plastic resin wood glue, and frontline firefighting, respectively",
+     "locator": "Section 3.7.6, Table 34 (11% of exposed workers)"
+    }
+   ],
+   "issues": [
+    "Minor: WES figure is 11% of formaldehyde-exposed workers in frontline firefighting; not a share of firefighters (D3 correctly gives no band)."
+   ]
+  },
+  {
+   "job": "firefighter",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "asbestos fibres were detected in 15 of 46 air samples, with an average of 0.073 fibres per cm3",
+     "locator": "Section 1.5.1(a)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "frontline firefighting (19%)",
+     "locator": "Section 3.3.1 asbestos, Table 9"
+    }
+   ],
+   "issues": [
+    "Suggest adding the sentence 'firefighters will commonly tear down walls, ceilings, flooring' (same section) as the quote for the how-text, and WES Table 9 (frontline firefighting is 19% of asbestos-exposed workers) as a second source."
+   ]
+  },
+  {
+   "job": "firefighter",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Most fire departments have diesel-fuelled vehicles and equipment, so firefighters can also be exposed to diesel engine exhaust",
+     "locator": "Section 1.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Fire stations in low- and middle-income countries are unlikely to have these systems",
+     "locator": "Section 1.2.4 (exhaust capture systems in apparatus bays since the 1980s)"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "firefighter",
+   "agent": "Perfluorooctanoic acid (PFOA)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "For many firefighters, AFFF may be the most significant source of exposure to PFAS",
+     "locator": "Section 1.5.1(b)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "PFAS exposure could result from dust and products of combustion ... PPE in which PFAS is an intentionally added component; or contaminated fire station dust",
+     "locator": "Section 1.5.1(b)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "PFOA Serum 0.25 ng/mL 7535 ng/mL",
+     "locator": "Table 1.24"
+    }
+   ],
+   "issues": [
+    "The text speaks of PFAS as a class and AFFF; PFOA as such is shown only as a serum biomarker range (Table 1.24). Acceptable at medium confidence.",
+    "Data-assembly note: explorer holds PFOA as Group 1 (Vol. 135); Vol. 132 Table 1.1 lists it as 2B (older evaluation). Make sure the page uses the explorer group."
+   ]
+  },
+  {
+   "job": "firefighter",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "fire personnel were exposed to respirable quartz at concentrations that frequently exceeded the Occupational Safety and Health Administration (OSHA) permissible exposure limit",
+     "locator": "Section 1.5.1(a), Reinhardt & Broyles 2019 (wildland fires and prescribed burns)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "The Working Group noted the paucity of literature on silica exposure in municipal firefighters",
+     "locator": "Section 1.5.1(a)"
+    }
+   ],
+   "issues": [
+    "The 'how' sentence says crews breathe quartz 'from soil and ash while digging firebreaks and in smoke'. IARC does not name soil, ash or firebreak digging; it only says wildland firefighters were exposed during prescribed burns and wildfires. Change the how to e.g. 'Wildland crews breathed respirable quartz dust at prescribed burns and wildfires, often above the US limit.' (zh likewise). Link itself (wildland task, T2) is fine."
+   ]
+  },
+  {
+   "job": "firefighter",
+   "agent": "Night shift work",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Municipal firefighters may work 10-hour day shifts and 14-hour night shifts, 24-hour shifts or 48-hour shifts; thus, firefighters are exposed to night shift work.",
+     "locator": "Section 1.5.2(a) Shift work"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "firefighter",
+   "agent": "Solar radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "ultraviolet (UV) radiation from working outdoors",
+     "locator": "Section 1.1 (non-chemical hazards to which many firefighters may be exposed)"
+    }
+   ],
+   "issues": [
+    "Only one generic phrase in Vol. 132 lists UV from outdoor work as a hazard for 'many firefighters'; it is not tied to wildland work and no measurement or exposure data are given. Type_tier 'task_specific T2' is not supported: the 'wildland fire fighting' task is the checker's gap. Propose: drop the link, or keep as exposure_sources, confidence low, with how text 'IARC lists UV from outdoor work as a hazard for many firefighters' and no wildland task. Recommend drop under decisions-d3 item 8."
+   ]
+  }
+ ],
+ "iarc_notes": []
+}

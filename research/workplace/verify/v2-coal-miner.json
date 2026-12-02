@@ -1,0 +1,48 @@
+{
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "job": "coal-miner",
+ "derived": [
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, metals, fibres and dusts: Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Exposure data; PDF p.6",
+     "quote": "mines (metal and non-metal, coal)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, metals, fibres and dusts: Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Exposure data; PDF p.8",
+     "quote": "underground coal mining",
+     "verified": true
+    }
+   ],
+   "note": "Measured RCS in coal mines is lower than in hard-rock mining (Tanzania 0.027 mg/m3 geometric mean overall) but real."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "Rumchev K et al. (2020), Trends in exposure to diesel particulate matter ... Western Australian miners. Int J Environ Res Public Health 17:8435 (PMC7697845)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7697845/",
+     "locator": "Introduction (secondary citation)",
+     "quote": "EC levels among miners ranged between 10 and 420",
+     "verified": true
+    }
+   ],
+   "note": "Low confidence: coal-mine EC range is quoted second-hand (AIOH 2013); no coal-specific IARC/CAREX source found."
+  }
+ ],
+ "diff": {
+  "status": "pending - D3 not yet opened when this derivation was saved"
+ }
+}

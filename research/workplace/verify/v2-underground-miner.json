@@ -1,0 +1,133 @@
+{
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "job": "underground-miner",
+ "derived": [
+  {
+   "agent": "Haematite mining (underground)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: Radon and decay products; haematite mining (underground)",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Evaluation; PDF p.35",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of underground haematite mining with exposure to radon.",
+     "verified": true
+    }
+   ],
+   "note": "Process/occupation-level evaluation; applies to haematite mining with radon."
+  },
+  {
+   "agent": "Radon-222 & decay products",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation: Radon and decay products; haematite mining (underground)",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Evaluation; PDF p.35",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of radon-222 and its decay products.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Radon profile",
+     "url": "https://www.carexcanada.ca/profile/radon/",
+     "locator": "Occupational exposures overview",
+     "quote": "workers at risk of highest exposure are underground miners",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, metals, fibres and dusts: Silica dust, crystalline",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Exposure data; PDF p.6",
+     "quote": "Most occupations (underground, surface, mill)",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Sector comparison paragraph; PDF p.57",
+     "quote": "the largest differences with all workers are for exposure to RCS (97.1% vs 8.4%)",
+     "verified": true
+    }
+   ],
+   "note": "WES sector-level: mining of metal ores + other mining and quarrying (small n)."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Sections 5-6",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Exposure data; PDF p.4",
+     "quote": "The most informative studies were based on occupational cohorts of miners",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Sector comparison paragraph; PDF p.57",
+     "quote": "DEE (97.5% vs 19.9%)",
+     "verified": true
+    }
+   ],
+   "note": "Sector-level WES figure; diesel equipment in underground mines."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Sector comparison paragraph; PDF p.57",
+     "quote": "arsenic (13.1% vs 0.5%)",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.1, Table 38; PDF p.44",
+     "quote": "Copper or gold mined or quarried at the workplace",
+     "verified": true
+    }
+   ],
+   "note": "Ore dependent (copper, gold); sector-level."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos (chrysotile, amosite, crocidolite, tremolite, actinolite, and anthophyllite)",
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "locator": "Exposure data; PDF p.8",
+     "quote": "44000 miners and other mine workers may have been exposed to asbestos during the mining of asbestos and some mineral commodities",
+     "verified": true
+    }
+   ],
+   "note": "Ore/geology dependent; WES sector 8.6%."
+  }
+ ],
+ "diff": {
+  "status": "pending - D3 not yet opened when this derivation was saved"
+ }
+}

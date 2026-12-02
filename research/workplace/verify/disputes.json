@@ -54,117 +54,73 @@
    ]
   },
   {
-   "job": {
-    "id": "asbestos-demolition",
-    "name": {
-     "en": "Asbestos removal, demolition and insulation worker",
-     "zh": "石棉拆除、拆房、保温绝热工"
-    }
-   },
+   "job": "asbestos-demolition",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T2 (Minor: stripping/lagging/demolition are tasks; either type is defensible.)"
    ]
   },
   {
-   "job": {
-    "id": "asbestos-demolition",
-    "name": {
-     "en": "Asbestos removal, demolition and insulation worker",
-     "zh": "石棉拆除、拆房、保温绝热工"
-    }
-   },
+   "job": "asbestos-demolition",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 type/tier: D3 T2, V2 T3 initially (Agree T2: measurements (demolition GM 1.1 mg/m3) are IARC Monograph exposure data. Not a disagreement.)"
    ]
   },
   {
-   "job": {
-    "id": "asbestos-demolition",
-    "name": {
-     "en": "Asbestos removal, demolition and insulation worker",
-     "zh": "石棉拆除、拆房、保温绝热工"
-    }
-   },
-   "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "asbestos-demolition",
-    "name": {
-     "en": "Asbestos removal, demolition and insulation worker",
-     "zh": "石棉拆除、拆房、保温绝热工"
-    }
-   },
+   "job": "asbestos-demolition",
    "agent": "Polychlorinated biphenyls",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Quote supports abatement in construction (up to 120 ug/m3); 'sealants' in the how sentence is not in the cited section (IARC speaks of PCB-containing construction material).",
+    "V2 doubts it: IARC Vol 107 says abatement in construction; no worker prevalence and I could not confirm it; V1 should open Vol 107. Keep only at low confidence."
    ]
   },
   {
-   "job": {
-    "id": "asbestos-demolition",
-    "name": {
-     "en": "Asbestos removal, demolition and insulation worker",
-     "zh": "石棉拆除、拆房、保温绝热工"
-    }
-   },
+   "job": "asbestos-demolition",
    "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 doubts it: Agree plausible but weak (sector figure only); I also derived it at low confidence."
    ]
   },
   {
-   "job": {
-    "id": "asbestos-demolition",
-    "name": {
-     "en": "Asbestos removal, demolition and insulation worker",
-     "zh": "石棉拆除、拆房、保温绝热工"
-    }
-   },
+   "job": "asbestos-demolition",
    "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Only evidence is that NIOSH sampled 'chromate-paint removal with abrasive blasting' (no result quoted for it); nothing links it to demolition work, and 'burning' is not in the source. Proposed: keep at low confidence or drop.",
+    "V2 doubts it: Single mention of chromate-paint removal with blasting (Vol 100C); no figure; mainly past. Marginal, low confidence."
    ]
   },
   {
@@ -441,136 +397,64 @@
    ]
   },
   {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
-   "agent": "Carpentry and joinery",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
-   "agent": "Wood dust",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
+   "job": "carpenter-joiner",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: IARC 100C-15 supports varnishes on wooden floors that 'may release formaldehyde' (and 100F-29 past varnishing exposures); 'resin-bonded wood boards cut or sanded' is not in the cited sources.",
+    "V1: Band rests on AWES only (unverified).",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 doubts it: Plausible and I derived it at low confidence; evidence is sector-level or past varnishing values."
    ]
   },
   {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
+   "job": "carpenter-joiner",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 doubts it: IARC wood-dust text mentions silica only generally; Vol 100C Table 1.3 shows carpenters/painters below detection in an Ontario study. Band 'most' (construction sector) overstates. Suggest not_quantified/low."
    ]
   },
   {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
+   "job": "carpenter-joiner",
    "agent": "Pentachlorophenol",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Only evidence is one 1986 plasma biomonitoring row for furniture joiners (wood treatment) in Vol. 117 Table 1.2; it is not building carpenters handling treated timber. The English 'IARC lists it among exposures of wood workers' is not shown by the cited row, and the Chinese omits that clause. Proposed: reword to furniture joiners, or add a source for treated timber.",
+    "V2 doubts it: One 1986 biomonitoring study in furniture joiners; period 'mainly_past' assumed; no source for carpenters in construction. Suggest drop or T3 low."
    ]
   },
   {
-   "job": {
-    "id": "carpenter-joiner",
-    "name": {
-     "en": "Carpenter and joiner",
-     "zh": "木工、细木工"
-    }
-   },
+   "job": "carpenter-joiner",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: No cited source gives carpenters' solar exposure; the Spee 2007 row is wood-dust concentration working outdoors, not UV. Band rests on AWES only (unverified).",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 doubts it: Sector-level only; D3 notes joinery workshop carpenters have none. Suggest drop or not_quantified/low."
    ]
   },
   {
@@ -966,174 +850,77 @@
    ]
   },
   {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
-   "agent": "Solar radiation",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
+   "job": "construction-labourer",
    "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Whether 21.4% covers all construction or only buildings and specialised construction is ambiguous in the WES sentence.",
+    "V1: Basis also quotes an AWES figure that could not be verified (see summary); the verified WES figure alone gives the same band.",
+    "V2 doubts it: Plausible (cement impurity per IARC Vol 100C, WES 21.4% sector) but I had no job-level source of my own; V1 should check the WES sector wording applies to labourers."
    ]
   },
   {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
+   "job": "construction-labourer",
    "agent": "Wood dust",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: IARC says highest wood dust levels occur in construction (with 'considerable uncertainty' for construction woodworkers); no source names labourers or sweeping/carrying timber. Occurrence for labourers is inference.",
+    "V1: Basis also quotes an AWES figure that could not be verified (see summary); the verified WES figure alone gives the same band.",
+    "V2 type/tier: D3 exposure_sources T2, V2 exposure_sources T2 low (Agree; sector-level (WOODEX construction 9%).)"
    ]
   },
   {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
+   "job": "construction-labourer",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: WES Table 46 'stripping old paint' is a general lead circumstance, not a labourer finding; no source names labourers for lead. Inference from task.",
+    "V2 doubts it: Only an EU WES sector figure (specialised construction); no job-level source. Suggest drop."
    ]
   },
   {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
+   "job": "construction-labourer",
    "agent": "Welding fumes",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: CAREX names labourers among the largest welding-fume groups; 'work beside welders' is an inference, not stated.",
+    "V2 doubts it: CAREX Canada list wording only; no figure, D3 itself 'not quantified', low confidence; IARC Vol 118 Table 1.5 gives building workers 28-37% of job periods, which is broad. Suggest drop or keep low."
    ]
   },
   {
-   "job": {
-    "id": "construction-labourer",
-    "name": {
-     "en": "Construction labourer",
-     "zh": "建筑普工、小工"
-    }
-   },
+   "job": "construction-labourer",
    "agent": "Creosotes",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: CAREX lists construction trades helpers and labourers first among creosote-exposed groups; 'sleepers and posts' is not in the quote (CAREX mentions rail track and fence/bridge construction).",
+    "V2 doubts it: CAREX Canada list wording only, no share; weak. Suggest drop or keep low."
    ]
   },
   {
@@ -1410,79 +1197,72 @@
    ]
   },
   {
-   "job": {
-    "id": "electrician",
-    "name": {
-     "en": "Electrician",
-     "zh": "电工"
-    }
-   },
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "electrician",
-    "name": {
-     "en": "Electrician",
-     "zh": "电工"
-    }
-   },
+   "job": "electrician",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: No cited source names electricians for silica (D3 notes this); support is WES Table 12 'drilling or making holes in walls (in construction trades) 16%' and 100C concrete drillers (0.42 mg/m3), i.e. task evidence. Keep low/medium confidence or drop.",
+    "V2 doubts it: Electricians not named in IARC or CAREX silica rankings (D3 admits this); link is by task plus construction-sector WES figure; band 'most' overstates. Suggest drop or not_quantified/low."
    ]
   },
   {
-   "job": {
-    "id": "electrician",
-    "name": {
-     "en": "Electrician",
-     "zh": "电工"
-    }
-   },
+   "job": "electrician",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Only evidence is WES Table 46 'handling or coming in contact with lead-containing solder 10%' of lead-exposed workers across all jobs; nothing links electricians. 'Contaminates hands' not sourced. Close to expert judgement alone: proposed drop unless an electrician-specific source is found.",
+    "V2 doubts it: Sector figure only; D3 admits solder is now lead-free in new work; Vol 87 describes solder in electronics assembly, not electricians. Suggest drop."
    ]
   },
   {
-   "job": {
-    "id": "electrician",
-    "name": {
-     "en": "Electrician",
-     "zh": "电工"
-    }
-   },
+   "job": "electrician",
    "agent": "Polychlorinated biphenyls",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: IARC names repair of transformers and equipment containing PCBs, not electricians or building maintenance; link by task only.",
+    "V2 doubts it: IARC names transformer repair, not electricians; weak task link, no figure. Suggest drop."
+   ]
+  },
+  {
+   "job": "electrician",
+   "agent": "Magnetic fields, extremely low-frequency",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: IARC Vol 80 gives measured fields for electricians (mean 1.6 uT; 0.2-18.48 uT), so exposure is documented (T2). D3 left it out on purpose (decision 4: 2B rests on residential fields and childhood leukaemia). Policy decision for the owner, not an evidence gap."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 80 (2002), Static and ELF electric and magnetic fields, Table (Portier & Wolfe 1998)",
+     "url": "https://publications.iarc.who.int/download/mono80.pdf",
+     "locator": "Section 1, occupational exposure to magnetic fields",
+     "quote": "0.2–18.48 μT for electricians (Portier & Wolfe, 1998; National Radiological Protection Board, 2001)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 80 (2002), same section, average magnetic field by job",
+     "url": "https://publications.iarc.who.int/download/mono80.pdf",
+     "locator": "Table of average exposure by occupational title",
+     "quote": "Electrician 1.6 1.6",
+     "verified": true
+    }
    ]
   },
   {
@@ -1648,13 +1428,7 @@
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Non-arsenical insecticides (application)",
    "status": "unchecked",
    "d3": {
@@ -1663,17 +1437,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Glyphosate",
    "status": "unchecked",
    "d3": {
@@ -1682,17 +1450,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Malathion",
    "status": "unchecked",
    "d3": {
@@ -1701,17 +1463,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Diazinon",
    "status": "unchecked",
    "d3": {
@@ -1720,17 +1476,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "DDT",
    "status": "unchecked",
    "d3": {
@@ -1739,17 +1489,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Lindane",
    "status": "unchecked",
    "d3": {
@@ -1758,17 +1502,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Dieldrin / aldrin",
    "status": "unchecked",
    "d3": {
@@ -1777,17 +1515,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Atrazine",
    "status": "unchecked",
    "d3": {
@@ -1796,17 +1528,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Alachlor",
    "status": "unchecked",
    "d3": {
@@ -1815,17 +1541,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Arsenic & inorganic arsenic compounds",
    "status": "unchecked",
    "d3": {
@@ -1834,17 +1554,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Solar radiation",
    "status": "unchecked",
    "d3": {
@@ -1853,17 +1567,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Engine exhaust, diesel",
    "status": "unchecked",
    "d3": {
@@ -1872,17 +1580,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "farmer-pesticide",
-    "name": {
-     "en": "Farmer and pesticide applicator",
-     "zh": "农民、农药喷洒工"
-    }
-   },
+   "job": "farmer-pesticide",
    "agent": "Benzene",
    "status": "unchecked",
    "d3": {
@@ -1891,17 +1593,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Firefighter (occupational)",
    "status": "unchecked",
    "d3": {
@@ -1910,17 +1606,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Benzene",
    "status": "unchecked",
    "d3": {
@@ -1929,17 +1619,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "1,3-Butadiene",
    "status": "unchecked",
    "d3": {
@@ -1948,17 +1632,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Formaldehyde",
    "status": "unchecked",
    "d3": {
@@ -1967,17 +1645,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Asbestos (all forms)",
    "status": "unchecked",
    "d3": {
@@ -1986,17 +1658,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Engine exhaust, diesel",
    "status": "unchecked",
    "d3": {
@@ -2005,17 +1671,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Perfluorooctanoic acid (PFOA)",
    "status": "unchecked",
    "d3": {
@@ -2024,17 +1684,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
    "status": "unchecked",
    "d3": {
@@ -2043,17 +1697,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Night shift work",
    "status": "unchecked",
    "d3": {
@@ -2062,17 +1710,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "firefighter",
-    "name": {
-     "en": "Firefighter",
-     "zh": "消防员"
-    }
-   },
+   "job": "firefighter",
    "agent": "Solar radiation",
    "status": "unchecked",
    "d3": {
@@ -2081,17 +1723,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Wood dust",
    "status": "unchecked",
    "d3": {
@@ -2100,17 +1736,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Pentachlorophenol",
    "status": "unchecked",
    "d3": {
@@ -2119,17 +1749,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Creosotes",
    "status": "unchecked",
    "d3": {
@@ -2138,17 +1762,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Arsenic & inorganic arsenic compounds",
    "status": "unchecked",
    "d3": {
@@ -2157,17 +1775,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Formaldehyde",
    "status": "unchecked",
    "d3": {
@@ -2176,17 +1788,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Mineral oils, untreated/mildly treated",
    "status": "unchecked",
    "d3": {
@@ -2195,17 +1801,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "forestry-sawmill",
-    "name": {
-     "en": "Forestry and sawmill worker",
-     "zh": "林业、锯木厂工人"
-    }
-   },
+   "job": "forestry-sawmill",
    "agent": "Glyphosate",
    "status": "unchecked",
    "d3": {
@@ -2214,7 +1814,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2501,13 +2101,7 @@
    ]
   },
   {
-   "job": {
-    "id": "healthcare-bloodborne",
-    "name": {
-     "en": "Health-care worker exposed to blood (hepatitis B and C)",
-     "zh": "接触血液的医务人员"
-    }
-   },
+   "job": "healthcare-bloodborne",
    "agent": "Hepatitis B virus (chronic)",
    "status": "unchecked",
    "d3": {
@@ -2516,17 +2110,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "healthcare-bloodborne",
-    "name": {
-     "en": "Health-care worker exposed to blood (hepatitis B and C)",
-     "zh": "接触血液的医务人员"
-    }
-   },
+   "job": "healthcare-bloodborne",
    "agent": "Hepatitis C virus (chronic)",
    "status": "unchecked",
    "d3": {
@@ -2535,17 +2123,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "healthcare-bloodborne",
-    "name": {
-     "en": "Health-care worker exposed to blood (hepatitis B and C)",
-     "zh": "接触血液的医务人员"
-    }
-   },
+   "job": "healthcare-bloodborne",
    "agent": "Human immunodeficiency virus type 1",
    "status": "unchecked",
    "d3": {
@@ -2554,7 +2136,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2757,13 +2339,7 @@
    ]
   },
   {
-   "job": {
-    "id": "night-shift-nurse",
-    "name": {
-     "en": "Nurse and other night-shift worker",
-     "zh": "护士、夜班工作者"
-    }
-   },
+   "job": "night-shift-nurse",
    "agent": "Night shift work",
    "status": "unchecked",
    "d3": {
@@ -2772,17 +2348,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "night-shift-nurse",
-    "name": {
-     "en": "Nurse and other night-shift worker",
-     "zh": "护士、夜班工作者"
-    }
-   },
+   "job": "night-shift-nurse",
    "agent": "Cyclophosphamide",
    "status": "unchecked",
    "d3": {
@@ -2791,17 +2361,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "night-shift-nurse",
-    "name": {
-     "en": "Nurse and other night-shift worker",
-     "zh": "护士、夜班工作者"
-    }
-   },
+   "job": "night-shift-nurse",
    "agent": "X- and gamma-radiation",
    "status": "unchecked",
    "d3": {
@@ -2810,17 +2374,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "night-shift-nurse",
-    "name": {
-     "en": "Nurse and other night-shift worker",
-     "zh": "护士、夜班工作者"
-    }
-   },
+   "job": "night-shift-nurse",
    "agent": "Hepatitis B virus (chronic)",
    "status": "unchecked",
    "d3": {
@@ -2829,17 +2387,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "night-shift-nurse",
-    "name": {
-     "en": "Nurse and other night-shift worker",
-     "zh": "护士、夜班工作者"
-    }
-   },
+   "job": "night-shift-nurse",
    "agent": "Hepatitis C virus (chronic)",
    "status": "unchecked",
    "d3": {
@@ -2848,17 +2400,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "night-shift-nurse",
-    "name": {
-     "en": "Nurse and other night-shift worker",
-     "zh": "护士、夜班工作者"
-    }
-   },
+   "job": "night-shift-nurse",
    "agent": "Human immunodeficiency virus type 1",
    "status": "unchecked",
    "d3": {
@@ -2867,7 +2413,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2962,13 +2508,7 @@
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Cyclophosphamide",
    "status": "unchecked",
    "d3": {
@@ -2977,17 +2517,11 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Melphalan",
    "status": "unchecked",
    "d3": {
@@ -2996,17 +2530,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Chlorambucil",
    "status": "unchecked",
    "d3": {
@@ -3015,17 +2543,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Busulfan",
    "status": "unchecked",
    "d3": {
@@ -3034,17 +2556,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Etoposide",
    "status": "unchecked",
    "d3": {
@@ -3053,17 +2569,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Thiotepa",
    "status": "unchecked",
    "d3": {
@@ -3072,17 +2582,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "oncology-pharmacy-staff",
-    "name": {
-     "en": "Oncology nurse and pharmacy staff handling cancer drugs",
-     "zh": "肿瘤科护士、药房配药人员"
-    }
-   },
+   "job": "oncology-pharmacy-staff",
    "agent": "Treosulfan",
    "status": "unchecked",
    "d3": {
@@ -3091,17 +2595,11 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "outdoor-worker",
-    "name": {
-     "en": "Outdoor worker (sun exposure)",
-     "zh": "户外作业者(日晒)"
-    }
-   },
+   "job": "outdoor-worker",
    "agent": "Solar radiation",
    "status": "unchecked",
    "d3": {
@@ -3110,17 +2608,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "outdoor-worker",
-    "name": {
-     "en": "Outdoor worker (sun exposure)",
-     "zh": "户外作业者(日晒)"
-    }
-   },
+   "job": "outdoor-worker",
    "agent": "Glyphosate",
    "status": "unchecked",
    "d3": {
@@ -3129,216 +2621,120 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
-   "agent": "Painter (occupational)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
+   "job": "painter",
    "agent": "Painter (maternal occupational)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "iarc_occupation",
     "tier": "T1",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 type/tier: D3 iarc_occupation T1, V2 not derived (blind) (Separate explorer entry; I did not derive it blind. Fine as T1 provided wording stays about the child's cancer, as D3 notes.)"
    ]
   },
   {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
+   "job": "painter",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Second IARC quote ('Filler, sand-blasting operation') is a table-cell fragment without a clear link to silica in the text extraction; the Section 1.2 sentence is the real support.",
+    "V2 doubts it: Link supported by Vol 98/100F (sanding, sandblasting) but band 'most' is a construction-sector WES figure; overstates painters. Suggest not_quantified."
    ]
   },
   {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
-   "agent": "Dichloromethane",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
+   "job": "painter",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 type/tier: D3 task_specific T2, V2 task_specific T2 (T3 initially) (Agree after rule check: measurements are IARC-cited (Vol 87 Table 73, Vol 98). Not a disagreement.)"
    ]
   },
   {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
-   "agent": "Trichloroethylene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
+   "job": "painter",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: CAREX sentence about painters concerns furniture manufacturing, not construction decorating; IARC Table 1.1 gives only 'amino resin varnishes, biocide (water-based paints)' (cell fragment in text extraction). Occurrence is plausible but thinly sourced; keep low confidence.",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 doubts it: Only Vol 98 Table 1.1 (use in amino-resin varnishes, declining) and a CAREX remark; no measurement in painters. Suggest drop."
    ]
   },
   {
-   "job": {
-    "id": "painter",
-    "name": {
-     "en": "Painter and decorator",
-     "zh": "油漆工、涂装工"
-    }
-   },
+   "job": "painter",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: No cited source names painters: IARC 100D and CAREX Canada speak of outdoor workers and construction labourers generally. Occurrence for exterior painting is inference from outdoor work (D3 says so).",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 doubts it: Band 'most' rests on an Australian construction-sector figure (86%); IARC/CAREX name outdoor/construction groups, not painters; D3 itself says interior painters have little. Suggest drop or not_quantified/low."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Cadmium & cadmium compounds",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: Vol 98 lists cadmium pigments and quotes Thai spray-painter measurements (nd-5.7 ug/m3); D3 says 'Table 1.1 only'. Marginal: levels low, low confidence; optional."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Table 1.1",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (Thai autobody study)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 143-144",
+     "quote": "cadmium (nd–5.7 µg/m3) and chromium (0.25–3.1 µg/m3) were reported (Vitayavirasuk et al., 2005)",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Coal-tar pitch",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: Vol 98 quotes PAH measurements in painters using coal-tar paints/enamel (Korean shipyard) and pipeline coating. Niche task; D3 says 'Table 1.1 only'. Optional, low confidence."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (coal-tar paints)",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "1.4.1, p. 144-145",
+     "quote": "In a shipyard in the Republic of Korea, painters using coal-tar paints were exposed to concentrations of total polycyclic aromatic hydrocarbons",
+     "verified": true
+    }
    ]
   },
   {
@@ -3420,79 +2816,32 @@
    ]
   },
   {
-   "job": {
-    "id": "plumber-pipefitter",
-    "name": {
-     "en": "Plumber and pipefitter",
-     "zh": "管工、水暖工"
-    }
-   },
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "plumber-pipefitter",
-    "name": {
-     "en": "Plumber and pipefitter",
-     "zh": "管工、水暖工"
-    }
-   },
+   "job": "plumber-pipefitter",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V1: 'Lead pipes' in the how sentence is not in the cited sources (WES: 'doing plumbing work'; CAREX 26,000 plumbers).",
+    "V2 doubts it: Supported by CAREX Canada (plumbers 26,000 exposed) but period 'past_and_current' and confidence 'high' look too strong given the decline of lead pipe and lead solder (Vol 87). Suggest mainly_past or medium.",
+    "V2 type/tier: D3 exposure_sources T2, past_and_current, high, V2 exposure_sources T2, mainly_past, low (Vol 87 describes the use only and says it declined; CAREX is the better source D3 found.)"
    ]
   },
   {
-   "job": {
-    "id": "plumber-pipefitter",
-    "name": {
-     "en": "Plumber and pipefitter",
-     "zh": "管工、水暖工"
-    }
-   },
+   "job": "plumber-pipefitter",
    "agent": "Welding fumes",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "plumber-pipefitter",
-    "name": {
-     "en": "Plumber and pipefitter",
-     "zh": "管工、水暖工"
-    }
-   },
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: IARC Vol. 118 names plumbers as job titles judged to involve welding tasks (occasional welders). The WES lead-welding row (10% of lead-exposed workers) and the CAREX labourers sentence do not concern plumbers; brazing/soldering not evaluated separately.",
+    "V2 doubts it: IARC Vol 118 states welding frequency in plumbers/pipefitters is 'not normally clear' and excludes them; Table 1.5 does not report plumbers. Link rests on task description. Suggest drop, or low confidence not_quantified (D3 says medium)."
    ]
   },
   {
@@ -3691,13 +3040,7 @@
    ]
   },
   {
-   "job": {
-    "id": "radiology-staff",
-    "name": {
-     "en": "Radiographer and radiology staff",
-     "zh": "放射科技师、介入放射人员"
-    }
-   },
+   "job": "radiology-staff",
    "agent": "X- and gamma-radiation",
    "status": "unchecked",
    "d3": {
@@ -3706,17 +3049,11 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "radiology-staff",
-    "name": {
-     "en": "Radiographer and radiology staff",
-     "zh": "放射科技师、介入放射人员"
-    }
-   },
+   "job": "radiology-staff",
    "agent": "Radioiodines, incl. iodine-131",
    "status": "unchecked",
    "d3": {
@@ -3725,235 +3062,108 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": {
-    "id": "road-paver",
-    "name": {
-     "en": "Road paver and asphalt worker",
-     "zh": "沥青铺路工、道路施工工"
-    }
-   },
-   "agent": "Coal-tar pitch",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "road-paver",
-    "name": {
-     "en": "Road paver and asphalt worker",
-     "zh": "沥青铺路工、道路施工工"
-    }
-   },
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "road-paver",
-    "name": {
-     "en": "Road paver and asphalt worker",
-     "zh": "沥青铺路工、道路施工工"
-    }
-   },
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "road-paver",
-    "name": {
-     "en": "Road paver and asphalt worker",
-     "zh": "沥青铺路工、道路施工工"
-    }
-   },
+   "job": "road-paver",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: No cited source names road pavers' sun exposure (CAREX lists 'road building and maintenance' only as other categories with potential exposure); band rests on AWES only (unverified).",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 type/tier: D3 exposure_sources T2, band 'most', V2 exposure_sources T2 (Supported by CAREX Canada listing road building; the 'most' band is the Australian construction-sector figure, not paver-specific.)"
    ]
   },
   {
-   "job": {
-    "id": "road-paver",
-    "name": {
-     "en": "Road paver and asphalt worker",
-     "zh": "沥青铺路工、道路施工工"
-    }
-   },
+   "job": "road-paver",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Period 'mainly_past' conflicts with the evidence: WES Table 46 is a 2022-23 survey result (current practice). Proposed: past_and_current.",
+    "V2 doubts it: Only an EU WES sector figure (specialised construction); no road-paving source. Suggest drop."
    ]
   },
   {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
-   "agent": "Bitumens (oxidized, roofing)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
+   "job": "road-paver",
+   "agent": "Bitumens, straight-run (road paving)",
+   "status": "candidate_addition",
    "reasons": [
-    "V1 missing"
-   ]
+    "V2 found it, D3 lacks it: Vol 103 evaluated road paving (2B); explorer has no straight-run paving entry, only the mastic-asphalt entry, which is the wrong agent for pavers. D3 records the evaluation in iarc_notes; I agree with that handling and withdraw my link to the mastic entry."
+   ],
+   "sources": []
   },
   {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
-   "agent": "Coal-tar pitch",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
+   "job": "roofer",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Sources only say asbestos is among 'other exposures' for roofers (IARC 100F-17, sentence in the coal-tar roofing section) and that asbestos is used in roofing (CAREX). The 'removing or cutting old asbestos roof sheets' mechanism is not in any cited source.",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 type/tier: D3 task_specific T2, V2 exposure_sources T2 (Minor: depends whether old-roof tear-off is treated as a task.)"
    ]
   },
   {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
+   "job": "roofer",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: No source names roofers' sun exposure; IARC 100D gives a generic outdoor-worker dose, WES Table 1 only lists 'reflective surfaces (…roofing iron…)' as a circumstance for all solar-exposed workers.",
+    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
+    "V2 doubts it: Sector-level only (construction); plausible but no roofer-specific source; keep at low confidence or not_quantified."
    ]
   },
   {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
+   "job": "roofer",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: 'Cutting tiles and sheets with a saw or grinder' is not in any cited source (D3 notes it comes from D2). Supported part: IARC lists silica among roofers' exposures and Vol. 100C Table 1.2 lists 'filling and granule application' in asphalt and roofing felt.",
+    "V2 type/tier: D3 task_specific T2, band 'most', V2 exposure_sources T2 low (Vol 100F only names silica for roofers in passing; 'most' is the construction-sector WES figure and overstates.)"
    ]
   },
   {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": {
-    "id": "roofer",
-    "name": {
-     "en": "Roofer",
-     "zh": "屋面工、防水工"
-    }
-   },
+   "job": "roofer",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Support is a single WES Table 46 row (handling lead flashing when roofing, 3% of lead-exposed workers); low confidence appropriate.",
+    "V2 doubts it: Only an EU WES sector figure (specialised construction); no IARC/CAREX source names roofers for lead. Suggest drop."
    ]
   },
   {
@@ -4309,22 +3519,17 @@
    ]
   },
   {
-   "job": {
-    "id": "stone-worker",
-    "name": {
-     "en": "Stonemason and stone or engineered-stone cutter",
-     "zh": "石材加工工、石匠"
-    }
-   },
+   "job": "stone-worker",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V1: CAREX Europe quote (87% of silica-exposed workers in construction) says nothing about stone cutting; weak supporting source. Tier T2 ok (IARC Table 1.2 'monumental stone cutting'); engineered-stone detail rests on Fazio 2025 (T3-type) as the notes say.",
+    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T3 initially (Agree T2 (IARC Table 1.2 monumental stone cutting; Table 1.3); engineered-stone shop data (Georgia, 53% of samples above 50 ug/m3) is T3 support. Same single link; D3 correctly leaves out styrene, formaldehyde, radon (no source).)"
    ]
   },
   {

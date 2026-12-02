@@ -1,0 +1,187 @@
+{
+ "_about": "V1 source check, batch health-outdoor, verification agent V1-health-outdoor, 2 December 2026. All sources opened and read as full text (PDF text or Europe PMC abstract where stated). D3 file not edited. ",
+ "job": "night-shift-nurse",
+ "items": [
+  {
+   "job": "night-shift-nurse",
+   "agent": "Night shift work",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In health-care sectors worldwide, shift work is mainly based on continuous shift systems",
+     "locator": "Section 1.3.1(b) (also: growing number of 12-hour shifts)"
+    },
+    {
+     "url": "https://www.iarc.who.int/wp-content/uploads/2019/07/QA_Monographs_Volume124.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "about 20% of workers in North America, Europe, and elsewhere are employed outside the standard daytime work shift",
+     "locator": "Q&A, What type of exposure is involved?"
+    }
+   ],
+   "issues": [
+    "Optional improvement: Vol. 124 gives a sector figure for health care (EuroFound: night work in health care '> 30%' of workforce; US frequent night work 11.8% in health care and social assistance). Could be added as a sector-level prevalence instead of 'not_quantified'."
+   ]
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Cyclophosphamide",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20881620/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Cyclophosphamide was most commonly detected, followed by 5-fluorouracil.",
+     "locator": "Abstract (3 US cancer centres: pharmacy and nursing areas)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9321125/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Patient care units had a frequency of positive wipe samples (59%) higher than pharmacies (44%).",
+     "locator": "Abstract (9 Italian hospitals)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "27% reported work with antineoplastic drugs for at least 6 months",
+     "locator": "Section 1.3.4(c), Pijpe 2014 (59 947 Dutch nurses)"
+    }
+   ],
+   "issues": [
+    "Prevalence 27% is a self-report in a nurse cohort (not night-shift nurses specifically); level 'job' is acceptable for nurses, but say 'self-reported' in the basis."
+   ]
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "X- and gamma-radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Exposures to ionizing radiation in health care include gamma, X-rays, alpha particles, and beta rays",
+     "locator": "Section 1.3.4(c)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "26% with routine X-rays, 10% with anaesthetic gases, and 2% with radiotherapy",
+     "locator": "Section 1.3.4(c), Pijpe 2014"
+    }
+   ],
+   "issues": [
+    "Vol. 124 (night shift work) mentions radiation only as a co-exposure in health care, plus a self-reported cohort figure; it gives no IARC exposure data for X-ray (that is Vol. 100D) and no dose measurement in nurses. T2 is not met. The mapped task 'handling hazardous drugs and disinfectants' does not match X-ray work. 'Small radiation doses' in the how is not in the source.",
+    "Propose: drop (decisions-d3 item 8), or downgrade to T3 low with the self-report as the only basis and the task corrected. Radiology page already covers the substantive exposure."
+   ]
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Hepatitis B virus (chronic)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "locator": "Abstract, Results (WHO global burden model, year 2000)"
+    }
+   ],
+   "issues": [
+    "Source covers health-care workers worldwide, not nurses alone; acceptable (prevalence honestly not_quantified). The statement that chronic HBV/HCV infection can lead to liver cancer (HIV: raises some cancer risks) is not in the cited source; add IARC Vol. 100B (mono100B-7/-8/-10) as a source for the cancer part.",
+    "Attributable fraction order: HCV 39%, HBV 37%, HIV 4.4% (matches the file's quote)."
+   ]
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Hepatitis C virus (chronic)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "locator": "Abstract, Results (WHO global burden model, year 2000)"
+    }
+   ],
+   "issues": [
+    "Source covers health-care workers worldwide, not nurses alone; acceptable (prevalence honestly not_quantified). The statement that chronic HBV/HCV infection can lead to liver cancer (HIV: raises some cancer risks) is not in the cited source; add IARC Vol. 100B (mono100B-7/-8/-10) as a source for the cancer part."
+   ]
+  },
+  {
+   "job": "night-shift-nurse",
+   "agent": "Human immunodeficiency virus type 1",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "locator": "Abstract, Results (WHO global burden model, year 2000)"
+    }
+   ],
+   "issues": [
+    "Source covers health-care workers worldwide, not nurses alone; acceptable (prevalence honestly not_quantified). The statement that chronic HBV/HCV infection can lead to liver cancer (HIV: raises some cancer risks) is not in the cited source; add IARC Vol. 100B (mono100B-7/-8/-10) as a source for the cancer part."
+   ]
+  }
+ ],
+ "iarc_notes": []
+}

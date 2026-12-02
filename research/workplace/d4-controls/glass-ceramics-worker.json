@@ -1,0 +1,562 @@
+{
+ "_about": "D4 controls for this job. Research agent D4-manufacturing, 2 December 2026. Tasks and agents follow research/workplace/d3-links/glass-ceramics-worker.json. Built from sources read in this session: NIOSH Hierarchy of Controls and engineering-control pages, EU-OSHA Directive 2004/37/EC summary, US eCFR 29 CFR 1910 standards, the PRC Occupational Diseases Law (2018 text) and the NHC Workplace Occupational Health Management Provisions. HSE (UK), stopcarcinogensatwork.eu, NEPSI, EUR-Lex, osha.gov and cecc.gov were not reachable from this session, so anything resting only on them is marked verified false. Task-level measures are the writer's plain-language synthesis of the cited general guidance, not copied text.",
+ "job": "glass-ceramics-worker",
+ "job_name": {
+  "en": "Glass and ceramics worker",
+  "zh": "玻璃、陶瓷工人"
+ },
+ "top3": [
+  {
+   "en": "Your employer should control dust at the source: closed or exhausted batch handling, extraction at kilns and wet methods for grinding, glazing and cleaning.",
+   "zh": "用人单位应在源头控制粉尘：配合料处理密闭或抽风，窑炉处抽风，磨抛、上釉、清扫用湿法。",
+   "level": "engineering",
+   "source": {
+    "citation": "US eCFR, 29 CFR 1910.1053 Respirable crystalline silica",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1053",
+    "locator": "(f)(1) engineering and work-practice controls; (h) housekeeping; (i) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Dry sweeping and compressed air must not be used where they raise silica, lead or arsenic dust; clean by HEPA vacuum or wet methods.",
+   "zh": "会扬起二氧化硅、铅或砷粉尘的地方，不得干扫或用压缩空气吹，应用高效过滤吸尘器或湿法清理。",
+   "level": "administrative",
+   "source": {
+    "citation": "US eCFR, 29 CFR 1910.1053 Respirable crystalline silica",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1053",
+    "locator": "(f)(1) engineering and work-practice controls; (h) housekeeping; (i) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "You are entitled to know which materials contain silica, lead, arsenic or cadmium, to training, and to health checks paid by the employer.",
+   "zh": "你有权知道哪些原料含二氧化硅、铅、砷或镉，接受培训，并由用人单位出钱做健康检查。",
+   "level": "administrative",
+   "source": {
+    "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+    "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+    "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+    "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "An ordinary dust mask does not stop vapours or fine dust. A respirator must be the right type for the hazard, fitted to your face and used with training. It comes last, after the measures above.",
+  "zh": "普通口罩挡不住有机蒸气和细微粉尘。呼吸防护器要选对类型、做适合性检验（密合测试）并经过培训，而且排在前面各项措施之后，不能代替它们。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Arsenic & inorganic arsenic compounds",
+     "Trivalent antimony"
+    ],
+    "task": "batch"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "In the EU the employer must replace a carcinogen with a less dangerous substance where technically possible (Directive Art. 4); ask whether arsenic or antimony fining agents are really needed. Check each material's safety data sheet.",
+      "zh": "在欧盟，技术上可行时用人单位须用危害较小的物质替代致癌物（指令第4条）；可以问问砷、锑类澄清剂是否真有必要。查看每种原料的安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Enclosed or exhausted batch handling: closed bag-emptying and conveying, extraction at mixers and hoppers.",
+      "zh": "配合料处理做到密闭或有排风：封闭式拆包、输送，混合机和料斗处抽风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean with HEPA vacuums or wet methods; dry sweeping and compressed air are not acceptable where they raise silica dust (US rule 29 CFR 1910.1053(h)). Employers should measure respirable silica and offer health checks.",
+      "zh": "用带高效过滤器的吸尘器或湿法清扫；会扬起二氧化硅粉尘的地方，不接受干扫和压缩空气吹（美国 29 CFR 1910.1053(h)）。用人单位应检测呼吸性粉尘并提供健康检查。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator for fine dust only after the controls, fitted and trained.",
+      "zh": "呼吸防护器只在控制措施之后使用，须做密合测试和培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1053 Respirable crystalline silica",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1053",
+     "locator": "(f)(1) engineering and work-practice controls; (h) housekeeping; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Silica and Worker Health",
+     "url": "https://www.cdc.gov/niosh/silica/about/index.html",
+     "locator": "Overview: cutting, grinding, polishing make dust; kiln heating forms cristobalite; layered approach (substitution, engineering such as ventilation or wet methods, administrative, respirators)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1018 Inorganic arsenic",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1018",
+     "locator": "(g)(1) controls; (k) housekeeping; (m) hygiene; (n) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (original 2004 text via EU Publications Office, Cellar); later amendments (2017-2024) not re-read",
+     "url": "https://publications.europa.eu/resource/celex/32004L0037",
+     "locator": "Art. 4 (reduction and replacement), Art. 5(1)-(5) (prevention; closed system; exposure as low as technically possible; evacuation at source), Art. 11 (information and training), Art. 14 (health surveillance), Annex I (hardwood dusts; PAH in coal soot, tar, pitch)",
+     "quote": "workers' exposure must be prevented",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Substitution lines rest on the generic Directive Art. 4 duty only. Antimony: no antimony-specific source read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Art glass / glass containers / pressed ware manufacture",
+     "Arsenic & inorganic arsenic compounds",
+     "Lead compounds, inorganic",
+     "Asbestos (all forms)"
+    ],
+    "task": "furnace"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Fume capture at melting and forming where arsenic or lead fumes come off; engineering controls first, as the OSHA arsenic and lead standards require.",
+      "zh": "熔制、成型处有砷、铅烟气时在源头抽走；先用工程控制，OSHA砷、铅标准即如此要求。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not cut, sand or sweep old furnace insulation or heat-protective clothing that may contain asbestos; ask whether it does. Where asbestos is present, clean up by vacuum or wet methods, never compressed air (US rule 29 CFR 1910.1001).",
+      "zh": "不要切割、打磨或干扫可能含石棉的旧炉体保温材料和防烫服；先问是否含石棉。有石棉时用吸尘或湿法清理，绝不用压缩空气（美国 29 CFR 1910.1001）。"
+     },
+     {
+      "en": "Change rooms and no eating at the work area where lead or arsenic is above the limit (29 CFR 1910.1025, 1910.1018); medical surveillance.",
+      "zh": "铅、砷超标的区域须有更衣室，工作区内不吃东西（29 CFR 1910.1025、1910.1018）；做医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Heat-resistant, washable protective clothing; respirators only as supplement, within a programme.",
+      "zh": "耐热、可清洗的防护服；呼吸防护器只作补充，须在管理方案下使用。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1025 Lead",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+     "locator": "(e)(1) controls; (h) housekeeping; (i) hygiene facilities; (j) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1018 Inorganic arsenic",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1018",
+     "locator": "(g)(1) controls; (k) housekeeping; (m) hygiene; (n) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1001 Asbestos",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1001",
+     "locator": "(f)(1) engineering controls; (k) housekeeping; (l) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Asbestos insulation is mainly past exposure (D3). No glass-industry-specific source for fume capture was read: wording follows the OSHA standards."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Lead compounds, inorganic"
+    ],
+    "task": "grind-polish"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use wet grinding and polishing or machines with extraction, so lead-containing dust and slurry do not become airborne.",
+      "zh": "磨抛用湿法或带集尘的机器，防止含铅粉尘和浆料扬起。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean up with vacuum, not air hose or dry sweeping; wash hands and face before eating; change out of work clothes before going home; ask for blood-lead checks if lead crystal is worked (29 CFR 1910.1025).",
+      "zh": "用吸尘器清理，不用气枪或干扫；吃东西前洗手洗脸；回家前换下工作服；加工铅晶质玻璃时要求做血铅检查（29 CFR 1910.1025）。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator with the right filter only as a supplement.",
+      "zh": "合适滤材的呼吸防护器只作补充。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1025 Lead",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+     "locator": "(e)(1) controls; (h) housekeeping; (i) hygiene facilities; (j) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Wet grinding is a standard dust-control approach; no glass-specific source was read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "kiln"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Heating clay and silica in kilns forms cristobalite, a more harmful form of silica (NIOSH): ask for lower-silica bodies and glazes where the product allows.",
+      "zh": "窑炉加热黏土和二氧化硅会形成更有害的方石英（NIOSH）：在产品允许时，要求用低二氧化硅的坯体和釉。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Extraction when loading, unloading and cleaning kilns; closed or ventilated fettling.",
+      "zh": "装窑、出窑和清窑时抽风；修坯在密闭或有排风的条件下进行。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Wet or HEPA-vacuum clean-up; no dry sweeping or air blowing; health checks for silica (chest checks).",
+      "zh": "湿法或高效过滤吸尘清理；不干扫、不用气吹；做二氧化硅相关健康检查（胸部检查）。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator for fine dust after the controls; it must be fitted and used with training.",
+      "zh": "控制措施之后用防细粉尘呼吸防护器；须做密合测试并经培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1053 Respirable crystalline silica",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1053",
+     "locator": "(f)(1) engineering and work-practice controls; (h) housekeeping; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Silica and Worker Health",
+     "url": "https://www.cdc.gov/niosh/silica/about/index.html",
+     "locator": "Overview: cutting, grinding, polishing make dust; kiln heating forms cristobalite; layered approach (substitution, engineering such as ventilation or wet methods, administrative, respirators)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "NIOSH names cristobalite formation in kilns; 'lower-silica bodies' is a plain application of its substitution principle, not a documented ceramic example."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)",
+     "Cadmium & cadmium compounds"
+    ],
+    "task": "glaze"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "The employer must look for a less dangerous colourant or glaze than a cadmium one where technically possible (EU Directive Art. 4; China Occupational Diseases Law Art. 23). Ask for the safety data sheet.",
+      "zh": "技术上可行时，用人单位须寻找比含镉色料、釉更安全的替代品（欧盟指令第4条；中国《职业病防治法》第二十三条）。索取安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Mix dry glaze powders in enclosed or exhausted booths; spray glaze in an exhausted booth; use wet methods for glaze preparation.",
+      "zh": "干釉粉在密闭或有排风的房间调配；喷釉在有排风的喷釉房进行；制釉用湿法。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not use rotation of workers as a way to meet the cadmium limit (US 29 CFR 1910.1027(f)(1)); wash and change clothes before eating or going home; health checks.",
+      "zh": "不能把轮岗当作达到镉限值的办法（美国 29 CFR 1910.1027(f)(1)）；吃饭和回家前洗手换衣；做健康检查。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and overalls; fitted respirator only as supplement.",
+      "zh": "手套和工作服；呼吸防护器仅作补充，须做密合测试。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1027 Cadmium",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1027",
+     "locator": "(f)(1) compliance hierarchy; (f)(1)(v) no rotation as a method of compliance; (j) hygiene; (l) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1053 Respirable crystalline silica",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1053",
+     "locator": "(f)(1) engineering and work-practice controls; (h) housekeeping; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (original 2004 text via EU Publications Office, Cellar); later amendments (2017-2024) not re-read",
+     "url": "https://publications.europa.eu/resource/celex/32004L0037",
+     "locator": "Art. 4 (reduction and replacement), Art. 5(1)-(5) (prevention; closed system; exposure as low as technically possible; evacuation at source), Art. 11 (information and training), Art. 14 (health surveillance), Annex I (hardwood dusts; PAH in coal soot, tar, pitch)",
+     "quote": "workers' exposure must be prevented",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Substitution line rests on generic duty only."
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Silica and Worker Health",
+   "url": "https://www.cdc.gov/niosh/silica/about/index.html",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "NEPSI (European silica agreement)",
+   "title": "Good practice guide, ceramics and glass task sheets",
+   "url": "https://guide.nepsi.eu/",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "For the carcinogens and processes the Directive covers (Annex I, e.g. hardwood dust and work with coal soot, and substances classified as carcinogens), the employer must prevent exposure, replace them with a less dangerous option where technically possible, use a closed system where possible, otherwise keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14).",
+   "zh": "对指令所涵盖的致癌物和工艺（附件I，如硬木粉尘、煤烟灰作业，以及被归类为致癌物的物质），用人单位须防止劳动者接触：技术上可行时用危害较小的物质替代，尽可能采用密闭系统，否则把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "Respirable crystalline silica (29 CFR 1910.1053; general industry, construction is 29 CFR 1926.1153), lead (29 CFR 1910.1025; not construction), inorganic arsenic (29 CFR 1910.1018), cadmium (29 CFR 1910.1027; not construction) and asbestos (29 CFR 1910.1001) each have an OSHA standard requiring engineering controls first, exposure monitoring and medical surveillance; antimony falls under the 29 CFR 1910.1000 tables; hazard communication applies (29 CFR 1910.1200).",
+   "zh": "呼吸性结晶二氧化硅（29 CFR 1910.1053，适用一般工业；建筑业适用29 CFR 1926.1153）、铅（29 CFR 1910.1025，不含建筑业）、无机砷（29 CFR 1910.1018）、镉（29 CFR 1910.1027，不含建筑业）和石棉（29 CFR 1910.1001）各有OSHA标准，要求先用工程控制、接触监测和医学监护；锑适用 29 CFR 1910.1000 表；并适用危害告知（29 CFR 1910.1200）。"
+  },
+  "cn": {
+   "en": "The employer must use effective protective facilities and supply suitable personal protective equipment (Occupational Diseases Law, Art. 22), prefer and gradually switch to less harmful technology and materials (Art. 23), monitor workplace hazards (Art. 26), tell workers the hazards and protections in the labour contract (Art. 33), train workers (Art. 34) and pay for health examinations before, during and on leaving the job (Art. 35); workers may demand protective facilities and refuse work without protection (Art. 39).",
+   "zh": "用人单位必须采用有效的职业病防护设施并提供合格的个人防护用品（《职业病防治法》第二十二条）；优先采用有利于保护健康的新技术、新材料并逐步替代危害严重的（第二十三条）；监测工作场所职业病危害因素（第二十六条）；在劳动合同中如实告知危害和防护措施（第三十三条）；上岗前和在岗期间培训（第三十四条）；组织上岗前、在岗期间和离岗时的职业健康检查，费用由用人单位承担（第三十五条）。劳动者有权要求提供防护设施和用品，并拒绝没有职业病防护措施的作业（第三十九条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1053 Respirable crystalline silica",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1053",
+   "locator": "(f)(1) engineering and work-practice controls; (h) housekeeping; (i) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Silica and Worker Health",
+   "url": "https://www.cdc.gov/niosh/silica/about/index.html",
+   "locator": "Overview: cutting, grinding, polishing make dust; kiln heating forms cristobalite; layered approach (substitution, engineering such as ventilation or wet methods, administrative, respirators)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1025 Lead",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1025",
+   "locator": "(e)(1) controls; (h) housekeeping; (i) hygiene facilities; (j) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1018 Inorganic arsenic",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1018",
+   "locator": "(g)(1) controls; (k) housekeeping; (m) hygiene; (n) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1027 Cadmium",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1027",
+   "locator": "(f)(1) compliance hierarchy; (f)(1)(v) no rotation as a method of compliance; (j) hygiene; (l) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1001 Asbestos",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1001",
+   "locator": "(f)(1) engineering controls; (k) housekeeping; (l) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1000 Air contaminants (Tables Z-1 to Z-3)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1000",
+   "locator": "searched full text: no entry for wood dust; entries for oil mist (mineral), propylene dichloride, antimony, trichloroethylene",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "locator": "Contents: Prevention measures; Training and information; Health surveillance.",
+   "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+   "verified": true
+  },
+  {
+   "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+   "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+   "verified": true
+  },
+  {
+   "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+   "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+   "verified": true
+  }
+ ],
+ "notes": "substitution_examples is empty: the NIOSH silica substitution advice read concerns stone countertops, not glass or ceramics; cadmium-free colourants and arsenic-free fining agents are plausible but no source documenting them was read. NEPSI task sheets and HSE ceramics sheets (CR series) exist but were not reachable, so silica controls here rest on OSHA and NIOSH. Silica is not in the EU Directive 2004/37/EC Annex I text read (original 2004 version); EU rules for respirable crystalline silica dust came later with the 2017 amendment (not re-read)."
+}

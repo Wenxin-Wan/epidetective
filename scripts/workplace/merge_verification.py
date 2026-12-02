@@ -54,7 +54,8 @@ def main():
         d3 = load(path)
         if not isinstance(d3, dict) or "job" not in d3:
             continue
-        job = d3["job"]
+        # the file name is the canonical job id (some files store "job" as {"id", "name"})
+        job = os.path.splitext(os.path.basename(path))[0]
         v1 = load(os.path.join(R, "verify", "v1-%s.json" % job))
         v2 = load(os.path.join(R, "verify", "v2-%s.json" % job))
         # A reconciliation file (verify/reconcile-<job>.json, see BRIEF-RECONCILE.md) is the

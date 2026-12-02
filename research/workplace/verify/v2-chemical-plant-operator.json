@@ -1,0 +1,318 @@
+{
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "job": "chemical-plant-operator",
+ "derived": [
+  {
+   "agent": "Isopropyl alcohol manufacture (strong acids)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Isopropyl alcohol manufacture by the strong-acid process",
+     "url": "https://publications.iarc.who.int/download/mono100F-32_new.pdf",
+     "locator": "Evaluation; PDF p.7",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of isopropyl alcohol manufacture by the strong-acid process.",
+     "verified": true
+    }
+   ],
+   "note": "IARC evaluated the process itself; only plants still using the strong-acid route."
+  },
+  {
+   "agent": "Auramine production",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Auramine production",
+     "url": "https://publications.iarc.who.int/download/mono100F-12_new.pdf",
+     "locator": "Evaluation; PDF p.5",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of auramine production.",
+     "verified": true
+    }
+   ],
+   "note": "Process-level IARC evaluation (dye chemical manufacture); relevant only where this production exists."
+  },
+  {
+   "agent": "Magenta production",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Magenta production",
+     "url": "https://publications.iarc.who.int/download/mono100F-13_new.pdf",
+     "locator": "Evaluation; PDF p.6",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of magenta production.",
+     "verified": true
+    }
+   ],
+   "note": "Same as auramine production."
+  },
+  {
+   "agent": "Vinyl chloride",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Vinyl chloride",
+     "url": "https://publications.iarc.who.int/download/mono100F-31_new.pdf",
+     "locator": "Exposure data; PDF p.2",
+     "quote": "occurs primarily in vinyl chloride/PVC plants and in PVC-processing plants",
+     "verified": true
+    }
+   ],
+   "note": "Closed-loop polymerisation since late 1970s greatly cut exposure (same section)."
+  },
+  {
+   "agent": "1,3-Butadiene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.1, Table 24; PDF p.34",
+     "quote": "Cleaning out reactors in a rubber, plastics or resins industry",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.1, Table 24; PDF p.34",
+     "quote": "Working in a tank farm in a rubber, plastics or resins industry",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), 1,3-Butadiene",
+     "url": "https://publications.iarc.who.int/download/mono100F-26_new.pdf",
+     "locator": "Exposure data; PDF p.3",
+     "quote": "manufacture of rubber and plastic products, such as tyres, hoses and a variety of moulded objects",
+     "verified": true
+    }
+   ],
+   "note": "WES shares are of exposed workers, not of all chemical operators."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Ethylene oxide",
+     "url": "https://publications.iarc.who.int/download/mono100F-28_new.pdf",
+     "locator": "Exposure data; PDF p.3",
+     "quote": "workers involved in loading and distribution of ethylene oxide have the highest exposure",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.5, Table 32; PDF p.40",
+     "quote": "Working with ethylene oxide in chemical or pharmaceutical products",
+     "verified": true
+    }
+   ],
+   "note": "Tanker/loading tasks match the job profile."
+  },
+  {
+   "agent": "Acrylonitrile",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 136 (2024), Acrylonitrile",
+     "url": "https://publications.iarc.who.int/download/C02-Mono02-Acrylonitrile-136.pdf",
+     "locator": "Exposure data; PDF p.22",
+     "quote": "manual reactor cleaning",
+     "verified": true
+    }
+   ],
+   "note": "Reactor cleaning and loading peaks; production-plant exposures generally lower."
+  },
+  {
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Benzene profile",
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "locator": "Occupational exposures overview",
+     "quote": "benzene exposure is also likely during petrochemical production, petroleum refining, coke and coal chemical manufacturing, tire manufacturing",
+     "verified": true
+    }
+   ],
+   "note": "Process dependent."
+  },
+  {
+   "agent": "Acid mists, strong inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "locator": "Exposure data; PDF p.3",
+     "quote": "Workers in the production of sulfuric acid and isopropanol, and in metal pickling were considered to have potentially high exposure",
+     "verified": true
+    }
+   ],
+   "note": "Sulfuric-acid and isopropanol production units."
+  },
+  {
+   "agent": "Benzidine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Benzidine",
+     "url": "https://publications.iarc.who.int/download/mono100F-7_new.pdf",
+     "locator": "Exposure data; PDF p.4",
+     "quote": "all five of a group of workers permanently employed in the manufacture of benzidine for 15 years or more developed bladder cancer",
+     "verified": true
+    }
+   ],
+   "note": "Manufacture banned/phased out in most countries; legacy and unregulated producers only."
+  },
+  {
+   "agent": "2-Naphthylamine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), 2-Naphthylamine",
+     "url": "https://publications.iarc.who.int/download/mono100F-10_new.pdf",
+     "locator": "Exposure data; PDF p.3",
+     "quote": "In the past, occupational exposure to 2-naphthylamine mainly occurred during its production and when it was used in the manufacture of azo dyes.",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "4-Aminobiphenyl",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), 4-Aminobiphenyl",
+     "url": "https://publications.iarc.who.int/download/mono100F-6_new.pdf",
+     "locator": "Exposure data; PDF p.2",
+     "quote": "Historically, occupational exposure to 4-aminobiphenyl mainly occurred during its production",
+     "verified": true
+    }
+   ],
+   "note": "Chemical-plant cohort in West Virginia (same monograph)."
+  },
+  {
+   "agent": "ortho-Toluidine",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.7, Table 36; PDF p.43",
+     "quote": "Working with ortho-toluidine in chemical or pharmaceutical products manufacturing",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "4-Chloro-ortho-toluidine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
+     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+     "locator": "Exposure data; PDF p.21",
+     "quote": "Occupational exposures to 4-chloro-ortho-toluidine occur predominantly among workers involved in its production or use in the manufacture of organic colorants",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "Bis(chloromethyl)ether; chloromethyl methyl ether",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Bis(chloromethyl)ether and chloromethyl methyl ether",
+     "url": "https://publications.iarc.who.int/download/mono100F-25_new.pdf",
+     "locator": "Exposure data; PDF p.4",
+     "quote": "Two further cases of lung cancer were seen in a group of 50 production workers.",
+     "verified": true
+    }
+   ],
+   "note": "Now only produced for use in enclosed systems; low confidence for current work."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Exposure data; PDF p.5",
+     "quote": "Lower concentrations have usually been encountered during the manufacture of man-made vitreous fibres, abrasives and rubber, and in formaldehyde-production industries.",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "past_and_current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Exposure data; PDF p.7",
+     "quote": "Workers may be exposed during the production and processing of dichloromethane",
+     "verified": true
+    }
+   ],
+   "note": ""
+  },
+  {
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.2, Table 22; PDF p.32",
+     "quote": "Working with trichloroethylene in chemical or pharmaceutical products",
+     "verified": true
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "diff": {
+  "status": "pending - D3 not yet opened when this derivation was saved"
+ }
+}

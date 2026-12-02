@@ -1,0 +1,450 @@
+{
+ "_about": "Research agent D4-chemicals-mining, 2 December 2026.  Controls per task (hierarchy of controls: eliminate/substitute, engineering, administrative, PPE last), plain wording by the agent, not copied. Read: eCFR (29 and 30 CFR), NIOSH pages and reports, EU Directive 2004/37/EC (Cellar), Chinese NHC, State Council and work-safety regulations on gov.cn. Not reachable: eur-lex, osha.gov, hse.gov.uk, nhc.gov.cn; those citations are verified:false. Chinese text is a draft for native review.",
+ "job": "coal-miner",
+ "job_name": "Coal miner",
+ "top3": [
+  {
+   "en": "Water sprays on the cutting machine, wet drilling, scrubbers, ventilation and wetted coal at transfer points are the main dust controls; they must be kept working.",
+   "zh": "采煤机/掘进机喷雾、湿式钻孔、除尘器、通风和转载点洒水是主要防尘措施，必须保持有效。",
+   "level": "engineering",
+   "source": {
+    "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+    "locator": "第三十八至五十条（防尘措施）",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer must monitor dust in the air, report results to you and arrange occupational health examinations at its cost.",
+   "zh": "用人单位必须监测粉尘浓度、公布结果，并承担职业健康检查费用。",
+   "level": "administrative",
+   "source": {
+    "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+    "locator": "第三十八至五十条（防尘措施）",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "In the US the operator must keep respirable dust at or below 1.5 mg/m3 and, under MSHA's silica rule, silica at 50 micrograms per cubic metre.",
+   "zh": "在美国，经营者须使呼吸性粉尘不高于1.5毫克/立方米，且依MSHA硅尘规则，硅尘不高于50微克/立方米。",
+   "level": "engineering",
+   "source": {
+    "citation": "30 CFR 70.100 Respirable dust standards (eCFR, read 2 Dec 2026)",
+    "url": "https://www.ecfr.gov/current/title-30/part-70/section-70.100",
+    "locator": "(a)(2) 1.5 mg/m3 as of 1 Aug 2016",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "face-cutting"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Shearer or cutter must use internal and external water sprays (China sets minimum pressures); shield sprays; scrubbers and good face ventilation (NIOSH).",
+      "zh": "采煤机必须使用内、外喷雾（中国规定最低压力）；支架喷雾；除尘器和良好的工作面通风（NIOSH）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Dust monitoring each month; maintain nozzles and bits.",
+      "zh": "每月监测粉尘；维护喷嘴和截齿。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator only as back-up.",
+      "zh": "呼吸器只作后备。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+     "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+     "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "heading-driving"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Wet drilling, water stemming, spray during blasting; roadheader with internal and external sprays plus dust collector (China). Continuous miners: sprays and scrubber, do not run the machine without the scrubber (NIOSH).",
+      "zh": "湿式钻眼、水炮泥、爆破喷雾；掘进机内外喷雾加除尘器（中国）。连续采煤机：喷雾加除尘器，不开除尘器不要作业（NIOSH）。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Position workers upwind of the machine; check dust sensors in the return air.",
+      "zh": "工人站在机器的上风侧；检查回风侧粉尘传感器。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH Engineering Controls Database: Continuous mining dust control",
+     "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail66.html",
+     "locator": "Description of control (page read)",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+     "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+     "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "drill-bolt"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Wet drilling of bolt holes; roof bolters use dry vacuum collectors that work well when maintained (NIOSH); wet shotcrete with dust capture.",
+      "zh": "锚杆眼湿式钻孔；锚杆机的干式真空集尘器维护良好时效果好（NIOSH）；喷浆湿喷并配捕尘装置。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean collector boxes often; stay out of the dust downwind of the continuous miner.",
+      "zh": "经常清理集尘箱；避开连续采煤机下风侧的粉尘。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+     "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+     "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "transport"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Spray or dust collectors at bunker and chute outlets and belt galleries; transfer points with automatic spray or enclosed dust extraction; wet and clean the belt.",
+      "zh": "煤仓、溜煤眼放煤口和皮带走廊设喷雾或除尘器；转载点自动喷雾或密闭除尘；皮带洒水并清扫。"
+     }
+    ],
+    "administrative": [],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+     "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+     "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Silica dust, crystalline (quartz/cristobalite)"
+    ],
+    "task": "prep-plant"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Enclose dust sources in feeding, crushing, screening and transfer, with spray or dust extraction; water stockpiles.",
+      "zh": "给料、破碎、筛分、转载处密闭尘源并喷雾或除尘；储煤场洒水。"
+     }
+    ],
+    "administrative": [],
+    "ppe": [
+     {
+      "en": "Respirator as back-up; fitted and trained.",
+      "zh": "呼吸器作后备；须适合性检验并培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+     "locator": "第三十八至五十条（防尘措施）",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+     "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+     "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "China's coal-mine rule requires wet drilling in coal and rock, with dry drilling allowed only in outburst-prone or soft seams and then only with dust collectors of at least 90% efficiency.",
+   "zh": "中国煤矿规定在煤、岩层中钻孔应湿式作业；仅在突出煤层或软煤层难以湿式钻孔时可干式钻孔，且除尘器呼吸性粉尘除尘效率不得低于90%。",
+   "source": {
+    "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+    "locator": "第三十八至五十条（防尘措施）",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH Mining",
+   "title": "Mining topics: silicosis, black lung, other respiratory hazards",
+   "url": "https://www.cdc.gov/niosh/mining/topics/silicosis.html",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Engineering Controls Database: mining (crushing, drilling, continuous mining)",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail80.html",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "MSHA (via eCFR)",
+   "title": "Respirable crystalline silica in mines, 30 CFR Part 60",
+   "url": "https://www.ecfr.gov/current/title-30/part-60",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家安全生产监督管理总局 (via 中国政府网)",
+   "title": "煤矿作业场所职业病危害防治规定 (令第73号)",
+   "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Best Practices for Dust Control in Coal Mining (IC 9532)",
+   "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "Where the substance or process is one the Directive covers (Annex I processes and category 1A/1B carcinogens), the employer must replace it where technically possible, otherwise use a closed system, keep exposure as low as technically possible, and give training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14). The Directive lists work involving respirable crystalline silica dust and diesel engine exhaust as carcinogenic processes (Annex I rows 6 and 8, as recorded in D5).",
+   "zh": "对于指令所涵盖的致癌物和工艺（附件I所列工艺及1A/1B类致癌物），用人单位在技术上可行时须替代；不能替代时尽可能采用密闭系统，并把接触降到技术上可达到的最低水平，同时提供培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "Coal mines come under MSHA: the operator must keep average respirable dust at or below 1.5 mg/m3 (30 CFR 70.100) and, under the silica rule, silica at or below 50 micrograms per cubic metre with feasible engineering controls first (30 CFR 60.10-60.11); underground coal diesel equipment has a particulate emission limit (30 CFR 72.500). Coal dust itself is IARC Group 3; the silica in it is the carcinogen.",
+   "zh": "煤矿归MSHA监管：经营者须使平均呼吸性粉尘不高于1.5毫克/立方米（30 CFR 70.100），并依硅尘规则使硅尘不高于50微克/立方米，优先采用可行的工程控制（30 CFR 60.10-60.11）；井下煤矿柴油设备有颗粒物排放限值（30 CFR 72.500）。煤尘本身为IARC 3类，致癌的是其中的结晶型二氧化硅。矿山由MSHA依据《矿山法》监管，而不是适用OSHA一般行业标准（30 CFR 60.1(a)）。MSHA硅尘规则（30 CFR第60部分，50微克/立方米）设有合规日期（煤矿2025年4月14日；金属非金属矿2026年4月8日），但MSHA于2026年4月宣布金属非金属矿的合规因法院中止令而延期，现行标准（30 CFR 56/57.5001、5005）继续有效，请核实最新状况。"
+  },
+  "cn": {
+   "en": "The employer is responsible for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and pay for occupational health examinations (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases.",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "国家安全生产监督管理总局令第73号《煤矿作业场所职业病危害防治规定》(2015年4月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2015/content_2864064.htm",
+   "locator": "第三十八至五十条（防尘措施）",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH IC 9532, Best Practices for Dust Control in Coal Mining, 2nd ed. (2021)",
+   "url": "https://www.cdc.gov/niosh/docs/2021-119/2021-119.pdf",
+   "locator": "Ch. 3-5 headings and sections read: longwall sprays/scrubbers, belt wetting, roof-bolter dry vacuum collector, enclosed cabs, preparation plant pointer",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH Engineering Controls Database: Continuous mining dust control",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/detail66.html",
+   "locator": "Description of control (page read)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 70.100 Respirable dust standards (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-70/section-70.100",
+   "locator": "(a)(2)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 60.11 Methods of compliance (silica) (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.11",
+   "locator": "(a) feasible engineering controls first; (b) rotation not an acceptable control",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 72.500 Emission limits for permissible diesel equipment (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-72/section-72.500",
+   "locator": "(b) 2.5 g/h DPM for permissible diesel equipment in underground coal",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "30 CFR 60.1 Scope; compliance dates (eCFR, read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/part-60/section-60.1",
+   "locator": "(b) compliance dates: coal 14 Apr 2025, metal/nonmetal 8 Apr 2026 (but see notes on the court stay)",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC consolidated text 02004L0037-20240408, Annex I (as recorded by the D5 limits agent; not re-read here)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Annex I rows 1, 4, 6, 8",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "MSHA silica rule delay: commentary summarised from search results (SGS, Squire Patton Boggs, Safety+Health); eCFR note at 30 CFR 57.5005 cites 91 FR 17143 (6 Apr 2026)",
+   "url": "https://www.ecfr.gov/current/title-30/section-57.5005",
+   "locator": "editorial note 'amendment was delayed indefinitely at 91 FR 17143'; status after Nov 2026 not checked",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十二、十五、十六、十八、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Diesel and radon (D3 low) have no items. Dust controls are against coal-mine dust and silica together; IARC does not classify coal dust (D3 iarc_notes). MSHA coal compliance date 14 Apr 2025 read in 60.1; later status not checked. Chinese limits table in the rule not reproduced (D5)."
+}

@@ -1,0 +1,72 @@
+{
+ "_about": "V1 source check, batch health-outdoor, verification agent V1-health-outdoor, 2 December 2026. All sources opened and read as full text (PDF text or Europe PMC abstract where stated). D3 file not edited. ",
+ "job": "outdoor-worker",
+ "items": [
+  {
+   "job": "outdoor-worker",
+   "agent": "Solar radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "working outside during the day in the open (63% of those exposed), followed by working with or near reflective surfaces (40%)",
+     "locator": "Section 3.1.1, Table 1"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": false,
+     "supports": "no",
+     "quote": null,
+     "locator": "AWES paper - could not be opened"
+    }
+   ],
+   "issues": [
+    "Prevalence: the two AWES sector figures (agriculture 99%, construction 86%) could not be opened (oem.bmj.com/doi.org blocked); they match exposure-atlas/data/sectors.json. They are sector figures for two industries and do not describe 'outdoor workers' in general, so they should not be the band for this job; WES sector data (e.g. 20.8% of all workers) or the Table 1 circumstance shares are alternatives.",
+    "The note on IARC (outdoor workers not at substantially increased melanoma risk, self-selection by skin type) is confirmed in Vol. 100D (skin pigmentation section)."
+   ]
+  },
+  {
+   "job": "outdoor-worker",
+   "agent": "Glyphosate",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono112-C04-Glyphosate.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "municipal weed-control workers in the United Kingdom",
+     "locator": "Section 1.4.1(a)"
+    }
+   ],
+   "issues": [
+    "The how ('council and grounds crews spray weed killer along roads and in parks') adds places that IARC does not mention; IARC only names UK municipal weed-control workers. Reword to 'municipal weed-control workers spray glyphosate-based weed killers'. Task 'grounds maintenance' is reasonable."
+   ]
+  }
+ ],
+ "iarc_notes": []
+}
