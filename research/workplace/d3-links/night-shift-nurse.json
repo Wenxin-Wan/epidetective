@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-night-shift-nurse.json).",
  "job": {
   "id": "night-shift-nurse",
   "name": {
@@ -96,7 +96,7 @@
    "prevalence": {
     "band": "some",
     "level": "job",
-    "basis": "Dutch nurse cohort (n = 59,947, cited in IARC Vol. 124): 27% reported work with antineoplastic drugs for at least 6 months.",
+    "basis": "Dutch nurse cohort (n = 59,947, cited in IARC Vol. 124): 27% self-reported work with antineoplastic drugs for at least 6 months (nurses in general, not night-shift nurses specifically).",
     "source": {
      "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
      "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
@@ -151,50 +151,8 @@
   },
   {
    "job": "night-shift-nurse",
-   "agent": "X- and gamma-radiation",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "some",
-    "level": "job",
-    "basis": "Dutch nurse cohort (cited in IARC Vol. 124): 26% reported routine X-rays; 2% radiotherapy.",
-    "source": {
-     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
-     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
-     "locator": "Section 1.3.4(c) Health-care workers",
-     "quote": "27% reported work with antineoplastic drugs for at least 6 months, 26% with routine X-rays",
-     "verified": true
-    }
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "id": "hazardous-drugs-disinfectants",
-     "en": "handling hazardous drugs and disinfectants",
-     "zh": "接触细胞毒药物和消毒剂"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Nurses working near X-ray machines or with radiotherapy patients receive small radiation doses.",
-    "zh": "在X光机旁或照顾放疗患者的护士会受到少量辐射。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
-     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
-     "locator": "Section 1.3.4(c) Health-care workers",
-     "quote": "Exposures to ionizing radiation in health care include gamma, X-rays, alpha particles, and beta rays",
-     "verified": true
-    }
-   ],
-   "notes": "Task not in the D2 task list; mapped to the nearest task. Doses not given for nurses."
-  },
-  {
-   "job": "night-shift-nurse",
    "agent": "Hepatitis B virus (chronic)",
-   "type": "task_specific",
+   "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
@@ -222,6 +180,13 @@
      "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
      "locator": "Abstract, Results",
      "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents, Hepatitis B virus",
+     "url": "https://publications.iarc.who.int/download/mono100B-7_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Chronic infection with HBV causes hepatocellular carcinoma.",
      "verified": true
     }
    ],
@@ -230,7 +195,7 @@
   {
    "job": "night-shift-nurse",
    "agent": "Hepatitis C virus (chronic)",
-   "type": "task_specific",
+   "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
@@ -259,6 +224,13 @@
      "locator": "Abstract, Results",
      "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
      "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents, Hepatitis C virus",
+     "url": "https://publications.iarc.who.int/download/mono100B-8_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Chronic infection with HCV causes hepatocellular carcinoma and non-Hodgkin lymphoma.",
+     "verified": true
     }
    ],
    "notes": "The infection is the link, not the nurse's cancer; vaccination exists for HBV (see healthcare-bloodborne profile)."
@@ -266,7 +238,7 @@
   {
    "job": "night-shift-nurse",
    "agent": "Human immunodeficiency virus type 1",
-   "type": "task_specific",
+   "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
@@ -295,6 +267,13 @@
      "locator": "Abstract, Results",
      "quote": "The fraction of infections with HCV, HBV, and HIV in HCWs attributable to occupational exposure to percutaneous injuries reaches 39%, 37%, and 4.4% respectively.",
      "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents, HIV-1",
+     "url": "https://publications.iarc.who.int/download/mono100B-10_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Infection with HIV-1 causes cancer of the cervix, anus, and conjunctiva, and Kaposi sarcoma, non-Hodgkin lymphoma, and Hodgkin lymphoma.",
+     "verified": true
     }
    ],
    "notes": "The infection is the link, not the nurse's cancer; vaccination exists for HBV (see healthcare-bloodborne profile)."
@@ -316,6 +295,10 @@
   {
    "agent": "Hepatitis D virus",
    "reason": "Vol. 139 text read gives no occupational transmission statement."
+  },
+  {
+   "agent": "X- and gamma-radiation",
+   "reason": "Vol. 124 mentions radiation only as a co-exposure and a self-reported cohort figure (26% routine X-rays); no nurse dose data, T2 not met, mapped task (hazardous drugs) does not match; V1 and V2 both recommend dropping. Radiology-staff page covers the exposure."
   }
  ],
  "iarc_notes": []

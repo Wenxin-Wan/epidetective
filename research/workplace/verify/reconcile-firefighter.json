@@ -1,0 +1,121 @@
+{
+ "_about": "Reconciler, batch health-outdoor, firefighter, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/firefighter.json, v1-firefighter.json, v2-firefighter.json.",
+ "job": "firefighter",
+ "items": [
+  {
+   "agent": "Firefighter (occupational)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1"
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - My source (Fent 2014) is a controlled-fire biomonitoring study (task-specific, T3). D3's T2 is acceptable only if IARC Vol 132 Section 1 gives exposure data."
+   ]
+  },
+  {
+   "agent": "1,3-Butadiene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Not found in any firefighter measurement source I opened; IARC Vol 132 Section 1 cited by D3 may support it, V1 to confirm."
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3",
+    "V2 type_or_tier: T3 task_specific - My source is training-fire air sampling."
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T3",
+    "V2 type_or_tier: T3 exposure_sources - Type agrees; tier differs by source (my fire-station PM study vs IARC chapter)."
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "added IARC quote on tearing down walls and ceilings as the support for the how; added EU-OSHA WES Table 9 as second source (V1 suggestion); no band (19% is a share of exposed workers)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Only a recommendation to study asbestos in fire investigators (PMC10074475) found; no measurement; D3 rests on IARC Vol 132 Section 1.",
+    "V2 doubtful but V1 occurs=yes, so kept (rule 1, rule 4)"
+   ]
+  },
+  {
+   "agent": "Perfluorooctanoic acid (PFOA)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "notes: explorer group (Group 1, Vol. 135) to be used, not the 2B in Vol. 132 Table 1.1 (V1 data-assembly note)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T3",
+    "V2 type_or_tier: T3 exposure_sources - Type agrees; my PFAS serum paper only reports PFAS generally (PFOA elevated in some departments, per its introduction citing earlier work)."
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how rewritten to IARC's wording; removed 'soil and ash while digging firebreaks' (not in IARC), en and zh"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, prevalence=n/a, how=no)",
+    "V2 doubtful: Only wildland-firefighter silica study surfaced in search (PMID 30407130, abstract title only); not opened. Medium confidence in D3.",
+    "V2 doubtful but V1 occurs=yes (wildland task, T2 fine), so kept"
+   ]
+  },
+  {
+   "agent": "Night shift work",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Shift work is real for firefighters, but I found no source linking firefighters to night work with IARC-relevant circadian disruption; D3 relies on IARC Vol 132 Section 1.",
+    "coordinator decision: night shift work stays T2 exposure_sources; V2 doubtful but V1 supports (IARC quote on 14-hour night shifts and 24/48-hour shifts)"
+   ]
+  },
+  {
+   "agent": "Solar radiation",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: V1: one generic phrase in Vol. 132 Section 1.1 (UV from outdoor work), not tied to wildland work, no measurement, type_tier=no; V2 found no source; D3 itself low confidence (decisions-d3 item 8)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=partly)",
+    "V2 doubtful: D3 itself rates low confidence; I found no source. Suggest drop unless wildland-specific measurement cited."
+   ]
+  }
+ ]
+}

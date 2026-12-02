@@ -1,0 +1,85 @@
+{
+ "_about": "Reconciler, batch health-outdoor, night-shift-nurse, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/night-shift-nurse.json, v1-night-shift-nurse.json, v2-night-shift-nurse.json.",
+ "job": "night-shift-nurse",
+ "items": [
+  {
+   "agent": "Night shift work",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: iarc_occupation T1",
+    "V2 type_or_tier: T1 iarc_occupation - IARC evaluated the circumstance, with nurse cohorts central; D3's exposure_sources is defensible because it is an agent in explorer, not an occupation.",
+    "coordinator decision: stays T2 exposure_sources (V2 coded T1 iarc_occupation)",
+    "V1 optional: Vol. 124 gives a health-care sector figure (night work >30% of workforce, EuroFound); not added because it was not opened by the reconciler, band stays not_quantified"
+   ]
+  },
+  {
+   "agent": "Cyclophosphamide",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence basis now says 'self-reported' and that the cohort is nurses in general (V1)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=yes, how=yes)",
+    "V2 derived blind: task_specific T3"
+   ]
+  },
+  {
+   "agent": "X- and gamma-radiation",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: Vol. 124 mentions radiation only as a co-exposure and a self-reported cohort figure (26% routine X-rays); no nurse dose data, T2 not met, mapped task (hazardous drugs) does not match; V1 and V2 both recommend dropping. Radiology-staff page covers the exposure."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=yes, how=partly)",
+    "V2 doubtful: D3 itself low confidence with prevalence 'some'; I found no nurse-level source (radiation exposure is for radiology/interventional staff). Suggest drop or restrict to named tasks."
+   ]
+  },
+  {
+   "agent": "Hepatitis B virus (chronic)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "type task_specific -> exposure_sources (V2: WHO model covers health-care workers, not nurse tasks); needle-stick task kept as the circumstance",
+    "added IARC Vol. 100B Section 5 evaluation as source for the infection-to-cancer clause (V1); quote read in the PDF by the reconciler"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2",
+    "V2 type_or_tier: T2 exposure_sources - WHO model covers HCWs generally, not nurse-specific tasks."
+   ]
+  },
+  {
+   "agent": "Hepatitis C virus (chronic)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "type task_specific -> exposure_sources (V2: WHO model covers health-care workers, not nurse tasks); needle-stick task kept as the circumstance",
+    "added IARC Vol. 100B Section 5 evaluation as source for the infection-to-cancer clause (V1); quote read in the PDF by the reconciler"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: exposure_sources T2",
+    "V2 type_or_tier: T2 exposure_sources - Same."
+   ]
+  },
+  {
+   "agent": "Human immunodeficiency virus type 1",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "type task_specific -> exposure_sources (V2: WHO model covers health-care workers, not nurse tasks); needle-stick task kept as the circumstance",
+    "added IARC Vol. 100B Section 5 evaluation as source for the infection-to-cancer clause (V1); quote read in the PDF by the reconciler"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 doubtful: Would accept: Prüss-Ustün 2005 models HIV among HCWs (1,000 infections in 2000); I did not list it because it is a minor, modelled figure.",
+    "type change applied to HIV too: same WHO health-care-worker source as HBV/HCV (V2 would accept the HIV link)"
+   ]
+  }
+ ]
+}

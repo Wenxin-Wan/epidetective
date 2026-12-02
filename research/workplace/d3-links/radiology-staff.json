@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-radiology-staff.json).",
  "job": {
   "id": "radiology-staff",
   "name": {
@@ -105,55 +105,7 @@
      "verified": true
     }
    ],
-   "notes": "IARC Vol. 100D: mean annual doses of US radiologic technologists fell from 100 mSv before 1940 to 2.3 mSv (1977-84). The radiographer occupation itself has no IARC group."
-  },
-  {
-   "job": "radiology-staff",
-   "agent": "Radioiodines, incl. iodine-131",
-   "type": "task_specific",
-   "tier": "T3",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "WES: 17% of workers exposed to ionising radiation work with radioisotopes or care for patients given them; not job-specific.",
-    "source": null
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "id": "nuclear-medicine",
-     "en": "nuclear medicine tracer preparation",
-     "zh": "核素药物制备"
-    }
-   ],
-   "products": [
-    {
-     "en": "radioiodine therapy preparations",
-     "zh": "放射性碘治疗药物"
-    }
-   ],
-   "how": {
-    "en": "Staff who prepare or care for patients given iodine-131 are near its radiation.",
-    "zh": "制备放射性碘药物或护理服用者的人员会接触其辐射。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "From point sources to phantoms: refining dose rate models in nuclear medicine with Tc-99m, F-18, I-131 and Lu-177. Phys Eng Sci Med 2026",
-     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13638693/",
-     "locator": "Abstract",
-     "quote": "Healthcare workers are often exposed to external radiation from patients who have been administered radionuclides for nuclear medicine",
-     "verified": true
-    },
-    {
-     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.1.3, Table 5",
-     "quote": "Working with radioisotopes or caring for patients who received radioisotopes",
-     "verified": true
-    }
-   ],
-   "notes": "Measurements concern external dose rates from patients; internal intake by staff not documented in what I read."
+   "notes": "IARC Vol. 100D: mean doses to medical radiation technologists in the US fell from 100 mSv/yr before 1940 to 2.3 mSv/yr (1977-84). The radiographer occupation itself has no IARC group. A Chongqing hospital study (PMC13485746) shows radiotherapy staff with the highest single annual dose (45.42 mSv in 2017) and interventional radiology staff with the highest mean doses."
   }
  ],
  "considered_not_included": [
@@ -168,6 +120,10 @@
   {
    "agent": "Ethylene oxide",
    "reason": "Sterilisation staff only; not radiology."
+  },
+  {
+   "agent": "Radioiodines, incl. iodine-131",
+   "reason": "V1: the only source is an external dose-rate phantom study; staff exposure, tracer preparation and internal intake not documented (type_tier=no, how partly). No staff exposure data. The X- and gamma-radiation link covers external radiation."
   }
  ],
  "iarc_notes": []

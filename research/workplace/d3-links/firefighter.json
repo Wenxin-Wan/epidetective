@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-firefighter.json).",
  "job": {
   "id": "firefighter",
   "name": {
@@ -285,12 +285,19 @@
     {
      "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
      "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
-     "locator": "Section 1.5.1(a) Asbestos and other minerals and fibres",
-     "quote": "asbestos fibres were detected in 15 of 46 air samples",
+     "locator": "Section 1.5.1(a) Asbestos and other minerals and fibres (also: fibres detected in 15 of 46 air samples)",
+     "quote": "firefighters will commonly tear down walls, ceilings, flooring",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.3.1 asbestos, Table 9",
+     "quote": "frontline firefighting (19%)",
      "verified": true
     }
    ],
-   "notes": "Measured in one overhaul study (Arizona); fibres were not found in all samples."
+   "notes": "Measured in one overhaul study (Arizona); fibres were not found in all samples. WES Table 9: frontline firefighting is 19% of asbestos-exposed workers, which is not a share of firefighters."
   },
   {
    "job": "firefighter",
@@ -400,7 +407,7 @@
      "verified": true
     }
    ],
-   "notes": "PFAS exposure is documented as a class; serum PFOA is reported in Table 1.24, but individual products vary."
+   "notes": "PFAS exposure is documented as a class; serum PFOA is reported in Table 1.24, but individual products vary. The page must use the explorer's group for PFOA (Group 1, Vol. 135); Vol. 132 Table 1.1 still shows the older 2B."
   },
   {
    "job": "firefighter",
@@ -428,8 +435,8 @@
     }
    ],
    "how": {
-    "en": "Wildland crews breathe quartz dust from soil and ash while digging firebreaks and in smoke.",
-    "zh": "森林灭火时，开设防火带和烟尘中会吸入含石英的粉尘。"
+    "en": "Wildland crews breathed respirable quartz dust at prescribed burns and wildfires, often above the US exposure limit.",
+    "zh": "森林灭火人员在计划烧除和森林火灾中曾吸入可吸入石英粉尘，浓度常超过美国职业接触限值。"
    },
    "confidence": "medium",
    "sources": [
@@ -478,42 +485,6 @@
     }
    ],
    "notes": "No standard shift pattern; IARC Group 2A (Vol. 124)."
-  },
-  {
-   "job": "firefighter",
-   "agent": "Solar radiation",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure found for this job.",
-    "source": null
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "id": "wildland-fire",
-     "en": "wildland fire fighting",
-     "zh": "森林灭火"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Wildland and outdoor work means working in direct sun.",
-    "zh": "森林灭火等户外作业会受到日晒。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 132 (2023), Occupational Exposure as a Firefighter, Section 1 (Exposure Characterization)",
-     "url": "https://publications.iarc.who.int/download/C01-Section_1-132.pdf",
-     "locator": "Section 1.1",
-     "quote": "ultraviolet (UV) radiation from working outdoors",
-     "verified": true
-    }
-   ],
-   "notes": "IARC only lists UV from outdoor work as a non-chemical hazard; no measurements in firefighters read."
   }
  ],
  "considered_not_included": [
@@ -536,6 +507,10 @@
   {
    "agent": "Ethylene oxide, styrene, 1,1,1-trichloroethane, tetrachloroethylene, dichloromethane",
    "reason": "Only in the Table 1.1 list of IARC-evaluated agents potentially present; no data read."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "V1: one generic phrase in Vol. 132 Section 1.1 (UV from outdoor work), not tied to wildland work, no measurement, type_tier=no; V2 found no source; D3 itself low confidence (decisions-d3 item 8)."
   }
  ],
  "iarc_notes": []

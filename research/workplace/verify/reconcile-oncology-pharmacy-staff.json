@@ -1,0 +1,90 @@
+{
+ "_about": "Reconciler, batch health-outdoor, oncology-pharmacy-staff, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/oncology-pharmacy-staff.json, v1-oncology-pharmacy-staff.json, v2-oncology-pharmacy-staff.json.",
+ "job": "oncology-pharmacy-staff",
+ "items": [
+  {
+   "agent": "Cyclophosphamide",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "notes: added one sentence on the other six drugs named in IARC Vol. 124 (V1 suggestion)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, prevalence=n/a, how=yes)",
+    "V2 derived blind: task_specific T3"
+   ]
+  },
+  {
+   "agent": "Melphalan",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: No measurement of this drug in any source read: Vol. 124 says only that Italian nurses in a DNA-damage study 'worked with' it, and the NIOSH list is a hazard listing; T3 not met (V1 partly_supported, how=no; V2 doubtful)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=no)",
+    "V2 doubtful: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   ]
+  },
+  {
+   "agent": "Chlorambucil",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: No measurement of this drug in any source read: Vol. 124 says only that Italian nurses in a DNA-damage study 'worked with' it, and the NIOSH list is a hazard listing; T3 not met (V1 partly_supported, how=no; V2 doubtful)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=no)",
+    "V2 doubtful: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   ]
+  },
+  {
+   "agent": "Busulfan",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: No measurement of this drug in any source read: Vol. 124 says only that Italian nurses in a DNA-damage study 'worked with' it, and the NIOSH list is a hazard listing; T3 not met (V1 partly_supported, how=no; V2 doubtful)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=no)",
+    "V2 doubtful: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   ]
+  },
+  {
+   "agent": "Etoposide",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: No measurement of this drug in any source read: Vol. 124 says only that Italian nurses in a DNA-damage study 'worked with' it, and the NIOSH list is a hazard listing; T3 not met (V1 partly_supported, how=no; V2 doubtful)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=no)",
+    "V2 doubtful: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   ]
+  },
+  {
+   "agent": "Thiotepa",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: No measurement of this drug in any source read: Vol. 124 says only that Italian nurses in a DNA-damage study 'worked with' it, and the NIOSH list is a hazard listing; T3 not met (V1 partly_supported, how=no; V2 doubtful)."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=no)",
+    "V2 doubtful: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   ]
+  },
+  {
+   "agent": "Treosulfan",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included: No measurement of this drug in any source read: Vol. 124 says only that Italian nurses in a DNA-damage study 'worked with' it, and the NIOSH list is a hazard listing; T3 not met (V1 partly_supported, how=no; V2 doubtful). Treosulfan is also absent from the NIOSH 2024 list."
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, prevalence=n/a, how=no)",
+    "V2 doubtful: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
+   ]
+  }
+ ]
+}
