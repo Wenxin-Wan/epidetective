@@ -22,7 +22,8 @@
     "tier T3 -> T2 (Vol. 100F Table 1.4)",
     "confidence medium -> low",
     "how reworded; product and task claims removed (en, zh)",
-    "notes corrected to 5 of 10 plants"
+    "notes corrected to 5 of 10 plants",
+    "added IARC representativeness caveat; Table 1.4 'Electronic circuit manufacturing' row not cited"
    ],
    "basis": [
     "V1: partly supported; how and products unsupported, downgrade to low",
@@ -36,7 +37,10 @@
    "changes": [
     "'some plants' -> 'one of ten plants' (en, zh)",
     "confidence medium -> low; period current -> past_and_current",
-    "task and type changed to circuit-board production / photoresist stripping, task_specific T2 (Vol. 110 1.2.1(d))"
+    "task and type changed to circuit-board production / photoresist stripping, task_specific T2 (Vol. 110 1.2.1(d))",
+    "locator 1.2.1(d) -> 1.2.2(d)",
+    "removed unconfirmed '2021-22' sampling years",
+    "tier kept T2: link rests on the Vol. 110 use statement; 10-plant survey is supporting (T3 alone)"
    ],
    "basis": [
     "V1: partly supported; overstated, use inferred, low confidence",
@@ -63,7 +67,9 @@
    "action": "add",
    "final": "pending_v1",
    "changes": [
-    "new link, task_specific T2, low, added_from_v2; removed from considered_not_included"
+    "new link, task_specific T2, low, added_from_v2; removed from considered_not_included",
+    "period past_and_current -> mainly_past",
+    "locator -> Section 1.4.3 soldering table and text, PDF p. 166"
    ],
    "basis": [
     "V2: Vol. 87 Sections 1.3.1(b) and 1.4.3(e) (soldering)"
@@ -71,10 +77,11 @@
   },
   {
    "agent": "Cadmium & cadmium compounds",
-   "action": "add",
-   "final": "pending_v1",
+   "action": "drop",
+   "final": "rejected",
    "changes": [
-    "new link, exposure_sources T2, low, added_from_v2"
+    "new link, exposure_sources T2, low, added_from_v2",
+    "moved to considered_not_included (V1 add check: industry list only)"
    ],
    "basis": [
     "V2: optional, weak (industry list, Vol. 100C 1.5.2)"

@@ -179,7 +179,7 @@
     "basis": "No figure for this job or sector was found in the sources read.",
     "source": null
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [],
    "products": [],
    "how": {
@@ -196,7 +196,7 @@
      "verified": true
     }
    ],
-   "notes": "Added from V2 (rule 5): IARC Vol. 100F Table 1.4 names furniture manufacturing. Data span 1960-2003 in China. D3 had left benzene out for lack of a furniture-specific source; this table is one. Needs its own V1 check.",
+   "notes": "Added from V2 (rule 5): IARC Vol. 100F Table 1.4 names furniture manufacturing. Data span 1960-2003 in China. D3 had left benzene out for lack of a furniture-specific source; this table is one. Needs its own V1 check. Caveat: IARC (Vol. 100F, Section 1.3.1, Table 1.4) says the Chinese benzene data are short samples (1-20 min), many from follow-ups of benzene poisonings, and cannot be considered representative. (zh: IARC（第100F卷）指出，中国的苯数据多为短时采样，许多来自苯中毒事件的随访，不能视为有代表性。)",
    "added_from_v2": true
   },
   {
@@ -244,13 +244,20 @@
  "iarc_notes": [
   {
    "evaluation": "Furniture and cabinet-making",
-   "group": "1",
+   "group": null,
    "volume": "Vol. 25 (1981), Suppl. 7 (1987), re-assessed in Vol. 62 and 100C",
    "note": {
-    "en": "IARC classed work in the furniture and cabinet-making industry as carcinogenic to humans, for nasal adenocarcinoma and (Vol. 100C) nasopharyngeal cancer, attributed to wood dust.",
-    "zh": "IARC 将家具和橱柜制造业工作列为对人类致癌（1类），与鼻腔腺癌和鼻咽癌有关，归因于木粉尘。"
+    "en": "IARC lists furniture and cabinet making under wood dust, which is Group 1. IARC concluded that employment in the furniture-making industry is associated with nasal adenocarcinoma and (Vol. 100C) nasopharyngeal cancer, attributed to wood dust.",
+    "zh": "IARC 将家具和橱柜制造业列在木粉尘条目之下，木粉尘为1类。IARC 认为家具制造业工作与鼻腔腺癌和（第100C卷）鼻咽癌有关，归因于木粉尘。"
    },
    "sources": [
+    {
+     "citation": "IARC list of classifications (live data behind monographs.iarc.who.int/list-of-classifications)",
+     "url": "https://webapi.iarc.who.int/loc/loc.app.js",
+     "locator": "Entry \"Furniture and cabinet making (see Wood dust)\" (no group field)",
+     "quote": "Furniture and cabinet making (see Wood dust)",
+     "verified": true
+    },
     {
      "citation": "IARC Monographs Suppl. 7 (1987), Furniture and cabinet-making (Group 1)",
      "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
@@ -266,7 +273,7 @@
      "verified": true
     }
    ],
-   "verified_group": "Group 1 confirmed in the Suppl. 7 text read (heading 'FURNITURE AND CABINET-MAKING (Group 1)')"
+   "verified_group": "Cross-reference only in the live IARC list: the entry has no group of its own; Wood dust is Group 1. (The Suppl. 7 PDF heading reads 'Group 1', but the list entry is a cross-reference.)"
   }
  ],
  "considered_not_included": [

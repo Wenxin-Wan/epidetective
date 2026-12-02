@@ -273,14 +273,14 @@
    "period": "past_and_current",
    "tasks": [
     {
-     "en": "press operation and ink handling",
-     "zh": "操作印刷机、油墨处理"
+     "en": "press operation",
+     "zh": "操作印刷机"
     }
    ],
    "products": [],
    "how": {
-    "en": "CAREX Canada lists printing and related support activities among the largest industrial groups exposed to tetrachloroethylene, and printing press operators among the largest occupational groups.",
-    "zh": "CAREX Canada 将印刷及相关支持活动列为接触四氯乙烯最多的行业之一，印刷机操作工为最大的职业群体之一。"
+    "en": "CAREX Canada lists printing and related support activities among the largest industrial groups exposed to tetrachloroethylene, and printing press operators among the largest occupational groups; no task or level is given. Tetrachloroethylene is listed as a use in printing inks.",
+    "zh": "CAREX Canada 将印刷及相关支持活动列为接触四氯乙烯最多的行业之一，印刷机操作工为最大的职业群体之一；未给出工序或浓度。四氯乙烯列为印刷油墨的用途之一。"
    },
    "confidence": "low",
    "sources": [
@@ -292,7 +292,7 @@
      "verified": true
     }
    ],
-   "notes": "Added from V2 (rule 5): about 11,000 exposed printing press operators in Canada (V2). Canadian figure, no task or level. Needs its own V1 check.",
+   "notes": "Added from V2 (rule 5): The CAREX Canada figure of about 11,000 exposed covers all Canadian workers exposed to tetrachloroethylene, not printers; it is not a printer figure. 'Ink handling' removed: no source names it as a task.",
    "added_from_v2": true
   },
   {
@@ -330,7 +330,7 @@
      "verified": true
     }
    ],
-   "notes": "Added from V2 (rule 5). Benzene was withdrawn from significant use in printing inks in Europe in 1950 (Vol. 65), so current exposure is uncertain; data span 1960-2003. Needs its own V1 check.",
+   "notes": "Added from V2 (rule 5). Benzene was withdrawn from significant use in printing inks in Europe in 1950 (Vol. 65), so current exposure is uncertain; data span 1960-2003. Needs its own V1 check. Caveat: IARC (Vol. 100F, Section 1.3.1, Table 1.4) says the Chinese benzene data are short samples (1-20 min), many from follow-ups of benzene poisonings, and cannot be considered representative. (zh: IARC（第100F卷）指出，中国的苯数据多为短时采样，许多来自苯中毒事件的随访，不能视为有代表性。)",
    "added_from_v2": true
   },
   {
@@ -363,37 +363,6 @@
    ],
    "notes": "Added from V2 (rule 5): V2 reads this as type metal (hot-metal typesetting); no quote states the source of the lead. Needs its own V1 check.",
    "added_from_v2": true
-  },
-  {
-   "job": "printer",
-   "agent": "Chromium(VI) compounds",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "No figure for this job or sector was found in the sources read.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [],
-   "products": [],
-   "how": {
-    "en": "IARC lists printing and support activities among industries where chromium(VI) exposure occurred; no task or level is given.",
-    "zh": "IARC 将印刷及支持活动列为发生六价铬接触的行业；未给出工序或浓度。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
-     "url": "https://publications.iarc.who.int/download/mono100C-9.pdf",
-     "locator": "Section 1.5.2",
-     "quote": "Industries in which exposure occurred include: printing and support activities",
-     "verified": true
-    }
-   ],
-   "notes": "Added from V2 (rule 5, industry list only; V2 calls it weak and optional). Needs its own V1 check.",
-   "added_from_v2": true
   }
  ],
  "iarc_notes": [],
@@ -409,6 +378,10 @@
   {
    "agent": "Night shift work",
    "reason": "Newspaper printing: no source read."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "reason": "Only a CAREX Canada industry list relayed by IARC Vol. 100C Section 1.5.2 ('printing and support activities', Canadian workers); no task, level or naming of the printer job (V1 add check)."
   }
  ]
 }

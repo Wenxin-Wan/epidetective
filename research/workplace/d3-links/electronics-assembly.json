@@ -125,7 +125,7 @@
      "verified": true
     }
    ],
-   "notes": "IARC Vol. 100F Table 1.4 (China, data 1960-2003): electronic devices manufacturing median 98.7 mg/m3, miscellaneous electronic parts 33.6 mg/m3. Recent 10-plant survey: benzene in 5 plants, below 10% of the limit (not 2, as D3 said). 62 benzene-induced leukaemia cases (8.9% of 699) were in computer/electronics manufacturing; surveillance counts are not exposure data. Product and task claims removed (V1). The Table 1.4 source was added by V2 and has not been read by V1."
+   "notes": "IARC Vol. 100F Table 1.4 (China, data 1960-2003): electronic devices manufacturing median 98.7 mg/m3, miscellaneous electronic parts 33.6 mg/m3. Recent 10-plant survey: benzene in 5 plants, below 10% of the limit (not 2, as D3 said). 62 benzene-induced leukaemia cases (8.9% of 699) were in computer/electronics manufacturing; surveillance counts are not exposure data. Product and task claims removed (V1). The Table 1.4 source was added by V2 and has not been read by V1. Caveat: IARC (Vol. 100F, Section 1.3.1, Table 1.4) says the Chinese benzene data are short samples (1-20 min), many from follow-ups of benzene poisonings, and cannot be considered representative. (zh: IARC（第100F卷）指出，中国的苯数据多为短时采样，许多来自苯中毒事件的随访，不能视为有代表性。) The Table 1.4 row 'Electronic circuit manufacturing' (3 sets, 26 samples) appears duplicated from another row and is not cited."
   },
   {
    "job": "electronics-assembly",
@@ -167,12 +167,12 @@
     {
      "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
      "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
-     "locator": "Section 1.2.1(d)",
+     "locator": "Section 1.2.2(d) Metal cleaning (PDF p. 180)",
      "quote": "used in the electronics industry in the production of circuit boards and as a stripper for photoresists",
      "verified": true
     }
    ],
-   "notes": "One small study (2021-22 sampling), one plant of ten above the limit. Use as board-cleaning solvent is not stated by the paper; the use statement is Vol. 110 Section 1.2.1(d) (V2), which also says use is declining. Vol. 110 source added by V2, not read by V1."
+   "notes": "Link rests on the IARC Vol. 110 use statement (Section 1.2.2(d); T2); the use is by the electronics industry and circuit-board production, not stated for assembly workers, and Vol. 110 says use has been declining since the 1970s. The 10-plant Chinese survey (published 2023; one plant above the limit) is supporting evidence only and would be T3 on its own."
   },
   {
    "job": "electronics-assembly",
@@ -232,7 +232,7 @@
     "basis": "No figure for this job or sector was found in the sources read.",
     "source": null
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [
     {
      "en": "soldering circuit boards",
@@ -254,43 +254,12 @@
     {
      "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
      "url": "https://publications.iarc.who.int/download/mono87.pdf",
-     "locator": "Section 1.3.1(b) Solders; Section 1.4.3(e) soldering in an electronics plant (Makino 1994)",
+     "locator": "Section 1.3.1(b) Solders; Section 1.4.3, soldering table and text (PDF p. 166; Makino 1994)",
      "quote": "Printed circuit assemblies can be soldered by passing them across a standing wave of continuously-circulating molten solder",
      "verified": true
     }
    ],
-   "notes": "Added from V2 (rule 5): lead-free solder reduces current exposure (V2). Needs its own V1 check.",
-   "added_from_v2": true
-  },
-  {
-   "job": "electronics-assembly",
-   "agent": "Cadmium & cadmium compounds",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "No figure for this job or sector was found in the sources read.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [],
-   "products": [],
-   "how": {
-    "en": "IARC lists electrical equipment and component manufacture among industries where workers are exposed to cadmium; no task or level is given.",
-    "zh": "IARC 将电气设备及元件制造列为接触镉的行业；未给出工序或浓度。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
-     "url": "https://publications.iarc.who.int/download/mono100C-8.pdf",
-     "locator": "Section 1.5.2",
-     "quote": "other electrical equipment and component manufacture",
-     "verified": true
-    }
-   ],
-   "notes": "Added from V2 (rule 5, industry list only): wording is 'electrical equipment and component manufacture', broader than electronics assembly; V1 should decide. Needs its own V1 check.",
+   "notes": "Added from V2 (rule 5): lead-free solder reduces current exposure (V2). V1: soldering data (Philippines, Singapore) pre-1994; no source read shows current exposure.",
    "added_from_v2": true
   }
  ],
@@ -311,6 +280,10 @@
   {
    "agent": "Cobalt, tin, antimony",
    "reason": "No source."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "reason": "Only a CAREX Canada industry list relayed by IARC Vol. 100C Section 1.5.2 ('other electrical equipment and component manufacture', Canadian workers); no task, level or naming of electronics assembly (V1 add check)."
   }
  ]
 }
