@@ -1,5 +1,5 @@
 {
- "_about": "Hand-written answer sentences for job pages (en, zh). A job missing here gets the rule-written answer (scripts/workplace/pages_v2.py, answer). {n} is replaced by the number of agents other than the job itself.",
+ "_about": "Hand-written answer sentences for job pages (en, zh). A job missing here gets the rule-written answer (scripts/workplace/pages_v2.py, answer). {n} is replaced by the number of agents other than the job itself. \"narrow\": true marks a job where IARC rated a process or product inside the job, not the job as a whole: its rows, figure labels and index mark then carry the name of what was rated.",
  "painter": {
   "en": "<b>Painting as a job is classed as a cause of cancer.</b> IARC, the World Health Organization’s cancer research agency, found enough evidence in people for lung cancer, bladder cancer and mesothelioma. Old paint, dust and solvents can add {n} more cancer-causing agents, depending on the task.",
   "zh": "<b>油漆工这个职业，已被认定可以致癌。</b>世界卫生组织下属的国际癌症研究机构（IARC）认为证据充分，对应的癌症是肺癌、膀胱癌和间皮瘤。旧漆、粉尘和溶剂里还可能有另外 {n} 种致癌因素，碰到哪些，要看你做哪道工序。"
@@ -11,5 +11,44 @@
  "electronics-assembly": {
   "en": "<b>Electronics assembly as a job has not been rated by IARC, but some of its solvents and metals are known causes of cancer.</b> IARC, the World Health Organization’s cancer research agency, classes trichloroethylene, benzene and arsenic as known causes, and dichloromethane and lead as probable causes. Which of them you meet depends on the plant, the task and the cleaning products.",
   "zh": "<b>电子厂装配这份工作本身，IARC 还没有评价过；但其中有些溶剂和金属是已知的致癌物。</b>世界卫生组织下属的国际癌症研究机构（IARC）把三氯乙烯、苯和砷列为已知的致癌物，把二氯甲烷和铅列为很可能致癌。会不会接触到，要看工厂、工序和所用的洗板水、胶水。"
+ },
+ "roofer": {
+  "narrow": true,
+  "en": "<b>Roofing with bitumen is classed as a probable cause of cancer.</b> IARC, the World Health Organization’s cancer research agency, found limited evidence in people, pointing to cancers of the lung, voice box, food pipe, mouth and throat. Old roofs, dust and engine exhaust can add {n} more cancer-causing agents, depending on the task.",
+  "zh": "<b>用沥青做屋面，被认定很可能致癌。</b>世界卫生组织下属的国际癌症研究机构（IARC）认为人群证据有限，指向肺癌、喉癌、食管癌以及口腔和咽喉癌。旧屋面、粉尘和发动机尾气里还可能有另外 {n} 种致癌因素，碰到哪些，要看你做哪道工序。"
+ },
+ "coke-steel-worker": {
+  "narrow": true,
+  "en": "<b>Coke production is classed as a cause of cancer.</b> IARC, the World Health Organization’s cancer research agency, found enough evidence in people for lung cancer. IARC has not rated steel-plant work as a whole; it can involve {n} more cancer-causing agents, depending on the task.",
+  "zh": "<b>炼焦已被认定可以致癌。</b>世界卫生组织下属的国际癌症研究机构（IARC）认为证据充分，对应的癌症是肺癌。钢铁厂的工作，IARC 没有作为整体来评价；视工序不同，还可能接触另外 {n} 种致癌因素。"
+ },
+ "chemical-plant-operator": {
+  "narrow": true,
+  "en": "<b>IARC has not rated chemical plant work as a whole, but it has rated many chemicals made or used there.</b> IARC, the World Health Organization’s cancer research agency, also classes one process, making isopropyl alcohol with strong acid, as a cause of nose and sinus cancer. {n} more cancer-causing agents are documented for this work. Which of them you meet depends on the plant and the process.",
+  "zh": "<b>化工厂的工作，IARC 没有作为整体来评价；但厂里生产或使用的许多化学品，IARC 评价过。</b>世界卫生组织下属的国际癌症研究机构（IARC）还把一种工艺，即强酸法生产异丙醇，认定为可以引起鼻腔和鼻窦癌。这份工作另有 {n} 种有记录的致癌因素，碰到哪些，要看工厂和工艺。"
+ },
+ "dye-pigment-worker": {
+  "narrow": true,
+  "en": "<b>Making two dyes, auramine and magenta, is classed as a cause of bladder cancer.</b> IARC, the World Health Organization’s cancer research agency, has not rated dye, pigment and paint making as a whole. {n} more cancer-causing agents are documented for this work; some were used mostly in the past.",
+  "zh": "<b>生产金胺和品红这两种染料，已被认定可以引起膀胱癌。</b>染料、颜料和油漆制造这一行，世界卫生组织下属的国际癌症研究机构（IARC）没有作为整体来评价。这份工作另有 {n} 种有记录的致癌因素，其中有些主要是过去使用的。"
+ },
+ "underground-miner": {
+  "narrow": true,
+  "en": "<b>Underground mining of haematite (iron ore) is classed as a cause of lung cancer.</b> IARC, the World Health Organization’s cancer research agency, has not rated other underground mining as a whole. Radon gas, diesel exhaust and dust can add {n} cancer-causing agents, depending on the mine and the task.",
+  "zh": "<b>井下开采赤铁矿（铁矿石），已被认定可以引起肺癌。</b>其他井下采矿，世界卫生组织下属的国际癌症研究机构（IARC）没有作为整体来评价。氡气、柴油机尾气和粉尘还可能带来 {n} 种致癌因素，要看矿山和工序。"
+ },
+ "farmer-pesticide": {
+  "narrow": true,
+  "en": "<b>Spraying and applying insecticides as a job is classed as a probable cause of cancer.</b> IARC, the World Health Organization’s cancer research agency, found limited evidence in people, pointing to lung cancer. Farming as a whole has not been rated. Some pesticides, the sun and diesel engines can add {n} more cancer-causing agents, depending on the task.",
+  "zh": "<b>以喷洒、施用杀虫剂为职业，被认定很可能致癌。</b>世界卫生组织下属的国际癌症研究机构（IARC）认为人群证据有限，指向肺癌。务农这一行，IARC 没有作为整体来评价。某些农药、日晒和柴油机尾气还可能带来另外 {n} 种致癌因素，要看具体农活。"
+ },
+ "glass-ceramics-worker": {
+  "narrow": true,
+  "en": "<b>Making art glass, glass containers and pressed glassware is classed as a probable cause of cancer.</b> IARC, the World Health Organization’s cancer research agency, found limited evidence in people, pointing to lung cancer and stomach cancer. Ceramics work has not been rated as a whole. Dust, metals and old insulation can add {n} more cancer-causing agents, depending on the task.",
+  "zh": "<b>制造艺术玻璃、玻璃容器和压制玻璃器皿，被认定很可能致癌。</b>世界卫生组织下属的国际癌症研究机构（IARC）认为人群证据有限，指向肺癌和胃癌。陶瓷行业，IARC 没有作为整体来评价。粉尘、金属和旧保温材料里还可能有另外 {n} 种致癌因素，要看具体工序。"
+ },
+ "night-shift-nurse": {
+  "en": "<b>Night shift work is classed as a probable cause of cancer.</b> IARC, the World Health Organization’s cancer research agency, found limited evidence in people, pointing to breast cancer, prostate cancer and cancers of the colon and rectum. Nursing as a job has not been rated. Some cancer drugs and blood-borne viruses are known causes of cancer.",
+  "zh": "<b>夜班工作被认定很可能致癌。</b>世界卫生组织下属的国际癌症研究机构（IARC）认为人群证据有限，指向乳腺癌、前列腺癌以及结肠癌和直肠癌。护士这个职业，IARC 没有作为整体来评价。部分抗癌药和经血液传播的病毒是已知的致癌因素。"
  }
 }

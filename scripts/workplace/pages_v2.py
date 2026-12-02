@@ -8,11 +8,13 @@ The hub lists the jobs as a dot index: one mark per documented agent.
 site_pages.py attaches these functions to Site and sends the jobs in NEW_JOBS (and the
 hub) here; the other jobs keep the first renderer until the design is approved.
 """
+import json
+import os
 import re
 
 import body_figure as BF
 
-NEW_JOBS = {"painter", "hairdresser", "electronics-assembly"}
+NEW_JOBS = {"painter", "hairdresser", "electronics-assembly"}   # the prototype; every job uses this page now
 GROUPS = ["1", "2A", "2B"]
 HIER = ["eliminate_substitute", "engineering", "administrative", "ppe"]
 JURS = ("eu", "us", "cn")
@@ -62,9 +64,35 @@ def is_job_row(m):
     return m["types"][0] == "iarc_occupation"
 
 
+UNREAD = re.compile(r"not (reachable|verified|read)|unverified", re.I)
+PREV_ZH = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                      "research", "workplace", "prev-notes-zh.json"), encoding="utf-8"))
+
+
+def prev_note(self, basis):
+    """A 'how common' note; on Chinese pages the translation from prev-notes-zh.json where the data has none."""
+    if self.lang == "zh" and not (isinstance(basis, dict) and basis.get("zh")):
+        en = basis if isinstance(basis, str) else basis.get("en")
+        if en in PREV_ZH:
+            return self.esc(PREV_ZH[en])
+    return self.en_only(basis)
+
+
+def narrow(j):
+    """IARC rated a process or product inside this job, not the job as a whole (set by hand in answers.json)."""
+    return bool((j.get("answer") or {}).get("narrow"))
+
+
 def row_name(self, m):
     a = self.agents[m["agent"]]
-    return self.T("v2_job_whole") if is_job_row(m) else self.short(a)
+    return self.T("v2_job_whole") if is_job_row(m) and not self.narrow_job else self.short(a)
+
+
+def mid(self, name):
+    """An agent's name inside an English sentence: 'Asbestos' -> 'asbestos', but 'HIV-1' and 'X-rays' stay."""
+    if self.lang == "en" and len(name) > 1 and name[0].isupper() and name[1].islower():
+        return name[0].lower() + name[1:]
+    return name
 
 
 def dot(self, a, past=False):
@@ -86,7 +114,7 @@ def answer(self, j, own):
     hand = (j.get("answer") or {}).get(self.lang)
     if hand:
         return hand.replace("{n}", str(n))
-    names = [self.short(self.agents[m["agent"]]) for m in rest]
+    names = [self.mid(self.short(self.agents[m["agent"]])) for m in rest]
     shown = self.andlist(names) if n <= 4 else T("v2_ans_names_more", names=self.sep().join(names[:3]), n=n - 3)
     if job:
         m = job[0]
@@ -118,7 +146,7 @@ def job_marks(self, own):
     by = {}
     for m in own:
         isjob = is_job_row(m)
-        label = self.T("v2_fig_job") if isjob else self.short(self.agents[m["agent"]])
+        label = self.T("v2_fig_job") if isjob and not self.narrow_job else self.short(self.agents[m["agent"]])
         for ev in ("est", "sus"):
             if ev == "sus" and not isjob:
                 continue                      # suspected sites that come only through an agent are in the table
@@ -130,18 +158,23 @@ def job_marks(self, own):
                 if not site:
                     continue
                 level = ("job_est" if ev == "est" else "job_sus") if isjob else "agent"
-                e = by.setdefault(site[0], {"anchor": site[0], "names": [], "level": level, "from": []})
+                e = by.setdefault(site[0], {"anchor": site[0], "names": [], "level": level, "from": [], "nj": [0, 0]})
                 name = site[2] if self.lang == "zh" else site[1]
                 if name not in e["names"]:
                     e["names"].append(name)
                 if BF.RANK[level] < BF.RANK[e["level"]]:
                     e["level"] = level
                 if label not in e["from"]:
-                    e["from"].insert(0, label) if isjob else e["from"].append(label)
+                    # job-level names first, established before suspected, each in the order of the rows
+                    k = (e["nj"][0] if ev == "est" else sum(e["nj"])) if isjob else len(e["from"])
+                    e["from"].insert(k, label)
+                    if isjob:
+                        e["nj"][ev == "sus"] += 1
     room = BF.W - BF.LX - 6
     sep = "、" if self.lang == "zh" else ", "
     for e in by.values():
         src = e.pop("from")
+        e.pop("nj")
         for k in range(len(src), 0, -1):
             sub = sep.join(src[:k]) + ((" +%d" % (len(src) - k)) if k < len(src) else "")
             if BF.text_width(sub, BF.F2) <= room:
@@ -162,7 +195,7 @@ def hero2(self, j, own, path):
     if marks:
         svg, order = BF.figure(marks, self.lang, T("v2_fig_title", job=self.nm(j["name"])))
         levels = {m["level"] for m in marks}
-        legend = "".join('<li><span class="bfk bfk-%s"></span>%s</li>' % (k, T("v2_fig_k_" + k))
+        legend = "".join('<li><span class="bfk bfk-%s"></span>%s</li>' % (k, T("v2_fig_k_" + k + ("_narrow" if self.narrow_job and k != "agent" else "")))
                          for k in ("job_est", "job_sus", "agent") if k in levels)
         fig = ('<figure class="j2-fig" aria-labelledby="j2-fig-cap">%s<figcaption id="j2-fig-cap">'
                '<ul class="bf-key">%s</ul><p>%s</p></figcaption></figure>' % (svg, legend, T("v2_fig_cap")))
@@ -214,14 +247,14 @@ def agent_row(self, j, m):
     ev.append('<p><span class="k">%s</span> %s</p>' % (T("v2_basis"), esc(T("tier_long_" + m["tier"].lower()))))
     for pv in m["prev"]:
         if pv["band"] != "not_quantified" and pv.get("basis"):
-            ev.append('<p><span class="k">%s</span> %s %s</p>' % (T("th_common"), self.en_only(pv["basis"]), self.cites([pv["src"]]) if pv.get("src") else ""))
+            ev.append('<p><span class="k">%s</span> %s %s</p>' % (T("th_common"), self.prev_note(pv["basis"]), self.cites([pv["src"]]) if pv.get("src") else ""))
     ev.append('<p><span class="k">%s</span> %s</p>' % (T("th_sources"), self.cites(m["src"])))
     grade = T("children_ev") if kid else '%s <span class="gc">%s</span>' % (self.grp_word(a["group"]), self.H["group_code"](self.d, a["group"]))
-    return ('<tr class="j2-row%s" id="a-%s" data-sites="%s"><th scope="row">%s<a href="%s">%s</a><span class="j2-g">%s</span></th>'
+    return ('<tr class="j2-row%s" id="a-%s" data-sites="%s"><th scope="row">%s%s<span class="j2-g">%s</span></th>'
             '<td data-label="%s"><p>%s</p>%s<details class="j2-ev"><summary>%s</summary>%s</details></td>'
             '<td data-label="%s">%s</td></tr>' % (
                 " j2-job" if is_job_row(m) else "", a["slug"], " ".join(sorted(sites)), self.dot(a),
-                self.agent_url(a), esc(self.row_name(m)), grade,
+                self.alink(a, esc(self.row_name(m))), grade,
                 esc(T("v2_th_where")), esc(self.nm(m["how"])), ('<p class="j2-chips">%s</p>' % self.band_chip(m)) if self.band_chip(m) else "",
                 T("v2_evidence"), "".join(ev), esc(T("v2_th_cancers")), self.cancers_cell(m)))
 
@@ -333,9 +366,11 @@ def by_task(self, j, own, kids):
     if c.get("subst"):
         extra += '<details class="j2-ev"><summary>%s</summary><ul>%s</ul></details>' % (T("lvl_examples"), "".join(
             "<li>%s %s</li>" % (esc(self.nm(x)), self.cites([x["src"]]) if x.get("src") else "") for x in c["subst"]))
-    if c.get("link_outs"):
-        extra += '<details class="j2-ev"><summary>%s</summary><ul class="linkouts">%s</ul></details>' % (T("v2_linkouts", n=len(c["link_outs"])), "".join(
-            '<li><a href="%s" rel="noopener">%s: %s</a></li>' % (esc(lo["url"]), esc(lo.get("org", "")), self.en_only(lo.get("title", ""))) for lo in c["link_outs"]))
+    # a page that could not be opened when the research was done is not offered as further reading
+    outs = [lo for lo in c.get("link_outs") or [] if not UNREAD.search(lo.get("title", ""))]
+    if outs:
+        extra += '<details class="j2-ev"><summary>%s</summary><ul class="linkouts">%s</ul></details>' % (T("v2_linkouts", n=len(outs)), "".join(
+            '<li><a href="%s" rel="noopener">%s: %s</a></li>' % (esc(lo["url"]), esc(lo.get("org", "")), self.en_only(lo.get("title", ""))) for lo in outs))
     return ('<section class="w-sec j2-sec" id="by-task"><h2>%s</h2><p class="j2-lede">%s</p>%s<p class="k j2-acc-h">%s</p><div class="j2-acc">%s</div>'
             '<p class="sub j2-mask">%s</p><div class="j2-more">%s</div></section>' % (
                 T("v2_h_tasks"), T("protect_employer_first"), head, T("v2_acc_h"), "".join(rows), T("mask_note"), extra))
@@ -386,7 +421,7 @@ def unit(self, u):
 
 
 def lim_cell(self, a, jur):
-    """One agent's limit: the first value of each legal status. Dates, notes and the other values are on the agent's page."""
+    """One agent's limit: the first value of each legal status; the other values open in place."""
     T, esc = self.T, self.esc
     ents = a["limits"].get(jur, [])
     if not ents:
@@ -394,21 +429,20 @@ def lim_cell(self, a, jur):
     num = [e for e in ents if e["values"]]
     if not num:
         return '<span class="sub">%s</span>' % T("v2_lim_none")
-    vals, seen, n_all = [], set(), sum(len(x["values"]) for x in num)
+    vals, more, seen = [], [], set()
     for x in num:
         for v in x["values"]:
-            if v["status"] in seen:
-                continue
-            seen.add(v["status"])
             kind = T("v2_kind_" + KIND[v["kind"]]) if v["kind"] in KIND else esc(v["kind"] or "")
             status = T("v2_st_" + v["status"])
             frac = v.get("fraction")
             frac = (T("v2_fr_" + frac) if frac in ("inhalable", "respirable") else self.en_only(frac)) if frac else ""
-            vals.append('<span class="lim-v"><b>%s %s</b> %s%s &middot; %s</span>' % (
+            (more if v["status"] in seen else vals).append('<span class="lim-v"><b>%s %s</b> %s%s &middot; %s</span>' % (
                 esc(str(v["value"])), self.unit(v["unit"]), kind, (", " + frac) if frac else "", status))
-    tail = [x for x in (self.src_short(num[0]),
-                        ('<a href="%s#limits">%s</a>' % (self.agent_url(a), T("v2_more_values", n=n_all - len(vals)))) if n_all > len(vals) else "") if x]
-    return "".join(vals) + ('<span class="lim-s">%s</span>' % " &middot; ".join(tail) if tail else "")
+            seen.add(v["status"])
+    src = self.src_short(num[0])
+    # the other values of the same legal status open in place
+    return ("".join(vals) + ('<span class="lim-s">%s</span>' % src if src else "")
+            + ('<details class="lim-more"><summary>%s</summary>%s</details>' % (T("v2_more_values", n=len(more)), "".join(more)) if more else ""))
 
 
 def rec_cell(self, a, jur):
@@ -449,8 +483,8 @@ def rules_table(self, agent_ids, jur):
     rows = []
     for aid in agent_ids:
         a = self.agents[aid]
-        rows.append('<tr><th scope="row">%s<a href="%s">%s</a></th><td data-label="%s"><div class="rt-c">%s</div></td>%s</tr>' % (
-            self.dot(a), self.agent_url(a), esc(self.short(a)), esc(T("v2_th_limit")), self.lim_cell(a, jur),
+        rows.append('<tr><th scope="row">%s%s</th><td data-label="%s"><div class="rt-c">%s</div></td>%s</tr>' % (
+            self.dot(a), self.alink(a, esc(self.short(a))), esc(T("v2_th_limit")), self.lim_cell(a, jur),
             "".join('<td data-label="%s"><div class="rt-c">%s</div></td>' % (esc(T("v2_th_rec_" + c)), self.rec_cell(a, c)) for c in cols)))
     notes = [T("limit_caption")]
     if jur == "us":
@@ -496,13 +530,15 @@ def two_blocks(self, j, own):
     clin = "".join("<li><b>%s</b>: %s</li>" % (self.cname(cid), self.sep().join(ns)) for cid, ns in by.items())
     sus_job = [cid for m in own if is_job_row(m) for cid in m["cancers"]["sus"]]
     if sus_job:
-        clin += "<li><b>%s</b>: %s (%s)</li>" % (self.sep().join(self.cname(c) for c in sus_job), T("v2_job_whole"), T("v2_limited"))
+        clin += "<li><b>%s</b>: %s (%s)</li>" % (self.sep().join(self.cname(c) for c in sus_job),
+                                                 self.sep().join(esc(self.row_name(m)) for m in own if is_job_row(m) and m["cancers"]["sus"]), T("v2_limited"))
     past = [esc(self.row_name(m)) for m in own if m["period"] == "mainly_past" and not is_job_row(m)]
-    a = ('<article class="j2-block" id="for-clinicians"><h2>%s</h2><p>%s</p>%s<p class="j2-go"><a href="clinician.html">%s &rarr;</a></p></article>' % (
-        T("v2_h_clin"), T("clin_latency"), ('<p class="k">%s</p><ul class="j2-sites">%s</ul>' % (T("v2_clin_sites"), clin)) if clin else "", T("clin_h1")))
-    b = ('<article class="j2-block" id="after-cancer"><h2>%s</h2><p>%s</p>%s<p>%s</p><p class="j2-go"><a href="patients.html">%s &rarr;</a></p></article>' % (
+    a = ('<article class="j2-block" id="for-clinicians"><h2>%s</h2><p>%s</p>%s%s</article>' % (
+        T("v2_h_clin"), T("clin_latency"), ('<p class="k">%s</p><ul class="j2-sites">%s</ul>' % (T("v2_clin_sites"), clin)) if clin else "",
+        ('<p class="j2-go"><a href="clinician.html">%s &rarr;</a></p>' % T("clin_h1")) if self.live("clinician") else ""))
+    b = ('<article class="j2-block" id="after-cancer"><h2>%s</h2><p>%s</p>%s<p>%s</p>%s</article>' % (
         T("v2_h_after"), T("v2_after_1"), ('<p><span class="k">%s</span> %s</p>' % (T("v2_past_agents"), self.sep().join(past))) if past else "",
-        T("past_doctor"), T("pat_h1")))
+        T("past_doctor"), ('<p class="j2-go"><a href="patients.html">%s &rarr;</a></p>' % T("pat_h1")) if self.live("patients") else ""))
     return '<section class="w-sec j2-two">%s%s</section>' % (a, b)
 
 
@@ -520,8 +556,11 @@ def job_page_v2(self, j):
     self.depth, self.src_used = 1, []
     T = self.T
     path = "work/%s.html" % j["id"]
+    self.narrow_job = narrow(j)
     own, kids = self.merged(j), self.merged(j, True)
-    own = [m for m in own if is_job_row(m)] + [m for m in own if not is_job_row(m)]
+    # rows for what IARC rated as work come first, the strongest classification leading
+    rank = lambda m: GROUPS.index(self.agents[m["agent"]]["group"]) if self.agents[m["agent"]]["group"] in GROUPS else 9
+    own = sorted([m for m in own if is_job_row(m)], key=rank) + [m for m in own if not is_job_row(m)]
     hero = self.hero2(j, own, path)
     out = [self.strip(), self.in_work(j, own, kids), self.by_task(j, own, kids),
            self.rules(j, own), self.two_blocks(j, own), self.how_to_read(j),
@@ -546,8 +585,9 @@ def job_marks_row(self, j):
     """The marks of one job in the index: a square if IARC rated the job itself, then one dot per agent."""
     own = self.merged(j)
     marks, words = [], []
-    job = [m for m in own if is_job_row(m)]
-    rest = [m for m in own if not is_job_row(m)]
+    # a square only where IARC rated the job as a whole; a rated process inside the job is one more mark
+    job = [m for m in own if is_job_row(m) and not narrow(j)]
+    rest = [m for m in own if m not in job]
     if job:
         a = self.agents[job[0]["agent"]]
         marks.append('<span class="mk sq %s"></span>' % GKEY.get(a["group"], "g3"))
@@ -581,32 +621,36 @@ def hub_page_v2(self):
             secs.append('<section class="ix-sec"><h2>%s</h2><ul>%s</ul></section>' % (esc(self.nm(sec["name"])), "".join(lis)))
     key = "".join("<li>%s%s</li>" % (m, T(k)) for m, k in (
         ('<span class="mk sq g1"></span>', "v2_ixk_job"), ('<span class="mk g1"></span>', "v2_ixk_g1"), ('<span class="mk g2a"></span>', "v2_ixk_g2a"),
-        ('<span class="mk g2b"></span>', "v2_ixk_g2b"), ('<span class="mk g1 past"></span>', "v2_ixk_past")))
+        ('<span class="mk g2b"></span>', "v2_ixk_g2b")))
     search = ('<div class="w-search ix-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-agents="%s" data-count="%s">'
-              '<label class="label" for="wsearch">%s</label><input class="search-input" id="wsearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
+              '<label class="vh" for="wsearch">%s</label><input class="search-input" id="wsearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
               'aria-controls="jobs" placeholder="%s"><p class="search-try"><span class="label">%s</span> %s</p></div>' % (
                   self.sp, self.lang, esc(T("search_none")), esc(T("search_agents")), esc(T("v2_ix_count")),
                   T("search_label"), esc(T("search_placeholder")), T("search_try"),
                   " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(T("search_ex%d" % i)), esc(T("search_ex%d" % i))) for i in (1, 2, 3, 4))))
-    doors = "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (h, T("v2_r%d_t" % i), T("v2_h%d_d" % i))
-                    for i, h in ((1, "#find"), (2, "#find"), (3, "work/clinician.html"), (4, "work/patients.html")))
+    # the clinician card and the patients page are not out yet: until then those two readers start from a job page
+    doors = "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (h if ok else "#find", T("v2_r%d_t" % i), T("v2_h%d_d%s" % (i, "" if ok else "_jobs")))
+                    for i, h, ok in ((1, "#find", True), (2, "#find", True), (3, "work/clinician.html", self.live("clinician")),
+                                     (4, "work/patients.html", self.live("patients"))))
     frame = []
     for f, tkey in ((wp.get("framing_eu"), "framing_eu"), (wp.get("framing"), "framing")):
         if f:
             s_ = self.src_by_n[f["src"]]
-            frame.append('%s <a href="%s" rel="noopener">%s</a>' % (T(tkey, n=format(f["deaths"], ","), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src"))))
+            frame.append('%s <a href="%s" rel="noopener">%s</a>' % (T("v2_" + tkey, n=format(f["deaths"], ","), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src"))))
     r9 = self.H["rec9"]
     code_url = self.sp + self.H["PREVENTION_PATH"] + ("" if self.lang == "en" else "?lang=" + self.lang)
     body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="ix-cols">%s</div>'
             '<p class="sub">%s</p></section>'
             '<nav class="j2-strip hub-strip" aria-labelledby="hub-strip-h"><p class="label" id="hub-strip-h">%s</p><ul>%s</ul></nav>'
-            '<p class="hub-more"><a href="work/agents.html">%s</a> &middot; <a href="work/cancers.html">%s</a> &middot; <a href="work/method.html">%s</a></p>'
-            '%s<aside class="rec9"><p><b>%s %d.</b> %s <a href="%s">%s</a></p></aside><p class="hub-more"><a href="%s">%s</a></p><p class="sub">%s</p>' % (
+            '%s<details class="hub-about"><summary>%s</summary><div>%s<p><b>%s %d.</b> %s <a href="%s">%s</a></p>'
+            '<p><a href="work/method.html">%s</a></p><p><a href="%s">%s</a></p><p>%s</p></div></details>' % (
                 esc(T("hub_h_jobs")), key, "".join(secs), T("v2_note"), T("v2_strip_h"), doors,
-                T("hub_more_agents"), T("hub_more_cancers"), T("hub_more_method"),
-                ('<p class="hub-frame">%s</p>' % " ".join(frame)) if frame else "",
+                ('<p class="hub-more"><a href="work/agents.html">%s</a> &middot; <a href="work/cancers.html">%s</a></p>' % (
+                    T("hub_more_agents"), T("hub_more_cancers"))) if self.live("agent") and self.live("cancers") else "",
+                T("v2_hub_about"),
+                ('<p>%s %s</p>' % (T("v2_frame_lead"), T("v2_frame_join").join(frame))) if frame else "",
                 T("hub_rec9"), r9["number"], esc(r9["title"][self.lang]), esc(code_url), T("hub_rec9_link"),
-                esc(self.H["tool_link"]("chronic", None, None, self.lang)), T("hub_beyond"), T("personal_line")))
+                T("hub_more_method"), esc(self.H["tool_link"]("chronic", None, None, self.lang)), T("hub_beyond"), T("personal_line")))
     return {"path": "work.html", "title": T("hub_title"), "desc": T("hub_desc"), "hero": "", "body": "", "ld": None, "class": "w-hub", "body_class": "w-hub2",
             "extra": {"WP_SEARCH": search, "WP_HUB_BODY": body}}
 
@@ -631,7 +675,13 @@ def check_all(site, wp, report=None):
             fh.write("".join(lines))
 
 
+def alink(self, a, text):
+    """The agent's name, linked to its page once the agent pages are out."""
+    return '<a href="%s">%s</a>' % (self.agent_url(a), text) if self.live("agent") else text
+
+
 def attach(Site):
-    for f in (short, andlist, site_short, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
+    Site.narrow_job = False
+    for f in (alink, mid, prev_note, short, andlist, site_short, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
               meas_list, by_task, sentences, src_short, unit, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

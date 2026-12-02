@@ -395,30 +395,36 @@ html[lang="zh"] .j2-rt thead th{letter-spacing:0;font-size:.82rem}
 
 /* ---------- hub: the jobs as a dot index ---------- */
 .w-hub2 .w-hub-hero .wrap,.w-hub2 .w-main{max-width:1400px}
-.w-hub2 .w-hub-hero .wrap{padding-block:clamp(16px,2.6vh,30px) clamp(16px,2.6vh,28px)}
-.hub-top{display:grid;gap:14px 0;grid-template-columns:minmax(0,1fr);margin-top:12px}
-.w-hub2 .w-hub-hero h1{margin:0;max-width:20ch;font-size:clamp(1.7rem,3vw,2.5rem)}
+.w-hub2 .w-hub-hero .wrap{padding-block:clamp(28px,6vh,64px) clamp(32px,7vh,72px)}
+.w-hub2 .w-hub-hero .crumb{text-align:center}
+.hub-top{display:grid;justify-items:center;text-align:center;gap:clamp(22px,4vh,40px) 0;grid-template-columns:minmax(0,1fr);margin-top:12px}
+.w-hub2 .w-hub-hero h1{margin:0;max-width:none;font-size:clamp(1.75rem,4.2vw,3.25rem);line-height:1.12;text-wrap:balance}
+html[lang="zh"] .w-hub2 .w-hub-hero h1{font-size:clamp(1.7rem,3.8vw,2.9rem);line-height:1.25}
 .w-hub2 .w-hub-hero .lede{margin-top:8px;max-width:38em}
-.w-hub2 .w-search{margin-top:0;max-width:none}
-@media (min-width:900px){.hub-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,4vw,64px);align-items:end}}
+.w-hub2 .w-search{margin-top:0;width:100%;max-width:760px}
+.w-hub2 .ix-search>.label{display:block;margin:0 0 10px;font-family:var(--serif);font-size:1.2rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.w-hub2 .w-search input[type=search]{min-height:66px;padding:14px 22px;font-size:1.3rem;text-align:start;border-width:2px;box-shadow:5px 5px 0 var(--rule)}
+.w-hub2 .w-search input[type=search]::placeholder{font-size:1rem}
+.w-hub2 .w-search input[type=search]:focus-visible{outline:2px solid var(--water-ink);outline-offset:3px}
+.w-hub2 .search-try{margin:16px 0 0}
 .w-hub2 .w-main{padding-top:clamp(14px,2vw,24px);padding-bottom:0}
-.ix-key{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.86rem;color:var(--ink-soft)}
+.ix-key{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.8rem;color:var(--ink-soft)}
 .ix-key li{display:flex;align-items:center}
 .ix-status{margin:0;min-height:0;font-size:.95rem}.ix-status:not(:empty){margin:8px 0;padding:8px 12px;background:var(--paper-deep)}
 .ix-status a{margin-inline-start:8px}
-.ix-cols{columns:4 290px;column-gap:clamp(24px,3vw,44px);margin-top:8px}
-.ix-sec{break-inside:avoid;margin:0 0 18px}.ix-sec[hidden]{display:none}
-.wp .ix-sec h2{margin:0;padding:10px 0 6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;line-height:1.35;border-bottom:1px solid var(--ink)}
-html[lang="zh"] .wp .ix-sec h2{letter-spacing:0;font-size:.92rem}
-.ix-sec ul{list-style:none;margin:0;padding:0}
+.ix-cols{columns:4 290px;column-gap:clamp(32px,4.5vw,72px);margin-top:clamp(20px,3vw,32px)}
+.ix-sec{break-inside:avoid;margin:0 0 clamp(34px,4vw,52px)}.ix-sec[hidden]{display:none}
+.wp .ix-sec h2{margin:0;padding:0 0 10px;font-size:1em;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;line-height:1.35;border-bottom:1px solid var(--ink)}
+.ix-sec li{font-size:.92em}
+.ix-sec ul{list-style:none;margin:0;padding:8px 0 0}
 .ix-sec li[hidden]{display:none}
-.ix-sec a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px;min-height:44px;padding:7px 0;border-bottom:1px solid var(--rule);text-decoration:none;line-height:1.3}
+.ix-sec a{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 22px;min-height:44px;padding:9px 0;text-decoration:none;line-height:1.3}
 .ix-sec a:hover{background:var(--paper-hi)}.ix-sec a:hover .ix-n{text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:3px}
 .ix-n{flex:1 1 9em;min-width:0}
-.ix-m{display:flex;align-items:center;flex:none;gap:3px}.ix-m .mk{margin:0}.ix-m .mk.sq{margin-inline-end:4px}
+.ix-m{display:flex;align-items:center;flex:none;gap:2px}.ix-m .mk,.ix-key .mk{width:7px;height:7px;border-width:1.5px}.ix-m .mk{margin:0}.ix-m .mk.past{background:var(--c)}.ix-m .mk.sq{margin-inline-end:4px}
 .mk-more{font-size:.78rem;color:var(--ink-faint);margin-inline-start:2px}
 .ix-hint{flex:1 0 100%;font-size:.82rem;color:var(--ink-faint)}.ix-hint:empty{display:none}
-.ix>.sub{margin-top:4px}
+.ix>.sub{margin-top:0}
 .hub-strip{margin-top:clamp(26px,4vw,44px)}
 @media print{
   .w-job2 .j2-strip,.w-job2 .j2-syn,.w-job2 .j2-fig figcaption p,.w-job2 .j2-ev,.w-job2 .j2-two,.w-job2 .j2-read,.w-job2 .j2-legend,.w-job2 .j2-filter,.w-job2 .jur-hint,.w-job2 .j2-mask{display:none!important}
@@ -448,5 +454,29 @@ html[lang="zh"] .wp .ix-sec h2{letter-spacing:0;font-size:.92rem}
   .j2-rt{font-size:7.6pt;line-height:1.2;border-top:.5pt solid #000}.j2-rt thead th{padding:1pt 4pt 1pt 0;font-size:6.5pt}.j2-rt tbody th,.j2-rt td{padding:1.5pt 6pt 1.5pt 0}
   .j2-rt .sub{font-size:inherit}.lim-v,.lim-s{display:inline}.lim-s::before{content:" \00b7  "}.j2-rn{columns:1}.j2-rn li:not(:first-child){display:none}.wp .j2-raise h3{font-size:8pt;margin:3pt 0 0}.lim-s{font-size:6.8pt}.j2-rn{font-size:6.8pt;margin:2pt 0 0;column-gap:10pt}.j2-rn li{margin:0 0 1pt}.j2-rt a,.j2-rn a{text-decoration:none}
   .j2-q{margin-top:3pt;padding:2pt 6pt;border:.6pt solid #000;background:none;break-inside:avoid}.wp .j2-q h3{font-size:8.6pt;margin:0}.j2-q p{font-size:7.6pt;margin:0}.j2-q .w-q{margin:1pt 0;font-size:7.8pt}.j2-q .w-q li{margin:1pt 0;max-width:none}
-  .w-hub2 .ix-search,.w-hub2 .hub-strip{display:none}.ix-cols{columns:3}.ix-sec a{min-height:0;padding:1.5pt 0}
+  .w-hub2 .ix-search,.w-hub2 .hub-strip{display:none}.ix-cols{columns:3}.ix-sec{margin-bottom:10pt}.ix-sec ul{padding-top:2pt}.ix-sec a{min-height:0;padding:1.5pt 0}
 }
+
+/* ---------- hub: search box and the collapsed 'Sources and how this was made' (owner's edit, 2 December 2026) ---------- */
+.hub-about{margin:clamp(20px,3vw,32px) 0 clamp(28px,4vw,48px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.hub-about summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:12px 0;font-size:.92em;font-weight:700;color:var(--ink)}
+.hub-about summary::-webkit-details-marker{display:none}
+.hub-about summary::after{content:"+";font-weight:400;font-size:1.2em;line-height:1;color:var(--ink-soft)}
+.hub-about[open] summary::after{content:"\2013"}
+.hub-about>div{max-width:72ch;padding:0 0 14px;font-size:.9em;line-height:1.55;color:var(--ink-soft)}
+.hub-about p{margin:0 0 10px}.hub-about p:last-child{margin-bottom:0}
+body.w-hub2 #find{max-width:680px;margin:clamp(40px,5.5vw,68px) auto 0;text-align:center}
+body.w-hub2 #find>label.label{display:block;margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-soft)}
+body.w-hub2 #find #wsearch{display:block;width:100%;box-sizing:border-box;height:56px;margin:0;padding:0 20px 0 52px;font-size:17px;text-align:left;text-overflow:ellipsis;color:var(--ink);border:1px solid var(--rule);border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6d64' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") 18px 50%/20px no-repeat;box-shadow:0 1px 2px rgba(34,36,31,.05),0 10px 26px -14px rgba(34,36,31,.22)}
+body.w-hub2 #find #wsearch:focus{outline:2px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
+body.w-hub2 #find #wsearch::placeholder{color:var(--ink-soft);opacity:.75}
+body.w-hub2 #find .search-try{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;margin:14px 0 0;font-size:13px}
+body.w-hub2 #find .search-try .label{margin:0 2px 0 0;font-size:12px;color:var(--ink-soft)}
+body.w-hub2 #find .search-chip{display:inline-flex;align-items:center;min-height:0;height:28px;padding:0 12px;font-size:13px;line-height:1;border:1px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink-soft);cursor:pointer}
+body.w-hub2 #find .search-chip:hover{color:var(--ink);border-color:var(--ink)}
+body.w-hub2 #jobs{margin-top:clamp(32px,5vw,64px)}
+@media (max-width:600px){body.w-hub2 #find .search-chip{height:34px;padding:0 13px}body.w-hub2 #find #wsearch{font-size:16px;padding-left:46px;background-position:14px 50%}}
+.lim-more{margin-top:2px}
+.lim-more summary{cursor:pointer;font-size:.86em;color:var(--ink-soft)}
+.lim-more .lim-v{display:block}
+.w-job2 .j2-chips .chip{white-space:normal;max-width:100%;box-sizing:border-box;height:auto}

@@ -33,7 +33,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VERSION = "1.0-draft"
+VERSION = "1.0"
 
 TASK_SLUG = re.compile(r"[^a-z0-9]+")
 

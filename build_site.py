@@ -46,7 +46,7 @@ ATLAS_URL = "https://epidetective.com/exposure-atlas/"
 # strings in i18n/workplace/{en,zh}.json. While WORKPLACE_PUBLISHED is False every
 # workplace page carries noindex and none is in sitemap.xml; flip it only on the
 # owner's go (then pages drop noindex and enter the sitemap with en/zh alternates).
-WORKPLACE_PUBLISHED = False
+WORKPLACE_PUBLISHED = True
 WORKPLACE_LANGS = ("en", "zh")
 WORKPLACE_JSON = os.path.join(HERE, "data", "workplace", "workplace.json")
 WORKPLACE_I18N = os.path.join(I18N, "workplace")

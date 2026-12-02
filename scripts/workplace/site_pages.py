@@ -17,6 +17,7 @@ Everything stays noindex until WORKPLACE_PUBLISHED is True (see build_site.py).
 """
 import json
 import os
+import posixpath
 import re
 
 import pages_v2
@@ -24,6 +25,11 @@ import pages_v2
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TPL = os.path.join(HERE, "templates")
 WLANGS = ("en", "zh")
+# What is out once WORKPLACE_PUBLISHED is True: the hub, the job pages and the method page.
+# The agent pages, the cancers page, the clinician card and the patients page are not built until
+# they are redone in the second design; add their kinds here then ("agent", "cancers", "clinician", "patients").
+LIVE_KINDS = {"hub", "job", "method"}
+UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
 STATIC = ("agents", "cancers", "clinician", "patients", "method")
 GROUPS = ["1", "2A", "2B"]
 TYPES = ("iarc_occupation", "exposure_sources", "task_specific")
@@ -103,6 +109,10 @@ class Site:
     def hub(self):
         return self.rr + "work.html"
 
+    def live(self, kind):
+        """Is this kind of page built? Before publication all are; after it, the kinds in LIVE_KINDS."""
+        return not self.published or kind in LIVE_KINDS
+
     def job_url(self, jid):
         return self.wurl(jid + ".html")
 
@@ -127,8 +137,14 @@ class Site:
             self.src_used.append(n)
         return n
 
+    def unread(self, n):
+        """A source the research could not open (found by search only, or the host was down): not cited on a page."""
+        s = self.src_by_n[n]
+        return s.get("verified") is False and bool(UNREAD_SRC.search("%s %s" % (s.get("citation") or "", s.get("locator") or "")))
+
     def cites(self, ns):
         out = []
+        ns = [n for n in ns if not self.unread(n)]
         for n in ns:
             self.src(n)
         # numbers are local to the page: assigned in order of first use
@@ -581,17 +597,40 @@ Site.search_index = search_index
 
 
 def render_all(H, wp, wstr, main_d, lang, published):
-    """[(path under the language root, html)] and the search index text."""
+    """[(path under the language root, html)] and the search index text.
+    Once published, only the kinds in LIVE_KINDS are built; before that, every page is (all noindex)."""
     site = Site(H, wp, wstr, main_d, lang, published)
-    # the second design (pages_v2.py): the hub and the prototype jobs; the other jobs keep the first renderer
+    # the hub and the job pages are the second design (pages_v2.py)
     pages = [site.hub_page_v2()]
-    pages += [(site.job_page_v2(j) if j["id"] in pages_v2.NEW_JOBS else site.job_page(j))
-              for j in wp["jobs"] if j["links"] or wp["meta"]["mode"] != "published"]
-    pages += [site.agent_page(a) for a in wp["agents"]]
-    pages += [site.agents_page(), site.cancers_page(), site.clinician_page(), site.patients_page(), site.method_page()]
-    # the new job page must hold for all 50 jobs before it is rolled out: render each one and fail on any error
-    pages_v2.check_all(site, wp, os.environ.get("WORK_V2_REPORT"))
+    pages += [site.job_page_v2(j) for j in wp["jobs"] if j["links"]]
+    if site.live("agent"):
+        pages += [site.agent_page(a) for a in wp["agents"]] + [site.agents_page()]
+    for kind, make in (("cancers", site.cancers_page), ("clinician", site.clinician_page), ("patients", site.patients_page), ("method", site.method_page)):
+        if site.live(kind):
+            pages.append(make())
+    if os.environ.get("WORK_V2_REPORT"):      # each job's answer and figure labels, to be read by a person
+        pages_v2.check_all(site, wp, os.environ["WORK_V2_REPORT"])
     return site, pages
+
+
+A_EL = re.compile(r'<a\b([^>]*?)\shref="([^"#]*)(#[^"]*)?"([^>]*)>(.*?)</a>', re.S)
+
+
+def unlink_missing(path, text, built):
+    """Take the link off anything that points to a page of this section which is not built
+    (the kinds outside LIVE_KINDS), so a published page never leads nowhere."""
+    here = posixpath.dirname(path)
+
+    def one(m):
+        ref = m.group(2)
+        if not ref or ":" in ref or ref.startswith("/"):
+            return m.group(0)
+        target = posixpath.normpath(posixpath.join(here, ref))
+        if not re.match(r"^work(/|\.html$)", target) or target in built:
+            return m.group(0)
+        return "<span%s%s>%s</span>" % (m.group(1), m.group(4), m.group(5))
+
+    return A_EL.sub(one, text)
 
 
 def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
@@ -654,7 +693,12 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
         out.append((path, fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))))
     if site.missing:
         raise SystemExit("workplace strings missing in %s: %s" % (lang, sorted(site.missing)))
-    return out, site.search_index()
+    built = {p for p, _ in out}
+    out = [(p, unlink_missing(p, text, built)) for p, text in out]
+    search = site.search_index()
+    if not site.live("agent"):                # agent pages are not out: the search finds jobs only
+        search = json.dumps([e for e in json.loads(search) if e.get("t") != "agent"], ensure_ascii=False, separators=(",", ":"))
+    return out, search
 
 
 # =====================================================================
