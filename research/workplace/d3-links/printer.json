@@ -1,0 +1,272 @@
+{
+ "_about": "D3 job x agent links for 'Printer and print-shop worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: printing and reproduction of recorded media 54.9% (n=242), sector level, any agent. n-Hexane in Chinese printing SMEs (PMC11371762) is not an IARC-listed carcinogen.",
+ "job": "printer",
+ "tasks": [
+  {
+   "id": "press-ink",
+   "en": "press operation and ink handling",
+   "zh": "操作印刷机、油墨处理"
+  },
+  {
+   "id": "clean-solvent",
+   "en": "cleaning rollers and blankets with solvent",
+   "zh": "溶剂擦洗橡皮布墨辊"
+  },
+  {
+   "id": "plate",
+   "en": "platemaking and film processing",
+   "zh": "制版"
+  },
+  {
+   "id": "screen",
+   "en": "screen printing",
+   "zh": "丝网印刷"
+  },
+  {
+   "id": "bind",
+   "en": "binding and finishing",
+   "zh": "装订整理"
+  }
+ ],
+ "items": [
+  {
+   "job": "printer",
+   "agent": "Printing processes",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "press operation and ink handling",
+     "zh": "操作印刷机、油墨处理"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "IARC judged work in the printing industry to carry a possible cancer risk (Group 2B), with weak evidence for lung and bladder cancer.",
+    "zh": "IARC 认为印刷业工作可能有致癌风险（2B类），肺癌和膀胱癌证据较弱。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 65 (1996), Printing processes and printing inks",
+     "url": "https://publications.iarc.who.int/download/mono65-5.pdf",
+     "locator": "Section 5 summary of epidemiological studies",
+     "quote": "there is weak evidence of an increased risk of lung and urinary bladder cancers among workers in the printing industry",
+     "verified": true
+    }
+   ],
+   "notes": "Studies mostly covered workers in North America and Europe in the mid-twentieth century."
+  },
+  {
+   "job": "printer",
+   "agent": "1,2-Dichloropropane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "en": "cleaning rollers and blankets with solvent",
+     "zh": "溶剂擦洗橡皮布墨辊"
+    }
+   ],
+   "products": [
+    {
+     "en": "offset-press cleaning solvents",
+     "zh": "胶印机清洗溶剂"
+    }
+   ],
+   "how": {
+    "en": "Workers wiping ink off offset presses in small enclosed rooms breathed high concentrations of 1,2-dichloropropane (Osaka bile-duct cancer cluster).",
+    "zh": "在狭小密闭房间里擦洗胶印机油墨的工人吸入高浓度 1,2-二氯丙烷（大阪胆管癌病例群）。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), 1,2-Dichloropropane",
+     "url": "https://publications.iarc.who.int/download/mono110-C03-1,2-Dichloropropane.pdf",
+     "locator": "Sections 1.2.2 and 2.1 (printing workers, Osaka)",
+     "quote": "it has also been used as cleaner in offset-printing processes",
+     "verified": true
+    }
+   ],
+   "notes": "Japan: use as printing cleaner declined after 2012-13; IARC says it is not known whether it was used extensively in the printing industry outside Japan. Chinese production is large and used as degreaser. Period set to mainly_past for printing."
+  },
+  {
+   "job": "printer",
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "cleaning rollers and blankets with solvent",
+     "zh": "溶剂擦洗橡皮布墨辊"
+    }
+   ],
+   "products": [
+    {
+     "en": "press and roller cleaning solvents",
+     "zh": "印刷机、墨辊清洗溶剂"
+    }
+   ],
+   "how": {
+    "en": "Dichloromethane is used to clean ink off presses and rollers, and was used together with 1,2-dichloropropane in the Osaka printing rooms.",
+    "zh": "二氯甲烷用于清洗印刷机和墨辊上的油墨，大阪印刷厂中与 1,2-二氯丙烷一起使用。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "locator": "Section 1.3 (printing industry), Table 1.x",
+     "quote": "cleaning solvent used to remove printer ink during the offset printing process",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 110 lists press cleaning in the USA (about 7 ppm) and proof printing in Japan; evidence for cancer in people is limited (bile duct, NHL)."
+  },
+  {
+   "job": "printer",
+   "agent": "Trichloroethylene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "cleaning rollers and blankets with solvent",
+     "zh": "溶剂擦洗橡皮布墨辊"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing and cleaning solvents",
+     "zh": "除油、清洗溶剂"
+    }
+   ],
+   "how": {
+    "en": "Printing and related support activities are among the main industries where workers are exposed to trichloroethylene, mostly through cleaning and degreasing.",
+    "zh": "印刷业是接触三氯乙烯的主要行业之一，主要来自清洗和除油。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2 (use) and 1.3 (occupational exposure)",
+     "quote": "Trichloroethylene has been used in degreasing operations in five main industrial groups: furniture and fixtures, fabricated metal products, electric and electronic equipment",
+     "verified": true
+    },
+    {
+     "citation": "Nie J et al. 2025 (China TCE overview), Table 3, printing-machine operators (8251)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "locator": "Table 3",
+     "quote": "printing-machine operators” were identified as having high risks of TCE exposure",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Trichloroethylene - Occupational Exposures",
+     "url": "https://www.carexcanada.ca/profile/trichloroethylene/",
+     "locator": "Occupational exposures",
+     "quote": "The largest industrial groups exposed are personal and household goods repair and maintenance, fabricated metal product manufacturing, and printing and related support activities.",
+     "verified": true
+    }
+   ],
+   "notes": "China: printing-machine operators (ISCO 8251) pooled mean 195.3 mg/m3 task-based, 94.7 mg/m3 full-shift (87 and 40 measurements). Italy, printing on glass 83.3 mg/m3 (Vol. 106)."
+  },
+  {
+   "job": "printer",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "press operation and ink handling",
+     "zh": "操作印刷机、油墨处理"
+    }
+   ],
+   "products": [
+    {
+     "en": "printing inks and press oils",
+     "zh": "油墨、印刷机用油"
+    }
+   ],
+   "how": {
+    "en": "Oil mist from inks and press oils lands on skin and is breathed in around high-speed presses.",
+    "zh": "高速印刷机周围的油墨和机油油雾会沾到皮肤上并被吸入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mineral oils, untreated or mildly treated",
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Such occupations include metalworking, printing-press operating, and cotton- and jute-spinning",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 65 (1996), Printing processes and printing inks, pressroom study (Goldstein 1970)",
+     "url": "https://publications.iarc.who.int/download/mono65-5.pdf",
+     "locator": "Table 12 and text on pressroom workers",
+     "quote": "Environmental exposure to mineral oil mist in the pressroom ranged from 5 to 21 mg/m3.",
+     "verified": true
+    }
+   ],
+   "notes": "Pressroom oil mist 5-21 mg/m3 in a New York newspaper plant (1947-62). Group 1 for skin cancer relates to untreated or mildly treated oils; which printing oils qualify is not stated."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Benzene",
+   "reason": "Benzene withdrawn from significant use in printing inks in Europe in 1950 (Vol. 65); no current printing-specific exposure source found; Chinese cases are in other sectors."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "reason": "Pigments (D2 lead): not verified in Vol. 65 text read."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Pigments and type metal: not verified."
+  },
+  {
+   "agent": "Formaldehyde",
+   "reason": "CAREX EU only 13000 workers in printing, publishing and allied industries; minor."
+  },
+  {
+   "agent": "Night shift work",
+   "reason": "Newspaper printing: no source read."
+  }
+ ]
+}

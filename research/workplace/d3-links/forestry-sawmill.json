@@ -1,0 +1,466 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "job": {
+  "id": "forestry-sawmill",
+  "name": {
+   "en": "Forestry and sawmill worker",
+   "zh": "林业、锯木厂工人"
+  }
+ },
+ "tasks": [
+  {
+   "id": "felling-chainsaw",
+   "en": "felling and chainsaw work",
+   "zh": "伐木油锯作业"
+  },
+  {
+   "id": "debark-saw",
+   "en": "debarking and sawing logs",
+   "zh": "剥皮锯材"
+  },
+  {
+   "id": "planing-sanding",
+   "en": "planing and sanding",
+   "zh": "刨光砂光"
+  },
+  {
+   "id": "timber-treatment",
+   "en": "treating timber with preservatives",
+   "zh": "木材防腐处理"
+  },
+  {
+   "id": "board-pressing",
+   "en": "wood-board pressing with resins",
+   "zh": "人造板热压胶合"
+  },
+  {
+   "id": "forest-herbicide",
+   "en": "spraying herbicide in forest stands",
+   "zh": "林地喷洒除草剂"
+  }
+ ],
+ "items": [
+  {
+   "job": "forestry-sawmill",
+   "agent": "Wood dust",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": [
+    {
+     "band": "most",
+     "level": "sector",
+     "sector": "Sawmilling (EU)",
+     "basis": "IARC Vol. 100C Table 1.2 (WOODEX, EU-25, 2000-03): sawmilling 76% of employed exposed.",
+     "source": {
+      "citation": "IARC Monographs Vol. 100C (2012), Wood Dust",
+      "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+      "locator": "Table 1.2",
+      "quote": "Sawmilling",
+      "verified": true
+     }
+    },
+    {
+     "band": "some",
+     "level": "sector",
+     "sector": "Forestry (EU)",
+     "basis": "IARC Vol. 100C Table 1.2 (WOODEX): forestry 33% of employed exposed.",
+     "source": {
+      "citation": "IARC Monographs Vol. 100C (2012), Wood Dust",
+      "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+      "locator": "Table 1.2",
+      "quote": "Forestry",
+      "verified": true
+     }
+    },
+    {
+     "band": "most",
+     "level": "sector",
+     "sector": "Forestry and logging (six EU countries)",
+     "basis": "EU-OSHA WES 2022-23: 52.7% of forestry and logging workers probably exposed.",
+     "source": {
+      "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+      "locator": "Section 4.1.1",
+      "quote": "wood dust (52.7% vs 3.2%)",
+      "verified": true
+     }
+    }
+   ],
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "debark-saw",
+     "en": "debarking and sawing logs",
+     "zh": "剥皮锯材"
+    },
+    {
+     "id": "planing-sanding",
+     "en": "planing and sanding",
+     "zh": "刨光砂光"
+    },
+    {
+     "id": "felling-chainsaw",
+     "en": "felling and chainsaw work",
+     "zh": "伐木油锯作业"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Sawing, planing and sanding wood puts fine dust in the air that workers breathe.",
+    "zh": "锯木、刨光、砂光时产生的木粉尘被工人吸入。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Wood Dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "locator": "Section 1.2.2",
+     "quote": "Exposure levels above 1 mg/m3 have also been measured in the finishing departments of plywood and particleboard mills, where wood is sawn and sanded, and in the workroom air of sawmills",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1.1",
+     "quote": "wood dust (52.7% vs 3.2%)",
+     "verified": true
+    }
+   ],
+   "notes": "IARC: US survey did not treat chainsaw lumberjacks as exposed; exposures were higher in the past."
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Pentachlorophenol",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "timber-treatment",
+     "en": "treating timber with preservatives",
+     "zh": "木材防腐处理"
+    }
+   ],
+   "products": [
+    {
+     "en": "wood preservatives for lumber and poles",
+     "zh": "木材防腐剂"
+    }
+   ],
+   "how": {
+    "en": "Dipping, spraying or handling timber treated with pentachlorophenol gets it on skin and in the air.",
+    "zh": "给木材浸泡、喷涂或搬运经五氯酚处理的木材时会接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 117 (2019), Pentachlorophenol",
+     "url": "https://publications.iarc.who.int/download/117-008-Pentachlorophenol.pdf",
+     "locator": "Section 1.4.1 Occupational exposure",
+     "quote": "during treatment of wood products with pentachlorophenol-containing formulations, or during handling of or contact with the treated wood products",
+     "verified": true
+    }
+   ],
+   "notes": "No longer used for wood preservation in the EU by 2009; still used in North America; China still produces it (Vol. 117)."
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Creosotes",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "timber-treatment",
+     "en": "treating timber with preservatives",
+     "zh": "木材防腐处理"
+    }
+   ],
+   "products": [
+    {
+     "en": "creosote-treated poles, sleepers and timber",
+     "zh": "杂酚油处理的电杆、枕木"
+    }
+   ],
+   "how": {
+    "en": "Impregnating timber with creosote or handling treated timber exposes workers through skin and fumes.",
+    "zh": "用杂酚油浸渍木材或搬运处理过的木材时，会经皮肤和烟气接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 92 (2010), Summary of Data (creosote)",
+     "url": "https://publications.iarc.who.int/download/mono92-10.pdf",
+     "locator": "Section 5.1 Exposure data",
+     "quote": "the use of creosote as a wood preservative",
+     "verified": true
+    }
+   ],
+   "notes": "Summary section read; Group 2A, limited evidence for lung and skin."
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "few",
+    "level": "sector",
+    "sector": "Forestry and logging (six EU countries)",
+    "basis": "WES 2022-23: 3.5% of forestry and logging workers probably exposed to arsenic.",
+    "source": {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1.1",
+     "quote": "arsenic (3.5% vs 0.5%)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "timber-treatment",
+     "en": "treating timber with preservatives",
+     "zh": "木材防腐处理"
+    }
+   ],
+   "products": [
+    {
+     "en": "wood treated with chromated copper arsenate (CCA)",
+     "zh": "铬化砷酸铜（CCA）处理的木材"
+    }
+   ],
+   "how": {
+    "en": "Applying or cutting wood treated with copper arsenate preservative can expose workers to arsenic.",
+    "zh": "涂施或锯切经砷酸铜防腐剂处理的木材可能接触砷。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.1, Table 38",
+     "quote": "Applying chromated copper arsenate (CCA)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.3",
+     "quote": "Inorganic arsenic is an active component of chromated copper arsenate",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "board-pressing",
+     "en": "wood-board pressing with resins",
+     "zh": "人造板热压胶合"
+    }
+   ],
+   "products": [
+    {
+     "en": "urea-, phenol- and melamine-formaldehyde glues and resins",
+     "zh": "脲醛、酚醛、三聚氰胺甲醛胶"
+    },
+    {
+     "en": "plywood, particle board and MDF",
+     "zh": "胶合板、刨花板、密度板"
+    }
+   ],
+   "how": {
+    "en": "Hot-pressing boards with formaldehyde resins releases formaldehyde gas into the workroom.",
+    "zh": "用含甲醛树脂热压人造板时，车间空气中会有甲醛。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.2 Uses",
+     "quote": "Phenolic, urea, and melamine resins have wide uses as adhesives and binders in the wood-production",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.6, Table 34",
+     "quote": "working with plywood, particle or MDF board or marine ply",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde, Table 4.1 (Yu et al. 2005, China)",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Table 4.1",
+     "quote": "Workers (n = 151; low-exposed, 62; highexposed, 89) in two plywood factories",
+     "verified": true
+    }
+   ],
+   "notes": "A Chinese plywood-factory study is cited in the 100F table (TWA 0.10-7.88 mg/m3); only the table was read."
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "level": "sector",
+    "sector": "Forestry and logging (six EU countries)",
+    "basis": "WES 2022-23: 23.4% of forestry and logging workers probably exposed.",
+    "source": {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1.1",
+     "quote": "mineral oils (23.4% vs 2.0%)",
+     "verified": true
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "felling-chainsaw",
+     "en": "felling and chainsaw work",
+     "zh": "伐木油锯作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "lubricating and chain oils",
+     "zh": "润滑油、链锯油"
+    }
+   ],
+   "how": {
+    "en": "Oil mists and splashes occur when maintaining forestry machinery.",
+    "zh": "维修林业机械时会接触油雾和油污。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Mineral oils section, Table 18",
+     "quote": "Doing maintenance on forestry machinery while working in a forest location",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1.1",
+     "quote": "mineral oils (23.4% vs 2.0%)",
+     "verified": true
+    }
+   ],
+   "notes": "Only 3% of exposed workers EU-wide were in the forestry circumstance; the type of oil is not specified, hence low confidence."
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Glyphosate",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "forest-herbicide",
+     "en": "spraying herbicide in forest stands",
+     "zh": "林地喷洒除草剂"
+    }
+   ],
+   "products": [
+    {
+     "en": "glyphosate herbicides",
+     "zh": "草甘膦除草剂"
+    }
+   ],
+   "how": {
+    "en": "Forest workers spraying herbicide on planted stands get it on skin and in the air.",
+    "zh": "在林地喷洒除草剂的工人，药液会沾到皮肤并飘入空气。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 112 (2017), Glyphosate",
+     "url": "https://publications.iarc.who.int/download/mono112-C04-Glyphosate.pdf",
+     "locator": "Section 1.4.1(a) Occupational exposure",
+     "quote": "forestry workers in Canada and Finland",
+     "verified": true
+    }
+   ],
+   "notes": "Task added to the job's D2 list."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "1,3-Butadiene (WES forestry 8.1%)",
+   "reason": "WES circumstances are firefighting, burning and rubber; no source ties it to chainsaw or sawmill tasks."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "reason": "No forestry-specific source read."
+  },
+  {
+   "agent": "Solar radiation",
+   "reason": "Outdoors, but no forestry figure read."
+  },
+  {
+   "agent": "Lindane; Carpentry and joinery",
+   "reason": "Lindane wood treatment mention only; carpentry is a different job."
+  },
+  {
+   "agent": "Polycyclic aromatic hydrocarbons",
+   "reason": "Not in the explorer."
+  }
+ ],
+ "iarc_notes": [
+  {
+   "evaluation": "Engine exhaust, gasoline (power chain saws)",
+   "group": "2B",
+   "volume": "Vol. 105 (2014)",
+   "note": {
+    "en": "Gasoline engine exhaust is possibly carcinogenic (Group 2B); IARC notes exposure from petrol-powered portable equipment such as chain saws and high carbon monoxide levels in loggers. It is not in the explorer, so no cancer link is shown.",
+    "zh": "汽油机废气被评为2B类；IARC指出油锯等汽油动力便携设备和伐木工的一氧化碳接触较高。探索器无此条目，故不显示癌症关联。"
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Summary of Data Reported",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1 Exposure data",
+     "quote": "gasoline engine-powered portable equipment, such as power chain saws",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

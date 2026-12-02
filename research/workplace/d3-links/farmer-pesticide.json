@@ -1,0 +1,729 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "job": {
+  "id": "farmer-pesticide",
+  "name": {
+   "en": "Farmer and pesticide applicator",
+   "zh": "农民、农药喷洒工"
+  }
+ },
+ "tasks": [
+  {
+   "id": "mixing-loading",
+   "en": "mixing and loading pesticides",
+   "zh": "配药"
+  },
+  {
+   "id": "spraying",
+   "en": "spraying with backpack or tractor sprayer",
+   "zh": "背负喷雾器、拖拉机喷药"
+  },
+  {
+   "id": "treated-fields",
+   "en": "working in treated fields and greenhouses",
+   "zh": "田间、大棚作业"
+  },
+  {
+   "id": "grain-hay",
+   "en": "grain and hay handling",
+   "zh": "粮食、草料处理"
+  },
+  {
+   "id": "tractor-diesel",
+   "en": "tractor and diesel equipment work",
+   "zh": "拖拉机作业"
+  }
+ ],
+ "items": [
+  {
+   "job": "farmer-pesticide",
+   "agent": "Non-arsenical insecticides (application)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC evaluated the exposure setting itself; no share of farmers given.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    },
+    {
+     "id": "treated-fields",
+     "en": "working in treated fields and greenhouses",
+     "zh": "田间、大棚作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "insecticide sprays",
+     "zh": "杀虫剂喷雾"
+    }
+   ],
+   "how": {
+    "en": "Mixing, loading and spraying insecticides gets spray on skin and in the air, mainly through skin contact.",
+    "zh": "配药、喷药时药液沾到皮肤、飘入空气，主要经皮肤接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 53 (1991), Occupational Exposures in Spraying and Application of Insecticides",
+     "url": "https://publications.iarc.who.int/download/mono53-6.pdf",
+     "locator": "Section 4.4 Evaluation / Overall evaluation",
+     "quote": "entail exposures that are probably carcinogenic to humans (Group 2A)",
+     "verified": true
+    },
+    {
+     "citation": "Assessment of applicators' exposure to pesticides during knapsack mist sprayer application in rice fields. Environ Toxicol Pharmacol 2026",
+     "url": "https://doi.org/10.1016/j.etap.2026.105026",
+     "locator": "Abstract (Europe PMC; full text not read)",
+     "quote": "among 26 applicators using knapsack mist sprayers in rice fields across three Chinese provinces",
+     "verified": true
+    }
+   ],
+   "notes": "Group 2A, limited evidence (lung cancer). The Chinese study measured one current insecticide, not an IARC-evaluated one, and shows dermal exposure was the main route."
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Glyphosate",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "glyphosate herbicides",
+     "zh": "草甘膦除草剂"
+    }
+   ],
+   "how": {
+    "en": "Glyphosate weed killers are mixed and sprayed by hand or machine and reach workers through skin and air.",
+    "zh": "草甘膦除草剂配制和喷洒时，会通过皮肤和空气接触到人。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 112 (2017), Glyphosate",
+     "url": "https://publications.iarc.who.int/download/mono112-C04-Glyphosate.pdf",
+     "locator": "Section 1.4.1(a) Occupational exposure",
+     "quote": "farmers and tree nursery workers in the USA, forestry workers in Canada and Finland, and municipal weed-control workers in the United Kingdom",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Malathion",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    },
+    {
+     "id": "treated-fields",
+     "en": "working in treated fields and greenhouses",
+     "zh": "田间、大棚作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "malathion insecticides",
+     "zh": "马拉硫磷杀虫剂"
+    }
+   ],
+   "how": {
+    "en": "Malathion insecticide reaches farm workers mainly through skin during spraying and when they re-enter treated crops.",
+    "zh": "马拉硫磷杀虫剂主要在喷药和进入刚喷过药的作物区作业时经皮肤接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 112 (2017), Malathion",
+     "url": "https://publications.iarc.who.int/download/mono112-C01-Malathion.pdf",
+     "locator": "Section 1.4.1(a) Occupational exposure",
+     "quote": "Occupational exposure to malathion has been measured in greenhouse workers, strawberry farm workers, date farmers, and pest- and vector-eradication workers.",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Diazinon",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    },
+    {
+     "id": "treated-fields",
+     "en": "working in treated fields and greenhouses",
+     "zh": "田间、大棚作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "pesticide products containing it",
+     "zh": "含该成分的农药产品"
+    }
+   ],
+   "how": {
+    "en": "Diazinon is sprayed on crops and animals, and workers touch it while mixing, spraying and re-entering treated areas.",
+    "zh": "二嗪农用于喷洒作物和牲畜，配药、喷药和进入已处理区域时会接触。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 112 (2017), Diazinon",
+     "url": "https://publications.iarc.who.int/download/mono112-C03-Diazinon.pdf",
+     "locator": "Section 1.4.1(a) Occupational exposure",
+     "quote": "applicators who spray or mix diazinon, farm workers engaged in re-entry tasks, sheep farmers and other livestock workers",
+     "verified": true
+    }
+   ],
+   "notes": "EU withdrew authorisation for crops and animals in 2006 (Vol. 112); still used elsewhere."
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "DDT",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "pesticide products containing it",
+     "zh": "含该成分的农药产品"
+    }
+   ],
+   "how": {
+    "en": "DDT was sprayed on crops in the past, and today it mainly remains in the environment and in vector-control use.",
+    "zh": "DDT过去曾喷洒于农田，现在主要残留在环境中或用于病媒控制。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 113 (2018), DDT",
+     "url": "https://publications.iarc.who.int/download/Vol113-007-DDT-01032019.pdf",
+     "locator": "Section 1.4.1 Occupational exposure",
+     "quote": "Occupational exposures to DDT may occur in pesticide-manufacturing workers, commercial pesticide applicators, and historically occurred in farmers.",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Lindane",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "pesticide products containing it",
+     "zh": "含该成分的农药产品"
+    }
+   ],
+   "how": {
+    "en": "Lindane was used as a seed, crop and animal treatment and can be absorbed through skin or breathed in when applied.",
+    "zh": "林丹曾用于拌种、作物和牲畜处理，施用时可经皮肤吸收或吸入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 113 (2018), Lindane",
+     "url": "https://publications.iarc.who.int/download/Vol113-008-LIN-01032019.pdf",
+     "locator": "Section 1.4.1 Occupational exposure",
+     "quote": "agricultural application of lindane as a pesticide on livestock and crops",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Dieldrin / aldrin",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "pesticide products containing it",
+     "zh": "含该成分的农药产品"
+    }
+   ],
+   "how": {
+    "en": "These old insecticides were sprayed on orchards and crops, mostly before bans.",
+    "zh": "这些老杀虫剂过去用于果园和农田喷洒，多在禁用前。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 117 (2019), Aldrin and Dieldrin",
+     "url": "https://publications.iarc.who.int/download/117-011-Aldrin-Dieldrin.pdf",
+     "locator": "Section 1.4.1 Occupational exposure",
+     "quote": "applicators who spray or mix dieldrin or aldrin, farm workers engaged in re-entry tasks",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Atrazine",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "atrazine herbicides",
+     "zh": "含莠去津的除草剂"
+    }
+   ],
+   "how": {
+    "en": "Herbicide spraying exposes farm workers through breathing and skin contact.",
+    "zh": "喷施除草剂时，农民通过呼吸和皮肤接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Meeting 140 (2025), Questions and Answers",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2025/11/QA-Mono-Vol140.pdf",
+     "locator": "Q2 Who is exposed to these agents, and how?",
+     "quote": "workers have the highest exposures, which can occur during pesticide production and agricultural or horticultural activities",
+     "verified": true
+    }
+   ],
+   "notes": "Only the Q&A summary of Vol. 140 was read; the monograph exposure section not yet. Atrazine was banned in some countries."
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Alachlor",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "alachlor herbicides",
+     "zh": "含甲草胺的除草剂"
+    }
+   ],
+   "how": {
+    "en": "Herbicide spraying exposes farm workers through breathing and skin contact.",
+    "zh": "喷施除草剂时，农民通过呼吸和皮肤接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Meeting 140 (2025), Questions and Answers",
+     "url": "https://www.iarc.who.int/wp-content/uploads/2025/11/QA-Mono-Vol140.pdf",
+     "locator": "Q2 Who is exposed to these agents, and how?",
+     "quote": "workers have the highest exposures, which can occur during pesticide production and agricultural or horticultural activities",
+     "verified": true
+    }
+   ],
+   "notes": "Only the Q&A summary of Vol. 140 was read; the monograph exposure section not yet. Atrazine was banned in some countries."
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "IARC exposure data give no share of farmers.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "mixing-loading",
+     "en": "mixing and loading pesticides",
+     "zh": "配药"
+    },
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    }
+   ],
+   "products": [
+    {
+     "en": "arsenical pesticides (legacy)",
+     "zh": "含砷农药（历史）"
+    }
+   ],
+   "how": {
+    "en": "Arsenic-based pesticides were used on crops in the past; these uses are now banned in many countries.",
+    "zh": "过去曾使用含砷农药，许多国家现已禁用。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.3 Use of the agents",
+     "quote": "In the agricultural industry, arsenic has historically been used in a range of applications, including pesticides, herbicides, insecticides",
+     "verified": true
+    }
+   ],
+   "notes": "IARC documents the use, not worker exposure data; farmer link is low confidence."
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "level": "sector",
+    "sector": "Agriculture industry (Australia)",
+    "basis": "AWES (Australia, 2011-12), agriculture industry: 99% probably exposed in their current job. Sector figure, not a figure for farmers who spray.",
+    "source": {
+     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "sector_agent, Agriculture industry",
+     "quote": null,
+     "verified": false
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "spraying",
+     "en": "spraying with backpack or tractor sprayer",
+     "zh": "背负喷雾器、拖拉机喷药"
+    },
+    {
+     "id": "treated-fields",
+     "en": "working in treated fields and greenhouses",
+     "zh": "田间、大棚作业"
+    },
+    {
+     "id": "tractor-diesel",
+     "en": "tractor and diesel equipment work",
+     "zh": "拖拉机作业"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Work in fields and orchards is in direct sun for hours.",
+    "zh": "在田间、果园劳作，长时间暴露在阳光下。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Agriculture industry, Solar UV 99%",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and Ultraviolet Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1.3.1 Natural sources: occupational exposure",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    }
+   ],
+   "notes": "WES (EU) fieldwork ran Sept-Feb and understates sun exposure."
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "level": "sector",
+    "sector": "Agriculture industry (Australia)",
+    "basis": "AWES (Australia, 2011-12), agriculture industry: 94% probably exposed in their current job. Sector figure, not a figure for farmers who spray.",
+    "source": {
+     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "sector_agent, Agriculture industry",
+     "quote": null,
+     "verified": false
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "tractor-diesel",
+     "en": "tractor and diesel equipment work",
+     "zh": "拖拉机作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "diesel tractors and farm machinery",
+     "zh": "柴油拖拉机和农机"
+    }
+   ],
+   "how": {
+    "en": "Farmers breathe exhaust while driving and servicing diesel tractors and equipment.",
+    "zh": "驾驶和维修柴油拖拉机、农机时吸入废气。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Agriculture industry, Diesel Engine Exhaust 94%",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.2 (diesel engine exhaust)",
+     "quote": "trucks, buses, trains, construction and farm equipment, generators, ships",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "farmer-pesticide",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "level": "sector",
+    "sector": "Agriculture industry (Australia)",
+    "basis": "AWES (Australia, 2011-12), agriculture industry: 82% probably exposed in their current job. Sector figure, not a figure for farmers who spray.",
+    "source": {
+     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "sector_agent, Agriculture industry",
+     "quote": null,
+     "verified": false
+    }
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "tractor-diesel",
+     "en": "tractor and diesel equipment work",
+     "zh": "拖拉机作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "petrol and fuel for farm vehicles and equipment",
+     "zh": "农用车辆、机具用汽油燃料"
+    }
+   ],
+   "how": {
+    "en": "Fuel for farm vehicles and equipment gives off benzene when handled.",
+    "zh": "给农用车辆和机具加油、使用时会接触苯。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "locator": "Agriculture industry, Benzene 82%",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.1, Table 20",
+     "quote": "Fuelling vehicle with petrol (not specific to any job)",
+     "verified": true
+    }
+   ],
+   "notes": "Sector survey only; the source of benzene on farms is inferred from the general WES circumstances (petrol fuelling), so low confidence."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Wood dust, crystalline silica, lead (AWES agriculture 71%, 29%, 25%)",
+   "reason": "Sector-level only, small sample; no circumstances of exposure documented so no 'how' can be sourced."
+  },
+  {
+   "agent": "Aflatoxins; organic dust",
+   "reason": "Grain handling plausible but no exposure source read."
+  },
+  {
+   "agent": "Chlorophenoxy herbicides (explorer class entry)",
+   "reason": "Evidence read concerns 2,4-D (different evaluation); see iarc_notes."
+  },
+  {
+   "agent": "Polycyclic aromatic hydrocarbons",
+   "reason": "Not in the explorer; AWES 76% in agriculture."
+  }
+ ],
+ "iarc_notes": [
+  {
+   "evaluation": "2,4-D and chlorophenoxy herbicides (Vol. 113, 2015) and parathion, tetrachlorvinphos (Vol. 112, 2017)",
+   "group": "2B",
+   "volume": "Vol. 112 (2017), Vol. 113 (2018)",
+   "note": {
+    "en": "Evaluated as possibly carcinogenic (Group 2B). The explorer holds only the older class entry Chlorophenoxy herbicides (Vol. 41), so no cancer link is shown; farmers and applicators may be exposed.",
+    "zh": "被评为2B类（可能致癌）。探索器只有较早的“氯苯氧基除草剂”类条目（第41卷），故不显示癌症关联；农民和施药者可能接触。"
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 112 (2017), index of agents",
+     "url": "https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Monographs-On-The-Identification-Of-Carcinogenic-Hazards-To-Humans/Some-Organophosphate-Insecticides-And-Herbicides-2017",
+     "locator": "Volume contents (parathion, tetrachlorvinphos files); groups from memory",
+     "quote": null,
+     "verified": false
+    }
+   ]
+  }
+ ]
+}

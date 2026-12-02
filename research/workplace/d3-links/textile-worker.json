@@ -1,0 +1,294 @@
+{
+ "_about": "D3 job x agent links for 'Textile and garment worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of textiles 35.2% (n=216); wearing apparel 10.0% (n=191), sector level, any agent.",
+ "job": "textile-worker",
+ "tasks": [
+  {
+   "id": "spin-card",
+   "en": "spinning and carding",
+   "zh": "纺纱梳棉"
+  },
+  {
+   "id": "weave-knit",
+   "en": "weaving and knitting",
+   "zh": "织布针织"
+  },
+  {
+   "id": "sew-finish",
+   "en": "sewing and finishing",
+   "zh": "缝制整理"
+  },
+  {
+   "id": "dye-print",
+   "en": "dyeing and printing",
+   "zh": "印染"
+  },
+  {
+   "id": "cut",
+   "en": "cutting fabric",
+   "zh": "裁剪"
+  }
+ ],
+ "items": [
+  {
+   "job": "textile-worker",
+   "agent": "Textile manufacturing industry",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "spinning and carding",
+     "zh": "纺纱梳棉"
+    },
+    {
+     "en": "weaving and knitting",
+     "zh": "织布针织"
+    },
+    {
+     "en": "dyeing and printing",
+     "zh": "印染"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "IARC judged work in textile manufacture (spinning, weaving, knitting, dyeing, finishing) to carry a possible cancer risk (Group 2B), with limited evidence for nasal and bladder cancer.",
+    "zh": "IARC 认为纺织业工作（纺纱、织布、针织、印染、整理）可能有致癌风险（2B类），鼻腔和膀胱癌证据有限。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Exposures in the textile manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Sections 1 and 2 (exposures in dyeing, finishing, spinning)",
+     "quote": "Textile manufacture includes spinning, weaving, knitting, dyeing and finishing of all types of natural and synthetic fibres.",
+     "verified": true
+    }
+   ],
+   "notes": "Evaluation from Vol. 48 (1990) as held by the explorer."
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "CAREX EU: 94000 apparel and 37000 textile workers exposed above background; no share given.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "sewing and finishing",
+     "zh": "缝制整理"
+    }
+   ],
+   "products": [
+    {
+     "en": "crease-resistant and easy-care finishing resins",
+     "zh": "免烫、防皱整理树脂"
+    }
+   ],
+   "how": {
+    "en": "Formaldehyde is released from finishing resins applied to fabric and from finished fabric in garment work.",
+    "zh": "织物整理用的树脂和成品布料会释放甲醛，整理和成衣车间工人会接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Textile manufacturing industry, finishing agents",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Section 2.4 (a)",
+     "quote": "Exposure to formaldehyde is common in the finishing process.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "locator": "Section 1.3, Table 1.1 (CAREX, EU)",
+     "quote": "Manufacture of furniture and fixtures, except primarily of metal: 179000 workers (largest industry in the table)",
+     "verified": true
+    },
+    {
+     "citation": "Nie J et al. Overview of historical formaldehyde occupational exposure in China. Ann Work Expo Health 2025",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550362/",
+     "locator": "Abstract; Table 2 (ISCO-88 job titles)",
+     "quote": "The majority of measurements (19%) were from the industry “Manufacture of veneer sheets and wood-based panels”",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 48: about 2000 US finishing employees; Finnish and US finishing plants 0.7-1.2 ppm. China: textile/fur/leather machine operators pooled mean 0.42 mg/m3 (196 measurements); fibre-preparing and spinning operators 0.95 mg/m3 (69)."
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "dyeing and printing",
+     "zh": "印染"
+    }
+   ],
+   "products": [
+    {
+     "en": "dye carriers, scouring and spot-removing solvents",
+     "zh": "染色载体、洗涤、去渍溶剂"
+    }
+   ],
+   "how": {
+    "en": "Trichloroethylene was used in dyeing, scouring and spot removal in textile mills.",
+    "zh": "印染、洗涤和去渍中曾使用三氯乙烯。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Textile manufacturing industry, trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Section 2 (b) Trichloroethylene",
+     "quote": "About 2200 workers were estimated to be potentially exposed to trichloroethylene in the US textile manufacturing industry in 1972-74",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2 (use) and 1.3 (occupational exposure)",
+     "quote": "Trichloroethylene has been used in degreasing operations in five main industrial groups: furniture and fixtures, fabricated metal products, electric and electronic equipment",
+     "verified": true
+    },
+    {
+     "citation": "Nie J et al. Overview of historical occupational exposure to trichloroethylene in China. Ann Work Expo Health 2025",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "locator": "Abstract and Table 3 (ISCO-88)",
+     "quote": "More than half of the measurements were derived from 4 industries, including “manufacture of footwear” (29%), “manufacture of electronic components and boards” (17%)",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 48: about 2200 US workers potentially exposed (1972-74), breathing-zone mean 0.38 ppm during dye weighing. China: bleaching-, dyeing- and cleaning-machine operators pooled task mean 720.7 mg/m3 but from only 28 measurements."
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Benzidine",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "en": "dyeing and printing",
+     "zh": "印染"
+    }
+   ],
+   "products": [
+    {
+     "en": "benzidine-based dyes (direct dyes)",
+     "zh": "联苯胺类染料"
+    }
+   ],
+   "how": {
+    "en": "Workers who weighed and handled benzidine-based dyes absorbed benzidine, found in their urine.",
+    "zh": "称量、使用联苯胺类染料的工人会吸收联苯胺，尿中可检出。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Textile manufacturing industry, textile dyes",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Section 2.3 (a)",
+     "quote": "Over 500 workers were estimated to be potentially exposed to benzidine-derived dyes in the USA textile dyeing and finishing industry in 1972-74",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 48: benzidine or monoacetylbenzidine in urine of 4 of 10 US dyers and 5 of 20 UK dye weighers. Historic; production of these dyes dropped in USA in the 1970s. Current use elsewhere not documented in sources read."
+  },
+  {
+   "job": "textile-worker",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "en": "spinning and carding",
+     "zh": "纺纱梳棉"
+    }
+   ],
+   "products": [
+    {
+     "en": "spindle and spinning lubricating oils (mule spinning)",
+     "zh": "纺锭润滑油（走锭纺纱）"
+    }
+   ],
+   "how": {
+    "en": "Spinners on mule-spinning machines were splashed and breathed mist from lubricating oils.",
+    "zh": "走锭纺纱机上的润滑油会溅到皮肤上并形成油雾被吸入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mineral oils, untreated or mildly treated",
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "locator": "Section 1.3.1",
+     "quote": "Such occupations include metalworking, printing-press operating, and cotton- and jute-spinning",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 48 (1990), Textile manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono48-18.pdf",
+     "locator": "Section 1.1 (mule spinning)",
+     "quote": "Workers in the cotton industry have been exposed to mineral lubricants used in the spindles during the operation called ‘mule spinning’",
+     "verified": true
+    }
+   ],
+   "notes": "Vol. 48: mule spinning discontinued in Italy in 1965 but 'may still be done elsewhere'; IARC lists mule-spinning among occupations with sufficient evidence for mineral oils."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Night shift work",
+   "reason": "Three-shift mills (D2 lead): no job- or sector-specific prevalence source found."
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "reason": "Textile finishing listed in D1 lead; exposure section not read."
+  },
+  {
+   "agent": "Styrene / 1,3-butadiene",
+   "reason": "Carpet-production risk assessment (Iran) seen only in abstract; no link."
+  },
+  {
+   "agent": "Cotton dust, organic dusts",
+   "reason": "Not an explorer agent."
+  },
+  {
+   "agent": "Asbestos",
+   "reason": "Asbestos textile manufacture excluded from Vol. 48 and not this job."
+  }
+ ]
+}

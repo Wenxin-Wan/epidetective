@@ -1,0 +1,248 @@
+{
+ "_about": "D3 job x agent links for 'Electronics assembly and semiconductor worker'. Research agent D3-manufacturing, 2 December 2026. Built from IARC Monograph PDFs (publications.iarc.who.int), EU-OSHA WES 2025 overview, CAREX Canada profiles and Chinese peer-reviewed exposure reviews (Europe PMC full text). Agent ids copied from data/workplace/explorer_agents.json. Prevalence level is null where band is not_quantified. WES any-carcinogen share: manufacture of computer, electronic and optical products 30.7% (n=97), sector level; European, not Chinese conditions.",
+ "job": "electronics-assembly",
+ "tasks": [
+  {
+   "id": "solder",
+   "en": "soldering circuit boards",
+   "zh": "电路板焊锡"
+  },
+  {
+   "id": "solvent-clean",
+   "en": "cleaning boards with solvent",
+   "zh": "洗板水清洗电路板"
+  },
+  {
+   "id": "glue-pot",
+   "en": "dispensing glue and potting",
+   "zh": "点胶灌封"
+  },
+  {
+   "id": "wafer-wet",
+   "en": "wafer fabrication wet processes",
+   "zh": "晶圆湿法工艺"
+  },
+  {
+   "id": "night",
+   "en": "night shifts on assembly line",
+   "zh": "流水线夜班"
+  }
+ ],
+ "items": [
+  {
+   "job": "electronics-assembly",
+   "agent": "Trichloroethylene",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "cleaning boards with solvent",
+     "zh": "洗板水清洗电路板"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing and board-cleaning solvents",
+     "zh": "除油、洗板溶剂"
+    }
+   ],
+   "how": {
+    "en": "Electronics assemblers wipe or dip parts and boards in trichloroethylene degreasing and cleaning solvent and breathe the vapour.",
+    "zh": "装配工用含三氯乙烯的除油、洗板溶剂擦洗或浸洗零件和电路板，吸入蒸气。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2 (use) and 1.3 (occupational exposure)",
+     "quote": "Trichloroethylene has been used in degreasing operations in five main industrial groups: furniture and fixtures, fabricated metal products, electric and electronic equipment",
+     "verified": true
+    },
+    {
+     "citation": "Nie J et al. Overview of historical occupational exposure to trichloroethylene in China. Ann Work Expo Health 2025",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "locator": "Abstract and Table 3 (ISCO-88)",
+     "quote": "More than half of the measurements were derived from 4 industries, including “manufacture of footwear” (29%), “manufacture of electronic components and boards” (17%)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Table 1.6 (China, circuit boards)",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Table 1.6 (China, Lan et al. 2010: degreasing in metal manufacturing, optical lenses, circuit boards)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "China, ISCO 8283: pooled mean 171.8 mg/m3 task-based and 127.5 mg/m3 full-shift across years (very wide ranges); TCE use in electronics cleaning 'consistently high over decades' (JEM paper, PMC13738068). 17% of Chinese measurements are from electronic components and boards."
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Benzene",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "cleaning boards with solvent",
+     "zh": "洗板水清洗电路板"
+    },
+    {
+     "en": "dispensing glue and potting",
+     "zh": "点胶灌封"
+    }
+   ],
+   "products": [
+    {
+     "en": "thinners, board-cleaning solvents and adhesives",
+     "zh": "天那水、洗板水、胶水"
+    }
+   ],
+   "how": {
+    "en": "Benzene can be a component or contaminant of cleaning solvents, thinners and glues used on electronics lines.",
+    "zh": "洗板水、天那水、胶水中可能含有苯，流水线上清洗、点胶时会吸入。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Li J et al. Industry Distribution Characteristics of Benzene-Induced Leukemia, 7 PLADs, China, 2005-2019. China CDC Wkly 2022",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081900/",
+     "locator": "Results, Figure 1",
+     "quote": "A total of 62 cases (8.9% of all BIL cases) were reported in the computer/electronics manufacturing over 15 years",
+     "verified": true
+    },
+    {
+     "citation": "Occupational health risk assessment of workplace solvents and noise in the electronics industry (10 Chinese enterprises). Front Public Health 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
+     "locator": "Abstract; Table 6",
+     "quote": "Hazards with concentrations exceeding the Chinese occupational exposure limits (OELs) were methylene chloride, 1,2-dichloroethane, and noise",
+     "verified": true
+    }
+   ],
+   "notes": "Evidence is indirect: 62 benzene-induced leukaemia cases (8.9% of 699, 7 provinces 2005-2019) were in computer/electronic manufacturing, rising from 2.9% to 11.9% of cases between 2005-08 and 2017-19; in a 10-plant measurement study benzene was detected at <10% of the Chinese limit in 2 plants. Disease surveillance counts diagnosed cases, not exposure prevalence."
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Dichloromethane",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "en": "cleaning boards with solvent",
+     "zh": "洗板水清洗电路板"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing and cleaning solvents",
+     "zh": "除油、清洗溶剂"
+    }
+   ],
+   "how": {
+    "en": "Dichloromethane (methylene chloride) cleaning solvents were above the Chinese exposure limit in some electronics plants.",
+    "zh": "部分电子厂的二氯甲烷（清洗溶剂）浓度超过了中国职业接触限值。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Occupational health risk assessment of workplace solvents and noise in the electronics industry (10 Chinese enterprises). Front Public Health 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065190/",
+     "locator": "Abstract; Table 6",
+     "quote": "Hazards with concentrations exceeding the Chinese occupational exposure limits (OELs) were methylene chloride, 1,2-dichloroethane, and noise",
+     "verified": true
+    }
+   ],
+   "notes": "Measured in 10 Chinese electronics enterprises; DCM above the OEL in at least one plant (enterprise D). Small sample."
+  },
+  {
+   "job": "electronics-assembly",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the sources read.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "en": "wafer fabrication wet processes",
+     "zh": "晶圆湿法工艺"
+    }
+   ],
+   "products": [
+    {
+     "en": "gallium arsenide and arsine used in semiconductor devices",
+     "zh": "砷化镓、砷化氢（半导体器件）"
+    }
+   ],
+   "how": {
+    "en": "Gallium arsenide and arsine are widely used in semiconductor production, so workers in compound-semiconductor fabrication can be exposed.",
+    "zh": "砷化镓和砷化氢广泛用于半导体生产，化合物半导体制造工人可能接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and inorganic arsenic compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.3 (uses and occupational settings)",
+     "quote": "Gallium arsenide and arsine are widely used in the semiconductor and electronics industries.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and inorganic arsenic compounds",
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "locator": "Section 1.4 (occupational exposure)",
+     "quote": "Other industries or industrial activities where workers are or were exposed to arsenic include: ... glass-manufacturing, and the electronics industry.",
+     "verified": true
+    }
+   ],
+   "notes": "IARC names the electronics industry as a setting of arsenic exposure but gives no job-level data or prevalence; limited evidence is for lung, skin, bladder (sufficient) etc. Review before publication."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Night shift work",
+   "reason": "Assembly-line night shifts (D2 lead): no electronics-specific prevalence source found; K-CAREX has matrices but could not be queried."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "reason": "Solder lead (D2 lead): Vol. 87 exposure section not read; lead-free solder now common; no job data."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "reason": "Sterilisation not typical of assembly; no source."
+  },
+  {
+   "agent": "Ionising radiation (X- and gamma-radiation)",
+   "reason": "Ion implanters (D2 lead); no exposure source."
+  },
+  {
+   "agent": "Cobalt, tin, antimony",
+   "reason": "No source."
+  }
+ ]
+}
