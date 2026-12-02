@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/chemical-plant-operator.json.",
  "job": "chemical-plant-operator",
  "derived": [
   {
@@ -313,6 +313,74 @@
   }
  ],
  "diff": {
-  "status": "pending - D3 not yet opened when this derivation was saved"
+  "missing_in_d3": [
+   {
+    "agent": "Auramine production",
+    "why": "IARC evaluated the production process itself (T1, bladder). Plausible for operators in dyestuff/intermediate plants; D3 has it only under dye-pigment-worker. Optional, low priority because it applies to a few plant types.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100F (2012), Auramine production",
+      "url": "https://publications.iarc.who.int/download/mono100F-12_new.pdf",
+      "locator": "Evaluation; PDF p.5",
+      "quote": "There is sufficient evidence in humans for the carcinogenicity of auramine production.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Magenta production",
+    "why": "Same as auramine production (T1 process-level evaluation).",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100F (2012), Magenta production",
+      "url": "https://publications.iarc.who.int/download/mono100F-13_new.pdf",
+      "locator": "Evaluation; PDF p.6",
+      "quote": "There is sufficient evidence in humans for the carcinogenicity of magenta production.",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "4-Chloro-ortho-toluidine",
+    "why": "Vol 99 documents exposure of production workers in dyestuff/chemical plants (Germany, USA, Switzerland); mainly_past, low confidence. Optional.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
+      "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+      "locator": "Exposure data; PDF p.21",
+      "quote": "Occupational exposures to 4-chloro-ortho-toluidine occur predominantly among workers involved in its production or use in the manufacture of organic colorants",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Acrylonitrile",
+    "d3": "exposure_sources T2 (source: Vol 136 Q&A only)",
+    "v2": "task_specific T2",
+    "why": "The full Vol 136 monograph names tasks (manual reactor cleaning, loading) with measured values; D3 notes it only read the Q&A. Suggest replacing the Q&A source by the monograph text (checked here) and switching type to task_specific."
+   },
+   {
+    "agent": "Trichloroethylene",
+    "d3": "exposure_sources T2",
+    "v2": "task_specific T2",
+    "why": "WES lists 'working with TCE in chemical or pharmaceutical products manufacturing' (22% of exposed workers) as a named task; D3's source set is the same WES table. Minor."
+   },
+   {
+    "agent": "ortho-Toluidine",
+    "d3": "exposure_sources T2",
+    "v2": "task_specific T2",
+    "why": "WES Table 36 names 'working with o-toluidine in chemical or pharmaceutical products manufacturing' (13% of exposed). Minor."
+   },
+   {
+    "agent": "Isopropyl alcohol manufacture (strong acids)",
+    "d3": "T1 period past_and_current",
+    "v2": "T1 period mainly_past",
+    "why": "V2 period was written from background knowledge (route largely replaced by direct hydration) and no source was opened for current use; V2 withdraws it. D3's period can stand if current strong-acid plants are documented; otherwise use mainly_past."
+   }
+  ],
+  "agreements": "15 of the 16 D3 agents were independently derived (VC, benzene, 1,3-butadiene, EtO, ACN, formaldehyde, DCM, TCE, BCME, o-toluidine, benzidine, 2-NA, 4-ABP, acid mists, IPA). Styrene (D3 only) was not derived by V2 but D3's Vol 121 sentence checks out ('exposures are generally lower in the production of styrene, polystyrene, and styrene-based plastics and rubbers')."
  }
 }

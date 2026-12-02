@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/rubber-worker.json.",
  "job": "rubber-worker",
  "derived": [
   {
@@ -160,6 +160,27 @@
   }
  ],
  "diff": {
-  "status": "pending - D3 not yet opened when this derivation was saved"
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Asbestos (all forms)",
+    "why_doubtful": "D3 source (Vol 100F rubber, epidemiology section) reports a lung-cancer association with 'high exposure levels for asbestos' in a German cohort. That is a risk finding, not an exposure measurement or exposure assessment, so T3 (measurement) is not met and the source of asbestos in plants is not described. Suggest dropping or moving to notes."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Benzene",
+    "d3": "task_specific T2, past_and_current",
+    "v2": "exposure_sources T2, mainly_past",
+    "why": "Vol 100F rubber links leukaemia to solvents 'particularly benzene' in older studies; CAREX Canada lists rubber workers among exposed occupations. No current benzene data for rubber solvents. Task link (gluing) is reasonable but period 'mainly_past' is better supported."
+   },
+   {
+    "agent": "2-Mercaptobenzothiazole",
+    "d3": "task_specific T2, confidence low",
+    "v2": "task_specific T2",
+    "why": "Agree. The only job-level statement is a Working Group note; measured data come from MBT production plants. Keep low confidence."
+   }
+  ],
+  "agreements": "D3 matches V2 on rubber industry (T1), 2-MBT, o-toluidine (WES curing area 17%), 2-NA, 4-ABP, benzene, formaldehyde. D3 also has trichloroethylene and 1,1,1-trichloroethane (Vol 100F rubber section 1.3.5, Dutch plants, late 1980s), which V2 did not derive; these are supported and correctly marked mainly_past. D3 leaves out 1,3-butadiene; V2 had listed it but withdraws it: Vol 100F says butadiene 'is not usually found in detectable concentrations in workplace air during the manufacture of finished rubber and plastic products', so D3's exclusion is right."
  }
 }

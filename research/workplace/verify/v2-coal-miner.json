@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/coal-miner.json.",
  "job": "coal-miner",
  "derived": [
   {
@@ -43,6 +43,25 @@
   }
  ],
  "diff": {
-  "status": "pending - D3 not yet opened when this derivation was saved"
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Radon-222 & decay products",
+    "why_doubtful": "Single Brazilian mine (Figueira) with an unusually high radon concentration; not representative of coal mining in general, and D3 itself says 'Single mine'. T3 is formally met, but the 'how' sentence 'Some coal mines have high radon' should not be read as typical. Suggest keep only as low confidence or move to notes."
+   },
+   {
+    "agent": "Engine exhaust, diesel",
+    "why_doubtful": "D3 source is an abstract on the TC/EC correlation in Australian coal mines; it shows elemental carbon is measured there, not an exposure level or the share of miners exposed. V2 found only a second-hand range (EC 10-420 ug/m3 in coal mines, quoting AIOH 2013) in a Western Australian miners paper. Same T3, low confidence; no China coal-mine data."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "d3": "task_specific T2",
+    "v2": "exposure_sources T2",
+    "why": "Vol 100C Table 1.2 lists coal mines at the industry level, and Table 1.3 gives Tanzanian underground coal-mine data by team (development team highest, 0.073 mg/m3). Task-level wording (heading, drilling) matches the development team; either type is defensible."
+   }
+  ],
+  "agreements": "Silica and diesel (T3, low) match V2. Coal dust is correctly handled in iarc_notes (Group 3, not in explorer)."
  }
 }

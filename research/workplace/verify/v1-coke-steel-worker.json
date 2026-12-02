@@ -1,0 +1,222 @@
+{
+ "_about": "V1 source check, batch metal, job coke-steel-worker. Written 2 Dec 2026 by verification agent V1-metal (independent of D3). Every cited source was opened and read in full text (IARC Monograph PDFs, EU-OSHA WES PDF, CAREX Canada pages; Europe PMC XML or abstract for PubMed/PMC items). Every quote field was machine-matched against the source text. The D3 file was not edited.",
+ "job": "coke-steel-worker",
+ "items": [
+  {
+   "job": "coke-steel-worker",
+   "agent": "Coke production",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Coke-oven workers are primarily exposed to polycyclic aromatic hydrocarbons (PAHs).",
+     "locator": "Section 1.2 Human exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "topside workers (including lidmen, tar chasers and Larry-car operators) had the highest exposures",
+     "locator": "Section 1.2 / Table 1.1 (Liu 2006 and Yang 2007, China)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1459918/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to COEs had the highest odds ratio among variables analyzed",
+     "locator": "Abstract and full text (47 coke oven workers, northern China; same cohort as Liu et al. 2006 in Table 1.1)"
+    }
+   ],
+   "issues": [
+    "Supported. Note the evaluation is of coke production only; steelmaking is not covered (D3 notes this). The PMC study is the Liu et al. study already in IARC Table 1.1, not independent evidence.",
+    "How sentence mentions oven doors, charging and pushing: IARC lists topside, side and door/pushing jobs by exposure; fine."
+   ]
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Coal-tar distillation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "The part of coke-oven tar that is normally distillable at atmospheric pressure boils at up to",
+     "locator": "Section 1.1 Manufacturing process (tar chemistry, not exposure)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Occupational exposures during coal-tar distillation are carcinogenic to humans (Group 1).",
+     "locator": "Section 5 Evaluation (tar distillers; skin cancer)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "by-product plant in which they are processed into various mate",
+     "locator": "Section 1.1 (coke-oven gas and tar go to the by-product plant)"
+    }
+   ],
+   "issues": [
+    "The coal-tar distillation evaluation concerns tar distillers (skin cancer from tar and pitch), a separate industry. The coke monograph only says the carbonization by-products go to a by-product plant; nothing in the sources shows coke-plant workers doing tar distillation or being exposed at the level IARC evaluated. The quote D3 gives for the link is tar chemistry (boiling range), not exposure.",
+    "T2 task_specific is not supported. Proposed fix: drop (item 8), or keep only as confidence low, T3-equivalent, with the how sentence reworded to 'tar from the ovens is processed in the by-product plant', and no claim that IARC evaluated this work."
+   ]
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Chromium(VI) compounds",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "water-soluble alkaline chromates during steel smelting and welding",
+     "locator": "Section 1.4 Human exposure, occupational exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "production, use and welding of chromium-containing metals and alloys",
+     "locator": "Section 1.4 (list of industries)"
+    }
+   ],
+   "issues": [
+    "Supported at the steel-smelting level. 'Tapping' in the how sentence is not in IARC; harmless but unsourced."
+   ]
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Refractory preparation and furnace repair",
+     "locator": "Section 1.4 table: iron and steel mills, refractory material"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "iron and steel basic industries",
+     "locator": "Section 1.5.2 CAREX Europe (n = 68000)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "may be exposed to a large number of compounds, including asbestos, silica, amines",
+     "locator": "Section 1.2 (coke-oven workers)"
+    }
+   ],
+   "issues": [
+    "Supported. The 68,000 workers is a sector count (iron and steel basic industries, CAREX EU), so the prevalence object should carry level 'sector', not 'job'."
+   ]
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Acid mists, strong inorganic",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "pickling and other acid treatment of metals",
+     "locator": "Section 1.2.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "mist may escape from tanks filled with acid",
+     "locator": "Section 1.2.1 (pickling)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Iron and steel basic industries",
+     "locator": "Table 1.1 CAREX EU (37 100 workers)"
+    }
+   ],
+   "issues": [
+    "Supported (pickling in steel finishing; IARC Section 2.1.1 studies steel pickling cohorts, laryngeal cancer). The 37,100 is a sector count, so prevalence level should be 'sector'. The 'steel finishing lines' wording is the D3 author's, but pickling of steel is IARC's own example."
+   ]
+  },
+  {
+   "job": "coke-steel-worker",
+   "agent": "Asbestos (all forms)",
+   "verdict": "not_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "may be exposed to a large number of compounds, including asbestos, silica, amines",
+     "locator": "Section 1.2 Human exposure (list)"
+    }
+   ],
+   "issues": [
+    "Rests on one list entry for coke-oven workers; no measurement, no task, no statement about oven insulation. 'Old oven insulation could contain asbestos' is the D3 author's inference.",
+    "Proposed fix: drop (item 8). If kept, state only that IARC lists asbestos among compounds coke-oven workers may be exposed to, and downgrade the tier."
+   ]
+  }
+ ]
+}

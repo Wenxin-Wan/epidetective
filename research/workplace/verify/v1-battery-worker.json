@@ -1,0 +1,368 @@
+{
+ "_about": "V1 source check, batch metal, job battery-worker. Written 2 Dec 2026 by verification agent V1-metal (independent of D3). Every cited source was opened and read in full text (IARC Monograph PDFs, EU-OSHA WES PDF, CAREX Canada pages; Europe PMC XML or abstract for PubMed/PMC items). Every quote field was machine-matched against the source text. The D3 file was not edited.",
+ "job": "battery-worker",
+ "items": [
+  {
+   "job": "battery-worker",
+   "agent": "Lead compounds, inorganic",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "battery manufacturing plants",
+     "locator": "Section 1.4.3 Occupational exposure (potentially high levels)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Much of the secondary lead comes from lead batteries",
+     "locator": "Section 1.2.5 Secondary lead production"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Plate forming",
+     "locator": "Table 66 (lead-acid battery factories: grid smelting and casting, pasting, plate forming)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/lead/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "battery production or recycling",
+     "locator": "Occupational Exposures Overview"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22539657/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "PWBTL averaged 1.76 (telomere/single-copy gene of albumin, T/S) in 144 battery plant workers",
+     "locator": "Abstract (Guangzhou, China; abstract only)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9580401/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "the mean pooled blood lead level of workers was 37.996",
+     "locator": "Abstract and full text (18 studies, low and middle-income countries, 2000-2021)"
+    }
+   ],
+   "issues": [
+    "Supported; Table 66 of Vol. 87 gives the task detail (grid smelting/casting, pasting, plate forming) that the how sentence uses. No issues."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "Cadmium & cadmium compounds",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "cadmium oxide dust was 2.17 mg/m3",
+     "locator": "Section 1.4 (a) Battery manufacture, Ni-Cd battery factory in China"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Ni-Cd battery manufacture",
+     "locator": "Section 1.4 (occupations with the highest potential exposure)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The recycling of e-waste can also result in exposure (9%)",
+     "locator": "Section 3.8.2, Table 40"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "cadmium (13.6% vs 1.6%)",
+     "locator": "Section 4.1.1 (waste collection, treatment and disposal and material recovery sector)"
+    }
+   ],
+   "issues": [
+    "Supported. Prevalence level 'sector' is correct and honestly labelled (waste sector 13.6% vs 1.6% for all workers; not battery manufacture)."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "Nickel compounds",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-10-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "manufacture of nickel",
+     "locator": "Section 1.2/1.3: Ni-Cd and nickel-metal-hydride batteries (nickel oxide used in their manufacture)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Involved in recycling/dismantling electronics (e-waste)",
+     "locator": "Table 48 (6% of workers exposed to nickel)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "nickel (14.0% vs 2.3%)",
+     "locator": "Section 4.1.1 (waste sector)"
+    }
+   ],
+   "issues": [
+    "Supported. Sector-level label correct. The IARC source supports use in cell manufacture; the recycling/dismantling half rests on WES Table 48."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "Trivalent antimony",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C02-Mono02-131.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Workers in battery-formation areas in lead storage battery plants may also be exposed to high levels of antimony dust and",
+     "locator": "Section 1.4.2 Occupational exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/C02-Mono02-131.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Antimony(III) oxide dust arose during the casting of the plates",
+     "locator": "Section 1.4.2(e) Battery industry (grid casting and formation, Germany; Kentner et al. 1995)"
+    }
+   ],
+   "issues": [
+    "Strongly supported with personal air data (grid casting 4.5 ug/m3, formation 12.4 ug/m3, Table 1.5/1.6) and blood and urine data (Table 1.7). Better evidence than the D3 'quote' suggests; the how sentence (grid casting and formation) matches IARC."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "Polychlorinated biphenyls",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono107-006-PCBs-S5-S6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "recycling of electronic equipment",
+     "locator": "Section 5, human exposure (more recent exposures)"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26757157/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "This study analyzed polychlorinated biphenyls (PCBs) in human hair and serum from electronic waste recycling workers.",
+     "locator": "Abstract (South China; abstract only)"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34365263/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "dermal absorption of some low-chlorinated congeners was a non-negligible route for e-waste dismantling workers",
+     "locator": "Abstract (China; abstract only)"
+    }
+   ],
+   "issues": [
+    "Supported by IARC; the two Chinese studies are abstract-only (paywalled) and play a supporting role, which is acceptable."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "2,3,7,8-TCDD (dioxin)",
+   "verdict": "source_unreachable",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25797584/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "exposure to EWRS activities was the most important determinant for PCDD/F exposure",
+     "locator": "Abstract (Agbogbloshie, Ghana; full text not open access, abstract only)"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25797584/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Concentrations were different for 2,3,7,8-TetraCDD, three HexaCDD and all 10 PCDF congeners, indicating a combustion pattern.",
+     "locator": "Abstract"
+    }
+   ],
+   "issues": [
+    "Full text could not be opened (not open access), so the link cannot be confirmed from full text as decisions-d3 item 8 requires. The abstract supports higher PCDD/F in informal e-waste workers at one dump in Ghana and says 'combustion pattern'; it does not say cables or boards are burned, and it names 2,3,7,8-TetraCDD only as one of the congeners that differed.",
+    "The study population (informal open-burning workers in Ghana) is not the 'battery maker and battery or e-waste recycler' job as described for Chinese/European workplaces, and the same abstract found PCBs higher in controls than in the exposed group.",
+    "Proposed fix: drop the TCDD link (or keep only if an IARC source on TCDD in e-waste recycling or a full-text Chinese study is found). Do not publish on this abstract."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "Acid mists, strong inorganic",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "sulfuric acid, nitric acid, and lead batteries",
+     "locator": "Section 1.2.1 (industries with exposure)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to sulfuric acid occurred principally during the formation and charging processes",
+     "locator": "Section 1.2.3 (two UK battery manufacturers; 0.1-0.7 and 0.4-2.0 mg/m3)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Battery manufacture",
+     "locator": "Section 2.1.6 (laryngeal cancer excess in battery workers)"
+    }
+   ],
+   "issues": [
+    "Supported, and more strongly than D3's quote ('lead batteries') suggests: IARC reports sulfuric acid exposure mainly in formation and charging, with fixed-site measurements. IARC also lists lead battery production in the 'low' exposure group; medium confidence is right."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Elemental arsenic is used in the manufacture of alloys, particularly with lead (e.g. in lead acid batteries)",
+     "locator": "Section 1.3 Production and use"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "battery assembly",
+     "locator": "Section 1.3 / 1.4 (industries where workers are or were exposed to arsenic)"
+    }
+   ],
+   "issues": [
+    "IARC says arsenic is used in lead alloys for lead-acid batteries and lists 'battery assembly' among industries where workers are or were exposed, so the exposure is real but only industry-level; D3 did not cite that line. No measurement or task source. 'Fume when grids are cast or scrap is smelted' is the D3 author's inference.",
+    "Proposed fix: keep as T2 low and reword the how sentence to 'IARC lists battery assembly among industries with arsenic exposure; arsenic is alloyed with lead in lead-acid batteries', or drop (item 8). Period mainly_past is not supported either way; use 'unknown'."
+   ]
+  },
+  {
+   "job": "battery-worker",
+   "agent": "iarc_note: Cobalt metal (without tungsten carbide) and soluble cobalt(II) salts",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "n/a",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/C02-Mono02-131.pdf",
+     "opened": true,
+     "supports": "no",
+     "quote": null,
+     "locator": "Section 1.4.2 and Table 1.7 (antimony part of Vol. 131: battery and e-waste workers; cobalt appears only in a footnote listing co-measured metals)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/cobalt/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "as a component in batteries, pigments, electronics, and medicine",
+     "locator": "Main Uses"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/cobalt/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In 2022, IARC re-evaluated cobalt metal without tungsten carbide",
+     "locator": "General information (Group 2A)"
+    }
+   ],
+   "issues": [
+    "The cited Vol. 131 file (C02-Mono02-131) is the antimony chapter; it contains no statement about cobalt in batteries. The claim is true (CAREX: cobalt is a component in batteries; IARC 2022 evaluation Group 2A) but the cited source does not show it.",
+    "Proposed fix: cite the CAREX Canada cobalt profile and the Vol. 131 cobalt chapter; no change to the claim."
+   ]
+  }
+ ]
+}

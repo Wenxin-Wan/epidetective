@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/dye-pigment-worker.json.",
  "job": "dye-pigment-worker",
  "derived": [
   {
@@ -164,6 +164,22 @@
   }
  ],
  "diff": {
-  "status": "pending - D3 not yet opened when this derivation was saved"
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Benzidine",
+    "d3": "task_specific T2, past_and_current",
+    "v2": "exposure_sources T2, mainly_past",
+    "why": "D3's sources (Vol 48 urine data in dyers, India 2006 biomonitoring in 100F) are biomonitoring (arguably T3) and show exposure to benzidine-based dyes continuing outside EU/US, so past_and_current is defensible. V2 only had production cohorts (past)."
+   },
+   {
+    "agent": "4-Aminobiphenyl",
+    "d3": "past_and_current",
+    "v2": "mainly_past",
+    "why": "Same India 2006 biomonitoring in workers exposed to benzidine/benzidine-based dyes; V2 had only historical production/dye-intermediate use. D3 acceptable."
+   }
+  ],
+  "agreements": "All 10 V2 agents are in D3 with the same type and tier (auramine, magenta, textile industry T1; benzidine, 2-NA, 4-ABP, o-toluidine, 4-Cl-o-toluidine, Cr(VI), cadmium T2). Lead compounds were left out by both (Vol 87 pigment section gives market data, not worker exposure)."
  }
 }

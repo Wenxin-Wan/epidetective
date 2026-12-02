@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards.",
+ "_about": "V2 blind re-derivation (batch chemicals-mining), 2026-12-02. Derived from the D2 job profile (tasks, codes, sector) and data/workplace/explorer_agents.json only, using tier rules in schemas.md; sources opened and quotes machine-checked against the downloaded text. Saved BEFORE the D3 file was opened; the diff section was filled afterwards, after opening research/workplace/d3-links/plastics-composites-worker.json.",
  "job": "plastics-composites-worker",
  "derived": [
   {
@@ -146,6 +146,47 @@
   }
  ],
  "diff": {
-  "status": "pending - D3 not yet opened when this derivation was saved"
+  "missing_in_d3": [
+   {
+    "agent": "N,N-Dimethylformamide",
+    "why": "Vol 115 lists measured airborne DMF in polyurethane production (mean 11.9 mg/m3, China) and synthetic leather/resin production; polyurethane foam is a named task in the job profile. T2, task_specific, current. Medium-low confidence (production plants rather than all foam makers).",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
+      "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
+      "locator": "Table of airborne DMF by workplace; PDF p.7",
+      "quote": "Polyurethane production",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "why_doubtful": "Source only lists 'polyvinylchloride compounding' among occupations with highest potential exposure; no period, compounds or job-level data. Cadmium PVC stabilisers are largely phased out. Keep only as low confidence/mainly_past or drop."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Dichloromethane",
+    "d3": "exposure_sources T2, mainly_past (>1000 mg/m3 in plastics/fibre manufacture, 1980s-90s)",
+    "v2": "task_specific T2, current (polyurethane manufacture, 8 ppm TWA mixing and heating ingredients, Fairfax & Porter 2006)",
+    "why": "Vol 110 Table 1.2 also gives a recent polyurethane-manufacture measurement, so a current period is supportable for foam workers."
+   },
+   {
+    "agent": "Acrylonitrile",
+    "d3": "task_specific T2 (Q&A source)",
+    "v2": "exposure_sources T2",
+    "why": "Source is polymer production, not moulding; the Vol 136 monograph says exposures are lowest in resin production. Task label is not supported; use exposure_sources and low confidence."
+   },
+   {
+    "agent": "Vinyl chloride",
+    "d3": "task_specific T2",
+    "v2": "exposure_sources T2",
+    "why": "Minor: Vol 100F names PVC plants and PVC-processing plants, i.e. a place not a task. Either label is defensible."
+   }
+  ],
+  "agreements": "Styrene (laminating, gel-coat), vinyl chloride, formaldehyde match. D3 leaves out 1,3-butadiene; V2 initially listed it from WES polymer-plant tasks (lab sampling, reactor cleaning in rubber/plastics/resins industry) but those are polymerisation-plant tasks, so V2 withdraws it and agrees with D3."
  }
 }
