@@ -1,0 +1,72 @@
+{
+ "_about": "V2 blind re-derivation (agent health-outdoor), derived BEFORE opening d3-links. 2026-12-02. Sources from PubMed/NCBI efetch, Europe PMC; opened = abstract or PMC full text read.",
+ "job": "night-shift-nurse",
+ "derived": [
+  {
+   "agent": "Night shift work",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 Night shift work; Lancet Oncol 2019;20:1058",
+     "url": "https://monographs.iarc.who.int/news-events/volume-124-night-shift-work/",
+     "locator": "Vol 124 news page; PMID 31281097",
+     "quote": null,
+     "opened": true,
+     "access_note": "Summary article has no abstract; page only announces the evaluation. Nurse cohort evidence not read first-hand."
+    }
+   ]
+  },
+  {
+   "agent": "Cyclophosphamide",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Ramphal et al. 2014, Occupational exposure to cyclophosphamide in nurses, JOEM",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24481248/",
+     "locator": "Abstract",
+     "quote": "More than one third of all nurses and no community controls tested positive for urinary cyclophosphamide",
+     "opened": true
+    },
+    {
+     "citation": "Villa et al. 2021, Nurses' internal contamination by antineoplastic drugs, IAOEH",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34021808/",
+     "locator": "Abstract",
+     "quote": null,
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Hepatitis B virus (chronic)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "Prüss-Ustün et al. 2005, Global burden of disease attributable to contaminated sharps injuries among HCWs, Am J Ind Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract",
+     "quote": "16,000 HCV, 66,000 HBV, and 1,000 HIV infections may have occurred in the year 2000 worldwide among HCWs",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Hepatitis C virus (chronic)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "Prüss-Ustün et al. 2005, Global burden of disease attributable to contaminated sharps injuries among HCWs, Am J Ind Med",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract",
+     "quote": "16,000 HCV, 66,000 HBV, and 1,000 HIV infections may have occurred in the year 2000 worldwide among HCWs",
+     "opened": true
+    }
+   ]
+  }
+ ],
+ "derivation_notes": "Not derived: antineoplastic beyond cyclophosphamide, ethylene oxide/formaldehyde (no nurse-level source found). Whether 'Night shift work' is type iarc_occupation or exposure_sources is a modelling choice: IARC evaluated the circumstance, nurses supplied the key cohorts.",
+ "diff": null
+}

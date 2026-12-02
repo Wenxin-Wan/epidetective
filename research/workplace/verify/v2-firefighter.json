@@ -1,0 +1,80 @@
+{
+ "_about": "V2 blind re-derivation (agent health-outdoor), derived BEFORE opening d3-links. 2026-12-02. Sources from PubMed/NCBI efetch, Europe PMC; opened = abstract or PMC full text read.",
+ "job": "firefighter",
+ "derived": [
+  {
+   "agent": "Firefighter (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 132 (2022), Occupational exposure as a firefighter; Demers et al., Lancet Oncol 2022;23:985",
+     "url": "https://monographs.iarc.who.int/iarc-monographs-volume-132/",
+     "locator": "Volume page; Lancet Oncol summary PMID 35780778",
+     "quote": null,
+     "opened": true,
+     "access_note": "IARC page lists meeting only; classification text itself not on page, Lancet summary has no abstract in PubMed (full text not opened). T1 rests on the explorer record plus this summary's existence."
+    }
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Fent et al. 2014, Systemic exposure to PAHs and benzene in firefighters suppressing controlled structure fires, Ann Occup Hyg",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4124999/",
+     "locator": "Abstract, Conclusions",
+     "quote": "firefighters wearing full protective ensembles can have systemic exposures to PAHs and other aromatic hydrocarbons",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Fire behavior lab training structure, Part B: chemical gas concentrations (2023)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11034741/",
+     "locator": "Results",
+     "quote": "formaldehyde (0.34-0.63 mg/m 3 on Days 2, 3, 4 and 13)",
+     "opened": true,
+     "access_note": "Background samples quote; peak instructor-location values higher. Training-fire setting, not operational fires."
+    }
+   ]
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Size-resolved particulate matter inside selected fire stations (2024)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11300438/",
+     "locator": "Introduction",
+     "quote": "fire trucks and combustion equipment ... emit pollutants from diesel particulate matter (DPM)",
+     "opened": true
+    }
+   ]
+  },
+  {
+   "agent": "Perfluorooctanoic acid (PFOA)",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "Predictors of serum PFAS levels among US career firefighters (2026)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13290036/",
+     "locator": "Introduction",
+     "quote": "structural and aircraft rescue firefighters, are more exposed to PFAS compared to the general population",
+     "opened": true
+    }
+   ]
+  }
+ ],
+ "derivation_notes": "Not derived (no firefighter-specific source opened): asbestos, 1,3-butadiene, night shift work, PAH mixtures (no explorer id for PAHs).",
+ "diff": null
+}

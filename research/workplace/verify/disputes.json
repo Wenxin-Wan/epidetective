@@ -50,177 +50,78 @@
    ]
   },
   {
-   "job": "asbestos-demolition",
-   "agent": "Asbestos (all forms)",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T2 (Minor: stripping/lagging/demolition are tasks; either type is defensible.)"
-   ]
-  },
-  {
-   "job": "asbestos-demolition",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 type/tier: D3 T2, V2 T3 initially (Agree T2: measurements (demolition GM 1.1 mg/m3) are IARC Monograph exposure data. Not a disagreement.)"
-   ]
-  },
-  {
-   "job": "asbestos-demolition",
-   "agent": "Polychlorinated biphenyls",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: Quote supports abatement in construction (up to 120 ug/m3); 'sealants' in the how sentence is not in the cited section (IARC speaks of PCB-containing construction material).",
-    "V2 doubts it: IARC Vol 107 says abatement in construction; no worker prevalence and I could not confirm it; V1 should open Vol 107. Keep only at low confidence."
-   ]
-  },
-  {
-   "job": "asbestos-demolition",
-   "agent": "Engine exhaust, diesel",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 doubts it: Agree plausible but weak (sector figure only); I also derived it at low confidence."
-   ]
-  },
-  {
-   "job": "asbestos-demolition",
-   "agent": "Chromium(VI) compounds",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Only evidence is that NIOSH sampled 'chromate-paint removal with abrasive blasting' (no result quoted for it); nothing links it to demolition work, and 'burning' is not in the source. Proposed: keep at low confidence or drop.",
-    "V2 doubts it: Single mention of chromate-paint removal with blasting (Vol 100C); no figure; mainly past. Marginal, low confidence."
-   ]
-  },
-  {
-   "job": "battery-worker",
-   "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "battery-worker",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "battery-worker",
-   "agent": "Nickel compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
    "job": "battery-worker",
    "agent": "Trivalent antimony",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Strongly supported with personal air data (grid casting 4.5 ug/m3, formation 12.4 ug/m3, Table 1.8) and blood and urine data (Table 1.7). Better evidence than the D3 'quote' suggests; the how sentence (grid casting and formation) matches IARC.",
+    "V2 doubts it: Could not verify: Vol. 131 not opened in this pass (not in my downloads). Not doubtful on its face (antimony in lead-alloy grids) but needs the V1 check of Table 1.7."
    ]
   },
   {
    "job": "battery-worker",
    "agent": "Polychlorinated biphenyls",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Supported by IARC; the two Chinese studies are abstract-only (paywalled) and play a supporting role, which is acceptable.",
+    "V2 type/tier: D3 T2 task_specific, V2 T2 only if Vol. 107 s.1.5.5 is added; T3 with the two journal papers alone (D3's cited sources are two peer-reviewed papers (measurement studies = T3 by schemas.md). Vol. 107 s.1.5.5 (e-waste recycling, hair PCB 55-7200 ng/g) would justify T2.)"
    ]
   },
   {
    "job": "battery-worker",
    "agent": "2,3,7,8-TCDD (dioxin)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: source_unreachable",
+    "V1: Full text could not be opened (not open access), so the link cannot be confirmed from full text as decisions-d3 item 8 requires. The abstract supports higher PCDD/F in informal e-waste workers at one dump in Ghana and says 'combustion pattern'; it does not say cables or boards are burned, and it names 2,3,7,8-TetraCDD only as one of the congeners that differed.",
+    "V1: The study population (informal open-burning workers in Ghana) is not the 'battery maker and battery or e-waste recycler' job as described for Chinese/European workplaces, and the same abstract found PCBs higher in controls than in the exposed group.",
+    "V1: Proposed fix: drop the TCDD link (or keep only if an IARC source on TCDD in e-waste recycling or a full-text Chinese study is found). Do not publish on this abstract.",
+    "V2 doubts it: Evidence is one blood-measurement abstract (informal e-waste burning); Vol. 107 s.1.5.5 also notes e-waste recycling gives dioxin coexposure. Applies to informal e-waste recycling, not battery manufacture; period 'current' ok; T3 right. Also the explorer agent is TCDD, but measured congener/PCDD-F mix is broader."
    ]
   },
   {
    "job": "battery-worker",
    "agent": "Acid mists, strong inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V1: Supported, and more strongly than D3's quote ('lead batteries') suggests: IARC reports sulfuric acid exposure mainly in formation and charging, with fixed-site measurements. IARC also lists lead battery production in the 'low' exposure group; medium confidence is right.",
+    "V2 type/tier: D3 T2 task_specific, V2 T2 task_specific (Agree; but Vol. 100F s.1.2.1 places lead-battery workers in the LOWEST exposure group (pre-1970), so confidence should stay medium at most.)"
    ]
   },
   {
    "job": "battery-worker",
    "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: IARC says arsenic is used in lead alloys for lead-acid batteries and lists 'battery assembly' among industries where workers are or were exposed, so the exposure is real but only industry-level; D3 did not cite that line. No measurement or task source. 'Fume when grids are cast or scrap is smelted' is the D3 author's inference.",
+    "V1: Proposed fix: keep as T2 low and reword the how sentence to 'IARC lists battery assembly among industries with arsenic exposure; arsenic is alloyed with lead in lead-acid batteries', or drop (item 8). Period mainly_past is not supported either way; use 'unknown'.",
+    "V2 doubts it: Supported: Vol. 100C s.1.3 lists battery assembly among industries with arsenic exposure and arsenic-lead alloys in lead-acid batteries (p. 45). Qualitative only; low confidence right."
    ]
   },
   {
@@ -233,7 +134,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -246,7 +147,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -259,7 +160,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -272,7 +173,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -285,7 +186,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -298,7 +199,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -311,7 +212,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -324,7 +225,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -337,7 +238,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -350,7 +251,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -363,7 +264,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -376,7 +277,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -389,196 +290,205 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": "carpenter-joiner",
-   "agent": "Formaldehyde",
+   "job": "chemical-plant-operator",
+   "agent": "Acrylonitrile",
    "status": "disputed",
    "d3": {
-    "type": "task_specific",
+    "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1: partly_supported",
-    "V1: IARC 100C-15 supports varnishes on wooden floors that 'may release formaldehyde' (and 100F-29 past varnishing exposures); 'resin-bonded wood boards cut or sanded' is not in the cited sources.",
-    "V1: Band rests on AWES only (unverified).",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 doubts it: Plausible and I derived it at low confidence; evidence is sector-level or past varnishing values."
+    "V1: Only the IARC Vol 136 Q&A was available and it supports the link (uses include synthetic rubbers, fibres, ABS). Full monograph not checked here either; acceptable.",
+    "V2 type/tier: D3 exposure_sources T2 (source: Vol 136 Q&A only), V2 task_specific T2 (The full Vol 136 monograph names tasks (manual reactor cleaning, loading) with measured values; D3 notes it only read the Q&A. Suggest replacing the Q&A source by the monograph text (checked here) and switching type to task_specific.)"
    ]
   },
   {
-   "job": "carpenter-joiner",
+   "job": "chemical-plant-operator",
+   "agent": "Trichloroethylene",
+   "status": "disputed",
+   "d3": {
+    "type": "exposure_sources",
+    "tier": "T2",
+    "confidence": "medium"
+   },
+   "reasons": [
+    "V1: WES Table 22 22% confirmed. Share of exposed workers, not prevalence in plant operators (already worded so).",
+    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T2 (WES lists 'working with TCE in chemical or pharmaceutical products manufacturing' (22% of exposed workers) as a named task; D3's source set is the same WES table. Minor.)"
+   ]
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "ortho-Toluidine",
+   "status": "disputed",
+   "d3": {
+    "type": "exposure_sources",
+    "tier": "T2",
+    "confidence": "medium"
+   },
+   "reasons": [
+    "V1: WES 13% confirmed. Plant measurement 25-28.6 mg/m3 in notes not rechecked.",
+    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T2 (WES Table 36 names 'working with o-toluidine in chemical or pharmaceutical products manufacturing' (13% of exposed). Minor.)"
+   ]
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Isopropyl alcohol manufacture (strong acids)",
+   "status": "disputed",
+   "d3": {
+    "type": "iarc_occupation",
+    "tier": "T1",
+    "confidence": "medium"
+   },
+   "reasons": [
+    "V1: Evaluation confirmed: 'Isopropyl alcohol manufacture by the strong-acid process is carcinogenic to humans (Group 1)'. Exposure is described as process chemicals, no measurements; how widely the process is used is not in the source (already noted).",
+    "V2 type/tier: D3 T1 period past_and_current, V2 T1 period mainly_past (V2 period was written from background knowledge (route largely replaced by direct hydration) and no source was opened for current use; V2 withdraws it. D3's period can stand if current strong-acid plants are documented; otherwise use mainly_past.)"
+   ]
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Auramine production",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: IARC evaluated the production process itself (T1, bladder). Plausible for operators in dyestuff/intermediate plants; D3 has it only under dye-pigment-worker. Optional, low priority because it applies to a few plant types."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Auramine production",
+     "url": "https://publications.iarc.who.int/download/mono100F-12_new.pdf",
+     "locator": "Evaluation; PDF p.5",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of auramine production.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "Magenta production",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: Same as auramine production (T1 process-level evaluation)."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Magenta production",
+     "url": "https://publications.iarc.who.int/download/mono100F-13_new.pdf",
+     "locator": "Evaluation; PDF p.6",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of magenta production.",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "chemical-plant-operator",
+   "agent": "4-Chloro-ortho-toluidine",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: Vol 99 documents exposure of production workers in dyestuff/chemical plants (Germany, USA, Switzerland); mainly_past, low confidence. Optional."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
+     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
+     "locator": "Exposure data; PDF p.21",
+     "quote": "Occupational exposures to 4-chloro-ortho-toluidine occur predominantly among workers involved in its production or use in the manufacture of organic colorants",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "coal-miner",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
    "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 doubts it: IARC wood-dust text mentions silica only generally; Vol 100C Table 1.3 shows carpenters/painters below detection in an Ontario study. Band 'most' (construction sector) overstates. Suggest not_quantified/low."
-   ]
-  },
-  {
-   "job": "carpenter-joiner",
-   "agent": "Pentachlorophenol",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
+    "confidence": "high"
    },
    "reasons": [
     "V1: partly_supported",
-    "V1: Only evidence is one 1986 plasma biomonitoring row for furniture joiners (wood treatment) in Vol. 117 Table 1.2; it is not building carpenters handling treated timber. The English 'IARC lists it among exposures of wood workers' is not shown by the cited row, and the Chinese omits that clause. Proposed: reword to furniture joiners, or add a source for treated timber.",
-    "V2 doubts it: One 1986 biomonitoring study in furniture joiners; period 'mainly_past' assumed; no source for carpenters in construction. Suggest drop or T3 low."
+    "V1: Silica in coal mines is supported by IARC 100C Table 1.2 ('mines (metal and non-metal, coal)') and the review text ('more quartz dust is being generated through activities such as cutting or drilling rock'). But note: the '10,072 new silicosis cases among coal workers in 2016' in notes is not supported: Table 1 of the PMC paper is for the total population (the silicosis column adds to the national pneumoconiosis total with CWP) and does not say these were coal workers. Fix: change to 'China reported 10,072 new silicosis cases (all industries) in 2016' or drop the figure. Task attribution to heading-driving and drilling is the D3 inference from the review, not stated per task.",
+    "V2 type/tier: D3 task_specific T2, V2 exposure_sources T2 (Vol 100C Table 1.2 lists coal mines at the industry level, and Table 1.3 gives Tanzanian underground coal-mine data by team (development team highest, 0.073 mg/m3). Task-level wording (heading, drilling) matches the development team; either type is defensible.)"
    ]
   },
   {
-   "job": "carpenter-joiner",
-   "agent": "Solar radiation",
+   "job": "coal-miner",
+   "agent": "Engine exhaust, diesel",
    "status": "disputed",
    "d3": {
     "type": "exposure_sources",
-    "tier": "T2",
+    "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
     "V1: partly_supported",
-    "V1: No cited source gives carpenters' solar exposure; the Spee 2007 row is wood-dust concentration working outdoors, not UV. Band rests on AWES only (unverified).",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 doubts it: Sector-level only; D3 notes joinery workshop carpenters have none. Suggest drop or not_quantified/low."
+    "V1: Full text (via NCBI efetch) shows diesel particulate matter was sampled in nine underground Australian coal mines (a method study on EC/TC); it does not state how many mines use diesel equipment or give exposure levels, and says nothing about China. 'Diesel machines in some underground coal mines' is a reasonable inference only. Period: study published 2015, so 'current' is not established. Propose keep T3 low with how 'diesel particulate has been measured in Australian underground coal mines (2015)', or drop (no Chinese data).",
+    "V2 doubts it: D3 source is an abstract on the TC/EC correlation in Australian coal mines; it shows elemental carbon is measured there, not an exposure level or the share of miners exposed. V2 found only a second-hand range (EC 10-420 ug/m3 in coal mines, quoting AIOH 2013) in a Western Australian miners paper. Same T3, low confidence; no China coal-mine data."
    ]
   },
   {
-   "job": "chimney-sweep",
-   "agent": "Soot (chimney sweeps)",
+   "job": "coal-miner",
+   "agent": "Radon-222 & decay products",
    "status": "disputed",
    "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
+    "type": "exposure_sources",
+    "tier": "T3",
+    "confidence": "low"
    },
    "reasons": [
-    "V1: Supported: sufficient evidence for lung cancer and scrotal skin cancer, limited for bladder, inadequate for oesophagus, all confirmed in Vol. 100F. Prevalence not_quantified is right for a job that is itself the evaluated exposure.",
-    "V1: Fuel types (coal, wood, pellets, oil) are covered by Vol. 100F (coal, wood, fuel oil) and the Swedish paper (pellets, wood, oil). The 2026 Norwegian biomonitoring study mentioned in considered_not_included has no URL in the file and was not checked (not a link).",
-    "V1: Tasks 'handling soot waste' and 'working on roofs' have no specific source but carry no claim in the sentence.",
-    "V2 type/tier: D3 T1 iarc_occupation, V2 T1 iarc_occupation (Agrees.)"
-   ]
-  },
-  {
-   "job": "chimney-sweep",
-   "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Vol. 100F Sect. 1 states sweeps have concurrent exposure to soot, SO2 and arsenic (1980 source). V2 lists it at low confidence; D3's exclusion (no measured data, a recent Norwegian biomonitoring null) is reasonable. No change recommended."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Soot",
-     "url": "https://publications.iarc.who.int/download/mono100F-21_new.pdf",
-     "locator": "Sect. 1",
-     "quote": "with concurrent exposure to sulfur dioxide and arsenic (Bagchi & Zimmerman, 1980)",
-     "opened": true
-    }
-   ]
-  },
-  {
-   "job": "cleaner",
-   "agent": "Asbestos (all forms)",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: CAREX Canada asbestos profile, Occupational Exposures: largest exposed occupational groups include 'janitors, caretakers and building superintendents'. That is an authoritative exposure assessment (T2 by schemas.md), but not task-specific and may not apply to cleaners; D3's coordinator exclusion is defensible. Owner decision; if included, low confidence, exposure_sources, framed as building caretakers disturbing legacy materials."
-   ],
-   "sources": [
-    {
-     "citation": "CAREX Canada, Asbestos profile",
-     "url": "https://www.carexcanada.ca/profile/asbestos/",
-     "locator": "Occupational Exposures",
-     "quote": "the largest exposed groups are carpenters, construction trades helpers and labourers, electricians, and janitors, caretakers and building superintendents",
-     "opened": true
-    }
-   ]
-  },
-  {
-   "job": "coke-steel-worker",
-   "agent": "Coke production",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Springer/DOI full text unreachable through the proxy; only the abstract (PubMed/Europe PMC) was read. It states high radon concentration detected in the Figueira mine (Brazil), underground lung-cancer SMR 173 (95% CI 102-292) and that diesel equipment was not used. Single mine, 1979-2002 mortality; 'Some coal mines have high radon' overstates one mine. Per decision 8 (full text needed) this stays low; propose drop unless full text is checked later, or reword to 'high radon found in one Brazilian underground coal mine'.",
+    "V2 doubts it: Single Brazilian mine (Figueira) with an unusually high radon concentration; not representative of coal mining in general, and D3 itself says 'Single mine'. T3 is formally met, but the 'how' sentence 'Some coal mines have high radon' should not be read as typical. Suggest keep only as low confidence or move to notes."
    ]
   },
   {
    "job": "coke-steel-worker",
    "agent": "Coal-tar distillation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "coke-steel-worker",
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: The coal-tar distillation evaluation concerns tar distillers (skin cancer from tar and pitch), a separate industry. The coke monograph only says the carbonization by-products go to a by-product plant; nothing in the sources shows coke-plant workers doing tar distillation or being exposed at the level IARC evaluated. The quote D3 gives for the link is tar chemistry (boiling range), not exposure.",
+    "V1: T2 task_specific is not supported. Proposed fix: drop (item 8), or keep only as confidence low, T3-equivalent, with the how sentence reworded to 'tar from the ovens is processed in the by-product plant', and no claim that IARC evaluated this work.",
+    "V2 doubts it: Cited Vol. 100F coal-tar distillation s.5 (evaluation: skin cancer) shows carcinogenicity, not that coke/steel workers do tar distillation. Coal-tar distillation is a separate industry; by-product tar handling at the coke plant is already inside the T1 Coke production link. Recommend drop, or keep only with a source showing coke-plant by-product workers handle distilled tar/pitch."
    ]
   },
   {
    "job": "coke-steel-worker",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "coke-steel-worker",
-   "agent": "Acid mists, strong inorganic",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: Supported. The 68,000 workers is a sector count (iron and steel basic industries, CAREX EU), so the prevalence object should carry level 'sector', not 'job'.",
+    "V2 type/tier: D3 T2 task_specific, V2 T2 task_specific (Agree; I also found Vol. 100C Table 1.2 (iron and steel mills: refractory preparation and furnace repair), a better source than the Vol. 100F coke sentence alone.)"
    ]
   },
   {
    "job": "coke-steel-worker",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: not_supported",
+    "V1: Rests on one list entry for coke-oven workers; no measurement, no task, no statement about oven insulation. 'Old oven insulation could contain asbestos' is the D3 author's inference.",
+    "V1: Proposed fix: drop (item 8). If kept, state only that IARC lists asbestos among compounds coke-oven workers may be exposed to, and downgrade the tier.",
+    "V2 doubts it: Only the generic list sentence in Vol. 100F coke s.1.2 ('including asbestos, silica, amines'); no data. Low confidence/mainly_past is the most that can be said."
    ]
   },
   {
@@ -599,80 +509,6 @@
    ]
   },
   {
-   "job": "construction-labourer",
-   "agent": "Chromium(VI) compounds",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: Whether 21.4% covers all construction or only buildings and specialised construction is ambiguous in the WES sentence.",
-    "V1: Basis also quotes an AWES figure that could not be verified (see summary); the verified WES figure alone gives the same band.",
-    "V2 doubts it: Plausible (cement impurity per IARC Vol 100C, WES 21.4% sector) but I had no job-level source of my own; V1 should check the WES sector wording applies to labourers."
-   ]
-  },
-  {
-   "job": "construction-labourer",
-   "agent": "Wood dust",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: IARC says highest wood dust levels occur in construction (with 'considerable uncertainty' for construction woodworkers); no source names labourers or sweeping/carrying timber. Occurrence for labourers is inference.",
-    "V1: Basis also quotes an AWES figure that could not be verified (see summary); the verified WES figure alone gives the same band.",
-    "V2 type/tier: D3 exposure_sources T2, V2 exposure_sources T2 low (Agree; sector-level (WOODEX construction 9%).)"
-   ]
-  },
-  {
-   "job": "construction-labourer",
-   "agent": "Lead compounds, inorganic",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: WES Table 46 'stripping old paint' is a general lead circumstance, not a labourer finding; no source names labourers for lead. Inference from task.",
-    "V2 doubts it: Only an EU WES sector figure (specialised construction); no job-level source. Suggest drop."
-   ]
-  },
-  {
-   "job": "construction-labourer",
-   "agent": "Welding fumes",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: CAREX names labourers among the largest welding-fume groups; 'work beside welders' is an inference, not stated.",
-    "V2 doubts it: CAREX Canada list wording only; no figure, D3 itself 'not quantified', low confidence; IARC Vol 118 Table 1.5 gives building workers 28-37% of job periods, which is broad. Suggest drop or keep low."
-   ]
-  },
-  {
-   "job": "construction-labourer",
-   "agent": "Creosotes",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: CAREX lists construction trades helpers and labourers first among creosote-exposed groups; 'sleepers and posts' is not in the quote (CAREX mentions rail track and fence/bridge construction).",
-    "V2 doubts it: CAREX Canada list wording only, no share; weak. Suggest drop or keep low."
-   ]
-  },
-  {
    "job": "cook-chef",
    "agent": "Frying, high-temperature emissions",
    "status": "unchecked",
@@ -682,7 +518,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -695,7 +531,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -708,7 +544,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -721,7 +557,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -734,7 +570,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -747,7 +583,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -760,7 +596,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -773,7 +609,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -786,7 +622,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -799,7 +635,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -812,12 +648,12 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
-   "job": "electrician",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "job": "dye-pigment-worker",
+   "agent": "Benzidine",
    "status": "disputed",
    "d3": {
     "type": "task_specific",
@@ -825,225 +661,68 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1: partly_supported",
-    "V1: No cited source names electricians for silica (D3 notes this); support is WES Table 12 'drilling or making holes in walls (in construction trades) 16%' and 100C concrete drillers (0.42 mg/m3), i.e. task evidence. Keep low/medium confidence or drop.",
-    "V2 doubts it: Electricians not named in IARC or CAREX silica rankings (D3 admits this); link is by task plus construction-sector WES figure; band 'most' overstates. Suggest drop or not_quantified/low."
+    "V1: Both urine findings confirmed (US 4/10 dyers; UK 5/20 weighers). The 4-ABP finding in 100F-6 is for Indian workers exposed to benzidine or benzidine-based dyes (2006), supporting 'continued elsewhere'. The 'removed from EU/US markets since the late 1970s' remark in notes is not stated in the sources.",
+    "V2 type/tier: D3 task_specific T2, past_and_current, V2 exposure_sources T2, mainly_past (D3's sources (Vol 48 urine data in dyers, India 2006 biomonitoring in 100F) are biomonitoring (arguably T3) and show exposure to benzidine-based dyes continuing outside EU/US, so past_and_current is defensible. V2 only had production cohorts (past).)"
    ]
   },
   {
-   "job": "electrician",
-   "agent": "Lead compounds, inorganic",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Only evidence is WES Table 46 'handling or coming in contact with lead-containing solder 10%' of lead-exposed workers across all jobs; nothing links electricians. 'Contaminates hands' not sourced. Close to expert judgement alone: proposed drop unless an electrician-specific source is found.",
-    "V2 doubts it: Sector figure only; D3 admits solder is now lead-free in new work; Vol 87 describes solder in electronics assembly, not electricians. Suggest drop."
-   ]
-  },
-  {
-   "job": "electrician",
-   "agent": "Polychlorinated biphenyls",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: IARC names repair of transformers and equipment containing PCBs, not electricians or building maintenance; link by task only.",
-    "V2 doubts it: IARC names transformer repair, not electricians; weak task link, no figure. Suggest drop."
-   ]
-  },
-  {
-   "job": "electrician",
-   "agent": "Magnetic fields, extremely low-frequency",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: IARC Vol 80 gives measured fields for electricians (mean 1.6 uT; 0.2-18.48 uT), so exposure is documented (T2). D3 left it out on purpose (decision 4: 2B rests on residential fields and childhood leukaemia). Policy decision for the owner, not an evidence gap."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 80 (2002), Static and ELF electric and magnetic fields, Table (Portier & Wolfe 1998)",
-     "url": "https://publications.iarc.who.int/download/mono80.pdf",
-     "locator": "Section 1, occupational exposure to magnetic fields",
-     "quote": "0.2–18.48 μT for electricians (Portier & Wolfe, 1998; National Radiological Protection Board, 2001)",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 80 (2002), same section, average magnetic field by job",
-     "url": "https://publications.iarc.who.int/download/mono80.pdf",
-     "locator": "Table of average exposure by occupational title",
-     "quote": "Electrician 1.6 1.6",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "electronics-assembly",
-   "agent": "Benzene",
+   "job": "dye-pigment-worker",
+   "agent": "4-Aminobiphenyl",
    "status": "disputed",
    "d3": {
     "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Full text confirms benzene exposure occurs in Chinese electronics plants (five of ten plants had benzene present, always below 10% of the OEL; 62 benzene-induced leukaemia cases). The D3 notes say '2 plants'; Table 6 shows 5.",
-    "V1: Not supported: the 'how' (benzene as component of cleaning solvents, thinners and glues on electronics lines). No source read states which products carry benzene, and the tasks 'cleaning boards' and 'dispensing glue' are not tied to benzene. Measured levels were low; BIL counts are disease surveillance, not exposure data, and cannot give T3 measurement tier on their own.",
-    "V1: Proposal: keep as low confidence (downgrade from medium), reword how to what is documented ('benzene was detected in about half of ten surveyed Chinese electronics plants, below 10% of the limit; benzene-induced leukaemia cases are reported in the industry'), and drop the product and task claims. If the coordinator wants only measurement-supported links, drop.",
-    "V2 type/tier: D3 T3 exposure_sources, V2 T2 exposure_sources (Vol. 100F Table 1.4 (IARC-reported China data): electronic devices manufacturing median 98.7 mg/m3, misc. electronic parts 33.6 mg/m3. IARC monograph exposure data meets T2; D3's T3 is conservative, not wrong.)"
-   ]
-  },
-  {
-   "job": "electronics-assembly",
-   "agent": "Dichloromethane",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: DCM was above the limit in one plant (enterprise D) of ten; present in two more (A, J) below 10% of OEL. 'In some electronics plants' (en and zh '部分电子厂') overstates it: say 'in one of ten plants surveyed'.",
-    "V1: The paper does not say DCM is used as a cleaning solvent on boards; the task 'cleaning boards with solvent' and 'degreasing and cleaning solvents' are an inference. Single small study, 2021-22 sampling: T3 ok, confidence should be low, not medium.",
-    "V1: Vol. 110 DCM is Group 2A; the link makes no claim about the group, fine.",
-    "V2 type/tier: D3 T3 exposure_sources, V2 T2 task_specific (Vol. 110 Sect. 1.2.1(d): used in circuit-board production and photoresist stripping. A use statement in an IARC volume; T2 or T3 both arguable. Also D3 says period 'current'; Vol. 110 says use is declining.)"
-   ]
-  },
-  {
-   "job": "electronics-assembly",
-   "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1: partly_supported",
-    "V1: Confirmed from full text, but it is a one-line sector statement: IARC says workers 'are or were exposed' in the electronics industry and lists semiconductor manufacturing, with no levels, tasks or numbers. Keep low; this is the weakest kind of T2.",
-    "V1: Wrong locators: the occupational section is 1.5.2 (not 1.4, which is environmental occurrence). 'wafer fabrication wet processes' and 'current' are not supported: the text says 'are or were'; propose period 'past_and_current' and task 'semiconductor and electronics manufacturing' (type exposure_sources, not task_specific). The how statement that GaAs/arsine use exposes workers is an inference; IARC states only the uses.",
-    "V2 type/tier: D3 T2 task_specific (low), V2 T2 exposure_sources (Vol. 100C Sect. 1.5.2 names the electronics industry and semiconductor manufacturing; concerns fabrication more than assembly.)"
+    "V1: Confirmed for dye intermediate use and metabolic release from benzidine dyes. IARC states no exposure measurements for the historical situations; low confidence is right.",
+    "V2 type/tier: D3 past_and_current, V2 mainly_past (Same India 2006 biomonitoring in workers exposed to benzidine/benzidine-based dyes; V2 had only historical production/dye-intermediate use. D3 acceptable.)"
    ]
   },
   {
    "job": "electronics-assembly",
    "agent": "Lead compounds, inorganic",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: D3 left it out because Vol. 87 was not read. Vol. 87 Sect. 1.3.1(b) describes lead solder in electronic assemblies and Sect. 1.4.3(e) reports blood lead among women soldering in an electronics plant (Makino 1994). Suggest add, task_specific (soldering), T2, low-medium confidence; lead-free solder reduces current exposure."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
-     "url": "https://publications.iarc.who.int/download/mono87.pdf",
-     "locator": "Sect. 1.3.1(b) Solders; Sect. 1.4.3(e) soldering in an electronics plant",
-     "quote": "Printed circuit assemblies can be soldered by passing them across a standing wave of continuously-circulating molten solder",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "electronics-assembly",
    "agent": "Cadmium & cadmium compounds",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Vol. 100C lists 'other electrical equipment and component manufacture' among exposed industries. Weak; optional, low confidence."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Cadmium",
-     "url": "https://publications.iarc.who.int/download/mono100C-8.pdf",
-     "locator": "Sect. 1.5.2",
-     "quote": "other electrical equipment and component manufacture",
-     "opened": true
-    }
-   ]
-  },
-  {
-   "job": "electroplater",
-   "agent": "Chromium(VI) compounds",
    "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
    "reasons": [
-    "V1 missing"
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "electroplater",
    "agent": "Nickel compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "electroplater",
-   "agent": "Acid mists, strong inorganic",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "electroplater",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "electroplater",
-   "agent": "Trichloroethylene",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: Supported at occupation level. 'Mist and splashes' and 'neutralising of nickel solutions' are not measured anywhere; harmless wording but unsourced. Medium confidence is right.",
+    "V2 type/tier: D3 T2 task_specific, V2 T3 task_specific (Evidence I opened is measurement studies (38 Finnish plating shops, Italian electroplaters) quoted inside Vol. 100C; T2 holds if D3 cites Vol. 100C 1.5.2 as IARC exposure data.)"
    ]
   },
   {
    "job": "electroplater",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: not_supported",
+    "V1: Both sources list 'sandblasting of metal surfaces' as an industry with silica exposure. Neither connects blasting to electroplating or to electroplaters. The link is the D3 author's inference ('blasting before plating').",
+    "V1: Proposed fix: drop (item 8); blasting is a different job (see stone/blaster pages).",
+    "V2 doubts it: Only Vol. 100C Table 1.2 'metal products - abrasive blasting'; this concerns blasting as a pre-treatment task, not plating. Low confidence is right; fine to keep as task_specific low or drop."
    ]
   },
   {
@@ -1506,7 +1185,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1519,7 +1198,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1532,121 +1211,23 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "furniture-woodworker",
-   "agent": "Wood dust",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: Minor: Table 1.2 sits in Section 1.2.1, not 1.2.2 as the locator says.",
-    "V1: Minor: 59% is correctly labelled sector level; WOODEX figures are for 2000-03, so 'past_and_current' rests on that date plus older IARC cohort data.",
-    "V1: Quote 3 is verbatim apart from OCR hyphenation of 'adeno-carcinoma'.",
-    "V2 type/tier: D3 T2 exposure_sources, V2 T1 iarc_occupation (IARC Vol. 100C Sect. 2.7 evaluated the furniture and cabinet-making industry itself and attributed sinonasal and nasopharyngeal cancer to wood dust. D3 records this only in iarc_notes and tiers the link T2. Consider T1 / iarc_occupation (panel decision 15: T1 = IARC evaluated the occupation or industry).)"
+    "V2 missing"
    ]
   },
   {
    "job": "furniture-woodworker",
    "agent": "Benzene",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: IARC Vol. 100F Table 1.4 (Liang 2005, China) lists furniture manufacturing, median 39.3 mg/m3 (8 data sets, 618 samples); IARC-reported exposure data are T2. D3 rejected it for lack of a furniture-specific source, but this table is one. Suggest add, medium/low confidence, period past_and_current (data 1960-2003)."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005 China industry data)",
-     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
-     "locator": "Table 1.4",
-     "quote": "Furniture manufacturing 8 sets, 618 samples, median 39.3 mg/m3",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "furniture-woodworker",
    "agent": "Dichloromethane",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: Vol. 110 Table 1.2 furniture stripping 39-332 ppm; CAREX Canada names furniture refinishers. Suggest add as task_specific (stripping/refinishing only), T2, low confidence; EU has banned consumer/professional DCM strippers."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
-     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
-     "locator": "Table 1.2",
-     "quote": "Furniture stripping (USA) Stripping and rinsing using tank 39-332 ppm",
-     "opened": true
-    }
-   ]
-  },
-  {
-   "job": "furniture-woodworker",
-   "agent": "Painter (occupational)",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Borderline: Vol. 98 covers paints for furniture, but evaluated population is mostly building/vehicle painters. D3's exclusion is defensible; V2 does not press it."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 98 (2010), Painting, firefighting, shiftwork",
-     "url": "https://publications.iarc.who.int/download/mono98.pdf",
-     "locator": "Sect. 1 (paint uses, incl. furniture coatings)",
-     "quote": "paints for houses, automobiles, furniture and appliances",
-     "opened": true
-    }
-   ]
-  },
-  {
-   "job": "glass-ceramics-worker",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Cadmium as a glass colourant and 'workers are exposed' to it are confirmed from full text (no levels). 'Glazes' and the task 'glazing and decorating' are not supported: Vol. 58 covers glass only and the cited sources say nothing on ceramic glazes or enamel. Remove 'and glazes' and 'glazing', set task to batch preparation of coloured glass, or add a ceramics source. Keep low.",
-    "V2 type/tier: D3 T2 task_specific (low), V2 T2 exposure_sources (low) (Vol. 58 lists cadmium among elements to which glass workers are exposed; Vol. 100C notes cadmium pigments in glass and glazes. Agrees on tier; confidence low is right.)"
-   ]
-  },
-  {
-   "job": "glass-ceramics-worker",
-   "agent": "Asbestos (all forms)",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Use of asbestos in glassworks is confirmed, but the same source says production workers were probably not the most exposed. The link as written ('furnace melting and forming') risks overstating exposure for glass production workers; 'maintenance and repair workers were most exposed' is accurate, but 'construction and maintenance' is the source wording. Suggest: keep at low-medium with how reworded 'in glassworks, mainly construction and maintenance workers' or move to considered_not_included for production jobs.",
-    "V2 type/tier: D3 T2 task_specific, mainly_past, V2 T2 exposure_sources, mainly_past (Not in my derived list, but Vol. 58 Sect. 1 (lines on asbestos thermal insulation and protective clothing) supports it as historical. Keep; D3 is more complete than V2 here.)"
-   ]
-  },
-  {
-   "job": "glass-ceramics-worker",
-   "agent": "Formaldehyde",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Vol. 100F Table 1.1: EU glass and glass products 8000, non-metallic mineral products 23000 workers. Sector count only; D3's exclusion as minor is reasonable."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
-     "url": "https://publications.iarc.who.int/download/mono100F-29.pdf",
-     "locator": "Sect. 1.4, Table 1.1 (EU workers exposed above background)",
-     "quote": "Manufacture of glass and glass products 8000; other non-metallic mineral products 23000",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
@@ -1659,7 +1240,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1672,7 +1253,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1712,6 +1293,104 @@
    },
    "reasons": [
     "V2 missing"
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "4-Chloro-ortho-toluidine",
+   "status": "disputed",
+   "d3": {
+    "type": "task_specific",
+    "tier": "T2",
+    "confidence": "low"
+   },
+   "reasons": [
+    "V1: partly_supported",
+    "V1: Confirmed in Vol 99 summary section 5.1: 'workers in research laboratories who use this amine as a biological stain or in colorimetry'. This is the only sentence; no period, no data, research labs only. The source gives no basis for 'past_and_current'. Keep at low or drop; if kept, period should be 'unknown'.",
+    "V2 type/tier: D3 task_specific T2, past_and_current, V2 (not derived) (Supported: Vol 99 says research-laboratory workers use it as a biological stain or in colorimetry. V2 missed it. Likely rare today; consider mainly_past or low confidence (already low).)"
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Benzene",
+   "status": "disputed",
+   "d3": {
+    "type": "task_specific",
+    "tier": "T2",
+    "confidence": "low"
+   },
+   "reasons": [
+    "V1: partly_supported",
+    "V1: Full text opened: Table 1.3 lists 'Laboratory technicians' under 'Refinery' (CONCAWE data 1993-98), so refinery laboratory technicians do appear with measured benzene values, but the PDF text extraction scrambles the numbers and they cannot be read, so no level is confirmed. Data are 1990s refinery. 'how' is accurate but narrow (refinery); period 'past_and_current' not supported (mainly_past). Propose: keep only if page says 'refinery laboratory technicians, 1990s', else drop (decision 8).",
+    "V2 doubts it: D3's source is a table row 'Laboratory technicians' whose values D3 says it could not read; CAREX Canada (opened by V2) also lists laboratory technicians as exposed, but no figure. Keep at low confidence; the 'how' sentence says refinery lab technicians, which is narrower than the job."
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Ethylene oxide",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: WES Table 32: lab work is 15% of exposed workers, a named circumstance. D3 excluded all WES lab circumstances that are not the leading one; schemas.md only requires an authoritative exposure assessment, so WES qualifies as T2. Optional (shares are of exposed workers)."
+   ],
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.5, Table 32; PDF p.40",
+     "quote": "Handling or coming in contact with ethylene oxide during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "1,3-Butadiene",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: WES Table 24: lab work is the second most common circumstance (15% of exposed). Optional, same logic."
+   ],
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.7.1, Table 24; PDF p.34",
+     "quote": "Handling or coming in contact with 1,3-butadiene during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: WES Table 38: lab work is 18% of exposed workers (second most common). Optional."
+   ],
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.1, Table 38; PDF p.44",
+     "quote": "Using or coming in contact with arsenic or compounds during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "job": "lab-technician",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: WES Table 18: lab work is 27% of exposed (third circumstance); but WES does not say whether oils are untreated/mildly treated, so V2 rates this doubtful; do not add unless the explorer's agent is confirmed."
+   ],
+   "sources": [
+    {
+     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.5, Table 18; PDF p.28",
+     "quote": "Handling or coming in contact with mineral oils during lab work tasks (in any type of scientific laboratory)",
+     "verified": true
+    }
    ]
   },
   {
@@ -1893,7 +1572,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1906,7 +1585,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1919,7 +1598,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1932,7 +1611,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1945,7 +1624,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1958,7 +1637,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -1971,7 +1650,7 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2093,115 +1772,39 @@
   },
   {
    "job": "painter",
-   "agent": "Painter (maternal occupational)",
-   "status": "disputed",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 type/tier: D3 iarc_occupation T1, V2 not derived (blind) (Separate explorer entry; I did not derive it blind. Fine as T1 provided wording stays about the child's cancer, as D3 notes.)"
-   ]
-  },
-  {
-   "job": "painter",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: Second IARC quote ('Filler, sand-blasting operation') is a table-cell fragment without a clear link to silica in the text extraction; the Section 1.2 sentence is the real support.",
-    "V2 doubts it: Link supported by Vol 98/100F (sanding, sandblasting) but band 'most' is a construction-sector WES figure; overstates painters. Suggest not_quantified."
-   ]
-  },
-  {
-   "job": "painter",
-   "agent": "Lead compounds, inorganic",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 type/tier: D3 task_specific T2, V2 task_specific T2 (T3 initially) (Agree after rule check: measurements are IARC-cited (Vol 87 Table 73, Vol 98). Not a disagreement.)"
-   ]
-  },
-  {
-   "job": "painter",
-   "agent": "Formaldehyde",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: CAREX sentence about painters concerns furniture manufacturing, not construction decorating; IARC Table 1.1 gives only 'amino resin varnishes, biocide (water-based paints)' (cell fragment in text extraction). Occurrence is plausible but thinly sourced; keep low confidence.",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 doubts it: Only Vol 98 Table 1.1 (use in amino-resin varnishes, declining) and a CAREX remark; no measurement in painters. Suggest drop."
-   ]
-  },
-  {
-   "job": "painter",
-   "agent": "Solar radiation",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: No cited source names painters: IARC 100D and CAREX Canada speak of outdoor workers and construction labourers generally. Occurrence for exterior painting is inference from outdoor work (D3 says so).",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 doubts it: Band 'most' rests on an Australian construction-sector figure (86%); IARC/CAREX name outdoor/construction groups, not painters; D3 itself says interior painters have little. Suggest drop or not_quantified/low."
-   ]
-  },
-  {
-   "job": "painter",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Vol 98 lists cadmium pigments and quotes Thai spray-painter measurements (nd-5.7 ug/m3); D3 says 'Table 1.1 only'. Marginal: levels low, low confidence; optional."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 98 (2010), Painting, Table 1.1 (substances in the painting trades)",
-     "url": "https://publications.iarc.who.int/download/mono98.pdf",
-     "locator": "Table 1.1",
-     "quote": null,
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (Thai autobody study)",
-     "url": "https://publications.iarc.who.int/download/mono98.pdf",
-     "locator": "1.4.1, p. 143-144",
-     "quote": "cadmium (nd–5.7 µg/m3) and chromium (0.25–3.1 µg/m3) were reported (Vitayavirasuk et al., 2005)",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "painter",
    "agent": "Coal-tar pitch",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: Vol 98 quotes PAH measurements in painters using coal-tar paints/enamel (Korean shipyard) and pipeline coating. Niche task; D3 says 'Table 1.1 only'. Optional, low confidence."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 98 (2010), Painting, 1.4.1 (coal-tar paints)",
-     "url": "https://publications.iarc.who.int/download/mono98.pdf",
-     "locator": "1.4.1, p. 144-145",
-     "quote": "In a shipyard in the Republic of Korea, painters using coal-tar paints were exposed to concentrations of total polycyclic aromatic hydrocarbons",
-     "verified": true
-    }
+    "added from V2; V1 check of the addition: missing"
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Vinyl chloride",
+   "status": "disputed",
+   "d3": {
+    "type": "task_specific",
+    "tier": "T2",
+    "confidence": "high"
+   },
+   "reasons": [
+    "V1: Confirmed. Applies mainly to PVC polymerisation; the job profile includes 'PVC worker'.",
+    "V2 type/tier: D3 task_specific T2, V2 exposure_sources T2 (Minor: Vol 100F names PVC plants and PVC-processing plants, i.e. a place not a task. Either label is defensible.)"
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Dichloromethane",
+   "status": "disputed",
+   "d3": {
+    "type": "exposure_sources",
+    "tier": "T2",
+    "confidence": "low"
+   },
+   "reasons": [
+    "V1: partly_supported",
+    "V1: IARC says concentrations 'exceeding 1000 mg/m3 were recorded in ... the manufacture of plastics and synthetic fibres' (1980s-90s), which is plastics/fibre production, not moulding or lay-up. Keep low and mainly_past, or drop for composites/moulding tasks.",
+    "V2 type/tier: D3 exposure_sources T2, mainly_past (>1000 mg/m3 in plastics/fibre manufacture, 1980s-90s), V2 task_specific T2, current (polyurethane manufacture, 8 ppm TWA mixing and heating ingredients, Fairfax & Porter 2006) (Vol 110 Table 1.2 also gives a recent polyurethane-manufacture measurement, so a current period is supportable for foam workers.)"
    ]
   },
   {
@@ -2215,140 +1818,85 @@
    },
    "reasons": [
     "V1: partly_supported",
-    "V1: The Vol 136 Q&A supports occupational exposure 'in the production of acrylonitrile and its use in polymer production' (mentions ABS), i.e. polymer plants. It does not describe moulders, laminators or fabricators. 'task_specific' is not supported for this job; propose dropping it here (the link belongs on chemical-plant-operator) or changing to exposure_sources T2 low with how limited to polymer production."
+    "V1: The Vol 136 Q&A supports occupational exposure 'in the production of acrylonitrile and its use in polymer production' (mentions ABS), i.e. polymer plants. It does not describe moulders, laminators or fabricators. 'task_specific' is not supported for this job; propose dropping it here (the link belongs on chemical-plant-operator) or changing to exposure_sources T2 low with how limited to polymer production.",
+    "V2 type/tier: D3 task_specific T2 (Q&A source), V2 exposure_sources T2 (Source is polymer production, not moulding; the Vol 136 monograph says exposures are lowest in resin production. Task label is not supported; use exposure_sources and low confidence.)"
    ]
   },
   {
-   "job": "plumber-pipefitter",
-   "agent": "Lead compounds, inorganic",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: 'Lead pipes' in the how sentence is not in the cited sources (WES: 'doing plumbing work'; CAREX 26,000 plumbers).",
-    "V2 doubts it: Supported by CAREX Canada (plumbers 26,000 exposed) but period 'past_and_current' and confidence 'high' look too strong given the decline of lead pipe and lead solder (Vol 87). Suggest mainly_past or medium.",
-    "V2 type/tier: D3 exposure_sources T2, past_and_current, high, V2 exposure_sources T2, mainly_past, low (Vol 87 describes the use only and says it declined; CAREX is the better source D3 found.)"
-   ]
-  },
-  {
-   "job": "plumber-pipefitter",
-   "agent": "Welding fumes",
+   "job": "plastics-composites-worker",
+   "agent": "Cadmium & cadmium compounds",
    "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
-    "confidence": "medium"
+    "confidence": "low"
    },
    "reasons": [
-    "V1: IARC Vol. 118 names plumbers as job titles judged to involve welding tasks (occasional welders). The WES lead-welding row (10% of lead-exposed workers) and the CAREX labourers sentence do not concern plumbers; brazing/soldering not evaluated separately.",
-    "V2 doubts it: IARC Vol 118 states welding frequency in plumbers/pipefitters is 'not normally clear' and excludes them; Table 1.5 does not report plumbers. Link rests on task description. Suggest drop, or low confidence not_quantified (D3 says medium)."
+    "V1: IARC Vol 100C section 1.5.2 lists 'polyvinylchloride compounding' among occupations with highest potential cadmium exposure; no period or compound given (already noted). Keep low.",
+    "V2 doubts it: Source only lists 'polyvinylchloride compounding' among occupations with highest potential exposure; no period, compounds or job-level data. Cadmium PVC stabilisers are largely phased out. Keep only as low confidence/mainly_past or drop."
    ]
   },
   {
-   "job": "printer",
-   "agent": "1,2-Dichloropropane",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
+   "job": "plastics-composites-worker",
+   "agent": "N,N-Dimethylformamide",
+   "status": "candidate_addition",
    "reasons": [
-    "V1: Fully supported. mainly_past and the caveat about use outside Japan are correct. 'Offset presses ... small enclosed rooms' fits the Osaka offset colour proof-printing room (Section 2.1.1). Zh matches en.",
-    "V2 type/tier: D3 T2, V2 T2 (consider T1-like strength) (Vol. 110 evaluates the Osaka printing-plant cluster directly; strong. No change needed.)"
-   ]
-  },
-  {
-   "job": "printer",
-   "agent": "Mineral oils, untreated/mildly treated",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Mineral oil mist at presses is confirmed, with current-era measurements (0.3-3 mg/m3) as well as the 1947-62 New York figure. But Vol. 100F's Group 1 is untreated or mildly treated oils, and no source says the press oils or ink oils in printing were of that kind (the D3 note admits this). The type/tier T2 link to the Group 1 agent is therefore only partly demonstrated.",
-    "V1: Proposal: keep at medium or downgrade to low and add the sentence 'it is not known whether press oils were untreated or mildly treated' in how; or drop if the coordinator requires agent-specific evidence."
+    "V2 found it, D3 lacks it: Vol 115 lists measured airborne DMF in polyurethane production (mean 11.9 mg/m3, China) and synthetic leather/resin production; polyurethane foam is a named task in the job profile. T2, task_specific, current. Medium-low confidence (production plants rather than all foam makers)."
+   ],
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
+     "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
+     "locator": "Table of airborne DMF by workplace; PDF p.7",
+     "quote": "Polyurethane production",
+     "verified": true
+    }
    ]
   },
   {
    "job": "printer",
    "agent": "Tetrachloroethylene",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: CAREX Canada: printing and related support activities among largest industrial groups; printing press operators among largest occupational groups (11,000 exposed in Canada). Suggest add, T2, low."
-   ],
-   "sources": [
-    {
-     "citation": "CAREX Canada, Tetrachloroethylene profile",
-     "url": "https://www.carexcanada.ca/profile/tetrachloroethylene/",
-     "locator": "Occupational Exposures",
-     "quote": "printing press operators",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "printer",
    "agent": "Benzene",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: D3 rejected (no current printing source). Vol. 100F Table 1.4 (China printing industry, median 6.5 mg/m3, 8 sets) and CAREX Canada ('printers') document some exposure; levels low. Optional, low confidence."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005 China industry data)",
-     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
-     "locator": "Table 1.4",
-     "quote": "Printing industry 8 sets, 6416 samples, median 6.5 mg/m3",
-     "opened": true
-    },
-    {
-     "citation": "CAREX Canada, Benzene profile",
-     "url": "https://www.carexcanada.ca/profile/benzene/",
-     "locator": "Occupational Exposures",
-     "quote": "printers",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "printer",
    "agent": "Lead compounds, inorganic",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: Vol. 87 Sect. 1.4.3 lists 'painting and printing industries' and newspaper printers (hot-metal type); mainly past. Suggest add, period mainly_past, low."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
-     "url": "https://publications.iarc.who.int/download/mono87.pdf",
-     "locator": "Sect. 1.4.3",
-     "quote": "newspaper printers",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "printer",
    "agent": "Chromium(VI) compounds",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: CAREX Canada industry list in Vol. 100C: printing and support activities. Weak (industry list only), optional."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI)",
-     "url": "https://publications.iarc.who.int/download/mono100C-9.pdf",
-     "locator": "Sect. 1.5.2",
-     "quote": "Industries in which exposure occurred include: printing and support activities",
-     "opened": true
-    }
+    "added from V2; V1 check of the addition: missing"
+   ]
+  },
+  {
+   "job": "quarry-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "status": "disputed",
+   "d3": {
+    "type": "task_specific",
+    "tier": "T2",
+    "confidence": "high"
+   },
+   "reasons": [
+    "V1: CAREX Canada ('strongest link in quarry and granite workers') and IARC Table 1.2 confirmed. WES 97.1% is for the combined metal-ore + other mining/quarrying group (n=158, 75% 'other mining and quarrying'), a good match for quarrying.",
+    "V2 type/tier: D3 task_specific T2, band most (sector), V2 exposure_sources T2 (WES sector-level 97.1% is not job-specific, but Vol 100C Table 1.2/1.3 (quarries, crushing, UK silica-sand quarries 0.09 mg/m3) plus WES task 'working in mine yards or in open pits or quarries' support the link. Type label minor.)"
    ]
   },
   {
@@ -2362,7 +1910,25 @@
    },
    "reasons": [
     "V1: partly_supported",
-    "V1: WES gives only a sector figure (8.6% vs 1.7%, 'any level') and no circumstance for quarries; 'Some rock contains asbestos' is not in the source. Propose reword how to 'about 1 in 12 workers in the mining and quarrying sector surveyed were probably exposed; the source does not say how', or drop; T2 low is generous for a sector tick."
+    "V1: WES gives only a sector figure (8.6% vs 1.7%, 'any level') and no circumstance for quarries; 'Some rock contains asbestos' is not in the source. Propose reword how to 'about 1 in 12 workers in the mining and quarrying sector surveyed were probably exposed; the source does not say how', or drop; T2 low is generous for a sector tick.",
+    "V2 doubts it: Rests on the WES sector figure (8.6% of metal-ore and other mining/quarrying workers; n=158) and a NIOSH estimate for 'some mineral commodities'; geology dependent and not specific to quarries of aggregate or dimension stone. Low confidence is right; consider dropping."
+   ]
+  },
+  {
+   "job": "quarry-worker",
+   "agent": "Solar radiation",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: CAREX Canada solar UV profile names open-pit mining among job categories with potential for exposure. Qualitative only; D3 excluded it for lack of a job-specific source. Optional, low confidence (surface quarry work only)."
+   ],
+   "sources": [
+    {
+     "citation": "CAREX Canada, Solar UV radiation profile",
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "locator": "Occupational exposures overview",
+     "quote": "Other job categories with a potential for exposure to solar UVR include logging, fishing, open-pit mining",
+     "verified": true
+    }
    ]
   },
   {
@@ -2375,7 +1941,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2388,7 +1954,7 @@
     "confidence": "high"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2401,7 +1967,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2414,7 +1980,7 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1 missing"
+    "V2 missing"
    ]
   },
   {
@@ -2444,48 +2010,8 @@
    ]
   },
   {
-   "job": "road-paver",
-   "agent": "Solar radiation",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: No cited source names road pavers' sun exposure (CAREX lists 'road building and maintenance' only as other categories with potential exposure); band rests on AWES only (unverified).",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 type/tier: D3 exposure_sources T2, band 'most', V2 exposure_sources T2 (Supported by CAREX Canada listing road building; the 'most' band is the Australian construction-sector figure, not paver-specific.)"
-   ]
-  },
-  {
-   "job": "road-paver",
-   "agent": "Lead compounds, inorganic",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Period 'mainly_past' conflicts with the evidence: WES Table 46 is a 2022-23 survey result (current practice). Proposed: past_and_current.",
-    "V2 doubts it: Only an EU WES sector figure (specialised construction); no road-paving source. Suggest drop."
-   ]
-  },
-  {
-   "job": "road-paver",
-   "agent": "Bitumens, straight-run (road paving)",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Vol 103 evaluated road paving (2B); explorer has no straight-run paving entry, only the mastic-asphalt entry, which is the wrong agent for pavers. D3 records the evaluation in iarc_notes; I agree with that handling and withdraw my link to the mastic entry."
-   ],
-   "sources": []
-  },
-  {
-   "job": "roofer",
-   "agent": "Asbestos (all forms)",
+   "job": "rubber-worker",
+   "agent": "Benzene",
    "status": "disputed",
    "d3": {
     "type": "task_specific",
@@ -2493,55 +2019,8 @@
     "confidence": "medium"
    },
    "reasons": [
-    "V1: partly_supported",
-    "V1: Sources only say asbestos is among 'other exposures' for roofers (IARC 100F-17, sentence in the coal-tar roofing section) and that asbestos is used in roofing (CAREX). The 'removing or cutting old asbestos roof sheets' mechanism is not in any cited source.",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 type/tier: D3 task_specific T2, V2 exposure_sources T2 (Minor: depends whether old-roof tear-off is treated as a task.)"
-   ]
-  },
-  {
-   "job": "roofer",
-   "agent": "Solar radiation",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: No source names roofers' sun exposure; IARC 100D gives a generic outdoor-worker dose, WES Table 1 only lists 'reflective surfaces (…roofing iron…)' as a circumstance for all solar-exposed workers.",
-    "V1: Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified.",
-    "V2 doubts it: Sector-level only (construction); plausible but no roofer-specific source; keep at low confidence or not_quantified."
-   ]
-  },
-  {
-   "job": "roofer",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: 'Cutting tiles and sheets with a saw or grinder' is not in any cited source (D3 notes it comes from D2). Supported part: IARC lists silica among roofers' exposures and Vol. 100C Table 1.2 lists 'filling and granule application' in asphalt and roofing felt.",
-    "V2 type/tier: D3 task_specific T2, band 'most', V2 exposure_sources T2 low (Vol 100F only names silica for roofers in passing; 'most' is the construction-sector WES figure and overstates.)"
-   ]
-  },
-  {
-   "job": "roofer",
-   "agent": "Lead compounds, inorganic",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: Support is a single WES Table 46 row (handling lead flashing when roofing, 3% of lead-exposed workers); low confidence appropriate.",
-    "V2 doubts it: Only an EU WES sector figure (specialised construction); no IARC/CAREX source names roofers for lead. Suggest drop."
+    "V1: Second source locator should be Section 2 intro / 2.2.3 (leukaemia 'attributable to exposure to solvents, particularly benzene'), not 'Section 1.4'. Quote 'benzene and leukaemia' is a parenthetical in Section 2 intro. Content confirmed.",
+    "V2 type/tier: D3 task_specific T2, past_and_current, V2 exposure_sources T2, mainly_past (Vol 100F rubber links leukaemia to solvents 'particularly benzene' in older studies; CAREX Canada lists rubber workers among exposed occupations. No current benzene data for rubber solvents. Task link (gluing) is reasonable but period 'mainly_past' is better supported.)"
    ]
   },
   {
@@ -2556,6 +2035,21 @@
    "reasons": [
     "V1: partly_supported",
     "V1: Source only says 4-aminobiphenyl 'has been used in the past as a rubber antioxidant' and that 'No exposure measurements are available'. No exposure of rubber workers is described, so T2 (exposure data) is not met. Proposed fix: drop, or downgrade to T3 with how reworded to 'historical use as antioxidant; no measurements'."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "2-Mercaptobenzothiazole",
+   "status": "disputed",
+   "d3": {
+    "type": "task_specific",
+    "tier": "T2",
+    "confidence": "low"
+   },
+   "reasons": [
+    "V1: partly_supported",
+    "V1: The statement is a bracketed Working Group inference ('would be associated with jobs identified within the compounding area ... higher in jobs before curing'), not measured exposure of rubber users; measured data are from the Welsh 2-MBT production plant. Locator is Section 1.4 (occupational exposure), cohort description. Keep at low confidence with how stating it is an IARC Working Group judgement, or drop.",
+    "V2 type/tier: D3 task_specific T2, confidence low, V2 task_specific T2 (Agree. The only job-level statement is a Working Group note; measured data come from MBT production plants. Keep low confidence.)"
    ]
   },
   {
@@ -2587,107 +2081,49 @@
    ]
   },
   {
-   "job": "shipyard-worker",
-   "agent": "Welding fumes",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "shipyard-worker",
-   "agent": "UV emissions from welding",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "shipyard-worker",
+   "job": "rubber-worker",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
+    "type": "exposure_sources",
+    "tier": "T3",
+    "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "shipyard-worker",
-   "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "shipyard-worker",
-   "agent": "Nickel compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: IARC Section 2.4 reports high asbestos exposure estimated semiquantitatively in a German cohort (Straif 2000a); source of asbestos is not described. T3 and low confidence are appropriate; period mainly_past is plausible.",
+    "V2 doubts it: D3 source (Vol 100F rubber, epidemiology section) reports a lung-cancer association with 'high exposure levels for asbestos' in a German cohort. That is a risk finding, not an exposure measurement or exposure assessment, so T3 (measurement) is not met and the source of asbestos in plants is not described. Suggest dropping or moving to notes."
    ]
   },
   {
    "job": "shipyard-worker",
    "agent": "Lead compounds, inorganic",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
-   ]
-  },
-  {
-   "job": "shipyard-worker",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Both sources are general (welding of steel; lead in paints). Neither names shipyards, ship repair or blasting of lead paint. The how sentence is plausible but is the D3 author's chain of inference.",
+    "V1: Proposed fix: drop or keep at low with 'IARC lists steel welding or cutting among workplaces with potentially high lead levels, and lead compounds as paint ingredients'. Under item 8 I recommend dropping.",
+    "V2 doubts it: Supported (Vol. 98 shipyard lead-paint removal measurements; Vol. 87 s.1.4.3). Low confidence is understated; arguably medium. Not doubtful."
    ]
   },
   {
    "job": "shipyard-worker",
    "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V1 missing"
+    "V1: partly_supported",
+    "V1: Both sources say arsenic compounds were used as antifouling agents in paints. Neither says shipyard workers were exposed, or that old coats release arsenic when scraped or blasted; that is the D3 author's inference.",
+    "V1: Proposed fix: drop (item 8), or keep at low and reword to 'arsenic compounds were used as antifouling agents in paint (IARC)', with no claim of exposure measurement.",
+    "V2 doubts it: Cited sources say arsenic is used in antifouling paints (Vol. 100C s.1.3; Vol. 100F painter table). That is product occurrence, not measured or documented worker exposure in shipyards; no shipyard measurement found. D3 marks low/mainly_past; I would downgrade to considered_not_included unless a shipyard source is found."
    ]
   },
   {
@@ -2743,83 +2179,10 @@
   },
   {
    "job": "shoe-leather-worker",
-   "agent": "Leather dust",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: Prevalence not_quantified is correct (WES gives 0.7% of all workers across sectors, and no share of shoe workers).",
-    "V1: Polish factory range 0.12-0.91 mg/m3 confirmed (Vol. 100C 1.4.2).",
-    "V1: The 'how' mentions cutting; WES lists 'roughing, scouring, finishing or cutting the leather' (24%), so cutting is supported.",
-    "V2 type/tier: D3 T2 exposure_sources, V2 T1 iarc_occupation (Vol. 100C: boot and shoe manufacture/repair evaluated as an occupation (causal for sinonasal cancer); same reasoning as wood dust. D3 keeps the occupation evaluation in iarc_notes.)"
-   ]
-  },
-  {
-   "job": "shoe-leather-worker",
-   "agent": "Formaldehyde",
-   "status": "rejected",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: not_supported",
-    "V1: The only text support is a 1981 sentence that formaldehyde 'may also occur' in tanning finishing departments, plus CAREX EU headcounts (9000 footwear, 6000 leather) from 1990-93. This is exactly the 'tick in a table' case in decisions-d3 item 8. No task, level or shoe/bag-worker-specific exposure is documented.",
-    "V1: Source 1 as cited is the furniture row of the Vol. 100F table (quote is about furniture) and source 2 is the leather-dust quote; neither supports formaldehyde in this job. Tanning and dyeing hides is also not what a shoe, bag and leather goods worker does.",
-    "V1: Proposed fix: drop the link (list under considered_not_included with the reason), or, if the coordinator wants to keep a footwear signal, reword to 'footwear and leather-goods manufacture' with the CAREX EU numbers as sector headcount only and cite the correct table rows.",
-    "V2 type/tier: D3 T2 task_specific (low), V2 T2 exposure_sources (Only support found is Vol. 100F Table 1.1 (EU footwear 9000 workers); a sector count, so type and low confidence are fine.)"
-   ]
-  },
-  {
-   "job": "shoe-leather-worker",
-   "agent": "Trichloroethylene",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Full text confirms TCE was measured in Chinese footwear manufacture (29% of 12,412 measurements; shoe-makers 7442 task-based mean 2.2 mg/m3, far below electronics assemblers 171.8). So the exposure occurs but at low level; 'used in cleaning and glue-related solvents' is not stated in the paper (it says TCE was a degreasing/cleaning agent in general). Remove 'glue-related' or find a footwear-specific source.",
-    "V1: Share of measurements is not prevalence; the link stays T3, confidence low. Recommend keeping as low with the reworded how: 'TCE was measured in Chinese footwear factories, at low levels compared with electronics' (zh likewise).",
-    "V1: Also 'how' says used in cleaning of shoes: the paper says only that footwear was the largest source of measurements. Task 'applying adhesives and primers' is not supported; 'cleaning/degreasing' is the better task.",
-    "V2 doubts it: D3 has task_specific T3, low. V2 found no TCE source for shoe/leather work in Vol. 106 or CAREX Canada (not examined D3's cited paper); V1 should confirm the T3 study or drop."
-   ]
-  },
-  {
-   "job": "shoe-leather-worker",
    "agent": "Dichloromethane",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: Vol. 110 Sect. 1.3.2: full-shift exposures above 100 mg/m3 'thought to have occurred' in certain jobs in the footwear industries (IARC 1999). Historical; suggest add as low-confidence T2, mainly_past."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 110 (2017), Dichloromethane",
-     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
-     "locator": "Sect. 1.3.2",
-     "quote": "Full-shift exposures to dichloromethane at concentrations exceeding 100 mg/m3 were thought to have occurred ... in certain jobs in the ... footwear industries",
-     "opened": true
-    }
-   ]
-  },
-  {
-   "job": "stone-worker",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: CAREX Europe quote (87% of silica-exposed workers in construction) says nothing about stone cutting; weak supporting source. Tier T2 ok (IARC Table 1.2 'monumental stone cutting'); engineered-stone detail rests on Fazio 2025 (T3-type) as the notes say.",
-    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T3 initially (Agree T2 (IARC Table 1.2 monumental stone cutting; Table 1.3); engineered-stone shop data (Georgia, 53% of samples above 50 ug/m3) is T3 support. Same single link; D3 correctly leaves out styrene, formaldehyde, radon (no source).)"
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {

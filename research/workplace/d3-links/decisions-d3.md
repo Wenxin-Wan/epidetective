@@ -39,3 +39,14 @@ data assembly and the pages.
    them from full text, plus general protection guidance and a pointer to related jobs.
 10. **Night work for drivers:** keep at low confidence unless a job-level source (e.g. Eurostat
     night-work shares by occupation) is found.
+
+## Added after reconciliation of construction and manufacturing
+11. **A sector figure must describe the job's own setting.** The EU-OSHA WES asbestos figure for
+    civil engineering (6.7%) does not describe building trades (labourers, electricians, plumbers,
+    carpenters), so those bands are `not_quantified`; the CAREX Canada sources naming the trades stay.
+12. **Coal-tar pitch for roofers and road pavers is T2, high confidence** (type `exposure_sources`):
+    IARC evaluated coal-tar pitch as an agent; roofing and paving are the documented exposure
+    circumstances behind that evaluation, not an evaluation of the occupation itself.
+13. **Unverified IARC group numbers are not published.** An `iarc_notes` entry whose group number
+    is not confirmed from an opened source (e.g. boot and shoe manufacture and repair) shows the
+    evaluation without the group until the V1 check of additions confirms it.

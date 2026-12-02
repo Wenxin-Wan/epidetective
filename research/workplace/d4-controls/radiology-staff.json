@@ -1,0 +1,530 @@
+{
+ "_about": "Research agent D4-health-outdoor, 2 December 2026. Controls per task, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Entries marked verified:false rest on common practice or sources that could not be read in this session.",
+ "job": "radiology-staff",
+ "job_name": {
+  "en": "Radiographer and radiology staff",
+  "zh": "放射科技师、介入放射人员"
+ },
+ "top3": [
+  {
+   "en": "Your employer must apply the three principles: every exposure justified, doses as low as reasonably achievable, and individual dose limits (20 mSv a year in the EU).",
+   "zh": "用人单位必须遵守三项原则：每次照射有正当理由、剂量合理可行尽量低、遵守个人剂量限值（欧盟年有效剂量限值20 mSv）。",
+   "level": "administrative",
+   "source": {
+    "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+    "url": "https://publications.europa.eu/resource/celex/32013L0059",
+    "locator": "Arts 5, 9, 38, 41, 44, 45",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Rooms and equipment should be shielded, with marked controlled areas; time, distance and shielding come before aprons.",
+   "zh": "机房和设备应有屏蔽并标明控制区；先靠时间、距离和屏蔽，其次才是铅衣。",
+   "level": "engineering",
+   "source": {
+    "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+    "url": "https://publications.europa.eu/resource/celex/32013L0059",
+    "locator": "Arts 5, 9, 38, 41, 44, 45",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Wear your dosimeter whenever you may be exposed, and ask to see your dose records and your medical surveillance results.",
+   "zh": "可能受照时一定佩戴剂量计，并有权查看剂量记录和健康监护结果。",
+   "level": "administrative",
+   "source": {
+    "citation": "中华人民共和国职业病防治法（2018年第四次修正）全文，国家职业病防治院（中国疾控中心职业卫生所）转载",
+    "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+    "locator": "第五、二十、二十二、二十三、二十五、三十四、三十五、三十六、三十九条",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "xray-ct"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Justify every exposure: no examination or procedure without a benefit that outweighs the harm, and use methods without radiation (ultrasound, MRI) where they do the job.",
+      "zh": "每次照射都要有正当理由：获益不大于危害的检查不做，能用无辐射方法（超声、磁共振）的就不用射线。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Shielding of rooms and equipment, marked supervised and controlled areas, and signs.",
+      "zh": "机房和设备屏蔽，划定并标示监督区和控制区。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep doses as low as reasonably achievable (optimisation): plan the work, limit time near the source, keep distance.",
+      "zh": "把剂量保持在合理可行的尽可能低（最优化）：事先规划、减少靠近射线源的时间、保持距离。"
+     },
+     {
+      "en": "Wear your personal dosimeter, check your dose results, and have the medical surveillance the employer must arrange for classified workers.",
+      "zh": "佩戴个人剂量计，查看剂量结果，并接受用人单位为放射工作人员安排的医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Lead aprons and other shielding garments reduce the dose to covered organs; they do not replace distance and time.",
+      "zh": "铅衣等防护服能降低被覆盖器官的剂量，不能代替距离和时间控制。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5, 9, 38, 41, 44, 45",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+     "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法（2018年第四次修正）全文，国家职业病防治院（中国疾控中心职业卫生所）转载",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第五、二十、二十二、二十三、二十五、三十四、三十五、三十六、三十九条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三、四、十、十六、十七、十九、二十、三十、三十一条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "fluoro-interventional"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Justify every exposure: no examination or procedure without a benefit that outweighs the harm, and use methods without radiation (ultrasound, MRI) where they do the job.",
+      "zh": "每次照射都要有正当理由：获益不大于危害的检查不做，能用无辐射方法（超声、磁共振）的就不用射线。"
+     },
+     {
+      "en": "Use the lowest dose-rate and shortest fluoroscopy time that gets the answer.",
+      "zh": "在能得到结果的前提下用最低剂量率和最短透视时间。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Shielding of rooms and equipment, marked supervised and controlled areas, and signs.",
+      "zh": "机房和设备屏蔽，划定并标示监督区和控制区。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep doses as low as reasonably achievable (optimisation): plan the work, limit time near the source, keep distance.",
+      "zh": "把剂量保持在合理可行的尽可能低（最优化）：事先规划、减少靠近射线源的时间、保持距离。"
+     },
+     {
+      "en": "Wear your personal dosimeter, check your dose results, and have the medical surveillance the employer must arrange for classified workers.",
+      "zh": "佩戴个人剂量计，查看剂量结果，并接受用人单位为放射工作人员安排的医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Lead aprons and other shielding garments reduce the dose to covered organs; they do not replace distance and time.",
+      "zh": "铅衣等防护服能降低被覆盖器官的剂量，不能代替距离和时间控制。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     },
+     {
+      "en": "Wear a dosimeter under and one over the apron where the employer provides two; protect eyes if the dose to the lens is high.",
+      "zh": "如用人单位配发两个剂量计，围裙内外各戴一个；晶状体剂量高时要保护眼睛。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5, 9, 38, 41, 44, 45",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+     "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法（2018年第四次修正）全文，国家职业病防治院（中国疾控中心职业卫生所）转载",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第五、二十、二十二、二十三、二十五、三十四、三十五、三十六、三十九条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三、四、十、十六、十七、十九、二十、三十、三十一条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "brachy-radiotherapy"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Justify every exposure: no examination or procedure without a benefit that outweighs the harm, and use methods without radiation (ultrasound, MRI) where they do the job.",
+      "zh": "每次照射都要有正当理由：获益不大于危害的检查不做，能用无辐射方法（超声、磁共振）的就不用射线。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Shielding of rooms and equipment, marked supervised and controlled areas, and signs.",
+      "zh": "机房和设备屏蔽，划定并标示监督区和控制区。"
+     },
+     {
+      "en": "Remote afterloading and interlocked doors so nobody is in the room during treatment.",
+      "zh": "后装治疗用远程控制，机房门联锁，治疗时室内无人。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep doses as low as reasonably achievable (optimisation): plan the work, limit time near the source, keep distance.",
+      "zh": "把剂量保持在合理可行的尽可能低（最优化）：事先规划、减少靠近射线源的时间、保持距离。"
+     },
+     {
+      "en": "Wear your personal dosimeter, check your dose results, and have the medical surveillance the employer must arrange for classified workers.",
+      "zh": "佩戴个人剂量计，查看剂量结果，并接受用人单位为放射工作人员安排的医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Lead aprons and other shielding garments reduce the dose to covered organs; they do not replace distance and time.",
+      "zh": "铅衣等防护服能降低被覆盖器官的剂量，不能代替距离和时间控制。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5, 9, 38, 41, 44, 45",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+     "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法（2018年第四次修正）全文，国家职业病防治院（中国疾控中心职业卫生所）转载",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第五、二十、二十二、二十三、二十五、三十四、三十五、三十六、三十九条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三、四、十、十六、十七、十九、二十、三十、三十一条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "mobile-radiography"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Justify every exposure: no examination or procedure without a benefit that outweighs the harm, and use methods without radiation (ultrasound, MRI) where they do the job.",
+      "zh": "每次照射都要有正当理由：获益不大于危害的检查不做，能用无辐射方法（超声、磁共振）的就不用射线。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Shielding of rooms and equipment, marked supervised and controlled areas, and signs.",
+      "zh": "机房和设备屏蔽，划定并标示监督区和控制区。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep doses as low as reasonably achievable (optimisation): plan the work, limit time near the source, keep distance.",
+      "zh": "把剂量保持在合理可行的尽可能低（最优化）：事先规划、减少靠近射线源的时间、保持距离。"
+     },
+     {
+      "en": "Wear your personal dosimeter, check your dose results, and have the medical surveillance the employer must arrange for classified workers.",
+      "zh": "佩戴个人剂量计，查看剂量结果，并接受用人单位为放射工作人员安排的医学监护。"
+     },
+     {
+      "en": "At the bedside, clear the area, stand behind the beam and as far as the cable allows, and warn people nearby.",
+      "zh": "床旁摄片时清场，站在射线束之外、尽量远离，并提醒附近人员。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Lead aprons and other shielding garments reduce the dose to covered organs; they do not replace distance and time.",
+      "zh": "铅衣等防护服能降低被覆盖器官的剂量，不能代替距离和时间控制。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5, 9, 38, 41, 44, 45",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+     "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法（2018年第四次修正）全文，国家职业病防治院（中国疾控中心职业卫生所）转载",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第五、二十、二十二、二十三、二十五、三十四、三十五、三十六、三十九条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三、四、十、十六、十七、十九、二十、三十、三十一条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Radioiodines, incl. iodine-131"
+    ],
+    "task": "nuclear-medicine"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Prepare radioactive drugs in a shielded, ventilated cabinet or isolator in a controlled area.",
+      "zh": "在控制区的屏蔽通风柜或隔离器中配制放射性药物。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Individual monitoring, area monitoring and contamination checks; the employer classifies workers and arranges medical surveillance.",
+      "zh": "个人监测、场所监测和污染检查；用人单位对工作人员分类并安排医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, gown and tongs or handling tools keep material off skin; they do not stop gamma radiation.",
+      "zh": "手套、隔离衣和夹持工具防止沾污皮肤；挡不住伽马射线。",
+      "verified": false,
+      "note": "Common practice; not stated in the sources read."
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+     "url": "https://publications.europa.eu/resource/celex/32013L0059",
+     "locator": "Arts 5, 9, 38, 41, 44, 45",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+     "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2013/59/Euratom",
+   "url": "https://osha.europa.eu/en/legislation/directives/directive-2013-59-euratom-protection-against-ionising-radiation",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "US NRC (via eCFR)",
+   "title": "10 CFR Part 20, radiation protection",
+   "url": "https://www.ecfr.gov/current/title-10/part-20",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA",
+   "title": "Occupational Safety and Health Administration",
+   "url": "https://www.osha.gov/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国家疾控中心职业卫生所",
+   "title": "中华人民共和国职业病防治法全文",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "Directive 2013/59/Euratom sets justification, optimisation and dose limitation as principles (Art. 5), an effective-dose limit of 20 mSv a year for occupational exposure (Art. 9), individual monitoring of category A workers (Art. 41) and medical surveillance (Art. 45). Directive 2004/37/EC applies only to the carcinogens it covers.",
+   "zh": "指令2013/59/Euratom规定正当化、最优化和剂量限制三原则（第5条）、职业照射年有效剂量限值20 mSv（第9条）、A类工作人员个人监测（第41条）和医学监护（第45条）。指令2004/37/EC只适用于其覆盖的致癌物。"
+  },
+  "us": {
+   "en": "OSHA's ionizing radiation standard (29 CFR 1910.1096) sets dose limits for restricted areas, but employers regulated by the Nuclear Regulatory Commission or by certain states follow other rules (1910.1096(i)(1)); many hospital X-ray settings are governed by state rules (not read). Under the general duty clause the employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1); text not read in this session).",
+   "zh": "OSHA电离辐射标准（29 CFR 1910.1096）规定了限制区的剂量限值，但受美国核管会或部分州监管的雇主适用其他规则（1910.1096(i)(1)）；许多医院X射线场所由州规定管理（未读）。雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款；本次未读原文）。"
+  },
+  "cn": {
+   "en": "The employer must provide protective equipment and alarms in radiation workplaces and make sure exposed workers wear personal dosimeters (Occupational Diseases Law, Art. 25); signs, interlocks and alarms are required at radiation sites (Workplace Provisions, Art. 17) and health examinations follow the radiation worker rules (Art. 30).",
+   "zh": "放射工作场所用人单位必须配置防护设备和报警装置，并保证接触放射线的工作人员佩戴个人剂量计（《职业病防治法》第二十五条）；放射场所须设放射性标志、联锁和报警（《工作场所职业卫生管理规定》第十七条），健康检查按放射工作人员规定进行（第三十条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "Council Directive 2013/59/Euratom (basic safety standards), EU Publications Office",
+   "url": "https://publications.europa.eu/resource/celex/32013L0059",
+   "locator": "Arts 5, 9, 38, 41, 44, 45",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+   "locator": "(b) limits in restricted areas; (i)(1) NRC and Agreement-State employers governed by other rules; (i) instruction",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "中华人民共和国职业病防治法（2018年第四次修正）全文，国家职业病防治院（中国疾控中心职业卫生所）转载",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "locator": "第五、二十、二十二、二十三、二十五、三十四、三十五、三十六、三十九条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十七、十九、二十、三十、三十一条",
+   "quote": null,
+   "verified": true
+  }
+ ],
+ "notes": "Directive 2013/59/Euratom was read via the Publications Office; arts 5, 9, 41, 44, 45 quoted from the text. Chinese Art. citations read (law via nirp.chinacdc.cn copy; Provisions via gov.cn). The radiation protection measures for each procedure type beyond the principles are common practice and flagged verified:false. Radioiodine link is low confidence in D3 and may be pruned."
+}
