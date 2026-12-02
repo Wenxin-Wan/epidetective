@@ -57,10 +57,52 @@ def main():
         job = d3["job"]
         v1 = load(os.path.join(R, "verify", "v1-%s.json" % job))
         v2 = load(os.path.join(R, "verify", "v2-%s.json" % job))
-        v1_by_agent = {e.get("agent"): e for e in items(v1)}
-        diff = (v2 or {}).get("diff", {}) if isinstance(v2, dict) else {}
-        doubtful = {e.get("agent"): e for e in diff.get("extra_in_d3", [])}
-        typetier = {e.get("agent"): e for e in diff.get("type_or_tier", [])}
+        # A reconciliation file (verify/reconcile-<job>.json, see BRIEF-RECONCILE.md) is the
+        # final word for its job: keep/fix -> confirmed, drop -> rejected, add -> needs its own
+        # V1 check (verify/v1add-<job>.json) before it counts as confirmed.
+        rec = load(os.path.join(R, "verify", "reconcile-%s.json" % job))
+        if isinstance(rec, dict):
+            v1add = {e.get("agent"): e for e in items(load(os.path.join(R, "verify", "v1add-%s.json" % job)))
+                     if isinstance(e, dict)}
+            rec_by_agent = {e.get("agent"): e for e in items(rec) if isinstance(e, dict)}
+            for link in items(d3):
+                agent = link.get("agent")
+                key = "%s|%s" % (job, agent)
+                r = rec_by_agent.get(agent)
+                if r is None:
+                    st, reasons = "disputed", ["link not covered by the reconciliation file"]
+                elif r.get("final") == "pending_v1":
+                    a = v1add.get(agent)
+                    verdict = (a or {}).get("verdict")
+                    st = ("confirmed" if verdict in ("supported", "partly_supported") else
+                          "rejected" if verdict == "not_supported" else "unchecked")
+                    reasons = ["added from V2; V1 check of the addition: %s" % (verdict or "missing")]
+                else:
+                    st = {"confirmed": "confirmed", "rejected": "rejected"}.get(r.get("final"), "disputed")
+                    reasons = r.get("basis", [])
+                status[key] = st
+                counts[st] += 1
+                if st != "confirmed":
+                    disputes.append({"job": job, "agent": agent, "status": st, "reasons": reasons})
+            continue
+
+        v1_by_agent = {e.get("agent"): e for e in items(v1) if isinstance(e, dict)}
+        # V2 writes its blind derivation first and the diff afterwards; until the diff is a
+        # dict the pass is not finished, so the job counts as unchecked.
+        diff = v2.get("diff") if isinstance(v2, dict) else None
+        if not isinstance(diff, dict):
+            v2, diff = None, {}
+
+        def by_agent(entries):
+            out = {}
+            for e in entries or []:
+                if isinstance(e, dict):
+                    out[e.get("agent")] = e
+                elif isinstance(e, str):
+                    out[e] = {"agent": e}
+            return out
+        doubtful = by_agent(diff.get("extra_in_d3"))
+        typetier = by_agent(diff.get("type_or_tier"))
 
         for link in items(d3):
             agent = link.get("agent")
@@ -104,7 +146,11 @@ def main():
                                  "d3": {"type": link.get("type"), "tier": link.get("tier"),
                                         "confidence": link.get("confidence")},
                                  "reasons": reasons})
-        for miss in diff.get("missing_in_d3", []):
+        for miss in diff.get("missing_in_d3") or []:
+            if isinstance(miss, str):
+                miss = {"agent": miss}
+            if not isinstance(miss, dict):
+                continue
             disputes.append({"job": job, "agent": miss.get("agent"), "status": "candidate_addition",
                              "reasons": ["V2 found it, D3 lacks it: %s" % miss.get("why", "")],
                              "sources": miss.get("sources", [])})

@@ -1,5 +1,6 @@
 from build import *
 
+load_tasks('welder')
 # ---------------- WELDER ----------------
 W_FUME = "Welding fumes"
 welder = {
@@ -82,6 +83,7 @@ welder = {
 }
 write('welder', welder); check('welder', welder)
 
+load_tasks('foundry-worker')
 # ---------------- FOUNDRY ----------------
 F_SIL = "Silica dust, crystalline (quartz/cristobalite)"
 foundry = {
@@ -132,11 +134,8 @@ foundry = {
    "Relining-specific controls are not documented in the sources read; this entry applies the general silica-standard hierarchy."),
  ],
  "substitution_examples": [
-  {"en": "Where abrasive blasting is used, a blasting agent that is not crystalline-silica sand avoids the extra silica duties (US rule 1910.1053(f)(3) singles out silica-containing agents). This is an inference from the rule, not a published substitution case.",
-   "zh": "需要喷砂时，改用不含结晶型二氧化硅的磨料可避开硅尘标准的附加要求（美国1910.1053(f)(3)专门针对含硅磨料）。这是从条文推出的做法，不是已发表的替代案例。",
-   "source": SIL},
-  {"en": "NIOSH advises choosing materials with little or no crystalline silica as the first step (written for stone countertops; the principle is the same).",
-   "zh": "NIOSH建议首选含结晶型二氧化硅很少或不含的材料（针对石材台面，原则相同）。",
+  {"en": "NIOSH advises choosing materials with little or no crystalline silica as the first step (written for stone countertops, not foundries; shown here only as the principle).",
+   "zh": "NIOSH建议首选含结晶型二氧化硅很少或不含的材料（原文针对石材台面，不是铸造；此处仅作原则参考）。",
    "source": NIOSH_SIL},
  ],
  "link_outs": COMMON_LINKS + [
@@ -151,6 +150,7 @@ foundry = {
 }
 write('foundry-worker', foundry); check('foundry-worker', foundry)
 
+load_tasks('machinist')
 # ---------------- MACHINIST ----------------
 MO = "Mineral oils, untreated/mildly treated"
 machinist = {

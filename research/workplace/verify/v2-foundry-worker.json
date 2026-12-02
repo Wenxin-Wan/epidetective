@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. Derived from d2-jobs/jobs.json and explorer_agents.json, and IARC Monograph PDFs that I downloaded and read (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120). D3 file not opened at the time of writing the `derived` array. Locators marked '?' or '~' are approximate section/page positions in the pdftotext output; quotes were taken from the text. Entries with tier null are listed to document rejected candidates.",
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. `derived` was written and saved from jobs.json, explorer_agents.json and IARC Monograph PDFs (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120) that I downloaded and read before d3-links was opened; `diff` was added afterwards. Locators with '~' or '?' are approximate positions in the extracted PDF text; quotes are from the text. Entries with tier null are candidates I rejected.",
  "job": "foundry-worker",
  "derived": [
   {
@@ -120,5 +120,29 @@
    "note": "Weak/borderline; non-ferrous foundry."
   }
  ],
- "diff": "PENDING - to be filled after opening d3-links"
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Welding fumes",
+    "why_doubtful": "Occurrence is supported (Vol. 100F foundry s.1.2: fettling operations such as welding and flame cutting), but D3 cites only Vol. 118 s.6.1 (cancer in humans), which does not show foundry occurrence. Keep at low confidence but replace/add the Vol. 100F foundry locator as source."
+   },
+   {
+    "agent": "Lead compounds, inorganic",
+    "why_doubtful": "Supported only by one sentence on lead in dusts/blood lead of foundry workers (Vol. 100F foundry s.1.2); non-ferrous castings mainly. Low confidence appropriate; type exposure_sources is too generic - task_specific (non-ferrous/lead-containing castings)."
+   },
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "why_doubtful": "Same Vol. 100F sentence ('cadmium in workers with non-ferrous metals'); not iron and steel founding. Low confidence appropriate, mainly_past ok."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Formaldehyde",
+    "d3": "T2 task_specific",
+    "v2": "T2/T3 task_specific",
+    "why": "Vol. 100F Table 1.1 gives measurements (core makers 200 ug/m3 geometric mean, Westberg 2005); T2 via IARC exposure data is fine."
+   }
+  ]
+ }
 }

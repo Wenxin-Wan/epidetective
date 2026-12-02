@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation for cleaner, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "_about": "V2 blind re-derivation for cleaner, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing. Diff against D3 added after the derivation was saved.",
  "job": "cleaner",
  "derived": [
   {
@@ -18,5 +18,23 @@
    "why": "Janitors/caretakers disturbing legacy asbestos materials in buildings; not cleaners in households."
   }
  ],
- "diff": null
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Asbestos (all forms)",
+    "why": "CAREX Canada asbestos profile, Occupational Exposures: largest exposed occupational groups include 'janitors, caretakers and building superintendents'. That is an authoritative exposure assessment (T2 by schemas.md), but not task-specific and may not apply to cleaners; D3's coordinator exclusion is defensible. Owner decision; if included, low confidence, exposure_sources, framed as building caretakers disturbing legacy materials.",
+    "sources": [
+     {
+      "citation": "CAREX Canada, Asbestos profile",
+      "url": "https://www.carexcanada.ca/profile/asbestos/",
+      "locator": "Occupational Exposures",
+      "quote": "the largest exposed groups are carpenters, construction trades helpers and labourers, electricians, and janitors, caretakers and building superintendents",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [],
+  "type_or_tier": []
+ }
 }

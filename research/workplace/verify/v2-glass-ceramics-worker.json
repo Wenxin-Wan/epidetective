@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation for glass-ceramics-worker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "_about": "V2 blind re-derivation for glass-ceramics-worker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing. Diff against D3 added after the derivation was saved.",
  "job": "glass-ceramics-worker",
  "derived": [
   {
@@ -118,5 +118,36 @@
    "why": "Low numbers; weak link."
   }
  ],
- "diff": null
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Formaldehyde",
+    "why": "Vol. 100F Table 1.1: EU glass and glass products 8000, non-metallic mineral products 23000 workers. Sector count only; D3's exclusion as minor is reasonable.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100F (2012), Formaldehyde",
+      "url": "https://publications.iarc.who.int/download/mono100F-29.pdf",
+      "locator": "Sect. 1.4, Table 1.1 (EU workers exposed above background)",
+      "quote": "Manufacture of glass and glass products 8000; other non-metallic mineral products 23000",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "d3": "T2 task_specific (low)",
+    "v2": "T2 exposure_sources (low)",
+    "why": "Vol. 58 lists cadmium among elements to which glass workers are exposed; Vol. 100C notes cadmium pigments in glass and glazes. Agrees on tier; confidence low is right."
+   },
+   {
+    "agent": "Asbestos (all forms)",
+    "d3": "T2 task_specific, mainly_past",
+    "v2": "T2 exposure_sources, mainly_past",
+    "why": "Not in my derived list, but Vol. 58 Sect. 1 (lines on asbestos thermal insulation and protective clothing) supports it as historical. Keep; D3 is more complete than V2 here."
+   }
+  ]
+ }
 }

@@ -1,5 +1,5 @@
 {
- "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EUR-Lex, HSE and osha.gov were not reachable from this session, so those citations are verified:false. ",
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EU directives were read in the consolidated Publications Office text; HSE, osha.gov and EPA pages were not reachable, so those citations are verified:false. ",
  "job": "beautician",
  "job_name": {
   "en": "Beautician or nail technician",
@@ -99,7 +99,8 @@
      "verified": true
     }
    ],
-   "notes": "D3: no T1/T2 link for this job; both agents are low-confidence T3. Controls are NIOSH nail-technician guidance."
+   "notes": "D3: no T1/T2 link for this job; both agents are low-confidence T3. Controls are NIOSH nail-technician guidance.",
+   "verified": false
   },
   {
    "for": {
@@ -138,7 +139,8 @@
      "quote": null,
      "verified": true
     }
-   ]
+   ],
+   "verified": true
   },
   {
    "for": {
@@ -182,87 +184,8 @@
      "quote": null,
      "verified": true
     }
-   ]
-  },
-  {
-   "for": {
-    "agent": null,
-    "agents": [
-     "Formaldehyde"
-    ],
-    "task": "chemical-peels"
-   },
-   "hierarchy": {
-    "eliminate_substitute": [
-     {
-      "en": "Check the product's safety data sheet for formaldehyde-releasing ingredients and choose alternatives where possible.",
-      "zh": "查看产品安全技术说明书，有释放甲醛成分时尽量换用替代品。"
-     }
-    ],
-    "engineering": [
-     {
-      "en": "Ventilate the treatment room.",
-      "zh": "治疗室保持通风。"
-     }
-    ],
-    "administrative": [
-     {
-      "en": "Read the safety data sheet and train staff on each product.",
-      "zh": "阅读安全技术说明书，对员工逐一培训产品使用。"
-     }
-    ],
-    "ppe": [
-     {
-      "en": "Gloves and eye protection.",
-      "zh": "手套和护目镜。"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
-     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
-     "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
-     "quote": null,
-     "verified": true
-    },
-    {
-     "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
-     "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
-     "locator": "Best practices: reducing chemical exposures",
-     "quote": null,
-     "verified": true
-    }
    ],
-   "notes": "Link to chemical peels is not made in D3; item exists because the task is listed. No source ties this task to a cancer agent."
-  },
-  {
-   "for": {
-    "agent": null,
-    "agents": [],
-    "task": "uv-lamp-curing"
-   },
-   "hierarchy": {
-    "eliminate_substitute": [],
-    "engineering": [],
-    "administrative": [
-     {
-      "en": "Follow the lamp maker's instructions; no check of technician exposure was found (D3: UV nail lamps are not an IARC-evaluated device). Cover clients' hands if advised by the manufacturer.",
-      "zh": "按灯具使用说明操作；未发现对技师自身受照量的研究（D3：美甲UV灯不是IARC评价过的装置）。"
-     }
-    ],
-    "ppe": []
-   },
-   "sources": [
-    {
-     "citation": "NIOSH, Nail Technicians: Workplace Safety and Health (16 Jan 2026)",
-     "url": "https://www.cdc.gov/niosh/nail-technicians/about/",
-     "locator": "Best practices: reducing chemical exposures",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "No cancer link and no source; included for completeness only."
+   "verified": true
   }
  ],
  "substitution_examples": [],
@@ -326,8 +249,8 @@
  ],
  "rights": {
   "eu": {
-   "en": "The employer must replace a carcinogen with a less dangerous option where technically possible, use a closed system where possible, keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14).",
-   "zh": "用人单位在技术上可行时须用危害较小的物质替代致癌物，尽可能采用密闭系统，把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+   "en": "For the carcinogens and processes the Directive covers (those listed in its Annex I and substances classified as category 1A or 1B carcinogens), the employer must reduce use and replace them where technically possible, use a closed system where possible, otherwise keep exposure as low as technically possible, and give information and training; Member States must arrange health surveillance (Directive 2004/37/EC, Arts 2, 4, 5, 11, 14). Formaldehyde has a binding EU limit of 0.3 ppm (0.37 mg/m3) over 8 hours; benzene 0.2 ppm from April 2026 (Annex III).",
+   "zh": "对该指令所涵盖的致癌物和工艺（附件一所列，以及分类为1A或1B类的致癌物），用人单位须减少使用并在技术上可行时替代，尽可能采用密闭系统，否则把接触降到技术上可达到的最低水平，并提供信息和培训；成员国须安排健康监护（指令 2004/37/EC 第2、4、5、11、14条）。它并非涵盖IARC的所有因子。甲醛在欧盟有约束力的8小时限值为0.3 ppm；苯自2026年4月起为0.2 ppm（附件三）。"
   },
   "us": {
    "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). No OSHA substance standard is specific to nail salons; OSHA publishes good-practice pages.",
@@ -361,11 +284,11 @@
    "verified": true
   },
   {
-   "citation": "Directive 2004/37/EC on the protection of workers from risks related to exposure to carcinogens, mutagens or reprotoxic substances",
-   "url": "https://eur-lex.europa.eu/eli/dir/2004/37/oj/eng",
-   "locator": "Art. 4 reduction and replacement; Art. 5 prevention and reduction of exposure; Art. 11 information and training; Art. 14 health surveillance (article headings seen via search; EUR-Lex not reachable from this session, text not read)",
+   "citation": "Directive 2004/37/EC, consolidated text of 8 April 2024 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 2 (definition of carcinogen: Annex I processes and category 1A/1B); Art. 4 (reduction and replacement); Art. 5 (closed system, exposure as low as technically possible); Art. 10 (hygiene and individual protection); Art. 11 (information and training); Art. 14 (Member States arrange health surveillance); Annex I items 7 and 8; Annex III",
    "quote": null,
-   "verified": false
+   "verified": true
   },
   {
    "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
@@ -389,5 +312,5 @@
    "verified": false
   }
  ],
- "notes": "NIOSH page lists cancer among possible effects of some nail-product chemicals but names no agent; controls are general. UV-lamp and peel items carry no cancer link. Substitution examples not sourced. D3 decision 9: page shows the 'not evaluated' state and general guidance; these controls fit that."
+ "notes": "NIOSH page lists cancer among possible effects of some nail-product chemicals but names no agent; controls are general. Substitution examples not sourced. D3 decision 9: page shows the 'not evaluated' state and general guidance; these controls fit that."
 }

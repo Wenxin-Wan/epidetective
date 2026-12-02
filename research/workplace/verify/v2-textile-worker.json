@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation for textile-worker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "_about": "V2 blind re-derivation for textile-worker, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing. Diff against D3 added after the derivation was saved.",
  "job": "textile-worker",
  "derived": [
   {
@@ -84,5 +84,16 @@
    "why": "Benzidine-based dyes, mainly past and small numbers in EU."
   }
  ],
- "diff": null
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Formaldehyde / Mineral oils / Benzidine",
+    "d3": "T2 task_specific",
+    "v2": "T2 exposure_sources",
+    "why": "Tier agrees. Type label differs only; each is tied to a task (finishing, spinning, dyeing) in D3, which is acceptable."
+   }
+  ]
+ }
 }

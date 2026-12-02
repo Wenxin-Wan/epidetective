@@ -26,7 +26,7 @@ NIOSH_WELD = S("NIOSH, Welding Fumes and Manganese (CDC web page, read 2 Dec 202
 NIOSH_LEAD = S("NIOSH, Preventing Work-related Lead Exposure (CDC web page, read 2 Dec 2026)", "https://www.cdc.gov/niosh/lead/prevention/index.html", "Workers and Employers boxes; take-home lead")
 NIOSH_SIL = S("NIOSH, Silica and Worker Health (CDC web page, read 2 Dec 2026)", "https://www.cdc.gov/niosh/silica/about/index.html", "Other exposures: cristobalite occurs in foundries; Countertop work: substitution first")
 NIOSH_MWF = S("NIOSH, Criteria for a Recommended Standard: Occupational Exposure to Metalworking Fluids, Publication 98-102 (publication page read; the PDF itself was not read)", "https://www.cdc.gov/niosh/publications/numbered/98-102.html", "Publication page (abstract only)", None, False)
-EUDIR = S("EU-OSHA, Directive 2004/37/EC, carcinogens, mutagens or reprotoxic substances at work (summary page read 2 Dec 2026; the EUR-Lex legal text could not be reached from this session)", "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work", "Prevention measures; Training and information; Health surveillance", "If replacement is not possible, the employer shall use a closed technological system.", True)
+EUDIR = S("Directive 2004/37/EC of the European Parliament and of the Council of 29 April 2004 (original OJ L 158 text, read via EU Publications Office; later amendments to limit values and Annex I not read)", "https://publications.europa.eu/resource/celex/32004L0037", "Art. 2 (definitions), Art. 4, Art. 5(1)-(5), Art. 11, Art. 14, Annex I", "reduce the use of a carcinogen or mutagen at the place of work, in particular by replacing it, in so far as is technically possible", True)
 EUROC = S("EU-OSHA, Roadmap on Carcinogens (web page read 2 Dec 2026)", "https://osha.europa.eu/en/themes/dangerous-substances/roadmap-to-carcinogens", "Overview of the initiative", None, True)
 CNREG = S("国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)", "https://www.gov.cn/gongbao/content/2021/content_5595925.htm", "第十条、第十二条、第十六条、第十八条、第二十条、第二十二条、第二十七条、第三十条、第三十一条", None, True)
 CNLAW = S("《中华人民共和国职业病防治法》(2018年修正)，本次未读到全文；仅作为上位法引用，不引用条号", "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf", "全文（未读）", None, False)
@@ -52,8 +52,13 @@ def H(el=(), en=(), ad=(), pp=()):
             "administrative": [pair(x) for x in ad], "ppe": [pair(x) for x in pp]}
 def top(en, zh, level, src): return {"en": en, "zh": zh, "level": level, "source": src}
 
+TASKS = {}
 def item(agents, task, hier, srcs, basis=None, sub=None):
-    d = {"for": {"agent": agents, "task": task}, "hierarchy": hier, "sources": srcs}
+    names = TASKS.get(task, {})
+    d = {"for": {"agent": None, "agents": agents, "task": task, "task_en": names.get("en"), "task_zh": names.get("zh")},
+         "hierarchy": hier, "sources": srcs}
+    weak = basis and any(k in basis for k in ["not read", "No ", "no source", "not documented", "not opened", "by analogy", "inference", "not checked"])
+    d["verified"] = not weak
     if basis: d["basis"] = basis
     return d
 
@@ -73,12 +78,17 @@ def rights(us_text, us_srcs, extra_cn=None):
     cn = ("Under China's Provisions on Occupational Health Management in Workplaces (NHC Order No. 5, in force 1 Feb 2021), the employer must give pre-job and regular occupational-health training (Art. 10), provide protective equipment that meets national standards and not pay cash instead (Art. 16), test hazard factors at set intervals and show workers the results (Art. 20), give job-start, in-service and leaving health checks at its own cost (Art. 30), and give you a copy of your health-monitoring file when you leave (Art. 31); it should also give priority to technology and materials that replace hazardous ones (Art. 27).",
           "按《工作场所职业卫生管理规定》（国家卫生健康委令第5号，2021年2月1日施行），用人单位应当组织上岗前和在岗期间的职业卫生培训（第十条）；提供符合国家标准的职业病防护用品，不得发钱代替（第十六条）；按规定周期检测职业病危害因素并向劳动者公布结果（第二十条）；组织上岗前、在岗期间、离岗时的职业健康检查，费用由用人单位承担（第三十条）；劳动者离开时可免费索取职业健康监护档案复印件（第三十一条）；并应优先采用能替代有害技术、材料的新技术、新材料（第二十七条）。上位法为《职业病防治法》（本次未读全文，不引条号）。")
     return {
-        "eu": {"en": "Under Directive 2004/37/EC the employer must prevent exposure to carcinogens, replace them where technically possible, otherwise use a closed system or reduce exposure to the minimum, train and inform workers, keep a list of exposed workers and provide health surveillance (as summarised by EU-OSHA; article numbers not checked against EUR-Lex).",
-               "zh": "依据欧盟第2004/37/EC号指令，雇主必须预防工人接触致癌物；技术上可行时予以替代，否则采用封闭系统或把接触降到最低，并对工人进行培训和告知、保存接触人员名单、提供健康监护（据欧盟职业安全健康署的概述；条号未对照EUR-Lex核实）。",
+        "eu": {"en": "Directive 2004/37/EC applies to the carcinogens and processes it covers (classified carcinogens and the processes in its Annex I), not to every IARC agent; for those, the employer must replace the carcinogen where technically possible (Art. 4), otherwise use a closed system where possible or reduce exposure as low as technically possible (Art. 5), train workers (Art. 11) and provide health surveillance (Art. 14).",
+               "zh": "欧盟第2004/37/EC号指令适用于它所涵盖的致癌物和工艺（已分类的致癌物及附件一所列工艺），并非所有IARC致癌物；对这些物质，雇主在技术上可行时必须替代（第4条），否则尽可能封闭使用，或把接触降到技术上可行的最低水平（第5条），并培训工人（第11条）、提供健康监护（第14条）。",
                "sources": [EUDIR]},
         "us": {"en": us_text[0], "zh": us_text[1], "sources": us_srcs + [OSHACT]},
         "cn": {"en": cn[0], "zh": cn[1], "sources": [CNREG, CNLAW]},
     }
+
+def load_tasks(job):
+    d3 = json.load(open(D3 + job + '.json'))
+    TASKS.clear()
+    for t in d3['tasks']: TASKS[t['id']] = t
 
 def write(job, doc):
     doc["_about"] = f"D4 controls for job '{job}', batch metal. Written by agent D4-metal on {TODAY} from the D3 file d3-links/{job}.json and the sources listed. Summaries in own words. url_checked=false link-outs were not reachable or not opened in this session. Not committed."
@@ -95,6 +105,5 @@ def check(job, doc):
     agents = {it['agent'] for it in d3['items']}
     cov_ag = set()
     for i in doc['items']:
-        a = i['for']['agent']
-        cov_ag |= set(a if isinstance(a, list) else [a])
+        cov_ag |= set(i['for']['agents'])
     print(job, 'tasks missing:', missing, 'unknown:', extra, '| agents not mentioned:', agents - cov_ag)

@@ -1,0 +1,284 @@
+{
+ "_about": "V1 source check of D3 links for rubber-worker. Verifier V1-chemicals-mining, 2 December 2026. Sources were re-downloaded and opened independently (IARC PDFs text-extracted and searched; EU-OSHA WES PDF; CAREX Canada pages; PMC via NCBI efetch). Verdict rules: supported = source states the claim; partly_supported = occurrence or part of the how/tier/period is supported but a component is not; not_supported = source does not support the link.",
+ "job": "rubber-worker",
+ "items": [
+  {
+   "job": "rubber-worker",
+   "agent": "Rubber manufacturing industry",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures in the rubber-manufacturing industry are carcinogenic to humans (Group 1).",
+     "locator": "Section 1.3 Human exposure; Section 5 Evaluation"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "At this stage, solvents are frequently used, with the possibility of inhalation of solvent vapours",
+     "locator": "Sections 1.1.1-1.1.6"
+    }
+   ],
+   "issues": [
+    "Period: IARC data are mainly European/North American, many from the 1980s-2000s; 'past_and_current' is acceptable but the page should say little current Asian data exist (D3 notes already do)."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-24_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "solvents in the rubber, paint (including paint applications) and parts-manufacturing industries",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "benzene and leukaemia",
+     "locator": "Section 1.4/2.2 (historically well known associations)"
+    }
+   ],
+   "issues": [
+    "Second source locator should be Section 2 intro / 2.2.3 (leukaemia 'attributable to exposure to solvents, particularly benzene'), not 'Section 1.4'. Quote 'benzene and leukaemia' is a parenthetical in Section 2 intro. Content confirmed."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "2-Naphthylamine",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-10_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "products containing 2-naphthylamine as a contaminant, such as certain rubber chemicals",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "2-naphthylamine and bladder cancer",
+     "locator": "Section 1.4"
+    }
+   ],
+   "issues": [
+    "IARC says 2-NA 'may still' occur as contaminant of certain rubber chemicals; mainly_past is fair."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "4-Aminobiphenyl",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-6_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "4-Aminobiphenyl has been used in the past as a rubber antioxidant",
+     "locator": "Sections 1.2 and 1.3.1"
+    }
+   ],
+   "issues": [
+    "Source only says 4-aminobiphenyl 'has been used in the past as a rubber antioxidant' and that 'No exposure measurements are available'. No exposure of rubber workers is described, so T2 (exposure data) is not met. Proposed fix: drop, or downgrade to T3 with how reworded to 'historical use as antioxidant; no measurements'."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "ortho-Toluidine",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-11_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "plants producing rubber antioxidants or vulcanising rubber articles ranged up to several hundred µg/m3",
+     "locator": "Section 1.3.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Working in the vulcanisation or curing area (in rubber, rubber goods, plastic or resin manufacture) 17%",
+     "locator": "Table 36 (WES)"
+    }
+   ],
+   "issues": [
+    "WES 17% is the share of o-toluidine-exposed workers who work in vulcanisation/curing, correctly described in notes."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "2-Mercaptobenzothiazole",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/115-008-2MBT.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "skin contact with expressed 2-mercaptobenzothiazole and absorption would be higher in jobs before curing (green rubber), such as milling, calendaring, and tyre building",
+     "locator": "Section 1.4.3 (Working Group note)"
+    }
+   ],
+   "issues": [
+    "The statement is a bracketed Working Group inference ('would be associated with jobs identified within the compounding area ... higher in jobs before curing'), not measured exposure of rubber users; measured data are from the Welsh 2-MBT production plant. Locator is Section 1.4 (occupational exposure), cohort description. Keep at low confidence with how stating it is an IARC Working Group judgement, or drop."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Trichloroethylene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "chlorinated hydrocarbons (trichloroethylene and 1,1,1-trichloroethane)",
+     "locator": "Section 1.3.5"
+    }
+   ],
+   "issues": [
+    "Section 1.3.5 only lists TCE and 1,1,1-trichloroethane among solvents quantified in 10 Dutch plants (late 1980s); no concentrations are given and no link to gluing or cleaning is made (the highest exposures were in 'pre-treating departments'). 'how' (parts glued or cleaned) is not in the source. Proposed fix: reword how to 'one of the solvents measured in Dutch plants in the late 1980s', downgrade to T3, or drop."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "1,1,1-Trichloroethane",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "chlorinated hydrocarbons (trichloroethylene and 1,1,1-trichloroethane)",
+     "locator": "Section 1.3.5"
+    }
+   ],
+   "issues": [
+    "Same as trichloroethylene: named as a measured solvent only, no values, no task link, late-1980s Netherlands. The 'largely phased out' remark in notes is unsourced. Proposed fix: downgrade to T3 with reworded how, or drop."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Formaldehyde",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Lower concentrations have usually been encountered during the manufacture of man-made vitreous fibres, abrasives and rubber",
+     "locator": "Section 1.3.2"
+    }
+   ],
+   "issues": [
+    "Literal support in Section 1.3.2 ('Lower concentrations have usually been encountered during the manufacture of ... rubber'). Low-level only; keep low confidence."
+   ]
+  },
+  {
+   "job": "rubber-worker",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "an increased risk for lung cancer in association with high exposure levels for asbestos was observed",
+     "locator": "Section 2.4"
+    }
+   ],
+   "issues": [
+    "IARC Section 2.4 reports high asbestos exposure estimated semiquantitatively in a German cohort (Straif 2000a); source of asbestos is not described. T3 and low confidence are appropriate; period mainly_past is plausible."
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation for electronics-assembly, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "_about": "V2 blind re-derivation for electronics-assembly, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing. Diff against D3 added after the derivation was saved.",
  "job": "electronics-assembly",
  "derived": [
   {
@@ -105,5 +105,55 @@
    "why": "Industry list only; low confidence."
   }
  ],
- "diff": null
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Lead compounds, inorganic",
+    "why": "D3 left it out because Vol. 87 was not read. Vol. 87 Sect. 1.3.1(b) describes lead solder in electronic assemblies and Sect. 1.4.3(e) reports blood lead among women soldering in an electronics plant (Makino 1994). Suggest add, task_specific (soldering), T2, low-medium confidence; lead-free solder reduces current exposure.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+      "url": "https://publications.iarc.who.int/download/mono87.pdf",
+      "locator": "Sect. 1.3.1(b) Solders; Sect. 1.4.3(e) soldering in an electronics plant",
+      "quote": "Printed circuit assemblies can be soldered by passing them across a standing wave of continuously-circulating molten solder",
+      "opened": true
+     }
+    ]
+   },
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "why": "Vol. 100C lists 'other electrical equipment and component manufacture' among exposed industries. Weak; optional, low confidence.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100C (2012), Cadmium",
+      "url": "https://publications.iarc.who.int/download/mono100C-8.pdf",
+      "locator": "Sect. 1.5.2",
+      "quote": "other electrical equipment and component manufacture",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Benzene",
+    "d3": "T3 exposure_sources",
+    "v2": "T2 exposure_sources",
+    "why": "Vol. 100F Table 1.4 (IARC-reported China data): electronic devices manufacturing median 98.7 mg/m3, misc. electronic parts 33.6 mg/m3. IARC monograph exposure data meets T2; D3's T3 is conservative, not wrong."
+   },
+   {
+    "agent": "Dichloromethane",
+    "d3": "T3 exposure_sources",
+    "v2": "T2 task_specific",
+    "why": "Vol. 110 Sect. 1.2.1(d): used in circuit-board production and photoresist stripping. A use statement in an IARC volume; T2 or T3 both arguable. Also D3 says period 'current'; Vol. 110 says use is declining."
+   },
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "d3": "T2 task_specific (low)",
+    "v2": "T2 exposure_sources",
+    "why": "Vol. 100C Sect. 1.5.2 names the electronics industry and semiconductor manufacturing; concerns fabrication more than assembly."
+   }
+  ]
+ }
 }

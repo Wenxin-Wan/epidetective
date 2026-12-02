@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. Derived from d2-jobs/jobs.json and explorer_agents.json, and IARC Monograph PDFs that I downloaded and read (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120). D3 file not opened at the time of writing the `derived` array. Locators marked '?' or '~' are approximate section/page positions in the pdftotext output; quotes were taken from the text. Entries with tier null are listed to document rejected candidates.",
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. `derived` was written and saved from jobs.json, explorer_agents.json and IARC Monograph PDFs (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120) that I downloaded and read before d3-links was opened; `diff` was added afterwards. Locators with '~' or '?' are approximate positions in the extracted PDF text; quotes are from the text. Entries with tier null are candidates I rejected.",
  "job": "machinist",
  "derived": [
   {
@@ -107,5 +107,51 @@
    "note": "Borderline; industry-level; grinding/cutting of stainless."
   }
  ],
- "diff": "PENDING - to be filled after opening d3-links"
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Tetrachloroethylene",
+    "why": "D3 excluded it for lack of machinist data, yet D3 includes Trichloroethylene and 1,1,1-Trichloroethane on the same kind of evidence (general metal-degreasing use, no machinist measurements). Treat the three the same: either all three link at low/medium (T2 'metalworking and maintenance operations', Vol. 106 s.1.2.2(a)) or drop all three.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene, Tetrachloroethylene, and Some Other Chlorinated Agents",
+      "url": "https://publications.iarc.who.int/download/mono106-2025.pdf",
+      "locator": "Section 1.2.2(a) Metal degreasing",
+      "quote": "Degreasing is important in all metalworking and maintenance operations",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Welding fumes",
+    "why_doubtful": "Prevalence band 'some' (10-50%) is cited to Vol. 118 s.6.1, which is cancer evidence, not a prevalence figure; I found no job-level figure for machinists. Occurrence (maintenance repair welding) is plausible but needs a WES/CAREX figure; otherwise set not_quantified or drop."
+   },
+   {
+    "agent": "Benzene",
+    "why_doubtful": "Only a JEM co-exposure sentence on benzene in metal-cleaning solvents (Vol. 118 s.1.3.6), not machinist-specific. Weak; mainly_past/low, consider dropping."
+   },
+   {
+    "agent": "1,1,1-Trichloroethane",
+    "why_doubtful": "Source is Vol. 130 s.1.2.3 (uses); I could not open Vol. 130 here. Same general-use evidence as PCE/DCM which D3 excluded (inconsistent). 1,1,1-TCA is Group 2A, explorer includes it."
+   },
+   {
+    "agent": "Cadmium & cadmium compounds",
+    "why_doubtful": "Only EU-OSHA WES task share ('machining of metal alloys 11%'); source supports a task, not a cadmium-specific exposure in machinists. Low confidence appropriate; consider dropping."
+   },
+   {
+    "agent": "Chromium(VI) compounds; Nickel compounds",
+    "why_doubtful": "Supported by WES task tables (grinding welds; machining/sanding) and Vol. 100C (stainless-steel grinders, Stridsklev 2007); I derived Ni (T3) and Cr(VI) (borderline) as well. No real disagreement; Cr(VI) 'many workers exposed' CAREX quote is sector-level."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Mineral oils, untreated/mildly treated",
+    "d3": "T2 task_specific, past_and_current",
+    "v2": "T2 exposure_sources, mainly_past",
+    "why": "Vol. 100F says studied mineral oils in metalworking were 'likely to be highly treated' and the Group 1 evidence is scrotal cancer from untreated oils; current water-miscible/refined fluids are not the evaluated agent. I would set period mainly_past (or add a caveat); D3 uses past_and_current."
+   }
+  ]
+ }
 }

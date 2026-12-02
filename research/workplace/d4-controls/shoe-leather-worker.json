@@ -1,0 +1,445 @@
+{
+ "_about": "D4 controls for this job. Research agent D4-manufacturing, 2 December 2026. Tasks and agents follow research/workplace/d3-links/shoe-leather-worker.json. Built from sources read in this session: NIOSH Hierarchy of Controls and engineering-control pages, EU-OSHA Directive 2004/37/EC summary, US eCFR 29 CFR 1910 standards, the PRC Occupational Diseases Law (2018 text) and the NHC Workplace Occupational Health Management Provisions. HSE (UK), stopcarcinogensatwork.eu, NEPSI, EUR-Lex, osha.gov and cecc.gov were not reachable from this session, so anything resting only on them is marked verified false. Task-level measures are the writer's plain-language synthesis of the cited general guidance, not copied text.",
+ "job": "shoe-leather-worker",
+ "job_name": {
+  "en": "Shoe, bag and leather worker",
+  "zh": "制鞋、箱包、皮革工"
+ },
+ "top3": [
+  {
+   "en": "Your employer should not use benzene-containing glues, primers or cleaning solvents, and should switch to a safer product (water-based where possible).",
+   "zh": "用人单位不应使用含苯的胶、处理剂和清洗剂，应改用更安全的产品（能用水性的就用水性）。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+    "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Gluing and priming should be done at benches with local exhaust that pulls vapour away from your face.",
+   "zh": "刷胶、涂处理剂应在有局部排风的工位进行，把蒸气从面前抽走。",
+   "level": "engineering",
+   "source": {
+    "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+    "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+    "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+    "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+    "verified": true
+   }
+  },
+  {
+   "en": "Buffing, grinding and cutting leather should have dust extraction at the machine, and cleaning should be by vacuum.",
+   "zh": "磨、抛、裁皮应在机器处设集尘，清扫用吸尘器。",
+   "level": "engineering",
+   "source": {
+    "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+    "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+    "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "An ordinary dust mask does not stop vapours or fine dust. A respirator must be the right type for the hazard, fitted to your face and used with training. It comes last, after the measures above.",
+  "zh": "普通口罩挡不住有机蒸气和细微粉尘。呼吸防护器要选对类型、做适合性检验（密合测试）并经过培训，而且排在前面各项措施之后，不能代替它们。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Trichloroethylene"
+    ],
+    "task": "glue"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do not use glues, primers or cleaning solvents that contain benzene. Your employer can check the safety data sheet and change to a benzene-free product.",
+      "zh": "不要用含苯的胶、处理剂和清洗剂。用人单位可查安全技术说明书，改用不含苯的产品。"
+     },
+     {
+      "en": "Where the process allows, move to water-based adhesives; the employer must prefer less harmful materials.",
+      "zh": "工艺允许时改用水性胶；用人单位应优先采用危害较小的材料。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Do gluing and priming at benches with local exhaust that draws vapour away from the face, not in a shared open room.",
+      "zh": "刷胶、涂处理剂在有局部排风的工位进行，让蒸气从面前被抽走，不要在大家共用的敞开房间里。"
+     },
+     {
+      "en": "Keep glue and solvent containers closed when not in use; use small dispensers.",
+      "zh": "不用时盖好胶桶和溶剂罐；用小容量的取胶容器。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Employers must measure benzene in the air, tell workers the result and offer health checks (blood tests) where benzene is present.",
+      "zh": "有苯时，用人单位须检测空气并告知结果，并提供健康检查（含血液检查）。"
+     },
+     {
+      "en": "No eating, drinking or smoking at the gluing bench; wash hands before breaks.",
+      "zh": "胶工位不吃东西、不抽烟；休息前洗手。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Chemical-resistant gloves. For benzene vapour a respirator needs an organic-vapour cartridge changed on schedule, fitting and training; a dust mask does nothing.",
+      "zh": "耐化学品手套。防苯蒸气的呼吸防护器要用有机蒸气滤盒、按期更换，并做密合测试和培训；防尘口罩没有作用。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC (original 2004 text via EU Publications Office, Cellar); later amendments (2017-2024) not re-read",
+     "url": "https://publications.europa.eu/resource/celex/32004L0037",
+     "locator": "Art. 4 (reduction and replacement), Art. 5(1)-(5) (prevention; closed system; exposure as low as technically possible; evacuation at source), Art. 11 (information and training), Art. 14 (health surveillance), Annex I (hardwood dusts; PAH in coal soot, tar, pitch)",
+     "quote": "workers' exposure must be prevented",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    },
+    {
+     "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+     "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "Benzene-free adhesives are a regulator-style control (OSHA benzene standard: engineering controls first; EU Directive: replace if possible). Chinese national standard GB 19340-2014 limits harmful substances in shoe and bag adhesives (existence from a search listing only; limit values not read)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Leather dust"
+    ],
+    "task": "cut-skive"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Use cutting and skiving machines with dust collection at the blade.",
+      "zh": "裁皮、片皮机在刀口处设集尘。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Clean with a vacuum, not a brush or air hose.",
+      "zh": "用吸尘器清扫，不要用扫帚或气枪吹。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "If dust remains, a respirator for fine dust, fitted and trained.",
+      "zh": "仍有粉尘时，用适合细粉尘的呼吸防护器，并做密合测试和培训。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    }
+   ],
+   "verified": false,
+   "notes": "No leather-dust-specific control source was read; measures apply the same capture-at-source principle as for wood dust (IARC links both to nasal cancer). Mark as general. Task-level wording is a plain-language application of general hierarchy-of-controls and legal duties; no task-specific source was read (verified false)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Leather dust"
+    ],
+    "task": "buff-grind"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Fit buffing and grinding wheels with hoods and extraction; do not buff in the open room.",
+      "zh": "磨、抛机装罩并接集尘；不要在敞开的房间里打磨。"
+     },
+     {
+      "en": "Keep extraction working: check filters and ducts regularly.",
+      "zh": "集尘系统保持有效，定期检查滤袋和风管。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Vacuum or wet-clean dust; ask for dust measurements and results.",
+      "zh": "用吸尘器或湿法清理灰尘；要求提供粉尘检测结果。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A fitted respirator for fine dust where dust cannot be fully captured.",
+      "zh": "粉尘抽不干净时，用做过密合测试的细粉尘呼吸防护器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    }
+   ],
+   "verified": false,
+   "notes": "General principle, as above. Task-level wording is a plain-language application of general hierarchy-of-controls and legal duties; no task-specific source was read (verified false)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde"
+    ],
+    "task": "tan-dye"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose tanning and finishing chemicals with the least hazard and ask for the SDS.",
+      "zh": "选危害最小的鞣制和涂饰化学品，并索取安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Closed drums and tanks, local exhaust at mixing and spraying points.",
+      "zh": "用密闭桶和罐，在调配和喷涂点设局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Training on the chemicals used; no eating in the work area; exposure checks.",
+      "zh": "对所用化学品的培训；工作区内不吃东西；接触检测。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, apron and eye protection; a respirator with the right cartridge only when other measures are not enough.",
+      "zh": "手套、围裙、护目镜；其他措施不足时才用带合适滤盒的呼吸防护器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+     "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1200 Hazard communication",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(b)(1) labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "The D3 link for formaldehyde in tanning is low confidence."
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "NIOSH",
+   "title": "Engineering Controls Database",
+   "url": "https://www.cdc.gov/niosh/engcontrols/ecd/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "For the carcinogens and processes the Directive covers (Annex I, e.g. hardwood dust and work with coal soot, and substances classified as carcinogens), the employer must prevent exposure, replace them with a less dangerous option where technically possible, use a closed system where possible, otherwise keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14).",
+   "zh": "对指令所涵盖的致癌物和工艺（附件I，如硬木粉尘、煤烟灰作业，以及被归类为致癌物的物质），用人单位须防止劳动者接触：技术上可行时用危害较小的物质替代，尽可能采用密闭系统，否则把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "Benzene has its own OSHA standard: engineering controls and work practices first, respirators only to supplement them, exposure monitoring and medical surveillance (29 CFR 1910.1028); formaldehyde likewise (29 CFR 1910.1048); hazard communication applies to glues and solvents (29 CFR 1910.1200); no OSHA standard is specific to leather dust.",
+   "zh": "苯有专门的OSHA标准：先用工程控制和工作方法控制，呼吸防护器仅作补充，并要求接触监测和医学监护（29 CFR 1910.1028）；甲醛同样（29 CFR 1910.1048）；胶和溶剂适用危害告知标准（29 CFR 1910.1200）；皮革粉尘没有专门的OSHA标准。"
+  },
+  "cn": {
+   "en": "The employer must use effective protective facilities and supply suitable personal protective equipment (Occupational Diseases Law, Art. 22), prefer and gradually switch to less harmful technology and materials (Art. 23), monitor workplace hazards (Art. 26), tell workers the hazards and protections in the labour contract (Art. 33), train workers (Art. 34) and pay for health examinations before, during and on leaving the job (Art. 35); workers may demand protective facilities and refuse work without protection (Art. 39).",
+   "zh": "用人单位必须采用有效的职业病防护设施并提供合格的个人防护用品（《职业病防治法》第二十二条）；优先采用有利于保护健康的新技术、新材料并逐步替代危害严重的（第二十三条）；监测工作场所职业病危害因素（第二十六条）；在劳动合同中如实告知危害和防护措施（第三十三条）；上岗前和在岗期间培训（第三十四条）；组织上岗前、在岗期间和离岗时的职业健康检查，费用由用人单位承担（第三十五条）。劳动者有权要求提供防护设施和用品，并拒绝没有职业病防护措施的作业（第三十九条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1028 Benzene",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "locator": "(f)(1) engineering controls and work practices; (g) respiratory protection; (i) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+   "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1200 Hazard communication",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(b)(1) labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+   "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+   "verified": true
+  },
+  {
+   "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+   "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+   "verified": true
+  },
+  {
+   "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+   "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+   "verified": true
+  }
+ ],
+ "notes": "substitution_examples is empty: no source was read that documents benzene-free or water-based adhesive switches in shoe-making (only a search listing for China's GB 19340-2014). Task 'stitch' has no D3 agent link. Benzene limit in China, EU and US belongs in D5."
+}

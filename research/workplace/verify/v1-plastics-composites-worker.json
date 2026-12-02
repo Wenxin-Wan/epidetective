@@ -1,0 +1,163 @@
+{
+ "_about": "V1 source check of D3 links for plastics-composites-worker. Verifier V1-chemicals-mining, 2 December 2026. Sources were re-downloaded and opened independently (IARC PDFs text-extracted and searched; EU-OSHA WES PDF; CAREX Canada pages; PMC via NCBI efetch). Verdict rules: supported = source states the claim; partly_supported = occurrence or part of the how/tier/period is supported but a component is not; not_supported = source does not support the link.",
+ "job": "plastics-composites-worker",
+ "items": [
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Styrene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/121-007-Mono01.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "occupational exposure to styrene is greatest in the fabrication of objects from fibreglass-reinforced polyester composite plastics",
+     "locator": "Section 1.4.2(a)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/121-007-Mono01.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "hand lay-up and 130.2 ± 68.8 ppm [554 ± 293 mg/m3] for spray application",
+     "locator": "Section 1.4.2(a), Pfäffli et al. 1979 (Finland)"
+    }
+   ],
+   "issues": [
+    "Both quotes confirmed (Pfäffli 1979 Finnish data: 130.2 ppm for spray application). Data are from the 1970s; page must not present them as current."
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Vinyl chloride",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-31_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Measured concentrations of VCM in PVC-processing plants were considerably lower than those in plants where vinyl chloride and PVC were produced",
+     "locator": "Section 1.3.1(a)-(b); Table 1.1"
+    }
+   ],
+   "issues": [
+    "Confirmed. Applies mainly to PVC polymerisation; the job profile includes 'PVC worker'."
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Formaldehyde",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "A very wide range of exposure levels has been observed in the production of resins and plastic products",
+     "locator": "Section 1.3.2; Table 1.1"
+    }
+   ],
+   "issues": [
+    "Quote confirmed. Table 1.1 includes 'Manufacture of plastic products not classified elsewhere' (EU CAREX); the 16,000 figure in notes was not needed for the link."
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Dichloromethane",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono110-C04-Dichloromethane.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "exceeding 1000 mg/m3 were recorded in paint stripping, in the printing industry, and in the manufacture of plastics and synthetic fibres",
+     "locator": "Section 1.4"
+    }
+   ],
+   "issues": [
+    "IARC says concentrations 'exceeding 1000 mg/m3 were recorded in ... the manufacture of plastics and synthetic fibres' (1980s-90s), which is plastics/fibre production, not moulding or lay-up. Keep low and mainly_past, or drop for composites/moulding tasks."
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Acrylonitrile",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.iarc.who.int/wp-content/uploads/2024/07/QA-Mono-Vol136.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Occupational exposure may occur in the production of acrylonitrile and its use in polymer production.",
+     "locator": "Q&A 2"
+    }
+   ],
+   "issues": [
+    "The Vol 136 Q&A supports occupational exposure 'in the production of acrylonitrile and its use in polymer production' (mentions ABS), i.e. polymer plants. It does not describe moulders, laminators or fabricators. 'task_specific' is not supported for this job; propose dropping it here (the link belongs on chemical-plant-operator) or changing to exposure_sources T2 low with how limited to polymer production."
+   ]
+  },
+  {
+   "job": "plastics-composites-worker",
+   "agent": "Cadmium & cadmium compounds",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-8-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "cadmium alloy production, mechanical plating, zinc smelting, brazing with a silver–cadmium–silver alloy solder, and polyvinylchloride compounding",
+     "locator": "Section 1.5.2"
+    }
+   ],
+   "issues": [
+    "IARC Vol 100C section 1.5.2 lists 'polyvinylchloride compounding' among occupations with highest potential cadmium exposure; no period or compound given (already noted). Keep low."
+   ]
+  }
+ ]
+}

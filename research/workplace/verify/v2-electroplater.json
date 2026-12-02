@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. Derived from d2-jobs/jobs.json and explorer_agents.json, and IARC Monograph PDFs that I downloaded and read (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120). D3 file not opened at the time of writing the `derived` array. Locators marked '?' or '~' are approximate section/page positions in the pdftotext output; quotes were taken from the text. Entries with tier null are listed to document rejected candidates.",
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. `derived` was written and saved from jobs.json, explorer_agents.json and IARC Monograph PDFs (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120) that I downloaded and read before d3-links was opened; `diff` was added afterwards. Locators with '~' or '?' are approximate positions in the extracted PDF text; quotes are from the text. Entries with tier null are candidates I rejected.",
  "job": "electroplater",
  "derived": [
   {
@@ -104,5 +104,21 @@
    "note": "Borderline: only sand blasting pre-treatment; D2 lists blasting/polishing as a task. Weak for electroplating itself."
   }
  ],
- "diff": "PENDING - to be filled after opening d3-links"
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "why_doubtful": "Only Vol. 100C Table 1.2 'metal products - abrasive blasting'; this concerns blasting as a pre-treatment task, not plating. Low confidence is right; fine to keep as task_specific low or drop."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Nickel compounds",
+    "d3": "T2 task_specific",
+    "v2": "T3 task_specific",
+    "why": "Evidence I opened is measurement studies (38 Finnish plating shops, Italian electroplaters) quoted inside Vol. 100C; T2 holds if D3 cites Vol. 100C 1.5.2 as IARC exposure data."
+   }
+  ]
+ }
 }

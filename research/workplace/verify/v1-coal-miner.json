@@ -1,0 +1,111 @@
+{
+ "_about": "V1 source check of D3 links for coal-miner. Verifier V1-chemicals-mining, 2 December 2026. Sources were re-downloaded and opened independently (IARC PDFs text-extracted and searched; EU-OSHA WES PDF; CAREX Canada pages; PMC via NCBI efetch). Verdict rules: supported = source states the claim; partly_supported = occurrence or part of the how/tier/period is supported but a component is not; not_supported = source does not support the link.",
+ "job": "coal-miner",
+ "items": [
+  {
+   "job": "coal-miner",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Most occupations (underground, surface, mill) and mines (metal and non-metal, coal)",
+     "locator": "Table 1.2"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266950/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "more quartz dust is being generated through activities such as cutting or drilling rock",
+     "locator": "Introduction; Table 1"
+    }
+   ],
+   "issues": [
+    "Silica in coal mines is supported by IARC 100C Table 1.2 ('mines (metal and non-metal, coal)') and the review text ('more quartz dust is being generated through activities such as cutting or drilling rock'). But note: the '10,072 new silicosis cases among coal workers in 2016' in notes is not supported: Table 1 of the PMC paper is for the total population (the silicosis column adds to the national pneumoconiosis total with CWP) and does not say these were coal workers. Fix: change to 'China reported 10,072 new silicosis cases (all industries) in 2016' or drop the figure. Task attribution to heading-driving and drilling is the D3 inference from the review, not stated per task."
+   ]
+  },
+  {
+   "job": "coal-miner",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487601/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "the correlation between TC and EC was investigated in nine coal mines in Australia",
+     "locator": "Full text (Methods, Results); D3 cited the abstract"
+    }
+   ],
+   "issues": [
+    "Full text (via NCBI efetch) shows diesel particulate matter was sampled in nine underground Australian coal mines (a method study on EC/TC); it does not state how many mines use diesel equipment or give exposure levels, and says nothing about China. 'Diesel machines in some underground coal mines' is a reasonable inference only. Period: study published 2015, so 'current' is not established. Propose keep T3 low with how 'diesel particulate has been measured in Australian underground coal mines (2015)', or drop (no Chinese data)."
+   ]
+  },
+  {
+   "job": "coal-miner",
+   "agent": "Radon-222 & decay products",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://doi.org/10.1007/s00411-006-0046-3",
+     "opened": false,
+     "supports": "partly",
+     "quote": "A high statistically significant SMR for lung cancer mortality was observed only in the underground miners (SMR = 173, 95% CI = 102-292)",
+     "locator": "Abstract only (via PubMed/Europe PMC); publisher full text unreachable"
+    }
+   ],
+   "issues": [
+    "Springer/DOI full text unreachable through the proxy; only the abstract (PubMed/Europe PMC) was read. It states high radon concentration detected in the Figueira mine (Brazil), underground lung-cancer SMR 173 (95% CI 102-292) and that diesel equipment was not used. Single mine, 1979-2002 mortality; 'Some coal mines have high radon' overstates one mine. Per decision 8 (full text needed) this stays low; propose drop unless full text is checked later, or reword to 'high radon found in one Brazilian underground coal mine'."
+   ]
+  }
+ ],
+ "iarc_notes_checked": [
+  {
+   "evaluation": "Coal dust",
+   "verdict": "supported",
+   "checks": {
+    "group": "yes",
+    "volume_year": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://monographs.iarc.who.int/wp-content/uploads/2019/02/List_of_Classifications.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Coal dust 3 68 1997",
+     "locator": "Table row (List of Classifications, Vols 1-123, 2019 file)"
+    }
+   ],
+   "issues": [
+    "Confirmed: Coal dust Group 3, Vol 68, 1997. Coal dust is not in the explorer (not checked by this agent beyond the D3 claim); the English and Chinese notes agree."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "_about": "V1 source check of D3 links for underground-miner. Verifier V1-chemicals-mining, 2 December 2026. Sources were re-downloaded and opened independently (IARC PDFs text-extracted and searched; EU-OSHA WES PDF; CAREX Canada pages; PMC via NCBI efetch). Verdict rules: supported = source states the claim; partly_supported = occurrence or part of the how/tier/period is supported but a component is not; not_supported = source does not support the link.",
+ "job": "underground-miner",
+ "items": [
+  {
+   "job": "underground-miner",
+   "agent": "Haematite mining (underground)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Underground haematite mining with exposure to radon is carcinogenic to humans (Group 1).",
+     "locator": "Section 5 Evaluation"
+    }
+   ],
+   "issues": [
+    "Group 1 evaluation confirmed; Chinese haematite miners 5,406, SMR 3.7 (29 cases) confirmed in Section 2.1."
+   ]
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Radon-222 & decay products",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "cancer risks in 19 cohorts of underground miners exposed to radon have been investigated",
+     "locator": "Section 2.1"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/radon/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The highest exposed workers are those involved in underground mining, especially for uranium.",
+     "locator": "Occupational exposures overview"
+    }
+   ],
+   "issues": [
+    "19 cohorts and CAREX Canada sentence confirmed."
+   ]
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Most occupations (underground, surface, mill) and mines (metal and non-metal, coal)",
+     "locator": "Table 1.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "estimated mean concentration of respirable silica dust were reported as 89.5 mg/m3 (range, 70.2–108.8 mg/m3)",
+     "locator": "Section 1.4(b) Mines"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "WES 97.1% (RCS) confirmed. Caveat: the sector group 'mining of metal ores or other mining and quarrying' has base n=158 = 39 metal ore + 119 other mining and quarrying, so about three quarters are quarrying/non-metal workers and not necessarily underground. Sector label on the page must not suggest underground miners. 89.5 mg/m3 gold-mine estimate confirmed."
+   ]
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Miners (in settings where diesel engines are used) and tunnel construction workers are the most highly exposed occupational groups",
+     "locator": "Section 5.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "WES 97.5% (DEE) confirmed; same sector caveat. IARC Vol 105 section 5.1 quote confirmed."
+   ]
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Copper or gold mined or quarried at the workplace 6%",
+     "locator": "Table 38 (WES)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "WES 13.1% confirmed. The 'how' (copper and gold ores contain arsenic) is not literally in WES, which lists 'Copper or gold mined or quarried at the workplace 6%' as a circumstance among arsenic-exposed workers; wording could say 'copper and gold mining is a documented circumstance of arsenic exposure'."
+   ]
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "asbestos (8.6% vs 1.7%)",
+     "locator": "Section 4.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "WES 8.6% vs 1.7% confirmed; circumstance not given (stated in the link). Sector includes quarrying (see caveat)."
+   ]
+  }
+ ]
+}

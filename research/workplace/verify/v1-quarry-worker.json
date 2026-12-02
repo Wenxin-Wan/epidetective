@@ -1,0 +1,109 @@
+{
+ "_about": "V1 source check of D3 links for quarry-worker. Verifier V1-chemicals-mining, 2 December 2026. Sources were re-downloaded and opened independently (IARC PDFs text-extracted and searched; EU-OSHA WES PDF; CAREX Canada pages; PMC via NCBI efetch). Verdict rules: supported = source states the claim; partly_supported = occurrence or part of the how/tier/period is supported but a component is not; not_supported = source does not support the link.",
+ "job": "quarry-worker",
+ "items": [
+  {
+   "job": "quarry-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/silica_crystalline/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "with the strongest link in quarry and granite workers",
+     "locator": "Health effects"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Most occupations (underground, surface, mill) and mines (metal and non-metal, coal)",
+     "locator": "Table 1.2"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "CAREX Canada ('strongest link in quarry and granite workers') and IARC Table 1.2 confirmed. WES 97.1% is for the combined metal-ore + other mining/quarrying group (n=158, 75% 'other mining and quarrying'), a good match for quarrying."
+   ]
+  },
+  {
+   "job": "quarry-worker",
+   "agent": "Engine exhaust, diesel",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Exposure to diesel engine exhaust occurs in many different occupational settings, including the mining, railroad",
+     "locator": "Section 5.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "IARC Vol 105 says exposure occurs in 'the mining, railroad, construction and transport industries' and that surface miners were the low-exposure group; quarries are not mentioned. The WES 97.5% sector figure is what supports the link. Source quote in D3 is accurate but does not itself cover quarry pits. Keep T2 medium only on the WES basis; 'how' (diesel loaders and trucks in the pit) is plausible but not stated."
+   ]
+  },
+  {
+   "job": "quarry-worker",
+   "agent": "Asbestos (all forms)",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "asbestos (8.6% vs 1.7%)",
+     "locator": "Section 4.1"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Among workers in mining of metal ores or other mining or quarrying, the largest differences ... RCS (97.1% vs 8.4%), arsenic (13.1% vs 0.5%), asbestos",
+     "locator": "Section 4.1 (summary of sector differences); sector base n=158 = Table of economic activity (39 metal ores + 119 other mining and quarrying)"
+    }
+   ],
+   "issues": [
+    "WES gives only a sector figure (8.6% vs 1.7%, 'any level') and no circumstance for quarries; 'Some rock contains asbestos' is not in the source. Propose reword how to 'about 1 in 12 workers in the mining and quarrying sector surveyed were probably exposed; the source does not say how', or drop; T2 low is generous for a sector tick."
+   ]
+  }
+ ]
+}

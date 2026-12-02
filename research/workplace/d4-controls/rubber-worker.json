@@ -1,0 +1,453 @@
+{
+ "_about": "Research agent D4-chemicals-mining, 2 December 2026.  Controls per task (hierarchy of controls: eliminate/substitute, engineering, administrative, PPE last), plain wording by the agent, not copied. Read: eCFR (29 and 30 CFR), NIOSH pages and reports, EU Directive 2004/37/EC (Cellar), Chinese NHC, State Council and work-safety regulations on gov.cn. Not reachable: eur-lex, osha.gov, hse.gov.uk, nhc.gov.cn; those citations are verified:false. Chinese text is a draft for native review.",
+ "job": "rubber-worker",
+ "job_name": "Rubber worker",
+ "top3": [
+  {
+   "en": "Your employer should capture rubber fume and dust at the source (enclosed mixers, local exhaust at mills, extruders and presses).",
+   "zh": "用人单位应在源头捕集橡胶烟气和粉尘（密闭炼胶机，开炼机、挤出机、硫化机处设局部排风）。",
+   "level": "engineering",
+   "source": {
+    "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+    "locator": "Art 5(5)(c)-(d)",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Choose curing systems and solvents that form or contain less of the carcinogen; modern curing cut nitrosamine exposure 2-5 fold in German plants.",
+   "zh": "选用产生或含有较少致癌物的硫化体系和溶剂；德国工厂改用现代硫化体系后亚硝胺接触下降2-5倍。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+    "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+    "locator": "Section 1.3 (N-nitrosamines): exposure fell 2-5-fold, mainly due to modern curing systems; salt-bath curing highest",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Your employer should measure exposure, tell you the results and offer health examinations, especially where solvents with benzene are used.",
+   "zh": "用人单位应监测接触水平、告知结果并提供体检，使用含苯溶剂的岗位尤其如此。",
+   "level": "administrative",
+   "source": {
+    "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+    "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+    "locator": "Art 14; Art 5(5)(e)",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Rubber manufacturing industry",
+     "2-Naphthylamine",
+     "4-Aminobiphenyl",
+     "ortho-Toluidine",
+     "2-Mercaptobenzothiazole"
+    ],
+    "task": "mixing-milling"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Ask suppliers for rubber chemicals free of 2-naphthylamine contamination; read the SDS.",
+      "zh": "向供应商要求不含2-萘胺杂质的橡胶助剂；查看安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Enclosed mixing with local exhaust at the mill and at weighing; clean exhaust air before release.",
+      "zh": "密闭炼胶并在开炼和称量处设局部排风；排风净化后再排放。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Exposure monitoring; training; medical examinations.",
+      "zh": "暴露监测、培训和体检。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fitted respirator for dust where controls are not enough; gloves.",
+      "zh": "控制不足时戴经适合性检验的防尘呼吸器；戴手套。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3: nitrosamines by process; 1.3.5 solvents",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH Health Hazard Evaluation HETA 82-156-1231 (rubber extrusion plant), via search summary",
+     "url": "https://www.cdc.gov/niosh/hhe/reports/pdfs/82-156-1231.pdf",
+     "locator": "recommendations on exhaust ventilation (not read in full)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "29 CFR 1910.1003 13 Carcinogens (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(2)-(5) closed system, open-vessel ban, local exhaust at charging/discharging, maintenance; (g) medical surveillance",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "2-NA contaminant supplier check: IARC rests on Working Group reasoning (D3 confidence medium/low); local exhaust bullet from NIOSH HETA search summary, not read in full (verified false)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Rubber manufacturing industry",
+     "2-Mercaptobenzothiazole",
+     "ortho-Toluidine"
+    ],
+    "task": "calendering-extruding"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Hoods and local exhaust at extruder and calender outlets; keep hood curtains closed.",
+      "zh": "挤出机、压延机出口设排风罩并保持挡帘关闭。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Maintain and check exhaust regularly.",
+      "zh": "定期维护和检查排风系统。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "NIOSH HETA 82-156-1231, via search summary",
+     "url": "https://www.cdc.gov/niosh/hhe/reports/pdfs/82-156-1231.pdf",
+     "locator": "recommendation to keep hood curtains closed (not read in full)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 5(5)(d)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Rubber manufacturing industry",
+     "ortho-Toluidine",
+     "2-Mercaptobenzothiazole"
+    ],
+    "task": "building-curing"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use a modern curing system instead of salt-bath curing, which gave the highest nitrosamine levels.",
+      "zh": "用现代硫化体系代替盐浴硫化，后者亚硝胺水平最高。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust over presses and cure heaters.",
+      "zh": "硫化机和加热区上方设局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Monitor nitrosamines and tell workers the results.",
+      "zh": "监测亚硝胺并告知工人结果。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3: nitrosamines by process; 1.3.5 solvents",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+     "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+     "locator": "Art 14(6)",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Trichloroethylene",
+     "1,1,1-Trichloroethane"
+    ],
+    "task": "solvent-gluing"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do not use benzene-containing solvents or cements; IARC links rubber leukaemia to benzene in cements and glues.",
+      "zh": "不要使用含苯的溶剂和胶水；IARC把橡胶业白血病与胶水中的苯联系起来。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust at gluing benches; keep solvent containers closed.",
+      "zh": "涂胶台设局部排风；溶剂容器保持加盖。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Employer must monitor benzene and offer medical surveillance where the benzene standard applies.",
+      "zh": "适用苯标准时，用人单位须监测苯并提供医学监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Organic-vapour respirator, fitted and trained; a dust mask does not stop vapours.",
+      "zh": "有机蒸气呼吸器，经适合性检验和培训；防尘口罩挡不住蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3: nitrosamines by process; 1.3.5 solvents",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2) scope exclusions; (f) methods of compliance; (e) monitoring; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.134 Respiratory protection (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.134",
+     "locator": "(c) written program; (e) medical evaluation; (f) fit testing",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Closed containers/exhaust: engineering principle; no rubber-glue source read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene"
+    ],
+    "task": "repair-retreading"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use cements and cleaners without benzene.",
+      "zh": "使用不含苯的胶水和清洗剂。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust at buffing and cementing stations.",
+      "zh": "打磨和涂胶工位设局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Ask for the SDS of every cement and cleaner.",
+      "zh": "索取每种胶水和清洗剂的安全技术说明书。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Fitted organic-vapour respirator; gloves.",
+      "zh": "经适合性检验的有机蒸气呼吸器；手套。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+     "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+     "locator": "Section 1.3: nitrosamines by process; 1.3.5 solvents",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1200 Hazard Communication (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(g) safety data sheets; (h) employee training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1028 Benzene (eCFR, current text read 2 Dec 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+     "locator": "(a)(2) scope exclusions; (f) methods of compliance; (e) monitoring; (i) medical surveillance",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Buffing exhaust: general practice, no source read."
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Moving from salt-bath to modern curing systems cut nitrosamine exposure 2-5 fold in German rubber plants.",
+   "zh": "德国橡胶厂从盐浴硫化改为现代硫化体系后，亚硝胺接触下降2-5倍。",
+   "source": {
+    "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+    "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+    "locator": "Section 1.3: nitrosamines by process; 1.3.5 solvents",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "Benzene standard, 29 CFR 1910.1028",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "国务院 (via 中国政府网)",
+   "title": "使用有毒物品作业场所劳动保护条例 (国务院令第352号)",
+   "url": "https://www.gov.cn/gongbao/content/2002/content_61500.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "Where the substance or process is one the Directive covers (Annex I processes and category 1A/1B carcinogens), the employer must replace it where technically possible, otherwise use a closed system, keep exposure as low as technically possible, and give training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14). Rubber manufacture is not itself an Annex I process; the duties apply to the carcinogens used (e.g. benzene).",
+   "zh": "对于指令所涵盖的致癌物和工艺（附件I所列工艺及1A/1B类致癌物），用人单位在技术上可行时须替代；不能替代时尽可能采用密闭系统，并把接触降到技术上可达到的最低水平，同时提供培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1)) and comply with 29 CFR 1910.1028 where benzene exposure is covered; the benzene standard does not apply where the only exposure is from liquid mixtures at or below a set benzene fraction (1910.1028(a)(2)(v)).",
+   "zh": "雇主须使工作场所没有已知的严重危害（第5(a)(1)条）；涉及苯接触时须遵守1910.1028，但仅接触苯含量低于规定比例的液体混合物时该标准不适用（1910.1028(a)(2)(v)）。"
+  },
+  "cn": {
+   "en": "The employer is responsible for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and pay for occupational health examinations (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases.",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "IARC Monographs Vol. 100F (2012), Rubber-manufacturing industry",
+   "url": "https://publications.iarc.who.int/download/mono100F-36_new.pdf",
+   "locator": "Section 1.3: nitrosamines by process; 1.3.5 solvents",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1028 Benzene (eCFR, current text read 2 Dec 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1028",
+   "locator": "(a)(2) scope exclusions; (f) methods of compliance; (e) monitoring; (i) medical surveillance",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, codified text as published 29.4.2004 (EU Publications Office, Cellar)",
+   "url": "https://publications.europa.eu/resource/cellar/308eb2e0-b58b-4464-abb4-bcf98a4eb0e1.0004.03/DOC_1",
+   "locator": "Arts 4, 5, 14",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十二、十五、十六、十八、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "section 5(a)(1) (osha.gov not reachable from this session; not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Several controls rest on NIOSH HETA summaries not read in full (verified false). D3 lows (4-ABP, TCE, 1,1,1-TCA, asbestos, formaldehyde) get no separate items. No Chinese rubber-industry control source read; HSE rubber guidance unreachable."
+}

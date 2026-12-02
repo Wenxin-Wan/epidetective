@@ -1,5 +1,5 @@
 {
- "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EUR-Lex, HSE and osha.gov were not reachable from this session, so those citations are verified:false. ",
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EU directives were read in the consolidated Publications Office text; HSE, osha.gov and EPA pages were not reachable, so those citations are verified:false. ",
  "job": "car-mechanic",
  "job_name": {
   "en": "Car mechanic",
@@ -95,7 +95,8 @@
      "verified": true
     }
    ],
-   "notes": "Used engine oil (IARC Group 2B) is not an explorer agent; the glove advice is still sensible for it."
+   "notes": "Used engine oil (IARC Group 2B) is not an explorer agent; the glove advice is still sensible for it.",
+   "verified": false
   },
   {
    "for": {
@@ -147,7 +148,8 @@
      "verified": false
     }
    ],
-   "notes": "Asbestos in new Chinese-market parts was not verified (D3 note); treat origin-unknown parts with care."
+   "notes": "Asbestos in new Chinese-market parts was not verified (D3 note); treat origin-unknown parts with care.",
+   "verified": false
   },
   {
    "for": {
@@ -213,7 +215,8 @@
      "verified": true
     }
    ],
-   "notes": "Tetrachloroethylene link is low confidence in D3."
+   "notes": "Tetrachloroethylene link is low confidence in D3.",
+   "verified": false
   },
   {
    "for": {
@@ -269,7 +272,8 @@
      "verified": true
     }
    ],
-   "notes": "D3 links for welding fumes, Cr(VI), nickel and cadmium are low confidence (Vol. 138 table tick only); V1 decides. Painter evaluation is not absorbed here (D3 decision 7)."
+   "notes": "D3 links for welding fumes, Cr(VI), nickel and cadmium are low confidence (Vol. 138 table tick only); V1 decides. Painter evaluation is not absorbed here (D3 decision 7).",
+   "verified": false
   },
   {
    "for": {
@@ -311,7 +315,9 @@
      "quote": null,
      "verified": true
     }
-   ]
+   ],
+   "verified": false,
+   "notes": "Source for this measure not read; marked unverified."
   }
  ],
  "substitution_examples": [
@@ -387,8 +393,8 @@
  ],
  "rights": {
   "eu": {
-   "en": "The employer must replace a carcinogen with a less dangerous option where technically possible, use a closed system where possible, keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14). Asbestos work is covered by Directive 2009/148/EC.",
-   "zh": "用人单位在技术上可行时须用危害较小的物质替代致癌物，尽可能采用密闭系统，把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。石棉作业另受指令 2009/148/EC 约束。"
+   "en": "For the carcinogens and processes the Directive covers (those listed in its Annex I and substances classified as category 1A or 1B carcinogens), the employer must reduce use and replace them where technically possible, use a closed system where possible, otherwise keep exposure as low as technically possible, and give information and training; Member States must arrange health surveillance (Directive 2004/37/EC, Arts 2, 4, 5, 11, 14). Used engine oil (dermal exposure) and diesel exhaust are in Annex I. Asbestos is under Directive 2009/148/EC: exposure must be reduced to a minimum (Art. 6) and presumed asbestos identified before maintenance work (Art. 11). Benzene limit 0.2 ppm from April 2026 (Annex III).",
+   "zh": "对该指令所涵盖的致癌物和工艺（附件一所列，以及分类为1A或1B类的致癌物），用人单位须减少使用并在技术上可行时替代，尽可能采用密闭系统，否则把接触降到技术上可达到的最低水平，并提供信息和培训；成员国须安排健康监护（指令 2004/37/EC 第2、4、5、11、14条）。它并非涵盖IARC的所有因子。使用过的发动机油（皮肤接触）和柴油废气列入附件一。石棉受指令 2009/148/EC 约束：须把接触降到最低（第6条），维修前须识别疑似含石棉材料（第11条）。苯限值自2026年4月起为0.2 ppm（附件三）。"
   },
   "us": {
    "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). Asbestos in brake work: OSHA's asbestos standard requires engineering controls and work practices, training and medical surveillance where exposure limits are met (29 CFR 1910.1001).",
@@ -429,18 +435,18 @@
    "verified": true
   },
   {
-   "citation": "Directive 2004/37/EC on the protection of workers from risks related to exposure to carcinogens, mutagens or reprotoxic substances",
-   "url": "https://eur-lex.europa.eu/eli/dir/2004/37/oj/eng",
-   "locator": "Art. 4 reduction and replacement; Art. 5 prevention and reduction of exposure; Art. 11 information and training; Art. 14 health surveillance (article headings seen via search; EUR-Lex not reachable from this session, text not read)",
+   "citation": "Directive 2004/37/EC, consolidated text of 8 April 2024 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 2 (definition of carcinogen: Annex I processes and category 1A/1B); Art. 4 (reduction and replacement); Art. 5 (closed system, exposure as low as technically possible); Art. 10 (hygiene and individual protection); Art. 11 (information and training); Art. 14 (Member States arrange health surveillance); Annex I items 7 and 8; Annex III",
    "quote": null,
-   "verified": false
+   "verified": true
   },
   {
-   "citation": "Directive 2009/148/EC on protection from exposure to asbestos at work",
-   "url": "https://eur-lex.europa.eu/eli/dir/2009/148/oj/eng",
-   "locator": "whole directive (not read)",
+   "citation": "Directive 2009/148/EC on protection from exposure to asbestos at work (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/32009L0148",
+   "locator": "Art. 3, 6 (exposure reduced to a minimum), 7 (regular measurement), 11 (identify presumed asbestos before demolition or maintenance), 16, 18 (health assessment)",
    "quote": null,
-   "verified": false
+   "verified": true
   },
   {
    "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",

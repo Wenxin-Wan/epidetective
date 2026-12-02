@@ -1,0 +1,375 @@
+{
+ "_about": "D4 controls for this job. Research agent D4-manufacturing, 2 December 2026. Tasks and agents follow research/workplace/d3-links/textile-worker.json. Built from sources read in this session: NIOSH Hierarchy of Controls and engineering-control pages, EU-OSHA Directive 2004/37/EC summary, US eCFR 29 CFR 1910 standards, the PRC Occupational Diseases Law (2018 text) and the NHC Workplace Occupational Health Management Provisions. HSE (UK), stopcarcinogensatwork.eu, NEPSI, EUR-Lex, osha.gov and cecc.gov were not reachable from this session, so anything resting only on them is marked verified false. Task-level measures are the writer's plain-language synthesis of the cited general guidance, not copied text.",
+ "job": "textile-worker",
+ "job_name": {
+  "en": "Textile and garment worker",
+  "zh": "纺织、服装工人"
+ },
+ "top3": [
+  {
+   "en": "Your employer should not use benzidine-based dyes and should replace harmful solvents and oils with less harmful ones.",
+   "zh": "用人单位不应使用联苯胺系染料，并应用危害较小的溶剂和油剂替代有害的。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "US eCFR, 29 CFR 1910.1003 13 carcinogens (4-nitrobiphenyl etc., including benzidine)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+    "locator": "(c)(3) open-vessel operations prohibited; hygiene and housekeeping provisions",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Dyeing, resin finishing and solvent baths need local exhaust and closed or ventilated mixing rooms.",
+   "zh": "印染、树脂整理和溶剂槽需要局部排风，调配应在密闭或通风的房间。",
+   "level": "engineering",
+   "source": {
+    "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+    "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+    "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+    "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+    "verified": true
+   }
+  },
+  {
+   "en": "You are entitled to know what is in the dyes and finishes, to be trained, and to health checks at the employer's cost.",
+   "zh": "你有权知道染料和整理剂的成分，接受培训，并由用人单位出钱做健康检查。",
+   "level": "administrative",
+   "source": {
+    "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+    "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+    "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+    "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "An ordinary dust mask does not stop vapours or fine dust. A respirator must be the right type for the hazard, fitted to your face and used with training. It comes last, after the measures above.",
+  "zh": "普通口罩挡不住有机蒸气和细微粉尘。呼吸防护器要选对类型、做适合性检验（密合测试）并经过培训，而且排在前面各项措施之后，不能代替它们。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Mineral oils, untreated/mildly treated"
+    ],
+    "task": "spin-card"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use clean, highly refined or synthetic lubricants in modern machines instead of untreated mineral oils; ask for the SDS.",
+      "zh": "新式机器用精制或合成润滑油，不要用未精制矿物油；索取安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Enclose spindles and oil mists; fit extraction where oil mist forms.",
+      "zh": "锭子等部位加罩；有油雾处设抽风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Wash skin with soap and water after contact; do not wipe hands on cloth soaked with oil; keep oil-soaked clothes out of your pocket.",
+      "zh": "接触油后用肥皂清水洗；不要用浸油的布擦手；不要把浸油的抹布放口袋。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and aprons that suit oils; change oil-soaked clothing.",
+      "zh": "耐油手套和围裙；浸油的衣服要换。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    }
+   ],
+   "verified": false,
+   "notes": "D3 flags this link as mainly past (mule spinning). Measures are general oil-mist and skin hygiene; no oil-specific control source was read. Task-level wording is a plain-language application of general hierarchy-of-controls and legal duties; no task-specific source was read (verified false)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde"
+    ],
+    "task": "sew-finish"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose easy-care finishing resins with the lowest formaldehyde release; ask for the SDS.",
+      "zh": "选甲醛释放量最低的免烫整理树脂，并索取安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Ventilate resin-finishing and pressing areas with local exhaust.",
+      "zh": "树脂整理和熨烫压烫区做局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Employers should measure formaldehyde where resins are used, tell you the result and offer health checks.",
+      "zh": "使用树脂处，用人单位应检测甲醛、告知结果并提供健康检查。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves; a respirator with a formaldehyde cartridge only if the air cannot otherwise be kept low.",
+      "zh": "手套；只有空气仍压不下来时才用带甲醛滤盒的呼吸防护器。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+     "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzidine",
+     "Trichloroethylene"
+    ],
+    "task": "dye-print"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do not use dyes made from benzidine; they have been controlled as carcinogens for decades. Check the dye's SDS and ask the supplier.",
+      "zh": "不要使用联苯胺系染料，它作为致癌物已被管制多年。查看染料的安全技术说明书，向供应商询问。"
+     },
+     {
+      "en": "Replace trichloroethylene scouring and spot-cleaning solvents with less hazardous cleaners where possible.",
+      "zh": "尽可能用危害较小的清洗剂代替三氯乙烯等去渍、洗涤溶剂。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Mix and weigh dyes in closed or ventilated rooms; dosing systems instead of hand scooping powder.",
+      "zh": "染料称量和调配在密闭或通风的房间里进行；用定量加料代替手舀粉末。"
+     },
+     {
+      "en": "Local exhaust at dye vats and solvent baths.",
+      "zh": "染缸和溶剂槽设局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not use compressed air or dry sweeping on dye dust; no eating at dye stations; wash after work.",
+      "zh": "染料粉尘不要用压缩空气吹或干扫；染工位不吃东西；下班洗澡。"
+     },
+     {
+      "en": "Ask for health checks and exposure records.",
+      "zh": "要求做健康检查并查看接触记录。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves, apron and eye protection; fitted respirators only as a last step.",
+      "zh": "手套、围裙、护目镜；呼吸防护器只作最后一步，需做密合测试。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "US eCFR, 29 CFR 1910.1003 13 carcinogens (4-nitrobiphenyl etc., including benzidine)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+     "locator": "(c)(3) open-vessel operations prohibited; hygiene and housekeeping provisions",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+     "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+     "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+     "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+     "verified": true
+    },
+    {
+     "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+     "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+     "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+     "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+     "verified": true
+    },
+    {
+     "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+     "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "notes": "US OSHA regulates benzidine in 29 CFR 1910.1003 (open-vessel operations prohibited, wash on exit, no dry sweeping). D3 marks benzidine as mainly past."
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "For the carcinogens and processes the Directive covers (Annex I, e.g. hardwood dust and work with coal soot, and substances classified as carcinogens), the employer must prevent exposure, replace them with a less dangerous option where technically possible, use a closed system where possible, otherwise keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14).",
+   "zh": "对指令所涵盖的致癌物和工艺（附件I，如硬木粉尘、煤烟灰作业，以及被归类为致癌物的物质），用人单位须防止劳动者接触：技术上可行时用危害较小的物质替代，尽可能采用密闭系统，否则把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "Benzidine is regulated under 29 CFR 1910.1003 (13 carcinogens: controlled areas, no open-vessel operations, hygiene rules); formaldehyde has its own standard (29 CFR 1910.1048); hazard communication applies to dyes and finishes (29 CFR 1910.1200); the OSH Act general duty clause covers the rest.",
+   "zh": "联苯胺受 29 CFR 1910.1003（13种致癌物）管制：受控区域、禁止开口容器作业、卫生规定；甲醛有专门标准（29 CFR 1910.1048）；染料和整理剂适用危害告知标准（29 CFR 1910.1200）；其余适用一般义务条款。"
+  },
+  "cn": {
+   "en": "The employer must use effective protective facilities and supply suitable personal protective equipment (Occupational Diseases Law, Art. 22), prefer and gradually switch to less harmful technology and materials (Art. 23), monitor workplace hazards (Art. 26), tell workers the hazards and protections in the labour contract (Art. 33), train workers (Art. 34) and pay for health examinations before, during and on leaving the job (Art. 35); workers may demand protective facilities and refuse work without protection (Art. 39).",
+   "zh": "用人单位必须采用有效的职业病防护设施并提供合格的个人防护用品（《职业病防治法》第二十二条）；优先采用有利于保护健康的新技术、新材料并逐步替代危害严重的（第二十三条）；监测工作场所职业病危害因素（第二十六条）；在劳动合同中如实告知危害和防护措施（第三十三条）；上岗前和在岗期间培训（第三十四条）；组织上岗前、在岗期间和离岗时的职业健康检查，费用由用人单位承担（第三十五条）。劳动者有权要求提供防护设施和用品，并拒绝没有职业病防护措施的作业（第三十九条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page updated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE; PPE not to be relied on alone",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1003 13 carcinogens (4-nitrobiphenyl etc., including benzidine)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1003",
+   "locator": "(c)(3) open-vessel operations prohibited; hygiene and housekeeping provisions",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1048 Formaldehyde",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1048",
+   "locator": "(f)(1) engineering controls; (d) exposure monitoring; (l) medical surveillance; (n) training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "US eCFR, 29 CFR 1910.1200 Hazard communication",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(b)(1) labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, latest update 27/05/2025)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "locator": "Contents: Prevention measures; Training and information; Health surveillance. Legal text on EUR-Lex not reachable from this session (article numbers from the Directive, not re-read there)",
+   "quote": "If replacement is not possible, the employer shall use a closed technological system.",
+   "verified": true
+  },
+  {
+   "citation": "中华人民共和国职业病防治法 (2018年12月29日第四次修正), text copy hosted by 中国疾控中心 nirp.chinacdc.cn",
+   "url": "https://nirp.chinacdc.cn/fgbz/fl/202403/P020240306623674844122.pdf",
+   "locator": "第二十条、第二十二条、第二十三条、第二十六条、第三十三至三十六条、第三十九条",
+   "quote": "用人单位必须采用有效的职业病防护设施，并为劳动者提供个人使用的职业病防护用品。",
+   "verified": true
+  },
+  {
+   "citation": "工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2020-12-31公布, 2021-02-01施行), 中国政府网",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十条 (检测频次)、第二十七条 (优先采用新技术、新材料，逐步替代)、第二十八条 (知悉危害并采取防护)",
+   "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+   "verified": true
+  }
+ ],
+ "notes": "substitution_examples is empty: no source read documents a specific dye or solvent switch in textiles. Textile manufacturing is IARC-evaluated (T1) but the evaluation names no single agent, so controls are by task and agent. Tasks 'weave-knit' and 'cut' have no D3 agent link."
+}

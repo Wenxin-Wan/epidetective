@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation for printer, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing.",
+ "_about": "V2 blind re-derivation for printer, written before opening d3-links. Agent ids from explorer_agents.json. Sources opened 2026-12-02 (IARC PDFs, CAREX Canada web profiles). Batch: manufacturing. Diff against D3 added after the derivation was saved.",
  "job": "printer",
  "derived": [
   {
@@ -147,5 +147,82 @@
    "why": "Pigments; low confidence."
   }
  ],
- "diff": null
+ "diff": {
+  "missing_in_d3": [
+   {
+    "agent": "Tetrachloroethylene",
+    "why": "CAREX Canada: printing and related support activities among largest industrial groups; printing press operators among largest occupational groups (11,000 exposed in Canada). Suggest add, T2, low.",
+    "sources": [
+     {
+      "citation": "CAREX Canada, Tetrachloroethylene profile",
+      "url": "https://www.carexcanada.ca/profile/tetrachloroethylene/",
+      "locator": "Occupational Exposures",
+      "quote": "printing press operators",
+      "opened": true
+     }
+    ]
+   },
+   {
+    "agent": "Benzene",
+    "why": "D3 rejected (no current printing source). Vol. 100F Table 1.4 (China printing industry, median 6.5 mg/m3, 8 sets) and CAREX Canada ('printers') document some exposure; levels low. Optional, low confidence.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100F (2012), Benzene (Liang et al. 2005 China industry data)",
+      "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+      "locator": "Table 1.4",
+      "quote": "Printing industry 8 sets, 6416 samples, median 6.5 mg/m3",
+      "opened": true
+     },
+     {
+      "citation": "CAREX Canada, Benzene profile",
+      "url": "https://www.carexcanada.ca/profile/benzene/",
+      "locator": "Occupational Exposures",
+      "quote": "printers",
+      "opened": true
+     }
+    ]
+   },
+   {
+    "agent": "Lead compounds, inorganic",
+    "why": "Vol. 87 Sect. 1.4.3 lists 'painting and printing industries' and newspaper printers (hot-metal type); mainly past. Suggest add, period mainly_past, low.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+      "url": "https://publications.iarc.who.int/download/mono87.pdf",
+      "locator": "Sect. 1.4.3",
+      "quote": "newspaper printers",
+      "opened": true
+     }
+    ]
+   },
+   {
+    "agent": "Chromium(VI) compounds",
+    "why": "CAREX Canada industry list in Vol. 100C: printing and support activities. Weak (industry list only), optional.",
+    "sources": [
+     {
+      "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI)",
+      "url": "https://publications.iarc.who.int/download/mono100C-9.pdf",
+      "locator": "Sect. 1.5.2",
+      "quote": "Industries in which exposure occurred include: printing and support activities",
+      "opened": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "1,2-Dichloropropane / Dichloromethane / Trichloroethylene",
+    "d3": "T2 exposure_sources",
+    "v2": "T2 task_specific",
+    "why": "Tier agrees. These are tied to cleaning (rollers, blankets, degreasing); task_specific describes them better, though D3 lists the tasks."
+   },
+   {
+    "agent": "1,2-Dichloropropane",
+    "d3": "T2",
+    "v2": "T2 (consider T1-like strength)",
+    "why": "Vol. 110 evaluates the Osaka printing-plant cluster directly; strong. No change needed."
+   }
+  ]
+ }
 }
