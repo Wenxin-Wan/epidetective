@@ -46,7 +46,7 @@ the explorer ids in `data/workplace/explorer_agents.json` (`agents[].id`), copie
  "type": "iarc_occupation|exposure_sources|task_specific",
  "tier": "T1|T2|T3",
  "prevalence": {"band": "most|some|few|not_quantified", "basis": "e.g. EU-OSHA WES 2022-23: 61% of welders reported…", "source": SOURCE},
- "period": "current|mainly_past|past_and_current",
+ "period": "current|mainly_past|past_and_current|unknown",
  "tasks": [{"en": "welding stainless steel", "zh": "焊接不锈钢"}],
  "products": [{"en": "stainless-steel rods and wire", "zh": "不锈钢焊条、焊丝"}],
  "how": {"en": "one plain sentence on how the exposure happens", "zh": "…"},

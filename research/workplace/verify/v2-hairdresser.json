@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/hairdresser.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/hairdresser.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "hairdresser",
  "derived": [
   {
@@ -47,6 +47,18 @@
  "diff": {
   "missing_in_d3": [],
   "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "type_or_tier": [
+   {
+    "agent": "Formaldehyde",
+    "d3": "T3 exposure_sources, low",
+    "v2": "T3 task_specific, medium",
+    "why": "Mostly hair-smoothing/keratin work; levels vary by country and product. Both agree on T3, current. I rate confidence a little higher because of 8 salon-air studies in the scoping review, but concede that the salon studies are from mixed beauty salons."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Hairdresser or barber (occupational) T1",
+  "Formaldehyde T3 current"
+ ],
+ "exclusions_note": "Benzene excluded for hairdressers by D3 (mixed salons, traffic source unclear); same as my derivation."
 }

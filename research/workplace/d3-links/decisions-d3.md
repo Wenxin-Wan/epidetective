@@ -50,3 +50,7 @@ data assembly and the pages.
 13. **Unverified IARC group numbers are not published.** An `iarc_notes` entry whose group number
     is not confirmed from an opened source (e.g. boot and shoe manufacture and repair) shows the
     evaluation without the group until the V1 check of additions confirms it.
+14. **Laboratory technicians:** an agent is linked only when IARC or CAREX names laboratory work
+    for it; EU-OSHA WES shares of exposed workers doing lab tasks are not enough on their own
+    (trichloroethylene dropped on this basis).
+15. **`period` may be `unknown`** when no source dates the exposure; the page shows no period badge.

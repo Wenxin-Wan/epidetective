@@ -196,42 +196,6 @@
   },
   {
    "job": "lab-technician",
-   "agent": "Trichloroethylene",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": null,
-    "basis": "No figure for this job in the sources read.",
-    "source": null
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "prepare-solvents",
-     "en": "preparing and handling solvents",
-     "zh": "配制使用有机溶剂"
-    }
-   ],
-   "products": [],
-   "how": {
-    "en": "Lab work is the most common circumstance of trichloroethylene exposure in the EU survey.",
-    "zh": "欧盟调查中实验室操作是接触三氯乙烯最常见情形。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.6.2, Table 22",
-     "quote": "Using trichloroethylene during lab work tasks 27% of exposed workers",
-     "verified": true
-    }
-   ],
-   "notes": "Share of exposed workers, not prevalence among technicians."
-  },
-  {
-   "job": "lab-technician",
    "agent": "N,N-Dimethylformamide",
    "type": "task_specific",
    "tier": "T2",
@@ -282,6 +246,10 @@
   {
    "agent": "Bis(chloromethyl)ether",
    "reason": "Only 14 laboratory staff in US 1981-83 survey."
+  },
+  {
+   "agent": "Trichloroethylene",
+   "reason": "Coordinator decision (decisions-d3.md item 14): for laboratory technicians an agent needs IARC or CAREX naming laboratory work; this link rested only on the EU-OSHA WES share of exposed workers doing lab tasks."
   }
  ],
  "iarc_notes": []

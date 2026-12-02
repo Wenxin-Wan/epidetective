@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/cook-chef.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/cook-chef.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "cook-chef",
  "derived": [
   {
@@ -47,6 +47,24 @@
  "diff": {
   "missing_in_d3": [],
   "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "type_or_tier": [
+   {
+    "agent": "Frying, high-temperature emissions",
+    "d3": "T2 exposure_sources",
+    "v2": "T2 task_specific",
+    "why": "Minor; exposure arises in frying/grilling tasks."
+   },
+   {
+    "agent": "Formaldehyde",
+    "d3": "T2 exposure_sources",
+    "v2": "T2 task_specific",
+    "why": "Minor; grill kitchens had highest levels (Vol. 95 Table 1.11)."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Frying, high-temperature emissions T2",
+  "Formaldehyde T2 medium"
+ ],
+ "exclusions_note": "Coal and biomass household-combustion entries: Vol. 95 and 100E data are household-level; no commercial-kitchen source in what I opened either. Open question for the owner (Chinese-language search)."
 }

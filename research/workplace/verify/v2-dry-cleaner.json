@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/dry-cleaner.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/dry-cleaner.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "dry-cleaner",
  "derived": [
   {
@@ -94,7 +94,26 @@
  ],
  "diff": {
   "missing_in_d3": [],
-  "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "extra_in_d3": [
+   {
+    "agent": "Benzene",
+    "why_doubtful": "D3 rests on WES (3% of benzene-exposed workers cleaned stains with solvents; 3% used hydrocarbon dry cleaners; a circumstance share, not job prevalence, and benzene inferred from solvent type) and on Vol. 63 history (benzene soap in the late 1800s). Vol. 63 also reports that benzene was not found in 71 French spotting agents (Davezies 1983). No dry-cleaner measurement exists. D3 marks it low with period past_and_current; period should be mainly_past, or the link should be dropped as a speculative one."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Trichloroethylene",
+    "d3": "T2 exposure_sources past_and_current",
+    "v2": "T2 task_specific mainly_past",
+    "why": "Vol. 63: replaced by tetrachloroethylene in commercial dry cleaning from the 1950s; still used 'to a limited extent' in Europe and industrial cleaning plants; NIOSH 1988 spotters 1.4 ppm. D3 'past_and_current' is acceptable if limited to industrial laundries and spotting."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Dry cleaning T1",
+  "Tetrachloroethylene T2 (agent, tier and type agree)",
+  "Trichloroethylene T2",
+  "1,1,1-Trichloroethane T2 mainly_past low"
+ ],
+ "comparison_note": "D3 sets prevalence band 'most' for tetrachloroethylene from the share of dry-cleaning businesses using it (about 70% US, 90% France; Vol. 106 Section 1.2), not from the share of workers. D3 flags level 'sector' itself, but the band is defined for workers in the job in schemas.md: suggest 'not_quantified' with the business-share figure kept in the basis text, or an explicit 'sector' marker in the UI."
 }

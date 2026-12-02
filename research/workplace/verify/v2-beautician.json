@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/beautician.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/beautician.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "beautician",
  "derived": [
   {
@@ -54,6 +54,24 @@
  "diff": {
   "missing_in_d3": [],
   "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "type_or_tier": [
+   {
+    "agent": "Formaldehyde",
+    "d3": "T3 exposure_sources low",
+    "v2": "T3 task_specific low",
+    "why": "Minor. Note for D3: the nail-technician paper I opened (Front Public Health 2023, Johannesburg) did not measure formaldehyde; only the Gonabad mixed-salon study did. The link is weak and should keep its low flag and the 'owner decides' note."
+   },
+   {
+    "agent": "Benzene",
+    "d3": "T3 exposure_sources low",
+    "v2": "T3 exposure_sources low",
+    "why": "Agree: trace levels only (nail technicians GM about 0.003-0.004 ppm in 17-38% of samples)."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Benzene T3 low",
+  "Formaldehyde T3 low"
+ ],
+ "exclusions_note": "No T1/T2 link exists, as D3 states. UV nail lamps and solvents without an IARC carcinogen are correctly left out."
 }

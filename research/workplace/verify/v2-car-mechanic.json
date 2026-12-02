@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/car-mechanic.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/car-mechanic.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "car-mechanic",
  "derived": [
   {
@@ -182,7 +182,28 @@
  ],
  "diff": {
   "missing_in_d3": [],
-  "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "extra_in_d3": [
+   {
+    "agent": "Tetrachloroethylene",
+    "why_doubtful": "Product-use documentation only (aerosol automotive cleaners were 12% of US use in 2004; Vol. 106 lists vehicle repair among occupations studied). No measurement or JEM for mechanics. D3 marks it low. I did not derive it. Tier T2 needs exposure data, so recommend downgrade to a note under considered_not_included or keep low with the wording 'products can contain'."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Asbestos (all forms)",
+    "d3": "T2 task_specific past_and_current",
+    "v2": "T2 task_specific mainly_past",
+    "why": "Vol. 100C brake-service data are mostly 1970s-2000s; present exposure depends on old vehicles and non-compliant parts. D3's period is defensible if the how-sentence says so."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Engine exhaust, diesel T2",
+  "Automotive gasoline T2",
+  "Asbestos T2",
+  "Dichloromethane T2 task_specific",
+  "1,1,1-Trichloroethane T2 mainly_past low",
+  "Welding fumes, Chromium(VI), Nickel, Cadmium T2 low (Vol. 138 Table 1.10 JEM listings)"
+ ],
+ "comparison_note": "Benzene (in D3, high): my blind list omitted it although the Vol. 138 text I had open says 'Studies of workers in automotive repair shops yielded a wider range of benzene concentrations, from 0.01 to 3160 μg/m3'. On comparison I support D3's benzene link (my omission, not a D3 problem). Painter (occupational), lead and used engine oil: D3 considered_not_included reasons are sound; I had derived painter and lead at low confidence and withdraw them."
 }

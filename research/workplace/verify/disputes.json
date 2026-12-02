@@ -127,322 +127,128 @@
   {
    "job": "beautician",
    "agent": "Benzene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Confirmed from full text: benzene was measured in nail and beauty salons in Iran. Caveats: Lahijan and Gonabad are mixed-service salons with area samples (Lahijan short-term); only Tehran is personal breathing-zone for nail technicians; levels are below NIOSH limits. Lahijan's indoor/outdoor ratio of 3.04 suggests indoor sources, so D3's 'probably solvent products and outdoor air' is fair but unproven.",
+    "V1: Per decision 9 the link may be shown at T3 low confidence with these caveats; prevalence basis should also cite Gonabad (1.96-43.66 ug/m3).",
+    "V2 type/tier: D3 T3 exposure_sources low, V2 T3 exposure_sources low (Agree: trace levels only (nail technicians GM about 0.003-0.004 ppm in 17-38% of samples).)"
    ]
   },
   {
    "job": "beautician",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "Automotive gasoline",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Gonabad units are confirmed as ug/m3, so the prevalence basis can drop the 'units lost' remark. But all Gonabad values were within the WHO guideline, and Kumasi's salons are predominantly hairdressers, so neither shows formaldehyde exposure specific to beauticians or nail technicians.",
+    "V1: Remove the CAREX Canada regulations line as a source (not exposure). Keep, if at all, at T3 low confidence with 'in beauty salons generally'; the 'how' claim about nail hardeners releasing formaldehyde has no source in the opened papers (Kumasi intro says nail hardeners contain formaldehyde).",
+    "V2 type/tier: D3 T3 exposure_sources low, V2 T3 task_specific low (Minor. Note for D3: the nail-technician paper I opened (Front Public Health 2023, Johannesburg) did not measure formaldehyde; only the Gonabad mixed-salon study did. The link is weak and should keep its low flag and the 'owner decides' note.)"
    ]
   },
   {
    "job": "car-mechanic",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: NIOSH 0.004-0.28 f/mL are 1-6 hour TWAs, not 8-h; minor wording.",
+    "V2 type/tier: D3 T2 task_specific past_and_current, V2 T2 task_specific mainly_past (Vol. 100C brake-service data are mostly 1970s-2000s; present exposure depends on old vehicles and non-compliant parts. D3's period is defensible if the how-sentence says so.)"
    ]
   },
   {
    "job": "car-mechanic",
    "agent": "Tetrachloroethylene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "1,1,1-Trichloroethane",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "car-mechanic",
-   "agent": "Dichloromethane",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Product use is documented; no exposure measurement for mechanics (Vol. 106 tables concern dry cleaning, degreasing, aerosol can filling). Keep at low confidence; do not present as measured exposure.",
+    "V2 doubts it: Product-use documentation only (aerosol automotive cleaners were 12% of US use in 2004; Vol. 106 lists vehicle repair among occupations studied). No measurement or JEM for mechanics. D3 marks it low. I did not derive it. Tier T2 needs exposure data, so recommend downgrade to a note under considered_not_included or keep low with the wording 'products can contain'."
    ]
   },
   {
    "job": "car-mechanic",
    "agent": "Welding fumes",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: not_supported",
+    "V1: Not confirmed from full text: the cited paper measures oxidative stress, not welding fumes (it only lists welding/soldering among tasks). The JEMs could not be opened. Per decision 8: drop (or keep only as 'recorded in job-exposure matrices' after someone opens CANJEM/MatEmESp).",
+    "V1: zh 'how' is identical for all four metal links and does not name the agent (en does)."
    ]
   },
   {
    "job": "car-mechanic",
    "agent": "Chromium(VI) compounds",
-   "status": "unchecked",
+   "status": "rejected",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: not_supported",
+    "V1: The cited study is of spray painters (the painter job, see decision 7) and measured total chromium, not Cr(VI). Mechanics' Cr(VI) not shown. Drop, or cross-reference the painter page.",
+    "V1: zh 'how' is the generic text, not the Cr(VI) text of the en."
    ]
   },
   {
    "job": "car-mechanic",
    "agent": "Nickel compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: source_unreachable",
+    "V1: Cited basis is spent oil and fingernail levels in Nigeria (title only), not nickel-compound exposure at work; could not be opened. Drop unless a full-text source is added. zh 'how' generic."
    ]
   },
   {
    "job": "car-mechanic",
    "agent": "Cadmium & cadmium compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Acrylonitrile",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: Only the IARC Vol 136 Q&A was available and it supports the link (uses include synthetic rubbers, fibres, ABS). Full monograph not checked here either; acceptable.",
-    "V2 type/tier: D3 exposure_sources T2 (source: Vol 136 Q&A only), V2 task_specific T2 (The full Vol 136 monograph names tasks (manual reactor cleaning, loading) with measured values; D3 notes it only read the Q&A. Suggest replacing the Q&A source by the monograph text (checked here) and switching type to task_specific.)"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Trichloroethylene",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: WES Table 22 22% confirmed. Share of exposed workers, not prevalence in plant operators (already worded so).",
-    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T2 (WES lists 'working with TCE in chemical or pharmaceutical products manufacturing' (22% of exposed workers) as a named task; D3's source set is the same WES table. Minor.)"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "ortho-Toluidine",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: WES 13% confirmed. Plant measurement 25-28.6 mg/m3 in notes not rechecked.",
-    "V2 type/tier: D3 exposure_sources T2, V2 task_specific T2 (WES Table 36 names 'working with o-toluidine in chemical or pharmaceutical products manufacturing' (13% of exposed). Minor.)"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Isopropyl alcohol manufacture (strong acids)",
-   "status": "disputed",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: Evaluation confirmed: 'Isopropyl alcohol manufacture by the strong-acid process is carcinogenic to humans (Group 1)'. Exposure is described as process chemicals, no measurements; how widely the process is used is not in the source (already noted).",
-    "V2 type/tier: D3 T1 period past_and_current, V2 T1 period mainly_past (V2 period was written from background knowledge (route largely replaced by direct hydration) and no source was opened for current use; V2 withdraws it. D3's period can stand if current strong-acid plants are documented; otherwise use mainly_past.)"
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Auramine production",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: IARC evaluated the production process itself (T1, bladder). Plausible for operators in dyestuff/intermediate plants; D3 has it only under dye-pigment-worker. Optional, low priority because it applies to a few plant types."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Auramine production",
-     "url": "https://publications.iarc.who.int/download/mono100F-12_new.pdf",
-     "locator": "Evaluation; PDF p.5",
-     "quote": "There is sufficient evidence in humans for the carcinogenicity of auramine production.",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "chemical-plant-operator",
-   "agent": "Magenta production",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: Same as auramine production (T1 process-level evaluation)."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Magenta production",
-     "url": "https://publications.iarc.who.int/download/mono100F-13_new.pdf",
-     "locator": "Evaluation; PDF p.6",
-     "quote": "There is sufficient evidence in humans for the carcinogenicity of magenta production.",
-     "verified": true
-    }
+    "V1: partly_supported",
+    "V1: Confirmed from full text, but it is biomonitoring (blood) in one small Pakistani sample, with no air measurement and no cadmium-compound identification. That is a T3 measurement study, not T2. Proposed fix: downgrade to T3, confidence low, mark period current, or drop. zh 'how' generic."
    ]
   },
   {
    "job": "chemical-plant-operator",
    "agent": "4-Chloro-ortho-toluidine",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: Vol 99 documents exposure of production workers in dyestuff/chemical plants (Germany, USA, Switzerland); mainly_past, low confidence. Optional."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 99 (2010), 4-Chloro-ortho-toluidine",
-     "url": "https://publications.iarc.who.int/download/mono99-16.pdf",
-     "locator": "Exposure data; PDF p.21",
-     "quote": "Occupational exposures to 4-chloro-ortho-toluidine occur predominantly among workers involved in its production or use in the manufacture of organic colorants",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Silica in coal mines is supported by IARC 100C Table 1.2 ('mines (metal and non-metal, coal)') and the review text ('more quartz dust is being generated through activities such as cutting or drilling rock'). But note: the '10,072 new silicosis cases among coal workers in 2016' in notes is not supported: Table 1 of the PMC paper is for the total population (the silicosis column adds to the national pneumoconiosis total with CWP) and does not say these were coal workers. Fix: change to 'China reported 10,072 new silicosis cases (all industries) in 2016' or drop the figure. Task attribution to heading-driving and drilling is the D3 inference from the review, not stated per task.",
-    "V2 type/tier: D3 task_specific T2, V2 exposure_sources T2 (Vol 100C Table 1.2 lists coal mines at the industry level, and Table 1.3 gives Tanzanian underground coal-mine data by team (development team highest, 0.073 mg/m3). Task-level wording (heading, drilling) matches the development team; either type is defensible.)"
-   ]
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Engine exhaust, diesel",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Full text (via NCBI efetch) shows diesel particulate matter was sampled in nine underground Australian coal mines (a method study on EC/TC); it does not state how many mines use diesel equipment or give exposure levels, and says nothing about China. 'Diesel machines in some underground coal mines' is a reasonable inference only. Period: study published 2015, so 'current' is not established. Propose keep T3 low with how 'diesel particulate has been measured in Australian underground coal mines (2015)', or drop (no Chinese data).",
-    "V2 doubts it: D3 source is an abstract on the TC/EC correlation in Australian coal mines; it shows elemental carbon is measured there, not an exposure level or the share of miners exposed. V2 found only a second-hand range (EC 10-420 ug/m3 in coal mines, quoting AIOH 2013) in a Western Australian miners paper. Same T3, low confidence; no China coal-mine data."
-   ]
-  },
-  {
-   "job": "coal-miner",
-   "agent": "Radon-222 & decay products",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Springer/DOI full text unreachable through the proxy; only the abstract (PubMed/Europe PMC) was read. It states high radon concentration detected in the Figueira mine (Brazil), underground lung-cancer SMR 173 (95% CI 102-292) and that diesel equipment was not used. Single mine, 1979-2002 mortality; 'Some coal mines have high radon' overstates one mine. Per decision 8 (full text needed) this stays low; propose drop unless full text is checked later, or reword to 'high radon found in one Brazilian underground coal mine'.",
-    "V2 doubts it: Single Brazilian mine (Figueira) with an unusually high radon concentration; not representative of coal mining in general, and D3 itself says 'Single mine'. T3 is formally met, but the 'how' sentence 'Some coal mines have high radon' should not be read as typical. Suggest keep only as low confidence or move to notes."
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
@@ -511,163 +317,78 @@
   {
    "job": "cook-chef",
    "agent": "Frying, high-temperature emissions",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Fix quote/locator pairing for the Group 2A quote. 'Chinese cafeteria kitchens' in the 2019 paper are in Taiwan (Kaohsiung), not mainland China; say so. OR 5.54 for professional cooks confirmed (Vol. 95).",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2 task_specific (Minor; exposure arises in frying/grilling tasks.)"
    ]
   },
   {
    "job": "cook-chef",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "driver",
-   "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: Stronger than D3 states: Vol. 95 Table 1.11 and the 2019 Taiwan paper give measured formaldehyde in kitchens (personal means about 8-35 ug/m3); suggest confidence high and add those as sources. CAREX is a list of occupations, not measurement, so tier T2 relies on Vol. 95 data.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2 task_specific (Minor; grill kitchens had highest levels (Vol. 95 Table 1.11).)"
    ]
   },
   {
    "job": "driver",
    "agent": "Benzene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "driver",
-   "agent": "Automotive gasoline",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: Fine. Vol. 138 says taxi drivers 200-300 ug/m3 (Bahrami 2007), higher than D3's 'low-level' note; consider adding.",
+    "V2 doubts it: Not wrong, but weaker than D3's high-ish framing: Vol. 138 gives bus drivers in Genoa about 20 µg/m3 (Farmer 2005) versus 8 µg/m3 for referents, and tanker-driver peaks; WES figures are circumstance shares of all benzene-exposed workers, not driver prevalence. I support it at T2/T3, medium to low confidence, with tanker driving as the task-specific part.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2/T3 task_specific (tanker drivers) plus low-level traffic exposure (Strong evidence only for tanker drivers; others low-level.)"
    ]
   },
   {
    "job": "driver",
    "agent": "Night shift work",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dry-cleaner",
-   "agent": "Dry cleaning",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dry-cleaner",
-   "agent": "Tetrachloroethylene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Only a sector-level statement; nothing shows that drivers work nights (decision 10). A T2 'exposure_sources' tier is not met. I did not find a job-level source in this pass. Proposed fix: drop for now, or keep as confidence low with sector label and no tier claim until Eurostat/Eurofound night-work shares for drivers (ISCO 83) are added.",
+    "V2 doubts it: D3 itself says the only support is an IARC Q&A sentence that the transportation sector has higher percentages of night-shift workers; no job-level figure for drivers, and the IARC evidence is rated limited. I could not find a job-level source either (EWCS by occupation was not retrieved). Under the schema, T2 needs an exposure assessment of the job, not a sector statement; recommend drop for v1 or keep as a labelled sector-level link only after an EWCS/Eurostat driver figure is added."
    ]
   },
   {
    "job": "dry-cleaner",
    "agent": "Trichloroethylene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: The '200 workers' figure is for Canada (CAREX Canada 2012) per Vol. 106; the page must not read it as EU or China.",
+    "V2 type/tier: D3 T2 exposure_sources past_and_current, V2 T2 task_specific mainly_past (Vol. 63: replaced by tetrachloroethylene in commercial dry cleaning from the 1950s; still used 'to a limited extent' in Europe and industrial cleaning plants; NIOSH 1988 spotters 1.4 ppm. D3 'past_and_current' is acceptable if limited to industrial laundries and spotting.)"
    ]
   },
   {
    "job": "dry-cleaner",
    "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dry-cleaner",
-   "agent": "1,1,1-Trichloroethane",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "Benzidine",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: Both urine findings confirmed (US 4/10 dyers; UK 5/20 weighers). The 4-ABP finding in 100F-6 is for Indian workers exposed to benzidine or benzidine-based dyes (2006), supporting 'continued elsewhere'. The 'removed from EU/US markets since the late 1970s' remark in notes is not stated in the sources.",
-    "V2 type/tier: D3 task_specific T2, past_and_current, V2 exposure_sources T2, mainly_past (D3's sources (Vol 48 urine data in dyers, India 2006 biomonitoring in 100F) are biomonitoring (arguably T3) and show exposure to benzidine-based dyes continuing outside EU/US, so past_and_current is defensible. V2 only had production cohorts (past).)"
-   ]
-  },
-  {
-   "job": "dye-pigment-worker",
-   "agent": "4-Aminobiphenyl",
    "status": "disputed",
    "d3": {
     "type": "exposure_sources",
@@ -675,8 +396,10 @@
     "confidence": "low"
    },
    "reasons": [
-    "V1: Confirmed for dye intermediate use and metabolic release from benzidine dyes. IARC states no exposure measurements for the historical situations; low confidence is right.",
-    "V2 type/tier: D3 past_and_current, V2 mainly_past (Same India 2006 biomonitoring in workers exposed to benzidine/benzidine-based dyes; V2 had only historical production/dye-intermediate use. D3 acceptable.)"
+    "V1: partly_supported",
+    "V1: Benzene in dry-cleaning solvents is inferred from solvent type (WES) and historical use of benzene (Vol. 63); no measurement. Low confidence is right; period should be mainly_past rather than past_and_current unless a current source is added.",
+    "V1: Prevalence 'period' check: the 3% figures are current (2022-23) but are shares of benzene-exposed EU workers.",
+    "V2 doubts it: D3 rests on WES (3% of benzene-exposed workers cleaned stains with solvents; 3% used hydrocarbon dry cleaners; a circumstance share, not job prevalence, and benzene inferred from solvent type) and on Vol. 63 history (benzene soap in the late 1800s). Vol. 63 also reports that benzene was not found in 71 French spotting agents (Davezies 1983). No dry-cleaner measurement exists. D3 marks it low with period past_and_current; period should be mainly_past, or the link should be dropped as a speculative one."
    ]
   },
   {
@@ -727,392 +450,419 @@
   },
   {
    "job": "farmer-pesticide",
-   "agent": "Non-arsenical insecticides (application)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "farmer-pesticide",
    "agent": "Glyphosate",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: The how ('mixed and sprayed by hand or machine ... skin and air') is general; IARC notes urinary levels were mostly below the limit of detection in earlier forestry studies, so 'reach workers' should be read as 'can reach'.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 task_specific (My evidence is biomonitoring of 18 US applicators; T2 plausible only with an AHS/survey source.)"
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Malathion",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: 'mainly through skin' is not stated in the quoted passage (IARC says exposure varies by task such as application or re-entry); soften or add the section on dermal measurements.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 task_specific (My evidence is use frequency in AHS spouses (19.5% ever).)"
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Diazinon",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Note about EU withdrawal in 2006 not verified by me (Vol. 112 publication page only says most uses restricted in US, Canada, EU since the 1980s). Check or reword.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 task_specific (As above (10.3%).)"
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "DDT",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V2 doubts it: Mainly past; no source of mine; D3 itself medium confidence."
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Lindane",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V2 doubts it: Not sourced by me; farmer exposure of Group 1 lindane is mostly historical or seed/livestock use; check D3 source."
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Dieldrin / aldrin",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V2 doubts it: Mainly past; no source of mine."
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Atrazine",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Vol. 140 monograph is not yet published (Q&A: late 2026/early 2027), so only the Q&A could be opened; it supports occurrence in agriculture and inhalation/dermal routes but gives no exposure data, task or measurement. Tier T2 (IARC exposure data) is nominal; keep at medium confidence and re-check when the monograph appears. Q&A also says atrazine is 'still one of the main herbicides' (period current OK).",
+    "V2 doubts it: No source of mine; AHS atrazine use needs source check."
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Alachlor",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Period 'current' is not supported: the Q&A says alachlor use declined sharply after bans from the 1990s. Change period to past_and_current (or mainly_past). Same Q&A-only limit as atrazine (monograph unpublished).",
+    "V2 doubts it: No source of mine."
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Source documents historic use, not worker exposure in farming, as the file itself says. Keep only at low confidence with period mainly_past, or drop (recommend drop under item 8; the pesticide exposure of farmers is already covered by evaluated agents).",
+    "V2 doubts it: D3 low confidence, legacy; no source of mine. Suggest drop or mainly_past with citation."
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: source_unreachable",
+    "V1: The 99% figure rests on the AWES paper; doi.org and oem.bmj.com are blocked in this session and Europe PMC has only the abstract (no industry table). The number is identical to the repo's exposure-atlas/data/sectors.json (agriculture 99, diesel 94, benzene 82), which cites the same paper, but I could not confirm it in the paper. Needs a re-check from a session that can reach oem.bmj.com or the Safe Work Australia 2016 report.",
+    "V1: Occurrence itself is supported by IARC (outdoor workers ~250 MED/yr). The sector figure is for the agriculture industry in Australia, correctly labelled level 'sector'. The WES Sept-Feb understatement note is correct (fieldwork September 2022 - February 2023).",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 exposure_sources (D3 uses sector figure AWES 99%; my source is Austrian dosimetry. D3 'most' band is sector-level, not farmer-specific; check labelling.)"
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: source_unreachable",
+    "V1: 94% not verified (same reason as solar). WES section 3.2 supports farm equipment only generically. For the how (driving and servicing tractors), IARC Vol. 105 or WES circumstance tables would be better sources.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 task_specific (My Iowa black-carbon farmer study is task-based (tractor driving).)"
    ]
   },
   {
    "job": "farmer-pesticide",
    "agent": "Benzene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "firefighter",
-   "agent": "Firefighter (occupational)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: source_unreachable",
+    "V1: 82% not verified. WES Table 20 is explicitly 'not specific to any job' and says nothing about farms, so the how (fuel for farm vehicles) is inferred, as the file admits. Source basis is too thin for T2: recommend drop (decisions-d3 item 8) unless the AWES paper states the benzene sources in agriculture.",
+    "V2 doubts it: D3 low confidence with prevalence band 'most'; no source of mine; a band 'most' for farmers needs a job-level or sector figure that is defensible. Suggest drop or lower band."
    ]
   },
   {
    "job": "firefighter",
    "agent": "Benzene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Minor: the 101.1 mg/m3 figure is from simulated residential-fire training exercises, not real fires; the locator 'Section 1.4.1' should be checked against the printed section number. Dermal uptake is supported only in general terms (Section 1.3.3).",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 task_specific (My source (Fent 2014) is a controlled-fire biomonitoring study (task-specific, T3). D3's T2 is acceptable only if IARC Vol 132 Section 1 gives exposure data.)"
    ]
   },
   {
    "job": "firefighter",
    "agent": "1,3-Butadiene",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V2 doubts it: Not found in any firefighter measurement source I opened; IARC Vol 132 Section 1 cited by D3 may support it, V1 to confirm."
    ]
   },
   {
    "job": "firefighter",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Minor: WES figure is 11% of formaldehyde-exposed workers in frontline firefighting; not a share of firefighters (D3 correctly gives no band).",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 task_specific (My source is training-fire air sampling.)"
    ]
   },
   {
    "job": "firefighter",
    "agent": "Asbestos (all forms)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Suggest adding the sentence 'firefighters will commonly tear down walls, ceilings, flooring' (same section) as the quote for the how-text, and WES Table 9 (frontline firefighting is 19% of asbestos-exposed workers) as a second source.",
+    "V2 doubts it: Only a recommendation to study asbestos in fire investigators (PMC10074475) found; no measurement; D3 rests on IARC Vol 132 Section 1."
    ]
   },
   {
    "job": "firefighter",
    "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 exposure_sources (Type agrees; tier differs by source (my fire-station PM study vs IARC chapter).)"
    ]
   },
   {
    "job": "firefighter",
    "agent": "Perfluorooctanoic acid (PFOA)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: The text speaks of PFAS as a class and AFFF; PFOA as such is shown only as a serum biomarker range (Table 1.24). Acceptable at medium confidence.",
+    "V1: Data-assembly note: explorer holds PFOA as Group 1 (Vol. 135); Vol. 132 Table 1.1 lists it as 2B (older evaluation). Make sure the page uses the explorer group.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 exposure_sources (Type agrees; my PFAS serum paper only reports PFAS generally (PFOA elevated in some departments, per its introduction citing earlier work).)"
    ]
   },
   {
    "job": "firefighter",
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: The 'how' sentence says crews breathe quartz 'from soil and ash while digging firebreaks and in smoke'. IARC does not name soil, ash or firebreak digging; it only says wildland firefighters were exposed during prescribed burns and wildfires. Change the how to e.g. 'Wildland crews breathed respirable quartz dust at prescribed burns and wildfires, often above the US limit.' (zh likewise). Link itself (wildland task, T2) is fine.",
+    "V2 doubts it: Only wildland-firefighter silica study surfaced in search (PMID 30407130, abstract title only); not opened. Medium confidence in D3."
    ]
   },
   {
    "job": "firefighter",
    "agent": "Night shift work",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V2 doubts it: Shift work is real for firefighters, but I found no source linking firefighters to night work with IARC-relevant circadian disruption; D3 relies on IARC Vol 132 Section 1."
    ]
   },
   {
    "job": "firefighter",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Only one generic phrase in Vol. 132 lists UV from outdoor work as a hazard for 'many firefighters'; it is not tied to wildland work and no measurement or exposure data are given. Type_tier 'task_specific T2' is not supported: the 'wildland fire fighting' task is the checker's gap. Propose: drop the link, or keep as exposure_sources, confidence low, with how text 'IARC lists UV from outdoor work as a hazard for many firefighters' and no wildland task. Recommend drop under decisions-d3 item 8.",
+    "V2 doubts it: D3 itself rates low confidence; I found no source. Suggest drop unless wildland-specific measurement cited."
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Wood dust",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Task 'felling and chainsaw work' is attached to this link, but IARC says lumberjacks using chainsaws were not considered exposed in a US survey, and the strongest evidence is for sawmills/planing. Keep sawing and planing tasks; remove or justify the felling task (forestry 33% in WOODEX and 52.7% in WES are sector figures that include sawing and handling).",
+    "V1: Both prevalence objects are labelled sector; correct. Note WES 52.7% is for 'forestry and logging' only, not sawmills.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T3 exposure_sources (Agreement; D3's WOODEX/EU-OSHA WES figures are stronger. Note the 'most' band for forestry mixes sawmill 76% (WOODEX) and forestry 33%/WES 52.7%; check consistency of band 'most' for a combined job.)"
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Pentachlorophenol",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Link is at wood-treatment plants, which are often separate from sawmills; the page should present it as a task. The EU 2009 and China production notes were not checked.",
+    "V2 type/tier: D3 T2 task_specific, V2 T3 task_specific (Agreement; my source is 1991 chlorophenolate lumber treatment (past).)"
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Creosotes",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Vol. 92 summary names creosote use as a wood preservative only as a listed industry; it gives no detail on impregnation, handling treated timber, skin and fumes. The 'how' is therefore not directly supported by the opened section (only the summary was read; the full creosote chapter in Vol. 92 or 100F would be needed). Keep with a better locator (Vol. 92 Section 1 creosote occupational exposure) or mark medium/low.",
+    "V2 doubts it: No source of mine; D3 medium."
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: The 3.5% for forestry and logging is correct but the survey does not say forestry workers are exposed through CCA; Table 38 is for all arsenic-exposed workers. The task link (treating timber with preservatives) is an inference. Reword how to 'workers who apply or cut CCA-treated wood can be exposed'; confidence medium is generous, suggest low.",
+    "V2 doubts it: Chromated copper arsenate timber treatment: no source of mine; 'few' band needs figure."
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Exposure is documented for wood-board/plywood factories, not for forestry or sawmills. Task 'wood-board pressing' belongs to a different job (board manufacture) than 'forestry-sawmill'; keep only if the job page defines it as including panel production. The 'hot-pressing' detail is not in the sources; Chinese plywood study was read only via the 100F table.",
+    "V2 doubts it: Wood-panel manufacture not sawmill/forestry; no source of mine; D3 medium."
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Mineral oils, untreated/mildly treated",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: WES covers 'mineral oils (as mists)' without saying whether untreated/mildly treated oils (the explorer's IARC agent) are meant. Only 3% of exposed workers EU-wide were in the forestry circumstance. Recommend drop (low confidence; decisions-d3 item 8), or keep as exposure_sources 'sector' with an explicit caveat.",
+    "V2 doubts it: D3 low confidence; no source of mine; suggest drop."
    ]
   },
   {
    "job": "forestry-sawmill",
    "agent": "Glyphosate",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: IARC also notes urinary glyphosate was mostly below the limit of detection in several earlier forestry-worker studies; 'spraying herbicide on planted stands' is a fair paraphrase of the ground-spraying studies. The explorer task text should say 'can get'.",
+    "V2 doubts it: Forestry herbicide spraying: no source of mine; D3 medium."
+   ]
+  },
+  {
+   "job": "forestry-sawmill",
+   "agent": "Benzene",
+   "status": "candidate_addition",
+   "reasons": [
+    "V2 found it, D3 lacks it: Chainsaw two-stroke exhaust: personal air sampling for BTEX and PAHs in forest operators"
+   ],
+   "sources": [
+    {
+     "citation": "Neri et al. 2016, Determining exhaust fumes exposure in chainsaw operations, Environ Pollut",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27614911/",
+     "locator": "Abstract",
+     "quote": "inhalation exposure of forest operators to PAHs and BTEX (benzene, toluene, ethylbenzene and total xylenes) contained in the exhaust fumes released from chainsaws",
+     "opened": true
+    }
    ]
   },
   {
@@ -1177,41 +927,16 @@
   },
   {
    "job": "fuel-handler",
-   "agent": "Automotive gasoline",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "fuel-handler",
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "fuel-handler",
    "agent": "Engine exhaust, diesel",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Co-exposure only (confidence medium appropriate). Table 1.10 lists 'engine exhaust' with groups '1 (diesel)' and '2A (gasoline)' in one row, so it does not separately confirm diesel for attendants; WES Table 7 does.",
+    "V2 type/tier: D3 T2 exposure_sources, period current, V2 T2 exposure_sources, period past_and_current (Minor: Vol. 138 Table 1.10 JEM listing has no date; D3 'current' is fine because WES is 2022-23.)"
    ]
   },
   {
@@ -1232,165 +957,26 @@
   },
   {
    "job": "hairdresser",
-   "agent": "Hairdresser or barber (occupational)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "hairdresser",
    "agent": "Formaldehyde",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "healthcare-bloodborne",
-   "agent": "Hepatitis B virus (chronic)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "healthcare-bloodborne",
-   "agent": "Hepatitis C virus (chronic)",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "healthcare-bloodborne",
-   "agent": "Human immunodeficiency virus type 1",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "4-Chloro-ortho-toluidine",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
     "V1: partly_supported",
-    "V1: Confirmed in Vol 99 summary section 5.1: 'workers in research laboratories who use this amine as a biological stain or in colorimetry'. This is the only sentence; no period, no data, research labs only. The source gives no basis for 'past_and_current'. Keep at low or drop; if kept, period should be 'unknown'.",
-    "V2 type/tier: D3 task_specific T2, past_and_current, V2 (not derived) (Supported: Vol 99 says research-laboratory workers use it as a biological stain or in colorimetry. V2 missed it. Likely rare today; consider mainly_past or low confidence (already low).)"
+    "V1: Kumasi is a real measurement but area sampling in salons offering hair, nail and make-up services; stated range 88.67-170.67 is the range of sub-metro means. Only partial support for hairdressers specifically. The keratin paper measures spirometry, not formaldehyde.",
+    "V1: Better source (abstract read, not full text): Pierce et al. 2011, J Occup Environ Hyg 8:686, simulation of four keratin smoothing products, 8-h TWAs 0.02-0.75 ppm. Add it; keep T3, confidence low. Link is acceptable at low confidence, not higher.",
+    "V2 type/tier: D3 T3 exposure_sources, low, V2 T3 task_specific, medium (Mostly hair-smoothing/keratin work; levels vary by country and product. Both agree on T3, current. I rate confidence a little higher because of 8 salon-air studies in the scoping review, but concede that the salon studies are from mixed beauty salons.)"
    ]
   },
   {
    "job": "lab-technician",
-   "agent": "Benzene",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
+   "agent": "N,N-Dimethylformamide",
+   "status": "unchecked",
    "reasons": [
-    "V1: partly_supported",
-    "V1: Full text opened: Table 1.3 lists 'Laboratory technicians' under 'Refinery' (CONCAWE data 1993-98), so refinery laboratory technicians do appear with measured benzene values, but the PDF text extraction scrambles the numbers and they cannot be read, so no level is confirmed. Data are 1990s refinery. 'how' is accurate but narrow (refinery); period 'past_and_current' not supported (mainly_past). Propose: keep only if page says 'refinery laboratory technicians, 1990s', else drop (decision 8).",
-    "V2 doubts it: D3's source is a table row 'Laboratory technicians' whose values D3 says it could not read; CAREX Canada (opened by V2) also lists laboratory technicians as exposed, but no figure. Keep at low confidence; the 'how' sentence says refinery lab technicians, which is narrower than the job."
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "Ethylene oxide",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: WES Table 32: lab work is 15% of exposed workers, a named circumstance. D3 excluded all WES lab circumstances that are not the leading one; schemas.md only requires an authoritative exposure assessment, so WES qualifies as T2. Optional (shares are of exposed workers)."
-   ],
-   "sources": [
-    {
-     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.7.5, Table 32; PDF p.40",
-     "quote": "Handling or coming in contact with ethylene oxide during lab work tasks (in any type of scientific laboratory)",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "1,3-Butadiene",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: WES Table 24: lab work is the second most common circumstance (15% of exposed). Optional, same logic."
-   ],
-   "sources": [
-    {
-     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.7.1, Table 24; PDF p.34",
-     "quote": "Handling or coming in contact with 1,3-butadiene during lab work tasks (in any type of scientific laboratory)",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "Arsenic & inorganic arsenic compounds",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: WES Table 38: lab work is 18% of exposed workers (second most common). Optional."
-   ],
-   "sources": [
-    {
-     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.8.1, Table 38; PDF p.44",
-     "quote": "Using or coming in contact with arsenic or compounds during lab work tasks (in any type of scientific laboratory)",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "lab-technician",
-   "agent": "Mineral oils, untreated/mildly treated",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: WES Table 18: lab work is 27% of exposed (third circumstance); but WES does not say whether oils are untreated/mildly treated, so V2 rates this doubtful; do not add unless the explorer's agent is confirmed."
-   ],
-   "sources": [
-    {
-     "citation": "EU-OSHA (2024), Occupational cancer risk factors in Europe: overview of the findings of the Workers Exposure Survey (WES 2023)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.5, Table 18; PDF p.28",
-     "quote": "Handling or coming in contact with mineral oils during lab work tasks (in any type of scientific laboratory)",
-     "verified": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
@@ -1487,287 +1073,270 @@
   {
    "job": "night-shift-nurse",
    "agent": "Night shift work",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "night-shift-nurse",
-   "agent": "Cyclophosphamide",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T3",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: Optional improvement: Vol. 124 gives a sector figure for health care (EuroFound: night work in health care '> 30%' of workforce; US frequent night work 11.8% in health care and social assistance). Could be added as a sector-level prevalence instead of 'not_quantified'.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T1 iarc_occupation (IARC evaluated the circumstance, with nurse cohorts central; D3's exposure_sources is defensible because it is an agent in explorer, not an occupation.)"
    ]
   },
   {
    "job": "night-shift-nurse",
    "agent": "X- and gamma-radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Vol. 124 (night shift work) mentions radiation only as a co-exposure in health care, plus a self-reported cohort figure; it gives no IARC exposure data for X-ray (that is Vol. 100D) and no dose measurement in nurses. T2 is not met. The mapped task 'handling hazardous drugs and disinfectants' does not match X-ray work. 'Small radiation doses' in the how is not in the source.",
+    "V1: Propose: drop (decisions-d3 item 8), or downgrade to T3 low with the self-report as the only basis and the task corrected. Radiology page already covers the substantive exposure.",
+    "V2 doubts it: D3 itself low confidence with prevalence 'some'; I found no nurse-level source (radiation exposure is for radiology/interventional staff). Suggest drop or restrict to named tasks."
    ]
   },
   {
    "job": "night-shift-nurse",
    "agent": "Hepatitis B virus (chronic)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Source covers health-care workers worldwide, not nurses alone; acceptable (prevalence honestly not_quantified). The statement that chronic HBV/HCV infection can lead to liver cancer (HIV: raises some cancer risks) is not in the cited source; add IARC Vol. 100B (mono100B-7/-8/-10) as a source for the cancer part.",
+    "V1: Attributable fraction order: HCV 39%, HBV 37%, HIV 4.4% (matches the file's quote).",
+    "V2 type/tier: D3 T2 task_specific, V2 T2 exposure_sources (WHO model covers HCWs generally, not nurse-specific tasks.)"
    ]
   },
   {
    "job": "night-shift-nurse",
    "agent": "Hepatitis C virus (chronic)",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Source covers health-care workers worldwide, not nurses alone; acceptable (prevalence honestly not_quantified). The statement that chronic HBV/HCV infection can lead to liver cancer (HIV: raises some cancer risks) is not in the cited source; add IARC Vol. 100B (mono100B-7/-8/-10) as a source for the cancer part.",
+    "V2 type/tier: D3 T2 task_specific, V2 T2 exposure_sources (Same.)"
    ]
   },
   {
    "job": "night-shift-nurse",
    "agent": "Human immunodeficiency virus type 1",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "oil-refinery-worker",
-   "agent": "Petroleum refining (occupational)",
-   "status": "unchecked",
-   "d3": {
-    "type": "iarc_occupation",
-    "tier": "T1",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "oil-refinery-worker",
-   "agent": "Benzene",
-   "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: Source covers health-care workers worldwide, not nurses alone; acceptable (prevalence honestly not_quantified). The statement that chronic HBV/HCV infection can lead to liver cancer (HIV: raises some cancer risks) is not in the cited source; add IARC Vol. 100B (mono100B-7/-8/-10) as a source for the cancer part.",
+    "V2 doubts it: Would accept: Prüss-Ustün 2005 models HIV among HCWs (1,000 infections in 2000); I did not list it because it is a minor, modelled figure."
    ]
   },
   {
    "job": "oil-refinery-worker",
    "agent": "Automotive gasoline",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "oil-refinery-worker",
-   "agent": "Asbestos (all forms)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: 'how' says workers get gasoline 'on their hands during sampling and tank work'. Vol. 45 states there are 'no data on skin exposures'; drop the skin clause (en and zh) or find a source.",
+    "V1: Vol. 138 Table 1.10 is a co-exposure list for gasoline-exposed workers; it does not itself document refinery gasoline exposure. Keep as supporting only.",
+    "V1: Prevalence basis figures (53 and 858 mg/m3) are total hydrocarbons, not gasoline; relabel as 'total hydrocarbons'.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2 task_specific (Exposure arises in named tasks (blending, drumming, loading). Minor.)"
    ]
   },
   {
    "job": "oil-refinery-worker",
    "agent": "Mineral oils, untreated/mildly treated",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Vol. 45 only lists the substance by unit and says the Working Group had 'no data on skin exposures'; it also says skin exposure fell markedly after the 1950s. The one refinery-specific human evidence is historical (Vol. 100F: wax-unit pressmen, 1937-56).",
+    "V1: Proposed fix: keep at confidence low, set period to mainly_past, correct locator to Vol. 100F Sect. 2.2 and add that sentence as the source; or drop if the job page should show only current exposure.",
+    "V1: Prevalence 'period' mismatch: 'past_and_current' not supported for current practice.",
+    "V2 doubts it: D3 already marks it low and notes Vol. 45 gives no measurement and 'the lack of any data on skin exposures'. Only a table listing for lubricant-oil units; I derived it at low confidence too, so this is a shared weak link, not a disagreement. Recommend it stays low and is limited to lubricant units, or is dropped if the owner wants measurement-backed links only.",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2 task_specific (Limited to lubricant-oil units. Minor.)"
    ]
   },
   {
    "job": "oil-refinery-worker",
-   "agent": "Nickel compounds",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "status": "candidate_addition",
    "reasons": [
-    "V2 missing"
+    "V2 found it, D3 lacks it: Low priority. IARC Vol. 138 Table 1.10 records arsenic (JEM MatEmESp) as a co-exposure for petroleum-manufacturing workers, and Vol. 45 Table 5 lists arsenic compounds (crude oil, gas scrubbing). D3 left it out because Vol. 45 gives no data; the JEM listing is the only support. Reasonable either way; if D3 keeps its 'no data' rule, the exclusion stands."
+   ],
+   "sources": [
+    {
+     "citation": "as in derived list",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, petroleum manufacturing column",
+     "quote": "Arsenic 1 ... IARC (1989); JEMa (MatEmESp)",
+     "verified": true
+    }
    ]
   },
   {
    "job": "oil-refinery-worker",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
+   "agent": "Dichloromethane",
+   "status": "candidate_addition",
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "oncology-pharmacy-staff",
-   "agent": "Cyclophosphamide",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T3",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
+    "V2 found it, D3 lacks it: Low priority. Vol. 138 Table 1.10 records methylene chloride (JEM MatEmESp, IARC 1989) for petroleum-manufacturing workers. D3 does not mention it. Single JEM entry, no measurement; suggest listing under considered_not_included with that reason, or adding at low confidence."
+   ],
+   "sources": [
+    {
+     "citation": "as in derived list",
+     "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+     "locator": "Table 1.10, petroleum manufacturing column",
+     "quote": "Methylene chloride 2A ... IARC (1989); JEMa (MatEmESp)",
+     "verified": true
+    }
    ]
   },
   {
    "job": "oncology-pharmacy-staff",
    "agent": "Melphalan",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "V1: Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "V2 doubts it: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
    ]
   },
   {
    "job": "oncology-pharmacy-staff",
    "agent": "Chlorambucil",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "V1: Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "V2 doubts it: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
    ]
   },
   {
    "job": "oncology-pharmacy-staff",
    "agent": "Busulfan",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "V1: Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "V2 doubts it: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
    ]
   },
   {
    "job": "oncology-pharmacy-staff",
    "agent": "Etoposide",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "V1: Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "V2 doubts it: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
    ]
   },
   {
    "job": "oncology-pharmacy-staff",
    "agent": "Thiotepa",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "V1: Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "V2 doubts it: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
    ]
   },
   {
    "job": "oncology-pharmacy-staff",
    "agent": "Treosulfan",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Full text of Vol. 124 Section 1.3.4(c) was read: it only says Buschini et al. (2013) studied DNA damage in Italian nurses 'who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan' and found no significant difference from referents. The Buschini abstract (PMID 24143019) confirms only that 63 nurses 'handle antineoplastic drugs'; the companion protocol measured cyclophosphamide only. No measurement of this specific drug in workplace, urine or skin exists in any source read. T3 ('measurement studies') is therefore not met and the 'how' (contact on skin or surfaces) is not shown for this drug.",
+    "V1: Propose: drop the separate link (decisions-d3 item 8); if wanted, keep one sentence in the cyclophosphamide link's notes: 'IARC Vol. 124 lists seven Group 1 cytotoxic drugs handled by nurses in an Italian DNA-damage study (no drug-level exposure data)'.",
+    "V1: Treosulfan is also absent from the NIOSH 2024 List of Hazardous Drugs (checked full text; the other five are listed), so the second source cited for the others does not exist for it.",
+    "V2 doubts it: No measurement study found for this drug in staff exposure (PubMed searches returned none). D3's support is a quote about nurses in the IARC night-shift cohorts naming the drugs, plus the NIOSH hazardous-drug list: that shows the drugs are handled/hazardous, not measured exposure, so T3 task_specific does not meet the tier rule. Suggest drop or downgrade to a note."
    ]
   },
   {
    "job": "outdoor-worker",
    "agent": "Solar radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: partly_supported",
+    "V1: Prevalence: the two AWES sector figures (agriculture 99%, construction 86%) could not be opened (oem.bmj.com/doi.org blocked); they match exposure-atlas/data/sectors.json. They are sector figures for two industries and do not describe 'outdoor workers' in general, so they should not be the band for this job; WES sector data (e.g. 20.8% of all workers) or the Table 1 circumstance shares are alternatives.",
+    "V1: The note on IARC (outdoor workers not at substantially increased melanoma risk, self-selection by skin type) is confirmed in Vol. 100D (skin pigmentation section).",
+    "V2 type/tier: D3 T2 exposure_sources, V2 T2 exposure_sources (Agreement. Note D3 prevalence 'most' is built from Australian agriculture (99%) and construction (86%) sector figures marked verified:false, while outdoor-worker is a cross-sector job; the Canadian CAREX estimate (about 1 in 10 workers) is a different quantity. Label as sector-level.)"
    ]
   },
   {
    "job": "outdoor-worker",
    "agent": "Glyphosate",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T2",
     "confidence": "medium"
    },
    "reasons": [
-    "V2 missing"
+    "V1: The how ('council and grounds crews spray weed killer along roads and in parks') adds places that IARC does not mention; IARC only names UK municipal weed-control workers. Reword to 'municipal weed-control workers spray glyphosate-based weed killers'. Task 'grounds maintenance' is reasonable.",
+    "V2 doubts it: Not outdoor work in the sun sense: grounds maintenance/herbicide use is plausible but I found no source for outdoor workers; D3 medium confidence. Suggest drop or add a groundskeeper-specific measurement."
    ]
   },
   {
@@ -1780,77 +1349,10 @@
   },
   {
    "job": "plastics-composites-worker",
-   "agent": "Vinyl chloride",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: Confirmed. Applies mainly to PVC polymerisation; the job profile includes 'PVC worker'.",
-    "V2 type/tier: D3 task_specific T2, V2 exposure_sources T2 (Minor: Vol 100F names PVC plants and PVC-processing plants, i.e. a place not a task. Either label is defensible.)"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Dichloromethane",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: IARC says concentrations 'exceeding 1000 mg/m3 were recorded in ... the manufacture of plastics and synthetic fibres' (1980s-90s), which is plastics/fibre production, not moulding or lay-up. Keep low and mainly_past, or drop for composites/moulding tasks.",
-    "V2 type/tier: D3 exposure_sources T2, mainly_past (>1000 mg/m3 in plastics/fibre manufacture, 1980s-90s), V2 task_specific T2, current (polyurethane manufacture, 8 ppm TWA mixing and heating ingredients, Fairfax & Porter 2006) (Vol 110 Table 1.2 also gives a recent polyurethane-manufacture measurement, so a current period is supportable for foam workers.)"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Acrylonitrile",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: The Vol 136 Q&A supports occupational exposure 'in the production of acrylonitrile and its use in polymer production' (mentions ABS), i.e. polymer plants. It does not describe moulders, laminators or fabricators. 'task_specific' is not supported for this job; propose dropping it here (the link belongs on chemical-plant-operator) or changing to exposure_sources T2 low with how limited to polymer production.",
-    "V2 type/tier: D3 task_specific T2 (Q&A source), V2 exposure_sources T2 (Source is polymer production, not moulding; the Vol 136 monograph says exposures are lowest in resin production. Task label is not supported; use exposure_sources and low confidence.)"
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
-   "agent": "Cadmium & cadmium compounds",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: IARC Vol 100C section 1.5.2 lists 'polyvinylchloride compounding' among occupations with highest potential cadmium exposure; no period or compound given (already noted). Keep low.",
-    "V2 doubts it: Source only lists 'polyvinylchloride compounding' among occupations with highest potential exposure; no period, compounds or job-level data. Cadmium PVC stabilisers are largely phased out. Keep only as low confidence/mainly_past or drop."
-   ]
-  },
-  {
-   "job": "plastics-composites-worker",
    "agent": "N,N-Dimethylformamide",
-   "status": "candidate_addition",
+   "status": "unchecked",
    "reasons": [
-    "V2 found it, D3 lacks it: Vol 115 lists measured airborne DMF in polyurethane production (mean 11.9 mg/m3, China) and synthetic leather/resin production; polyurethane foam is a named task in the job profile. T2, task_specific, current. Medium-low confidence (production plants rather than all foam makers)."
-   ],
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 115 (2018), N,N-Dimethylformamide",
-     "url": "https://publications.iarc.who.int/download/115-010-DMF.pdf",
-     "locator": "Table of airborne DMF by workplace; PDF p.7",
-     "quote": "Polyurethane production",
-     "verified": true
-    }
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
@@ -1887,211 +1389,39 @@
   },
   {
    "job": "quarry-worker",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V1: CAREX Canada ('strongest link in quarry and granite workers') and IARC Table 1.2 confirmed. WES 97.1% is for the combined metal-ore + other mining/quarrying group (n=158, 75% 'other mining and quarrying'), a good match for quarrying.",
-    "V2 type/tier: D3 task_specific T2, band most (sector), V2 exposure_sources T2 (WES sector-level 97.1% is not job-specific, but Vol 100C Table 1.2/1.3 (quarries, crushing, UK silica-sand quarries 0.09 mg/m3) plus WES task 'working in mine yards or in open pits or quarries' support the link. Type label minor.)"
-   ]
-  },
-  {
-   "job": "quarry-worker",
-   "agent": "Asbestos (all forms)",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: WES gives only a sector figure (8.6% vs 1.7%, 'any level') and no circumstance for quarries; 'Some rock contains asbestos' is not in the source. Propose reword how to 'about 1 in 12 workers in the mining and quarrying sector surveyed were probably exposed; the source does not say how', or drop; T2 low is generous for a sector tick.",
-    "V2 doubts it: Rests on the WES sector figure (8.6% of metal-ore and other mining/quarrying workers; n=158) and a NIOSH estimate for 'some mineral commodities'; geology dependent and not specific to quarries of aggregate or dimension stone. Low confidence is right; consider dropping."
-   ]
-  },
-  {
-   "job": "quarry-worker",
    "agent": "Solar radiation",
-   "status": "candidate_addition",
-   "reasons": [
-    "V2 found it, D3 lacks it: CAREX Canada solar UV profile names open-pit mining among job categories with potential for exposure. Qualitative only; D3 excluded it for lack of a job-specific source. Optional, low confidence (surface quarry work only)."
-   ],
-   "sources": [
-    {
-     "citation": "CAREX Canada, Solar UV radiation profile",
-     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
-     "locator": "Occupational exposures overview",
-     "quote": "Other job categories with a potential for exposure to solar UVR include logging, fishing, open-pit mining",
-     "verified": true
-    }
-   ]
-  },
-  {
-   "job": "radiation-worker",
-   "agent": "X- and gamma-radiation",
    "status": "unchecked",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "high"
-   },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "radiation-worker",
-   "agent": "Radon-222 & decay products",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "high"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "radiation-worker",
-   "agent": "Uranium, mixture of isotopes",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "radiation-worker",
-   "agent": "Plutonium",
-   "status": "unchecked",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V2 missing"
+    "added from V2; V1 check of the addition: missing"
    ]
   },
   {
    "job": "radiology-staff",
    "agent": "X- and gamma-radiation",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "exposure_sources",
     "tier": "T2",
     "confidence": "high"
    },
    "reasons": [
-    "V2 missing"
+    "V1: Minor: the notes say 'mean annual doses of US radiologic technologists'; IARC says 'mean doses to medical radiation technologists in the US'. The Chongqing abstract also shows radiotherapy staff with the highest single dose (45.42 mSv in 2017), which could be mentioned. The how says 'higher in the past' - supported by the 100 to 2.3 mSv series.",
+    "V2 type/tier: D3 T2 exposure_sources, past_and_current, V2 T3 exposure_sources (Agreement on agent and type; I used USRT film-badge dosimetry (mean thyroid dose 57 mGy), which would also support T2 if D3 cites IARC/UNSCEAR. D3 gives 'not_quantified', consistent with no job-level prevalence.)"
    ]
   },
   {
    "job": "radiology-staff",
    "agent": "Radioiodines, incl. iodine-131",
-   "status": "unchecked",
+   "status": "disputed",
    "d3": {
     "type": "task_specific",
     "tier": "T3",
     "confidence": "low"
    },
    "reasons": [
-    "V2 missing"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "Benzene",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "medium"
-   },
-   "reasons": [
-    "V1: Second source locator should be Section 2 intro / 2.2.3 (leukaemia 'attributable to exposure to solvents, particularly benzene'), not 'Section 1.4'. Quote 'benzene and leukaemia' is a parenthetical in Section 2 intro. Content confirmed.",
-    "V2 type/tier: D3 task_specific T2, past_and_current, V2 exposure_sources T2, mainly_past (Vol 100F rubber links leukaemia to solvents 'particularly benzene' in older studies; CAREX Canada lists rubber workers among exposed occupations. No current benzene data for rubber solvents. Task link (gluing) is reasonable but period 'mainly_past' is better supported.)"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "4-Aminobiphenyl",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
     "V1: partly_supported",
-    "V1: Source only says 4-aminobiphenyl 'has been used in the past as a rubber antioxidant' and that 'No exposure measurements are available'. No exposure of rubber workers is described, so T2 (exposure data) is not met. Proposed fix: drop, or downgrade to T3 with how reworded to 'historical use as antioxidant; no measurements'."
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "2-Mercaptobenzothiazole",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: The statement is a bracketed Working Group inference ('would be associated with jobs identified within the compounding area ... higher in jobs before curing'), not measured exposure of rubber users; measured data are from the Welsh 2-MBT production plant. Locator is Section 1.4 (occupational exposure), cohort description. Keep at low confidence with how stating it is an IARC Working Group judgement, or drop.",
-    "V2 type/tier: D3 task_specific T2, confidence low, V2 task_specific T2 (Agree. The only job-level statement is a Working Group note; measured data come from MBT production plants. Keep low confidence.)"
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "Trichloroethylene",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Section 1.3.5 only lists TCE and 1,1,1-trichloroethane among solvents quantified in 10 Dutch plants (late 1980s); no concentrations are given and no link to gluing or cleaning is made (the highest exposures were in 'pre-treating departments'). 'how' (parts glued or cleaned) is not in the source. Proposed fix: reword how to 'one of the solvents measured in Dutch plants in the late 1980s', downgrade to T3, or drop."
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "1,1,1-Trichloroethane",
-   "status": "disputed",
-   "d3": {
-    "type": "task_specific",
-    "tier": "T2",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: partly_supported",
-    "V1: Same as trichloroethylene: named as a measured solvent only, no values, no task link, late-1980s Netherlands. The 'largely phased out' remark in notes is unsourced. Proposed fix: downgrade to T3 with reworded how, or drop."
-   ]
-  },
-  {
-   "job": "rubber-worker",
-   "agent": "Asbestos (all forms)",
-   "status": "disputed",
-   "d3": {
-    "type": "exposure_sources",
-    "tier": "T3",
-    "confidence": "low"
-   },
-   "reasons": [
-    "V1: IARC Section 2.4 reports high asbestos exposure estimated semiquantitatively in a German cohort (Straif 2000a); source of asbestos is not described. T3 and low confidence are appropriate; period mainly_past is plausible.",
-    "V2 doubts it: D3 source (Vol 100F rubber, epidemiology section) reports a lung-cancer association with 'high exposure levels for asbestos' in a German cohort. That is a risk finding, not an exposure measurement or exposure assessment, so T3 (measurement) is not met and the source of asbestos in plants is not described. Suggest dropping or moving to notes."
+    "V1: The sources show external gamma dose rates from patients given radionuclides (I-131 gamma factor 0.721 uSv/h/MBq at 30 cm) in a phantom experiment, not exposure of staff. The 'how' sentence ('staff who prepare ... iodine-131 are near its radiation') goes beyond this: tracer preparation, internal uptake and the radioiodine agent as evaluated by IARC are not documented. Task 'nuclear medicine tracer preparation' is not what the study measures.",
+    "V1: Propose: drop (confidence is already low; X- and gamma-radiation link covers external radiation), or downgrade and reword to 'external dose from patients given radioiodine' with the cancer link caveated."
    ]
   },
   {

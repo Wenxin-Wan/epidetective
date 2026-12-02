@@ -185,17 +185,16 @@ class Site:
         if c["subst"]:
             full.append("<h4>%s</h4><ul>%s</ul>" % (self.T("lvl_examples"), "".join(
                 "<li>%s %s</li>" % (self.esc(self.nm(x)), self.cites([x["src"]]) if x.get("src") else "") for x in c["subst"])))
-        body = ('<ol class="measures">%s</ol><p class="sub">%s</p>' % ("".join(
-            '<li><span class="k">%s</span> %s %s</li>' % (self.T("lvl_" + (t["level"] or "ppe")), self.esc(self.nm(t)), self.cites([t["src"]]) if t.get("src") else "")
-            for t in c["top3"]), self.T("protect_employer_first")))
+        # the top three are in the summary card at the top; here the rest, collapsed
+        body = '<p class="sub">%s</p>' % self.T("protect_employer_first")
         if full:
             body += '<details class="ac-ev"><summary>%s</summary>%s</details>' % (self.T("protect_full"), "".join(full))
         if c["link_outs"]:
-            body += '<ul class="linkouts">%s</ul>' % "".join(
+            body += '<details class="ac-ev"><summary>%s</summary><ul class="linkouts">%s</ul></details>' % (self.T("protect_linkouts"), "".join(
                 '<li><a href="%s" rel="noopener">%s: %s</a></li>' % (self.esc(lo["url"]), self.esc(lo.get("org", "")), self.esc(lo.get("title", "")))
-                for lo in c["link_outs"][:8])
+                for lo in c["link_outs"][:8]))
         body += '<p class="sub">%s</p>' % self.T("mask_note")
-        return self.det("protect", self.T("h_protect"), body, True)
+        return self.det("protect", self.T("h_protect"), body, False)
 
     def agent_label(self, ident):
         a = self.agents.get(ident)

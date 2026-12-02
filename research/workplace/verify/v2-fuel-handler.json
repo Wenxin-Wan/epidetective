@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/fuel-handler.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/fuel-handler.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "fuel-handler",
  "derived": [
   {
@@ -95,6 +95,19 @@
  "diff": {
   "missing_in_d3": [],
   "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "type_or_tier": [
+   {
+    "agent": "Engine exhaust, diesel",
+    "d3": "T2 exposure_sources, period current",
+    "v2": "T2 exposure_sources, period past_and_current",
+    "why": "Minor: Vol. 138 Table 1.10 JEM listing has no date; D3 'current' is fine because WES is 2022-23."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Automotive gasoline T2",
+  "Benzene T2",
+  "Engine exhaust, diesel T2 medium"
+ ],
+ "exclusions_note": "Lead (D3 argues tetraethyl lead is organic, not the explorer's inorganic lead): I derived it at low confidence from Table 1.10 footnote b and agree with D3's exclusion."
 }

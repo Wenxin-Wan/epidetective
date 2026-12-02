@@ -1,5 +1,5 @@
 {
- "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/oil-refinery-worker.json. diff filled in after comparison.",
+ "_about": "V2 blind re-derivation by agent V2-energy-services (batch energy-services), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json only, with sources opened directly (IARC PDFs downloaded and read as text; Europe PMC full text/abstracts). Saved BEFORE opening d3-links/oil-refinery-worker.json. Diff filled in after opening the D3 file (and, for D3 claims resting on EU-OSHA WES, the WES overview PDF).",
  "job": "oil-refinery-worker",
  "derived": [
   {
@@ -205,8 +205,63 @@
   }
  ],
  "diff": {
-  "missing_in_d3": [],
-  "extra_in_d3": [],
-  "type_or_tier": []
- }
+  "missing_in_d3": [
+   {
+    "agent": "Arsenic & inorganic arsenic compounds",
+    "why": "Low priority. IARC Vol. 138 Table 1.10 records arsenic (JEM MatEmESp) as a co-exposure for petroleum-manufacturing workers, and Vol. 45 Table 5 lists arsenic compounds (crude oil, gas scrubbing). D3 left it out because Vol. 45 gives no data; the JEM listing is the only support. Reasonable either way; if D3 keeps its 'no data' rule, the exclusion stands.",
+    "sources": [
+     {
+      "citation": "as in derived list",
+      "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+      "locator": "Table 1.10, petroleum manufacturing column",
+      "quote": "Arsenic 1 ... IARC (1989); JEMa (MatEmESp)",
+      "verified": true
+     }
+    ]
+   },
+   {
+    "agent": "Dichloromethane",
+    "why": "Low priority. Vol. 138 Table 1.10 records methylene chloride (JEM MatEmESp, IARC 1989) for petroleum-manufacturing workers. D3 does not mention it. Single JEM entry, no measurement; suggest listing under considered_not_included with that reason, or adding at low confidence.",
+    "sources": [
+     {
+      "citation": "as in derived list",
+      "url": "https://publications.iarc.who.int/download/Mono138-Mono01-Automotive-gasoline.pdf",
+      "locator": "Table 1.10, petroleum manufacturing column",
+      "quote": "Methylene chloride 2A ... IARC (1989); JEMa (MatEmESp)",
+      "verified": true
+     }
+    ]
+   }
+  ],
+  "extra_in_d3": [
+   {
+    "agent": "Mineral oils, untreated/mildly treated",
+    "why_doubtful": "D3 already marks it low and notes Vol. 45 gives no measurement and 'the lack of any data on skin exposures'. Only a table listing for lubricant-oil units; I derived it at low confidence too, so this is a shared weak link, not a disagreement. Recommend it stays low and is limited to lubricant units, or is dropped if the owner wants measurement-backed links only."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Automotive gasoline",
+    "d3": "T2 exposure_sources",
+    "v2": "T2 task_specific",
+    "why": "Exposure arises in named tasks (blending, drumming, loading). Minor."
+   },
+   {
+    "agent": "Mineral oils, untreated/mildly treated",
+    "d3": "T2 exposure_sources",
+    "v2": "T2 task_specific",
+    "why": "Limited to lubricant-oil units. Minor."
+   }
+  ]
+ },
+ "agreed_with_d3": [
+  "Petroleum refining (occupational) T1",
+  "Benzene T2",
+  "Asbestos T2 mainly_past",
+  "Nickel compounds T2 task_specific low",
+  "Silica dust, crystalline T2 task_specific low",
+  "Automotive gasoline T2",
+  "Mineral oils T2 low"
+ ],
+ "exclusions_note": "Bitumens (hard/mastic, oxidized/roofing), lead (tetraethyl is organic) and hydrazine: D3 considered_not_included reasons are sound; I derived bitumens and lead only at low confidence and withdraw them on reading D3."
 }
