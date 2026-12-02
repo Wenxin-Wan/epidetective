@@ -1,0 +1,444 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EUR-Lex, HSE and osha.gov were not reachable from this session, so those citations are verified:false. ",
+ "job": "radiation-worker",
+ "job_name": {
+  "en": "Radiation worker (nuclear, industrial)",
+  "zh": "放射工作人员"
+ },
+ "top3": [
+  {
+   "en": "Your employer must run a radiation protection programme that keeps doses as low as reasonably achievable, not just under the legal limit.",
+   "zh": "用人单位必须实施辐射防护大纲，把剂量降到合理可行的尽可能低，而不是只低于法定限值。",
+   "level": "administrative",
+   "source": {
+    "citation": "10 CFR 20.1101 Radiation protection programs (eCFR, current to 30 Nov 2026)",
+    "url": "https://www.ecfr.gov/current/title-10/section-20.1101",
+    "locator": "(a)-(b) programme and ALARA",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Time, distance and shielding: keep radiation sources shielded, and have controlled areas with signs, interlocks and alarms.",
+   "zh": "时间、距离、屏蔽：辐射源要有屏蔽，控制区要有标志、联锁和报警。",
+   "level": "engineering",
+   "source": {
+    "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+    "locator": "第十七条",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "You should wear a personal dose meter whenever you may be exposed, and your dose records should be kept and shown to you.",
+   "zh": "可能受照射时必须佩戴个人剂量计，剂量记录应保存并告知本人。",
+   "level": "administrative",
+   "source": {
+    "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+    "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+    "locator": "第十七条、第三十条",
+    "quote": null,
+    "verified": true
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "reactor-operation-maintenance"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Design out exposure: remote handling and tools that keep people away from sources.",
+      "zh": "通过设计减少受照：远程操作和工具使人远离辐射源。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Shielding, containment and ventilation of contaminated areas; interlocked access.",
+      "zh": "屏蔽、包容和污染区通风；门禁联锁。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Plan jobs in advance, rehearse, and set a dose target per job (ALARA).",
+      "zh": "事先规划并演练作业，为每项作业设剂量目标（ALARA）。"
+     },
+     {
+      "en": "Time limits and rotation of staff.",
+      "zh": "限制作业时间并轮换人员。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Protective clothing against contamination; it does not stop gamma radiation.",
+      "zh": "防污染工作服；它挡不住伽马射线。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "10 CFR 20.1101 Radiation protection programs (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-10/section-20.1101",
+     "locator": "(a)-(b) programme and ALARA",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十七条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "radiation-monitoring"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Fixed and portable monitors, surface contamination monitors and alarms.",
+      "zh": "固定式和便携式辐射监测仪、表面污染监测仪及报警装置。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Personal dosimeters worn by everyone who may be exposed; records kept; dose results given to the worker.",
+      "zh": "可能受照人员都佩戴个人剂量计；保存记录并告知本人。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十七条、第三十条、第三十一条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation",
+     "Uranium, mixture of isotopes",
+     "Plutonium"
+    ],
+    "task": "outage-controlled-areas"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do work outside the controlled area where it can be done there.",
+      "zh": "能在控制区外完成的工作尽量在控制区外做。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Temporary shielding; decontaminate before work starts.",
+      "zh": "临时屏蔽；作业前先去污。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Controlled-area entry rules, pre-job briefing, exit contamination checks; the radiation protection programme reviewed at least once a year.",
+      "zh": "控制区进出规定、作业前交底、离开时污染检查；辐射防护大纲至少每年复审一次。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Anti-contamination clothing and, where airborne contamination exists, a respirator of the right type. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "防污染服；有空气污染时用合适类型的呼吸器。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "10 CFR 20.1101 Radiation protection programs (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-10/section-20.1101",
+     "locator": "(a)-(b) programme and ALARA",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "X- and gamma-radiation"
+    ],
+    "task": "gamma-radiography"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Where the work allows it, use a method that does not need a radioactive source (for example X-ray or ultrasonic testing).",
+      "zh": "工艺允许时，改用不需要放射源的检测方法（如X射线或超声检测）。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Source containers with locks; remote crank-out equipment; barriers and flashing lights around the work area.",
+      "zh": "带锁的源容器、远距离摇控出源装置；作业区设隔离和警示灯。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Survey the area before and after each exposure; no one enters while the source is out; work in teams of two; log sources.",
+      "zh": "每次照射前后巡测；源出仓时任何人不得入内；两人一组作业；登记放射源。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "A dosimeter and an alarm meter for every operator.",
+      "zh": "每名操作人员配剂量计和报警式剂量仪。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十七条",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "10 CFR 20.1101 Radiation protection programs (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-10/section-20.1101",
+     "locator": "(a)-(b) programme and ALARA",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Alternative-method sentence rests on general practice; no source read for it."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Radon-222 & decay products",
+     "Uranium, mixture of isotopes"
+    ],
+    "task": "uranium-mining-milling"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Ventilation that dilutes radon in underground workings; dust suppression with water; enclosed milling equipment.",
+      "zh": "井下通风稀释氡；用水降尘；水冶设备密闭。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Measure radon and dust levels; limit time in high-radon areas; medical surveillance.",
+      "zh": "检测氡和粉尘浓度；限制在高氡区停留时间；职业健康监护。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirators of the right type for dust; they are the last step, not a replacement for ventilation. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "针对粉尘选用合适的呼吸器，这是最后一道防线，不能代替通风。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十九条、第三十条",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Plutonium",
+     "Uranium, mixture of isotopes"
+    ],
+    "task": "fuel-cycle-plutonium"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Glove boxes and sealed enclosures with negative pressure and filtered exhaust.",
+      "zh": "手套箱和密封负压设备，排气经过滤。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Contamination checks on skin, clothing and surfaces; bioassay or lung monitoring where the programme requires it; strict waste handling.",
+      "zh": "对皮肤、衣物和表面做污染检查；按大纲要求做生物样品或肺部监测；严格处置废物。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Anti-contamination clothing; respirators only as a back-up to enclosure. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "防污染服；呼吸器只作为密闭设备的后备。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "10 CFR 20.1101 Radiation protection programs (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-10/section-20.1101",
+     "locator": "(a)-(b) programme and ALARA",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "US NRC (via eCFR)",
+   "title": "10 CFR Part 20, radiation protection",
+   "url": "https://www.ecfr.gov/current/title-10/part-20",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2013/59/Euratom",
+   "url": "https://osha.europa.eu/en/legislation/directives/directive-2013-59-euratom-protection-against-ionising-radiation",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "The employer must replace a carcinogen with a less dangerous option where technically possible, use a closed system where possible, keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14). For ionising radiation, Directive 2013/59/Euratom sets the legal frame, with an annual effective dose limit of 20 mSv for exposed workers (as stated in a search summary of Art. 9; text not read).",
+   "zh": "用人单位在技术上可行时须用危害较小的物质替代致癌物，尽可能采用密闭系统，把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。电离辐射另适用指令 2013/59/Euratom，受照工作人员年有效剂量限值为20 mSv（据检索摘要所述第9条，未读原文）。"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). For radiation, licensees must keep doses as low as reasonably achievable (10 CFR 20.1101) and OSHA's ionizing radiation standard applies in non-licensed settings (29 CFR 1910.1096).",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。辐射方面，许可证持有者必须使剂量保持在合理可行的尽可能低（10 CFR 20.1101）；非许可情形适用OSHA电离辐射标准（29 CFR 1910.1096）。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases. For radiation work the employer must set radiation signs, interlocks and alarms, and provide monitoring instruments and personal dosimeters (Art. 17), and must organise health surveillance under the radiation worker rules (Art. 30).",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。放射工作场所须设放射性标志、联锁和报警，配备监测仪器，并保证佩戴个人剂量计（第十七条），按放射工作人员职业健康管理规定组织健康检查（第三十条）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "10 CFR 20.1101 Radiation protection programs (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-10/section-20.1101",
+   "locator": "(a)-(b) programme and ALARA",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1096 Ionizing radiation (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1096",
+   "locator": "(a) definitions read; dose limits not re-read",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Council Directive 2013/59/Euratom (basic safety standards)",
+   "url": "https://osha.europa.eu/en/legislation/directives/directive-2013-59-euratom-protection-against-ionising-radiation",
+   "locator": "Art. 9 occupational dose limits (20 mSv in a year per search result; text not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十七条、第三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "Medical radiation workers are outside this job (see radiology-staff). The Chinese radiation-worker rules named in Art. 30 of the Provisions (放射工作人员职业健康管理办法, GB 18871) were not themselves read. No substitution examples with a read source."
+}

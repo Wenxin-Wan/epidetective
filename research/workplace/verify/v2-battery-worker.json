@@ -1,0 +1,102 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. Derived from d2-jobs/jobs.json and explorer_agents.json, and IARC Monograph PDFs that I downloaded and read (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120). D3 file not opened at the time of writing the `derived` array. Locators marked '?' or '~' are approximate section/page positions in the pdftotext output; quotes were taken from the text. Entries with tier null are listed to document rejected candidates.",
+ "job": "battery-worker",
+ "derived": [
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and Organic Lead Compounds",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Section 1.4.3 Occupational exposure; Section 1.3.1 lead-acid batteries",
+     "quote": "the most commonly reported include lead smelting, battery manufacturing and recycling",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and Organic Lead Compounds",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Section 1.4.3",
+     "quote": "5400 ug/m3 within a storage-battery plant",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Cadmium, Section 1.4 (Ni-Cd battery manufacture; Zhang 2002 China)",
+     "quote": "Occupations in which the highest potential exposures occur include cadmium production and refining, Ni-Cd battery manufacture",
+     "verified": true
+    }
+   ],
+   "note": "Only Ni-Cd battery work."
+  },
+  {
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Nickel compounds, Section 2 (Swedish Ni-Cd battery workers, Jarup 1998); Section 1 uses (Ni-Cd and NiMH batteries)",
+     "quote": "In one study of Swedish Ni-Cd battery workers, three nasal cancer cases versus 0.36 expected were observed",
+     "verified": true
+    }
+   ],
+   "note": "Epidemiological rather than air-measurement basis."
+  },
+  {
+   "agent": "Acid mists, strong inorganic",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Mists from strong inorganic acids, Section 1.1, p. 487",
+     "quote": "Major industries with exposure to strong inorganic acid mists include those that manufacture ... lead batteries",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "same chapter, p. 488",
+     "quote": "lowest estimated exposures were for workers in ... lead batteries",
+     "verified": true
+    }
+   ],
+   "note": "Sulfuric acid mist in formation/charging; lowest-exposure group in IARC grouping."
+  },
+  {
+   "agent": "Polychlorinated biphenyls",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 107 (2016), Polychlorinated Biphenyls and Polybrominated Biphenyls",
+     "url": "https://publications.iarc.who.int/download/mono107.pdf",
+     "locator": "Section 1.5.5 Electronic-waste recycling and scrap-metal dealers, p. ~170",
+     "quote": "PCB concentration range was 55.4-7200 ng/g [hair of 94 e-waste recycling workers, China]",
+     "verified": true
+    }
+   ],
+   "note": "E-waste dismantling only (not battery assembly). Two small studies (Wen 2008, Eguchi 2012 India)."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds / Trivalent antimony",
+   "type": "task_specific",
+   "tier": null,
+   "sources": [],
+   "note": "Alloy additives in lead-acid grids; I did not find an opened source with worker exposure data; not derived."
+  }
+ ],
+ "diff": "PENDING - to be filled after opening d3-links"
+}

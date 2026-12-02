@@ -1,0 +1,124 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-metal, 2026-12-02. Derived from d2-jobs/jobs.json and explorer_agents.json, and IARC Monograph PDFs that I downloaded and read (Vols 86, 87, 98, 100C, 100F, 105, 106, 107, 118, 120). D3 file not opened at the time of writing the `derived` array. Locators marked '?' or '~' are approximate section/page positions in the pdftotext output; quotes were taken from the text. Entries with tier null are listed to document rejected candidates.",
+ "job": "foundry-worker",
+ "derived": [
+  {
+   "agent": "Iron and steel founding",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 5, p. 505",
+     "quote": "Occupational exposures during iron and steel founding are carcinogenic to humans (Group 1).",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2.1, p. 497",
+     "quote": "Nearly all production workers in iron and steel foundries are exposed to silica dust",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Silica, Table 1.2 (p. 358): Foundries - casting, shaking out; abrasive blasting, fettling",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  },
+  {
+   "agent": "Benzo[a]pyrene / PAH mixtures (coal dust, burnt binders)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2, p. 497; Table 1.1",
+     "quote": "Occupational exposures to airborne polycyclic aromatic hydrocarbons (PAHs) are also present",
+     "verified": true
+    }
+   ],
+   "note": "Explorer has no stand-alone PAH agent: map to 'Iron and steel founding' itself; do not list separately unless D3 maps it to Coal-tar pitch/Benzo[a]pyrene (not in explorer)."
+  },
+  {
+   "agent": "Formaldehyde",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Table 1.1 (Westberg 2005, Hot Box core-binder): core makers formaldehyde 8-h TWA geometric mean 200 ug/m3",
+     "quote": "formaldehyde 200 (core maker)",
+     "verified": true
+    }
+   ],
+   "note": "Core making with phenol/furan/urea-formaldehyde resin binders."
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2, p. 497",
+     "quote": "some steel-foundry workers (e.g. fettlers) are exposed to airborne chromium and nickel compounds",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Arsenic, Metals, Fibres, and Dusts",
+     "url": "https://publications.iarc.who.int/download/mono100C.pdf",
+     "locator": "Chromium (VI), Section 1.3, p. 152: foundry operations surveyed by NIOSH",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Steel foundries, fettling/cutting/welding of alloy steel."
+  },
+  {
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2, p. 497",
+     "quote": "exposed to airborne chromium and nickel compounds",
+     "verified": true
+    }
+   ],
+   "note": "Same as Cr(VI)."
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T3",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Chemical Agents and Related Occupations",
+     "url": "https://publications.iarc.who.int/download/mono100F.pdf",
+     "locator": "Iron and steel founding, Section 1.2 (non-ferrous castings; Taiwan steel-production study, urinary cadmium)",
+     "quote": "exposed to lead- and cadmium-containing dusts",
+     "verified": true
+    }
+   ],
+   "note": "Weak/borderline; non-ferrous foundry."
+  }
+ ],
+ "diff": "PENDING - to be filled after opening d3-links"
+}

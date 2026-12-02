@@ -1,0 +1,49 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "stone-worker",
+ "derived": [
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "Respirable dust and RCS exposures at stone countertop fabrication shops in Georgia 2017-2023, Ann Work Expo Health 2025",
+     "url": "https://europepmc.org/article/PMC/PMC12208359",
+     "locator": "Abstract, Results",
+     "quote": "Among the 75 full-shift personal air samples for RCS dust, 41 samples (53%) exceeded the permissible exposure limit of 50 µg/m³",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, Table 1.3 and Yassin et al. 2005 IMIS table",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.3, stone carvers (Thailand 0.22 mg/m3); IMIS: cut stone 0.091, stonework masonry 0.065 mg/m3",
+     "quote": "Cut stone and stone products 0.091 (0.956) 405",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, Table 1.2",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.2, p. 359",
+     "quote": "Construction: Masonry, concrete work, demolition; Quarrying: monumental stone cutting and abrasive blasting",
+     "verified": true
+    }
+   ],
+   "note": "Cutting/polishing natural and engineered stone; 53% of 75 full-shift samples above 50 ug/m3 in Georgia (US) shops; IARC Table 1.3 stone carvers/stonework masonry."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "d3": "exposure_sources T2",
+    "v2": "task_specific T3 initially",
+    "why": "Agree T2 (IARC Table 1.2 monumental stone cutting; Table 1.3); engineered-stone shop data (Georgia, 53% of samples above 50 ug/m3) is T3 support. Same single link; D3 correctly leaves out styrene, formaldehyde, radon (no source)."
+   }
+  ]
+ }
+}

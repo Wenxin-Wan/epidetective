@@ -1,0 +1,129 @@
+{
+ "_about": "V1 source check by verification agent V1-manufacturing, 2 December 2026. All cited sources were opened and read in full text (IARC PDFs from publications.iarc.who.int, EU-OSHA WES PDF, CAREX Canada pages, PMC full text). D3 file checked as it stood at 12:00 on 2 December 2026. Latest version of furniture-woodworker.json (2 links, 1 iarc_note) was used; the earlier draft with a Carpentry and joinery link was superseded. All 3 entries supported.",
+ "job": "furniture-woodworker",
+ "items": [
+  {
+   "job": "furniture-woodworker",
+   "agent": "Wood dust",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Manufacture of furniture 1.2 million employed, 713000 exposed, 59% (Table 1.2, WOODEX, EU-25, 2000-03)",
+     "locator": "Section 1.2.1, Table 1.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The highest exposure levels were estimated to occur in the construction sector and furniture industry.",
+     "locator": "Section 1.2.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Employment in the furniture-making industry has been associated with nasal adenocarcinoma",
+     "locator": "Furniture and cabinet-making (Group 1)"
+    }
+   ],
+   "issues": [
+    "Minor: Table 1.2 sits in Section 1.2.1, not 1.2.2 as the locator says.",
+    "Minor: 59% is correctly labelled sector level; WOODEX figures are for 2000-03, so 'past_and_current' rests on that date plus older IARC cohort data.",
+    "Quote 3 is verbatim apart from OCR hyphenation of 'adeno-carcinoma'."
+   ]
+  },
+  {
+   "job": "furniture-woodworker",
+   "agent": "Formaldehyde",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Manufacture of furniture and fixtures, except primarily of metal ... 179000 (first row of CAREX EU table)",
+     "locator": "Section 1.3, Table 1.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "highest continuous exposures (2-5 ppm; 2.5-6.1 mg/m3) were measured in the past during varnishing of furniture and wooden floors",
+     "locator": "Section 1.3"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/formaldehyde/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "largest groups of workers exposed to formaldehyde are cooks, motor vehicle assemblers ... and furniture and fixture assemblers and inspectors",
+     "locator": "Occupational Exposures"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550362/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Wood-products machine operators (824), overall pooled mean 0.33 mg/m3, 560 measurements",
+     "locator": "Table of ISCO-88 groups (3-digit)"
+    }
+   ],
+   "issues": [
+    "Prevalence not_quantified is right: the 179000 is a headcount, not a share.",
+    "The first quote in the D3 file is a paraphrase of a table row, not a sentence from the text; 'largest industry' is the author's reading of the first row (true: highest count in the table). Mark as paraphrase.",
+    "Nie 2025 quote cited (veneer and wood-based panels 19% of measurements) is about panel manufacture, not furniture; it supports the Chinese wood-products figures only. Cutting boards as a release task is not stated in these sources (heating of adhesives and varnishing are).",
+    "CAREX EU figures are 1990-93; 'past_and_current' relies on CAREX Canada and Nie 2025 for the current part. Acceptable."
+   ]
+  },
+  {
+   "job": "furniture-woodworker",
+   "agent": "IARC note: Furniture and cabinet-making (Group 1)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "FURNITURE AND CABINET-MAKING (Group 1) ... clearly corroborated an increased risk of nasal adenocarcinoma",
+     "locator": "Suppl. 7, Furniture and cabinet-making"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "new studies and pooled analyses have strengthened the association between working in this industry and sino-nasal and nasopharyngeal cancers",
+     "locator": "Section 2.7"
+    }
+   ],
+   "issues": [
+    "Group 1, nasal adenocarcinoma, nasopharyngeal cancer and attribution to wood dust all confirmed (Vol. 100C 2.7: 'attributed ... to wood dust'). Volume wording 'Vol. 25 (1981), Suppl. 7 (1987), re-assessed in Vol. 62 and 100C' is right (Vol. 100C says classified in Suppl. 7 and reassessed there).",
+    "The 'Carpentry and joinery' link seen in the first draft is gone from the current file (moved to considered_not_included, cross-reference to carpenter-joiner); nothing to check."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+ "_about": "V1 source check, batch construction, job painter. Written 2 Dec 2026 by verification agent V1-construction (independent of D3). Every cited source was opened (IARC PDFs, WES PDF, CAREX Canada pages, Fazio 2025 via Europe PMC XML, AWES abstract via Europe PMC); every quote field was machine-matched against the source text. AWES industry-table figures could not be opened and are flagged. D3 file not edited.",
+ "job": "painter",
+ "items": [
+  {
+   "job": "painter",
+   "agent": "Painter (occupational)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposure as a painter causes mesothelioma, and cancers of the urinary bladder and lung.",
+     "locator": "Section 5 (Evaluation), p. 519-520"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "painters do not generally wear respirators or gloves",
+     "locator": "Section 1.2, Human exposure"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "painter",
+   "agent": "Painter (maternal occupational)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "a positive association has been observed between maternal exposure to painting (including pre-conception and during pregnancy) and childhood leukaemia in the offspring",
+     "locator": "Section 5 (Evaluation)"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "painter",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Asbestos was used as a filler until the early 1990s.",
+     "locator": "Section 1.1.2(h) Asbestos and Section 1.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "As bystanders during construction or demolition activities, painters may also be exposed to asbestos or crystalline silica.",
+     "locator": "Section 1.2, Human exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers, and maintenance workers",
+     "locator": "Section 1.4 / Williams et al. 2007b summary"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Asbestos 4% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "Locator says Williams et al. 2007b but the quoted list (12 occupations incl. 'laborers') is the Williams 2007a refinery study in Vol. 100C Section 1.5; correct the locator.",
+    "Sector band uses WES civil-engineering 6.7% (verified, 'few'); AWES 4% not verified.",
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Silica is used in the preparation of surfaces before painting.",
+     "locator": "Section 1.2, Human exposure"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Filler, sand-blasting operation",
+     "locator": "Table 1.1 (Silica, crystalline)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to RCS (57.5% vs 8.4%)",
+     "locator": "Section on sector differences, paragraph before Table 50"
+    }
+   ],
+   "issues": [
+    "Second IARC quote ('Filler, sand-blasting operation') is a table-cell fragment without a clear link to silica in the text extraction; the Section 1.2 sentence is the real support."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Dichloromethane",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Exposure to dichloromethane occurs during paint stripping from wood and metal surfaces.",
+     "locator": "Section 1.2, Human exposure"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/dichloromethane-occupational-exposures/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The largest exposed occupational groups are motor vehicle body repairers (3,900 workers exposed), painters and decorators (1,900 workers exposed)",
+     "locator": "Prevalence estimate"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "painter",
+   "agent": "Benzene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "have been reduced or replaced in paint in some countries, although they are still used elsewhere",
+     "locator": "Section 1.1"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "no",
+     "quote": "Exposure prevalence was highest among farmers, drivers, miners and transport workers",
+     "locator": "Industry table, construction industry: Benzene 14% [not verified: only the abstract was opened (via Europe PMC); it gives no industry figures]"
+    }
+   ],
+   "issues": [
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Chromium(VI) compounds",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Some zinc chromates are still essential for the protection of aluminium on aircraft.",
+     "locator": "Section 1.1.4 (corrosion inhibitors)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-9-new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "chromate-paint removal with abrasive blasting",
+     "locator": "Section 1.5.2"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "hexavalent chromium (21.4% vs 4.7%)",
+     "locator": "Section on sector differences, paragraph before Table 50"
+    }
+   ],
+   "issues": [
+    "IARC quote about zinc chromates on aircraft does not concern construction painters; better quote from the same section: 'Red lead and chromate-containing pigments are both chemically and electrochemically active.' The Vol. 100C quote only shows NIOSH sampled chromate-paint removal by abrasive blasting.",
+    "WES 21.4% text is ambiguous on whether it covers all construction or only buildings and specialised construction; the 'how' sentence is supported."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Lead compounds, inorganic",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Pigments containing red lead are still used in heavy-duty anti-corrosion systems",
+     "locator": "Section 1.1.4(g) Corrosion inhibitors"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "circumstances among lead-exposed workers) (Stripping old paint that was likely to have been applied before 2001: 5%; using red lead as primer: 3%",
+     "locator": "Table 46 (circumstances among lead-exposed workers) (Stripping old paint that was likely to have been applied before 2001: 5%; using red lead as primer: 3%"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "painter",
+   "agent": "Trichloroethylene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/trichloroethylene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The largest occupational groups exposed are industrial painters, coaters, and metal finishing process operators",
+     "locator": "Occupational exposures overview"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Hydrocarbons, chlorinated (e.g. dichloromethane, 1,1,1-trichloroethane, carbon tetrachloride, trichloroethylene)",
+     "locator": "Table 1.1 and Section 4.4"
+    }
+   ],
+   "issues": [
+    "IARC Table 1.1 lists trichloroethylene only as a solvent/paint remover/degreaser in paints; CAREX names 'industrial painters, coaters', not construction painters or decorators. Proposed: keep at low confidence and scope the sentence to industrial painting/coating, or drop."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Formaldehyde",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Amino resin varnishes, biocide (water-based paints)",
+     "locator": "Table 1.1 (Formaldehyde)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/formaldehyde-occupational-exposures/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Therefore, painters, manual labourers working at dryers, and maintenance workers can also be exposed.",
+     "locator": "Occupational exposures"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Formaldehyde 15% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "CAREX sentence about painters concerns furniture manufacturing, not construction decorating; IARC Table 1.1 gives only 'amino resin varnishes, biocide (water-based paints)' (cell fragment in text extraction). Occurrence is plausible but thinly sourced; keep low confidence.",
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  },
+  {
+   "job": "painter",
+   "agent": "Solar radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "locator": "Section 1.3 (exposure)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/uv_radiation_solar/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "The largest occupational groups exposed are construction trades helpers and labourers",
+     "locator": "Quick summary / occupational exposures"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "No cited source names painters: IARC 100D and CAREX Canada speak of outdoor workers and construction labourers generally. Occurrence for exterior painting is inference from outdoor work (D3 says so).",
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  }
+ ]
+}

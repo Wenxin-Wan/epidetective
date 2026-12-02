@@ -175,7 +175,7 @@ class Site:
                 out.append('<span class="band b-nq">%s</span>' % word)
                 continue
             where = ""
-            if pv["level"] == "sector":
+            if pv["level"] != "job":      # a sector figure, or a level the dossier did not state: never shown as the job's own
                 where = ' <span class="band-where">%s</span>' % self.T("band_sector", name=self.esc(self._sector_label(pv)))
             else:
                 where = ' <span class="band-where">%s</span>' % self.T("band_job")
@@ -833,10 +833,11 @@ def hub_page(self):
                   self.sp, self.lang, self.rr, esc(T("search_none")), esc(T("search_jobs")), esc(T("search_agents")), esc(T("search_loading")),
                   T("search_label"), esc(T("search_placeholder")), T("search_try"),
                   " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(T("search_ex%d" % i)), esc(T("search_ex%d" % i))) for i in (1, 2, 3, 4))))
+    more = ('<p class="hub-more"><a href="work/cancers.html">%s</a> &middot; <a href="work/method.html">%s</a></p>' % (T("hub_more_cancers"), T("hub_more_method")))
     body = ('<section class="w-sec" id="doors"><ul class="doors">%s</ul></section>'
             '<section class="w-sec" id="jobs"><h2>%s</h2>%s</section>'
             '<section class="w-sec" id="agents"><h2>%s</h2><p class="sub">%s</p><ul class="hub-jobs">%s</ul></section>' % (
-                doors, T("hub_h_jobs"), "".join(sectors) or '<p class="w-placeholder">%s</p>' % T("no_links"),
+                doors, T("hub_h_jobs"), more + "".join(sectors) or '<p class="w-placeholder">%s</p>' % T("no_links"),
                 T("hub_h_agents"), T("hub_agents_note"), agent_li))
     ctx_extra = {"WP_SEARCH": search, "WP_DOORS": "", "WP_FRAMING": framing, "WP_HUB_BODY": body, "WP_HAZARD": self.hazard()}
     hero = ""

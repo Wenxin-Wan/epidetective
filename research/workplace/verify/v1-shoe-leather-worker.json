@@ -1,0 +1,201 @@
+{
+ "_about": "V1 source check by verification agent V1-manufacturing, 2 December 2026. All cited sources were opened and read in full text (IARC PDFs from publications.iarc.who.int, EU-OSHA WES PDF, CAREX Canada pages, PMC full text). D3 file checked as it stood at 12:00 on 2 December 2026. Shoe-leather-worker: 2 links supported, 1 partly, 1 not supported (formaldehyde, low confidence), iarc_note partly.",
+ "job": "shoe-leather-worker",
+ "items": [
+  {
+   "job": "shoe-leather-worker",
+   "agent": "Leather dust",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In the repair shops, the recorded concentration of inhaled dust fraction was in the range of 0.5 mg/m3 (glueing ..., heel abrasion) to 0.9 mg/m3",
+     "locator": "Section 1.4.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Employment in the boot and shoe industry is causally associated with the development of nasal adenocarcinomas",
+     "locator": "Section 2 (summary of epidemiological studies)"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "More than three-quarters of the workers exposed to leather dust and working in manufacture and repair of shoes or finished leather goods were exposed at a high level.",
+     "locator": "Section 3.4.1, Tables 14-15"
+    }
+   ],
+   "issues": [
+    "Prevalence not_quantified is correct (WES gives 0.7% of all workers across sectors, and no share of shoe workers).",
+    "Polish factory range 0.12-0.91 mg/m3 confirmed (Vol. 100C 1.4.2).",
+    "The 'how' mentions cutting; WES lists 'roughing, scouring, finishing or cutting the leather' (24%), so cutting is supported."
+   ]
+  },
+  {
+   "job": "shoe-leather-worker",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Wang et al. (2006) reviewed 182 articles on benzene exposure in the shoemaking industry in China during 1978-2004. In 1979-2001, 65% of the measurements exceeded the national",
+     "locator": "Section 1.4.4(a)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13582643/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Maximum benzene concentrations reached 3.41 mg/m3 (Enterprise B) and 5.7 mg/m3 (Enterprise C, exceeding the limit)",
+     "locator": "Abstract (Results)"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081900/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In the 1980s. benzene-induced leukemia (BIL) mainly occurred in shoemaking and painting industries.",
+     "locator": "Summary box; Table 2 (leather, fur, feather products and shoemaking)"
+    }
+   ],
+   "issues": [
+    "Strong: three independent sources. The 5.7 mg/m3 value was at the gluing position of Enterprise C (Results text), consistent with the task given.",
+    "Vol. 100C also confirms the 10-30% benzene impurity in toluene-based Chinese adhesives and the Italian ban in 1965."
+   ]
+  },
+  {
+   "job": "shoe-leather-worker",
+   "agent": "Formaldehyde",
+   "verdict": "not_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Exposure to formaldehyde may also occur (IARC, 1981).",
+     "locator": "Section 1.4.3(b) tanning and processing, finishing departments"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Manufacture of footwear 9000; Manufacture of leather and products of leather 6000 (CAREX EU workers exposed above background)",
+     "locator": "Section 1.3, Table 1.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "no",
+     "quote": "In the repair shops, the recorded concentration of inhaled dust fraction was in the range of 0.5 mg/m3",
+     "locator": "Sections 1.4.2 (cited as source 2: concerns dust, not formaldehyde)"
+    }
+   ],
+   "issues": [
+    "The only text support is a 1981 sentence that formaldehyde 'may also occur' in tanning finishing departments, plus CAREX EU headcounts (9000 footwear, 6000 leather) from 1990-93. This is exactly the 'tick in a table' case in decisions-d3 item 8. No task, level or shoe/bag-worker-specific exposure is documented.",
+    "Source 1 as cited is the furniture row of the Vol. 100F table (quote is about furniture) and source 2 is the leather-dust quote; neither supports formaldehyde in this job. Tanning and dyeing hides is also not what a shoe, bag and leather goods worker does.",
+    "Proposed fix: drop the link (list under considered_not_included with the reason), or, if the coordinator wants to keep a footwear signal, reword to 'footwear and leather-goods manufacture' with the CAREX EU numbers as sector headcount only and cite the correct table rows."
+   ]
+  },
+  {
+   "job": "shoe-leather-worker",
+   "agent": "Trichloroethylene",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "More than half of the measurements were derived from 4 industries, including 'manufacture of footwear' (29%), 'manufacture of electronic components and boards' (17%)",
+     "locator": "Abstract"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911510/",
+     "opened": true,
+     "supports": "partly",
+     "quote": "Shoe-makers and related workers (7442): task-based mean 2.2 mg/m3 (1.8-12.1), 214 measurements",
+     "locator": "Table 2 (ISCO-88)"
+    }
+   ],
+   "issues": [
+    "Full text confirms TCE was measured in Chinese footwear manufacture (29% of 12,412 measurements; shoe-makers 7442 task-based mean 2.2 mg/m3, far below electronics assemblers 171.8). So the exposure occurs but at low level; 'used in cleaning and glue-related solvents' is not stated in the paper (it says TCE was a degreasing/cleaning agent in general). Remove 'glue-related' or find a footwear-specific source.",
+    "Share of measurements is not prevalence; the link stays T3, confidence low. Recommend keeping as low with the reworded how: 'TCE was measured in Chinese footwear factories, at low levels compared with electronics' (zh likewise).",
+    "Also 'how' says used in cleaning of shoes: the paper says only that footwear was the largest source of measurements. Task 'applying adhesives and primers' is not supported; 'cleaning/degreasing' is the better task."
+   ]
+  },
+  {
+   "job": "shoe-leather-worker",
+   "agent": "IARC note: Boot and shoe manufacture and repair",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Employment in the boot and shoe industry is causally associated with the development of nasal adenocarcinomas",
+     "locator": "Section 2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-13-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The occurrence of leukaemia and aplastic anaemia among shoe workers exposed to benzene is well documented.",
+     "locator": "Section 2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
+     "opened": true,
+     "supports": "no",
+     "quote": "(no boot and shoe entry in this file; it holds carpentry/joinery and furniture only)",
+     "locator": "whole file"
+    }
+   ],
+   "issues": [
+    "Content of the note matches Vol. 100C, but 'Group 1' is not shown in any source opened (Vol. 100C Section 2 quotes the Vol. 25/Suppl. 7 conclusions but not the group). The D3 file itself says 'verified_group: not re-read'. Cite the Suppl. 7 'Boot and shoe manufacture and repair' entry before publishing the group number."
+   ]
+  }
+ ]
+}

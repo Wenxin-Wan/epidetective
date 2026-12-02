@@ -1,0 +1,152 @@
+# Source library for D4 construction batch. Each entry: (citation, url, default_locator, quote, verified, textfile)
+import re, html, os
+W = os.path.dirname(os.path.abspath(__file__))
+
+SRC = {
+ "HOC": ("NIOSH, Hierarchy of Controls (CDC, page dated 28 Oct 2026)",
+   "https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html", "Key points",
+   "Elimination, substitution, and engineering controls are more effective because they control exposures without significant human interaction.", True, "niosh_hoc.html"),
+ "SIL_CFR": ("29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153", "(c) and Table 1: specified exposure control methods",
+   "the employer shall fully and properly implement the engineering controls, work practices, and respiratory protection specified for the task on Table 1", True, "1926.1153.xml"),
+ "SIL_CFR_F": ("29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153", "(f) Housekeeping",
+   "The employer shall not allow dry sweeping or dry brushing where such activity could contribute to employee exposure to respirable crystalline silica", True, "1926.1153.xml"),
+ "SIL_CFR_G": ("29 CFR 1926.1153, Respirable crystalline silica (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1153", "(g) Written exposure control plan; (h) Medical surveillance",
+   "The employer shall establish and implement a written exposure control plan", True, "1926.1153.xml"),
+ "ASB_CFR": ("29 CFR 1926.1101, Asbestos (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1101", "(g)(1) Engineering controls and work practices for all operations",
+   "Wet methods, or wetting agents, to control employee exposures during asbestos handling, mixing, removal, cutting, application, and cleanup", True, "1926.1101.xml"),
+ "ASB_CFR_H": ("29 CFR 1926.1101, Asbestos (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1101", "(g)(2) additional controls (local exhaust with HEPA, enclosure); (h) respiratory protection; (o) competent person",
+   "Local exhaust ventilation equipped with HEPA filter dust collection systems", True, "1926.1101.xml"),
+ "LEAD_CFR_D": ("29 CFR 1926.62, Lead (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-D/section-1926.62", "(d)(1) Exposure assessment",
+   "Each employer who has a workplace or operation covered by this standard shall initially determine if any employee may be exposed to lead at or above the action level.", True, "1926.62.xml"),
+ "LEAD_CFR_E": ("29 CFR 1926.62, Lead (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-D/section-1926.62", "(e)(1) Methods of compliance",
+   "shall implement engineering and work practice controls, including administrative controls, to reduce and maintain employee exposure to lead", True, "1926.62.xml"),
+ "LEAD_CFR_I": ("29 CFR 1926.62, Lead (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-D/section-1926.62", "(i) Hygiene facilities and practices; (j) Medical surveillance",
+   "food or beverage is not present or consumed", True, "1926.62.xml"),
+ "CR6_CFR": ("29 CFR 1926.1126, Chromium (VI) (construction), eCFR current to 2026-11-30",
+   "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-Z/section-1926.1126", "(e)(1) Methods of compliance; hygiene areas; medical surveillance",
+   "the employer shall use engineering and work practice controls to reduce and maintain employee exposure to chromium (VI) to or below the PEL", True, "1926.1126.xml"),
+ "EU_CMR": ("EU-OSHA, Directive 2004/37/EC - carcinogens, mutagens or reprotoxic substances at work (summary page, updated 27 May 2025)",
+   "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work", "Contents: Risk assessment; Prevention measures; Training and information",
+   "If replacement is not possible, the employer shall use a closed technological system.", True, "t_2dd578.html"),
+ "EU_ASB": ("EU-OSHA, Directive 2009/148/EC - exposure to asbestos at work (summary page)",
+   "https://osha.europa.eu/en/legislation/directives/2009-148-ec-exposure-to-asbestos-at-work", "Contents: identification, plan of work, training, permit, health assessment, register",
+   "Before beginning demolition or maintenance work, employers shall take all necessary steps to identify presumed asbestos-containing materials.", True, "eu_asb.html"),
+ "RCS_WIKI": ("EU-OSHA OSHwiki, Respirable Crystalline Silica",
+   "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica", "Controls: local ventilation; tools and cleaning methods; personal respiratory protection",
+   "All respirator wearers should have a \"fit test\" to ensure the mask they are being asked to wear is suitable", True, "oshwiki_rcs.html"),
+ "RCS_WIKI_CLEAN": ("EU-OSHA OSHwiki, Respirable Crystalline Silica",
+   "https://oshwiki.osha.europa.eu/en/themes/respirable-crystalline-silica", "Tools and cleaning methods",
+   "Cleaning up dust should never be done by using a broom or by blowing off dust deposits", True, "oshwiki_rcs.html"),
+ "NIOSH_SIL": ("NIOSH, Silica and Worker Health (CDC page reviewed 7 July 2026), summarising the OSHA/NIOSH Hazard Alert on countertop work (25 Feb 2026)",
+   "https://www.cdc.gov/niosh/silica/about/index.html", "Risks: silica exposure in countertop work",
+   "Choose stone materials that contain little or no crystalline silica.", True, "niosh_silica.html"),
+ "CN_RULE": ("工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+   "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm", "第四条",
+   "用人单位是职业病防治的责任主体，并对本单位产生的职业病危害承担责任。", True, "cn_rule.html"),
+ "CN_RULE_27": ("工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+   "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm", "第二十七条",
+   "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备，逐步替代产生职业病危害的技术、工艺、材料、设备。", True, "cn_rule.html"),
+ "CN_RULE_16": ("工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+   "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm", "第十六条 (防护用品)",
+   "不得发放钱物替代发放职业病防护用品", True, "cn_rule.html"),
+ "CN_RULE_HEALTH": ("工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+   "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm", "第十条 (培训), 第三十条、第三十一条 (职业健康检查和监护档案)",
+   "职业健康检查费用由用人单位承担。", True, "cn_rule.html"),
+ "CN_GBZ340": ("GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+   "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf", "6.2.1 尘源湿式作业; 6.2.2 尘源密闭隔绝",
+   "宜采取湿式作业方式", True, "gbzt340.txt"),
+ "CN_GBZ340_CLEAN": ("GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+   "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf", "6.4.5 清洁",
+   "清洁作业禁止使用高压吹扫，宜采取湿式清洁等措施", True, "gbzt340.txt"),
+ "CN_GBZ340_PPE": ("GBZ/T 340-2025 工作场所粉尘危害预防控制指南 (推荐性国家职业卫生标准, 2026-02-01实施), 中国政府网",
+   "https://www.gov.cn/zhengce/zhengceku/202509/P020250906581490834217.pdf", "附录C 表C.1, C.2(b) (个体防护用品选用)",
+   "需要同时防护粉尘、有毒气体或蒸气的，可选择隔绝式或过滤式呼吸防护用品", True, "gbzt340.txt"),
+ "KETTLE": ("NIOSH, Construction Toolbox Talk: Asphalt Fumes, Roofing Operations, DHHS (NIOSH) Publication 2022-138 (Aug 2022)",
+   "https://www.cdc.gov/niosh/docs/2022-138/2022-138.pdf", "Remember This (kettle placement, temperature, loading, fume-suppressing asphalt)",
+   "Ask your employer to use fume-suppressing asphalt.", True, "toolbox.txt"),
+ "PAVER": ("NIOSH Engineering Controls Database, Hot Mix Asphalt Pavers (summarising NIOSH Publication 97-105)",
+   "https://www.cdc.gov/niosh/engcontrols/ecd/detail150.html", "Ventilation Systems",
+   "Each paver manufacturer should develop and install exhaust ventilation systems with a minimum controlled indoor capture efficiency of 80%", True, "pavers.html"),
+ "MILL": ("NIOSH, Best Practice Engineering Control Guidelines to Control Worker Exposure to Respirable Crystalline Silica during Asphalt Pavement Milling (Publication 2015-105)",
+   "https://www.cdc.gov/niosh/docs/2015-105/pdfs/2015-105.pdf", "Ventilation controls; Water Spray Application Guidelines",
+   "NIOSH recommends using best practice water-spray systems on asphalt milling machines that do not have ventilation controls.", True, "milling.txt"),
+ "PAINT5": ("NIOSH Engineering Controls Database, Autobody Repair - Painting (spray-painting controls; analogue for spray work, not a construction-site study)",
+   "https://www.cdc.gov/niosh/engcontrols/ecd/detail5.html", "Description of control: HVLP guns, downdraft booths, respiratory protection",
+   "Properly used and maintained HVLP spray painting guns and downdraft booths will greatly reduce paint overspray concentrations", True, "paint5.html"),
+ "WOOD49": ("NIOSH Engineering Controls Database, Control of Wood Dust for Automated Routers and Large Diameter Disc Sanders (workshop machines, not site tools)",
+   "https://www.cdc.gov/niosh/engcontrols/ecd/detail49.html", "Description of control (local exhaust at the source)",
+   "the wood dust is controlled by a local exhaust system located at the router head", True, "wood49.html"),
+ "SUN": ("CDC, Sun Safety (skin cancer prevention)",
+   "https://www.cdc.gov/skin-cancer/sun-safety/index.html", "How to protect your skin from the sun (shade, clothing, hat, sunglasses, sunscreen)",
+   None, True, "sun.html"),
+ "DIESEL": ("EU-OSHA OSHwiki, Workplace exposure to dusts and aerosols - diesel exhaust",
+   "https://oshwiki.osha.europa.eu/en/themes/workplace-exposure-dusts-and-aerosols-diesel-exhaust", "Prevention: hierarchy of controls; substitution of engines; ventilation",
+   "Diesel exhaust is best controlled at source or by efficient general ventilation.", True, "diesel.html"),
+ "WELD44": ("NIOSH Engineering Controls Database, Welding: portable local exhaust ventilation",
+   "https://www.cdc.gov/niosh/engcontrols/ecd/detail44.html", "Description of control; How well does this control work?",
+   "Without LEV, total welding fume concentrations ranged from 2 to 60 mg/m3 of air. Ventilation cut the fumes to 3 to 13 mg/m3.", True, "weld44.html"),
+ "CN_RULE_24": ("工作场所职业卫生管理规定 (国家卫生健康委员会令第5号, 2021-02-01施行), 中国政府网",
+   "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm", "第二十四条 (化学品中文说明书)",
+   "用人单位应当检查前款规定的事项，不得使用不符合要求的材料。", True, "cn_rule.html"),
+ "EU_ASB_RED": ("EU-OSHA, Directive 2009/148/EC - exposure to asbestos at work (summary page)",
+   "https://osha.europa.eu/en/legislation/directives/2009-148-ec-exposure-to-asbestos-at-work", "Contents: prohibition; exposure in demolition and removal reduced to a minimum",
+   "prioritising dust-free work processes", True, "eu_asb.html"),
+ "VOC2004": ("Directive 2004/42/EC (VOC limits for decorative paints and varnishes; water-based and solvent-based limit values in Annex II)",
+   "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02004L0042-20210716", "Annex II",
+   None, False, None),
+ # ---- not read directly (reached only through search summaries or not reachable) ----
+ "REACH47": ("Regulation (EC) 1907/2006 (REACH), Annex XVII, entry 47: chromium VI in cement (soluble Cr(VI) at most 2 mg/kg when hydrated, with exemptions for closed automated processes)",
+   "https://echa.europa.eu/substances-restricted-under-reach", "Annex XVII entry 47",
+   None, False, None),
+ "REACH59": ("Regulation (EC) 1907/2006 (REACH), Annex XVII, entry 59: dichloromethane in paint strippers (0.1% by weight or more restricted)",
+   "https://echa.europa.eu/substances-restricted-under-reach/-/dislist/details/0b0236e1807e2f57", "Annex XVII entry 59",
+   None, False, None),
+ "REACH_FORM": ("Commission Regulation (EU) 2023/1464 (formaldehyde emission limits for furniture and wood-based articles, 0.062 mg/m3, applies from 6 Aug 2026)",
+   "https://eur-lex.europa.eu/eli/reg/2023/1464/oj/eng", "Annex XVII, new formaldehyde entry",
+   None, False, None),
+ "DIR2019": ("Directive (EU) 2019/130 (diesel engine exhaust emissions added to Directive 2004/37/EC, limit 0.05 mg/m3 elemental carbon)",
+   "https://eur-lex.europa.eu/eli/dir/2019/130/oj", "Annex I and Annex III additions",
+   None, False, None),
+ "OSHA_WOOD": ("OSHA, Wood Dust - Possible Solutions / eTool: local exhaust ventilation and aspirated sanders",
+   "https://www.osha.gov/etools/sawmills/plant-wide-hazards/health-hazards/wood-dust", "Health hazards: wood dust",
+   None, False, None),
+ "GDC": ("Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "https://www.osha.gov/laws-regs/oshact/section_5", "Section 5(a)(1)",
+   None, False, None),
+ "CN_LAW": ("中华人民共和国职业病防治法 (2018年12月29日修正)",
+   "https://flk.npc.gov.cn/", "全文 (条文序号未核对)",
+   None, False, None),
+ "OSHA_WELD": ("OSHA Fact Sheet, Controlling Hazardous Fume and Gases during Welding",
+   "https://www.osha.gov/sites/default/files/publications/OSHA_FS-3647_WELDING.pdf", "whole sheet",
+   None, False, None),
+}
+
+_cache = {}
+def _text(fn):
+    if fn in _cache: return _cache[fn]
+    p = os.path.join(W, fn)
+    t = open(p, errors="ignore").read()
+    if fn.endswith(".html") or fn.endswith(".xml"):
+        t = re.sub(r"(?s)<(script|style).*?</\1>", " ", t)
+        t = re.sub(r"<[^>]+>", " ", t)
+        t = html.unescape(t)
+    t = t.replace("’", "'").replace("“", '"').replace("”", '"')
+    t = re.sub(r"\s+", "", t)
+    _cache[fn] = t
+    return t
+
+def src(key, locator=None):
+    cit, url, loc, quote, ver, fn = SRC[key]
+    if quote and fn:
+        q = re.sub(r"\s+", "", quote.replace("’", "'").replace("“", '"').replace("”", '"'))
+        # &gt; etc handled by unescape; xml text may differ slightly -> assert
+        assert q in _text(fn), f"quote not found for {key}: {quote[:60]}"
+    return {"citation": cit, "url": url, "locator": locator or loc, "quote": quote, "verified": ver}

@@ -368,7 +368,7 @@ def main():
                 pk = src.add(pv.get("source")) if pv.get("source") else None
                 if pk:
                     used.add(pk)
-                prev_out.append({"level": pv.get("level") or "job", "setting": pv.get("setting"),
+                prev_out.append({"level": pv.get("level"), "setting": pv.get("setting"),
                                  "band": pv.get("band") or "not_quantified", "basis": pv.get("basis"),
                                  "_src": pk})
             order = ["most", "some", "few", "not_quantified"]

@@ -1,0 +1,468 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EUR-Lex, HSE and osha.gov were not reachable from this session, so those citations are verified:false. ",
+ "job": "car-mechanic",
+ "job_name": {
+  "en": "Car mechanic",
+  "zh": "汽车维修工"
+ },
+ "top3": [
+  {
+   "en": "Your employer should use exhaust extraction (a hose onto the tailpipe) whenever an engine runs indoors.",
+   "zh": "发动机在室内运转时，用人单位应接上尾气抽排软管。",
+   "level": "engineering",
+   "source": {
+    "citation": "HSE, COSHH essentials: motor vehicle repair",
+    "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  },
+  {
+   "en": "Brake and clutch work: treat old or unknown friction parts as possibly asbestos; use wet or vacuum methods, never blow dust off with compressed air.",
+   "zh": "制动和离合器维修：旧的或来路不明的摩擦片按可能含石棉处理；用湿法或吸尘，禁止用压缩空气吹灰。",
+   "level": "administrative",
+   "source": {
+    "citation": "29 CFR 1910.1001 Asbestos (eCFR, current to 30 Nov 2026)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1910.1001",
+    "locator": "(f) methods of compliance: engineering controls and work practices",
+    "quote": null,
+    "verified": true
+   }
+  },
+  {
+   "en": "Replace strong solvent degreasers with safer cleaning (water-based or closed parts washers) and give you the safety data sheets.",
+   "zh": "用更安全的清洗方式（水基清洗或密闭零件清洗机）代替强溶剂脱脂，并提供安全技术说明书。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "HSE, COSHH essentials: motor vehicle repair",
+    "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Benzene",
+     "Automotive gasoline"
+    ],
+    "task": "engine-repair-oil-change"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Exhaust extraction hose on the tailpipe; ventilated bays.",
+      "zh": "排气管接抽排软管；车间通风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not siphon fuel by mouth; avoid skin contact with used oil; wash before eating.",
+      "zh": "不要用嘴吸油；避免皮肤接触废机油；饭前洗手。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Oil-resistant gloves and overalls.",
+      "zh": "耐油手套和工作服。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: motor vehicle repair",
+     "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Used engine oil (IARC Group 2B) is not an explorer agent; the glove advice is still sensible for it."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Asbestos (all forms)"
+    ],
+    "task": "brake-clutch-work"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Fit asbestos-free parts; do not use old-stock friction parts of unknown origin.",
+      "zh": "换用无石棉部件；不使用来源不明的旧库存摩擦片。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Brake enclosure with HEPA vacuum, or wet cleaning of the assembly.",
+      "zh": "制动器清洁用带高效过滤的吸尘装置或湿法。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Never use compressed air or dry brushing; handle vacuum waste as asbestos waste; train workers.",
+      "zh": "禁止用压缩空气或干刷；吸尘废物按石棉废物处理；对员工培训。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Respirator with the right filter if dust cannot be controlled. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "无法控制粉尘时用带合适滤材的呼吸器。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1001 Asbestos (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1001",
+     "locator": "(f) methods of compliance; (b) presumed asbestos-containing material; training paragraph",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "HSE, COSHH essentials: motor vehicle repair",
+     "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    }
+   ],
+   "notes": "Asbestos in new Chinese-market parts was not verified (D3 note); treat origin-unknown parts with care."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Benzene",
+     "Automotive gasoline",
+     "Tetrachloroethylene",
+     "1,1,1-Trichloroethane"
+    ],
+    "task": "solvent-degreasing"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use water-based cleaners or enclosed parts washers instead of aerosol or petrol-based degreasers; never use petrol to wash parts.",
+      "zh": "用水基清洗剂或密闭式零件清洗机代替喷雾或汽油类脱脂剂；绝不用汽油洗零件。"
+     },
+     {
+      "en": "Stop using cleaners containing chlorinated solvents (check the safety data sheet).",
+      "zh": "不用含氯代溶剂的清洗剂（查看安全技术说明书）。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust at the washing point; lids on parts washers.",
+      "zh": "清洗点设局部排风；零件清洗机加盖。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep containers closed; small amounts only; read the safety data sheet.",
+      "zh": "容器盖好；只取少量；阅读安全技术说明书。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Solvent-resistant gloves. A dust mask does not stop solvent vapour.",
+      "zh": "耐溶剂手套。防尘口罩挡不住溶剂蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: motor vehicle repair",
+     "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Tetrachloroethylene link is low confidence in D3."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Dichloromethane",
+     "Welding fumes",
+     "Chromium(VI) compounds",
+     "Nickel compounds",
+     "Cadmium & cadmium compounds"
+    ],
+    "task": "bodywork-grinding-spraying"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use paint strippers without dichloromethane (check the safety data sheet); use mechanical or heat-free methods where possible.",
+      "zh": "选用不含二氯甲烷的脱漆剂（查看安全技术说明书）；尽量用机械方法。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Grinders and sanders with dust extraction; spray in a booth with filtered exhaust; welding fume extraction.",
+      "zh": "打磨机配吸尘；喷漆在带过滤排风的喷漆房进行；焊接设烟尘抽排。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep other workers out of the spray and grinding area. For vehicle spraying and painting as a trade, see the painter page.",
+      "zh": "其他人员远离喷漆和打磨区。以喷漆为主业的情况见油漆工页面。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Supplied-air or properly selected respirator for spraying and stripping, fit-tested. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "喷漆和脱漆用供气式或经正确选型的呼吸器，并做适合性检验。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: motor vehicle repair",
+     "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "D3 links for welding fumes, Cr(VI), nickel and cadmium are low confidence (Vol. 138 table tick only); V1 decides. Painter evaluation is not absorbed here (D3 decision 7)."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Engine exhaust, diesel",
+     "Benzene"
+    ],
+    "task": "workshop-exhaust"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Fixed exhaust extraction at every bay; keep doors open when testing engines; check extraction hoses and fans.",
+      "zh": "每个工位设固定尾气抽排；试车时开门通风；检查软管和风机。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Do not idle engines indoors without extraction; maintain the system on a schedule.",
+      "zh": "没有抽排时不在室内怠速；按计划维护抽排系统。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: motor vehicle repair",
+     "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Water-based or aqueous cleaning in place of solvent degreasing is a standard substitution in vehicle repair guidance.",
+   "zh": "车辆维修指南里，水基清洗代替溶剂脱脂是常见的替代方式。",
+   "source": {
+    "citation": "HSE, COSHH essentials: motor vehicle repair",
+    "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "Motor vehicle repair: COSHH",
+   "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "OSHA (via eCFR)",
+   "title": "Asbestos standard, 29 CFR 1910.1001",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1001",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "The employer must replace a carcinogen with a less dangerous option where technically possible, use a closed system where possible, keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14). Asbestos work is covered by Directive 2009/148/EC.",
+   "zh": "用人单位在技术上可行时须用危害较小的物质替代致癌物，尽可能采用密闭系统，把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。石棉作业另受指令 2009/148/EC 约束。"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). Asbestos in brake work: OSHA's asbestos standard requires engineering controls and work practices, training and medical surveillance where exposure limits are met (29 CFR 1910.1001).",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。制动器石棉：OSHA石棉标准要求工程控制和作业方法、培训，达到限值时还要医学监护（29 CFR 1910.1001）。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases.",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "HSE, COSHH essentials: motor vehicle repair",
+   "url": "https://www.hse.gov.uk/mvr/topics/general-coshh.htm",
+   "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "29 CFR 1910.1001 Asbestos (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1001",
+   "locator": "whole section",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC on the protection of workers from risks related to exposure to carcinogens, mutagens or reprotoxic substances",
+   "url": "https://eur-lex.europa.eu/eli/dir/2004/37/oj/eng",
+   "locator": "Art. 4 reduction and replacement; Art. 5 prevention and reduction of exposure; Art. 11 information and training; Art. 14 health surveillance (article headings seen via search; EUR-Lex not reachable from this session, text not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Directive 2009/148/EC on protection from exposure to asbestos at work",
+   "url": "https://eur-lex.europa.eu/eli/dir/2009/148/oj/eng",
+   "locator": "whole directive (not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "HSE pages are cited from search listing only (host unreachable): guidance specifics here are standard good practice but not verified against the page text. The painter page covers spray painting as a trade."
+}

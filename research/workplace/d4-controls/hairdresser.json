@@ -1,0 +1,399 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EUR-Lex, HSE and osha.gov were not reachable from this session, so those citations are verified:false. ",
+ "job": "hairdresser",
+ "job_name": {
+  "en": "Hairdresser or barber",
+  "zh": "理发师、美发师"
+ },
+ "top3": [
+  {
+   "en": "Your employer should provide ventilation at the colouring and straightening stations and choose products with the least hazard; check the safety data sheet.",
+   "zh": "用人单位应在染发、烫拉发工位提供通风，并选用危害最小的产品；查看安全技术说明书。",
+   "level": "engineering",
+   "source": {
+    "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+    "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  },
+  {
+   "en": "Wear gloves for wet work and chemicals: keep your hands out of colour, bleach and perm solutions.",
+   "zh": "做湿手作业和接触化学品时戴手套，手不要直接碰染发剂、漂粉和烫发水。",
+   "level": "ppe",
+   "source": {
+    "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+    "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  },
+  {
+   "en": "Mix products in a ventilated place, keep containers closed, and do not use heat-based straightening treatments in a small closed room.",
+   "zh": "在通风处调配产品、容器盖好；不要在狭小封闭的房间里做加热类拉直护理。",
+   "level": "administrative",
+   "source": {
+    "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+    "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hairdresser or barber (occupational)"
+    ],
+    "task": "colouring-bleaching"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose products with fewer hazardous ingredients where they give the result the client wants.",
+      "zh": "在能达到顾客要求的前提下，选用有害成分较少的产品。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Ventilation at the mixing and colouring area; powder bleach with low-dust formulations.",
+      "zh": "调配和染发区通风；漂粉选低粉尘型。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Mix small batches in a separate place; keep lids on; read the safety data sheet; train staff on hazards.",
+      "zh": "在专门位置少量调配；盖好盖子；看安全技术说明书；对员工培训。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Disposable gloves suited to the chemicals, changed often; apron. Masks are not a substitute for ventilation.",
+      "zh": "耐所用化学品的一次性手套，勤更换；围裙。口罩不能代替通风。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "IARC's occupational hairdresser evaluation rests on older cohorts; which ingredient matters is unclear. Controls are general."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Formaldehyde",
+     "Hairdresser or barber (occupational)"
+    ],
+    "task": "perming-straightening"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Do not use products that release formaldehyde where a substitute exists; check the label and safety data sheet.",
+      "zh": "有替代品时不用会释放甲醛的产品；查看标签和安全技术说明书。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Local exhaust or strong ventilation at the treatment station; do the heat step near an open window or extraction.",
+      "zh": "在操作工位设局部排风或强通风；加热步骤靠近开窗或抽排处进行。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Limit the number of such treatments per worker per day; rotate tasks; keep the door open.",
+      "zh": "限制每人每天此类护理的次数；轮换工作；保持门窗开启。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves; if respirators are used, an organic-vapour type with fit and training. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "手套；如用呼吸器，应是有机蒸气型并经适合性检验和培训。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+     "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+     "locator": "Overview: five levels, elimination to PPE",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Formaldehyde link is low confidence in D3 (measurements in salons). No HSE page text read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hairdresser or barber (occupational)"
+    ],
+    "task": "shampooing-wet-work"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Mixer taps and sprays that reduce time hands are wet.",
+      "zh": "用混水龙头和花洒，减少手湿的时间。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Dry hands thoroughly; rotate wet tasks; skin care and checks.",
+      "zh": "擦干手；轮换湿手作业；护手并检查皮肤。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Waterproof gloves for shampooing.",
+      "zh": "洗头时戴防水手套。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    }
+   ],
+   "notes": "Wet work mainly causes skin disease, not the IARC cancer link; kept because the cancer-related chemicals reach the skin during shampooing."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hairdresser or barber (occupational)"
+    ],
+    "task": "cutting-blow-drying"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "General ventilation; hair sprays used sparingly and in ventilated places.",
+      "zh": "保持整体通风；喷发胶要少用、在通风处用。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Sweep hair cuttings that carry colour or bleach residue with a damp method.",
+      "zh": "沾有染发剂残留的碎发用湿法清扫。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Hairdresser or barber (occupational)"
+    ],
+    "task": "cleaning-disinfecting"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Choose cleaners and disinfectants with the least hazard; avoid mixing products.",
+      "zh": "选危害最小的清洁消毒产品；不要混用。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Ventilate while cleaning.",
+      "zh": "清洁时通风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Dilute from labelled containers; keep the safety data sheets where staff can read them.",
+      "zh": "按标签稀释；安全技术说明书放在员工看得到的地方。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and eye protection when pouring concentrates.",
+      "zh": "倒浓缩液时戴手套和护目镜。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+     "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+     "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+     "quote": null,
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "Hairdressing and barbering",
+   "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "The employer must replace a carcinogen with a less dangerous option where technically possible, use a closed system where possible, keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14).",
+   "zh": "用人单位在技术上可行时须用危害较小的物质替代致癌物，尽可能采用密闭系统，把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). No OSHA substance standard applies specifically to hairdressing; the general duty clause and hazard communication cover the chemicals used.",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。没有专门针对理发行业的OSHA物质标准；一般义务条款和危害告知适用于所用化学品。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases.",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+   "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+   "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC on the protection of workers from risks related to exposure to carcinogens, mutagens or reprotoxic substances",
+   "url": "https://eur-lex.europa.eu/eli/dir/2004/37/oj/eng",
+   "locator": "Art. 4 reduction and replacement; Art. 5 prevention and reduction of exposure; Art. 11 information and training; Art. 14 health surveillance (article headings seen via search; EUR-Lex not reachable from this session, text not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "No EU-OSHA or NIOSH hairdresser page was reachable; HSE SR11 cited from search listing only (verified:false). No Chinese hairdressing-specific control source read. The IARC occupational evaluation does not tell which task or ingredient causes risk; controls are therefore general. Personal hair-colourant use (Group 3) is a consumer matter, not covered."
+}

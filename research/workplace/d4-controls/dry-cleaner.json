@@ -1,0 +1,393 @@
+{
+ "_about": "Research agent D4-energy-services, 2026-12-02. Controls per task for one job, hierarchy of controls (eliminate/substitute, engineering, administrative, PPE last). Text is the agent's own wording. Verified flags are honest: eCFR, NIOSH, EU-OSHA and the Chinese NHC provisions were read; EUR-Lex, HSE and osha.gov were not reachable from this session, so those citations are verified:false. ",
+ "job": "dry-cleaner",
+ "job_name": {
+  "en": "Dry cleaner",
+  "zh": "干洗店工人"
+ },
+ "top3": [
+  {
+   "en": "Your employer should replace perchloroethylene with a safer cleaning process (wet cleaning, or other solvents after a proper check) and use closed machines that are kept leak-free.",
+   "zh": "用人单位应以更安全的洗涤工艺替代四氯乙烯（如水洗，或经评估的其他溶剂），并使用密闭、不漏气的干洗机。",
+   "level": "eliminate_substitute",
+   "source": {
+    "citation": "US EPA, final TSCA risk management rule for perchloroethylene (Dec 2024) and fact sheet",
+    "url": "https://www.epa.gov/system/files/documents/2024-12/pce-fact-sheet_english.pdf",
+    "locator": "dry-cleaning phase-out schedule (from search summary; rule under reconsideration, July 2025; not read)",
+    "quote": null,
+    "verified": false
+   }
+  },
+  {
+   "en": "Closed machines with solvent recovery, no opening of the door before the cycle and drying are complete, and local exhaust at the door and at the spotting table.",
+   "zh": "使用带溶剂回收的密闭机器，洗涤和烘干完成前不开门；机门口和去渍台设局部排风。",
+   "level": "engineering",
+   "source": {
+    "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+    "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  },
+  {
+   "en": "Leak checks, filter and still handling by trained staff, and air monitoring of the solvent.",
+   "zh": "定期查漏；换滤芯、清残渣由受过培训的人员做；监测空气中溶剂浓度。",
+   "level": "administrative",
+   "source": {
+    "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+    "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+    "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "masks_note": {
+  "en": "Respirators need the right type, a fit test and training. An ordinary dust mask does not stop vapours or fine dust.",
+  "zh": "呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气和细小粉尘。"
+ },
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Tetrachloroethylene",
+     "Trichloroethylene",
+     "Benzene",
+     "1,1,1-Trichloroethane"
+    ],
+    "task": "load-unload-machines"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use a machine that dries clothes inside the machine, or a non-solvent process.",
+      "zh": "用机内烘干的机器，或不用溶剂的洗涤工艺。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Closed machine with vapour recovery and a lock that holds the door until the solvent level is low.",
+      "zh": "密闭机器，带溶剂回收和门锁联锁，溶剂浓度降下来才能开门。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Wait for the full cycle; keep the room ventilated; do not carry solvent-damp clothes around the shop.",
+      "zh": "等完整循环结束再开门；车间保持通风；不要拿着含溶剂的衣物在店里走动。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Solvent-resistant gloves (ordinary gloves may let it through). Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "耐溶剂手套（普通手套会渗透）。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    },
+    {
+     "citation": "US EPA, final TSCA risk management rule for perchloroethylene (Dec 2024) and fact sheet",
+     "url": "https://www.epa.gov/system/files/documents/2024-12/pce-fact-sheet_english.pdf",
+     "locator": "dry-cleaning phase-out schedule (from search summary; rule under reconsideration, July 2025; not read)",
+     "quote": null,
+     "verified": false
+    }
+   ],
+   "notes": "Tetrachloroethylene is high confidence in D3; benzene and 1,1,1-trichloroethane low."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Tetrachloroethylene",
+     "Trichloroethylene",
+     "Benzene",
+     "1,1,1-Trichloroethane"
+    ],
+    "task": "spot-removal"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Use water-based spotting products instead of solvent spotting agents where fabrics allow.",
+      "zh": "面料允许时，用水基去渍剂代替溶剂去渍剂。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Spotting table with local exhaust or downdraft.",
+      "zh": "去渍台设局部排风或下吸。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Small amounts, lids on, no open containers; check safety data sheets of spotting agents.",
+      "zh": "用量要小、盖好盖、不敞口；查看去渍剂的安全技术说明书。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves resistant to the solvent.",
+      "zh": "耐溶剂手套。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Tetrachloroethylene",
+     "Trichloroethylene"
+    ],
+    "task": "pressing-finishing"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Make sure garments are fully dry before pressing; ventilate the pressing area.",
+      "zh": "确保衣物完全干透再熨烫；熨烫区通风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Check that dryness before taking garments out; keep finished garments away from the work area.",
+      "zh": "出机前确认已干；成品远离作业区存放。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Tetrachloroethylene",
+     "Trichloroethylene"
+    ],
+    "task": "maintenance-filter-changes"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Cartridge filters and sealed still residue handling systems.",
+      "zh": "使用滤芯式过滤和密闭的蒸馏残渣处理系统。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Trained staff only; ventilate; keep waste in closed labelled containers; leak detection on a schedule.",
+      "zh": "只由受训人员操作；通风；废物放入有标签的密闭容器；定期检漏。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Solvent-resistant gloves and apron; a suitable organic-vapour respirator for work that cannot be done with the machine ventilated. Respirators need the right type, a fit test and training. A dust mask does not stop vapours.",
+      "zh": "耐溶剂手套和围裙；机器通风仍不能完成的作业，选合适的有机蒸气呼吸器。呼吸防护用品要选对类型、做适合性检验并经过培训；普通口罩挡不住有机蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+     "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+     "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+     "quote": null,
+     "verified": false
+    }
+   ]
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [],
+    "task": "industrial-laundering"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Industrial laundering of hospital linen has no D3 cancer link in this batch; follow the general infection and chemical rules of the workplace.",
+      "zh": "医院布草洗涤在本批次没有D3致癌关联；按所在单位的感染防控和化学品规定执行。"
+     }
+    ],
+    "ppe": []
+   },
+   "sources": [],
+   "notes": "No link and no source; listed only because the task exists."
+  }
+ ],
+ "substitution_examples": [
+  {
+   "en": "Wet cleaning and other non-perchloroethylene processes are the alternatives named in the US EPA rule documents that phase out PCE dry cleaning.",
+   "zh": "美国EPA淘汰四氯乙烯干洗的规则文件中点名的替代工艺包括水洗等非四氯乙烯工艺。",
+   "source": {
+    "citation": "US EPA, final TSCA risk management rule for perchloroethylene (Dec 2024) and fact sheet",
+    "url": "https://www.epa.gov/system/files/documents/2024-12/pce-fact-sheet_english.pdf",
+    "locator": "dry-cleaning phase-out schedule (from search summary; rule under reconsideration, July 2025; not read)",
+    "quote": null,
+    "verified": false
+   }
+  }
+ ],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "NIOSH",
+   "title": "Hierarchy of Controls",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 (via 中国政府网)",
+   "title": "工作场所职业卫生管理规定 (令第5号)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "INRS",
+   "title": "Institut national de recherche et de sécurité (link only; French)",
+   "url": "https://www.inrs.fr/",
+   "lang": "fr",
+   "jurisdiction": "eu",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  },
+  {
+   "org": "US EPA",
+   "title": "Risk management for perchloroethylene (PCE)",
+   "url": "https://epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-perchloroethylene-pce",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": false
+  },
+  {
+   "org": "HSE (UK, as good practice)",
+   "title": "COSHH essentials for service and retail (dry cleaning SR5, spot cleaning SR6)",
+   "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": false
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "The employer must replace a carcinogen with a less dangerous option where technically possible, use a closed system where possible, keep exposure as low as technically possible, and give information, training and health surveillance (Directive 2004/37/EC, Arts 4, 5, 11, 14).",
+   "zh": "用人单位在技术上可行时须用危害较小的物质替代致癌物，尽可能采用密闭系统，把接触降到技术上可达到的最低水平，并提供信息、培训和健康监护（指令 2004/37/EC 第4、5、11、14条）。"
+  },
+  "us": {
+   "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1), general duty clause) and must give hazard information, labels, safety data sheets and training for hazardous chemicals (29 CFR 1910.1200). US EPA rule (Dec 2024) phases out perchloroethylene dry cleaning in stages up to 2034; the rule was opened for reconsideration in July 2025, so check its current status.",
+   "zh": "雇主须使工作场所没有已知的严重危害（《职业安全与健康法》第5(a)(1)条一般义务条款），并就危险化学品提供危害信息、标签、安全数据表和培训（29 CFR 1910.1200）。美国EPA 2024年12月的规则分阶段淘汰四氯乙烯干洗，至2034年止；该规则2025年7月已启动复议，请核对现状。"
+  },
+  "cn": {
+   "en": "The employer carries the main responsibility for preventing occupational hazards, must provide protective facilities and suitable protective equipment, monitor the workplace, train workers and arrange occupational health examinations at its own cost (Workplace Occupational Health Management Provisions, NHC Order No. 5, 2021, Arts 3, 4, 10, 16, 19-20, 30), under the Law on Prevention and Control of Occupational Diseases.",
+   "zh": "用人单位是职业病防治的责任主体，须提供符合国家职业卫生标准的防护设施和防护用品、做好工作场所监测、对劳动者培训，并承担职业健康检查费用（《工作场所职业卫生管理规定》（国家卫健委令第5号，2021）第三、四、十、十六、十九、二十、三十条；上位法为《职业病防治法》）。"
+  }
+ },
+ "sources": [
+  {
+   "citation": "HSE, COSHH essentials: service and retail sheets (hairdressing SR11, dry cleaning SR5, spot cleaning SR6, fuel SR16, exhaust SR14)",
+   "url": "https://www.hse.gov.uk/pubns/guidance/srseries.htm",
+   "locator": "sheet/page (HSE not reachable from this session; known from search listing only)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "US EPA, final TSCA risk management rule for perchloroethylene (Dec 2024) and fact sheet",
+   "url": "https://www.epa.gov/system/files/documents/2024-12/pce-fact-sheet_english.pdf",
+   "locator": "dry-cleaning phase-out schedule (from search summary; rule under reconsideration, July 2025; not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "NIOSH, Hierarchy of Controls (page dated 28 Oct 2026)",
+   "url": "https://www.cdc.gov/niosh/hierarchy-of-controls/about/",
+   "locator": "Overview: five levels, elimination to PPE",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1200 Hazard communication (eCFR, current to 30 Nov 2026)",
+   "url": "https://www.ecfr.gov/current/title-29/section-1910.1200",
+   "locator": "(a)(1) Purpose: classification, labels, safety data sheets, training",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC on the protection of workers from risks related to exposure to carcinogens, mutagens or reprotoxic substances",
+   "url": "https://eur-lex.europa.eu/eli/dir/2004/37/oj/eng",
+   "locator": "Art. 4 reduction and replacement; Art. 5 prevention and reduction of exposure; Art. 11 information and training; Art. 14 health surveillance (article headings seen via search; EUR-Lex not reachable from this session, text not read)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2021年2月1日起施行)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三、四、十、十六、十九、二十、三十条",
+   "quote": null,
+   "verified": true
+  },
+  {
+   "citation": "《中华人民共和国职业病防治法》",
+   "url": "https://www.npc.gov.cn/",
+   "locator": "全文未能读取(法条编号未引用)",
+   "quote": null,
+   "verified": false
+  },
+  {
+   "citation": "Occupational Safety and Health Act of 1970, Section 5(a)(1) (general duty clause)",
+   "url": "https://www.osha.gov/laws-regs/oshact/section_5",
+   "locator": "Section 5(a)(1) (not read; osha.gov not reachable from this session)",
+   "quote": null,
+   "verified": false
+  }
+ ],
+ "notes": "No dry-cleaning source was read in full: HSE SR5/SR6 and EPA PCE rule are cited from search results only. Chinese dry-cleaning solvent mix not verified (D3). EPA rule status after July 2025 reconsideration unknown. EU rule on PCE in dry cleaning not checked."
+}

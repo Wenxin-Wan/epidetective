@@ -1,0 +1,243 @@
+{
+ "_about": "V1 source check, batch construction, job carpenter-joiner. Written 2 Dec 2026 by verification agent V1-construction (independent of D3). Every cited source was opened (IARC PDFs, WES PDF, CAREX Canada pages, Fazio 2025 via Europe PMC XML, AWES abstract via Europe PMC); every quote field was machine-matched against the source text. AWES industry-table figures could not be opened and are flagged. D3 file not edited.",
+ "job": "carpenter-joiner",
+ "items": [
+  {
+   "job": "carpenter-joiner",
+   "agent": "Carpentry and joinery",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/Suppl7-163.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Carpenters and joiners usually work with impregnated wood, use a variety of types of wood and are exposed to many chemicals used in carpentry",
+     "locator": "Carpentry and joinery (Group 2B), summary"
+    }
+   ],
+   "issues": [
+    "Evaluation is from 1987 (Suppl. 7) and also mentions stomach cancer and Hodgkin lymphoma; nasal cancer link is stated as 'if true, cannot be ascribed to any specific exposure'. How sentence is a fair summary."
+   ]
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Wood dust",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The highest exposure levels were estimated to occur in the construction sector and furniture industry.",
+     "locator": "Section 1.2.1"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Spee et al. 2007, Netherlands building projects) (Carpenters overall 3.3 (GSD 2.1); working indoors 5.2 mg/m3 (inhalable wood dust, geometric/arithmetic means)",
+     "locator": "Table 1.3 (Spee et al. 2007, Netherlands building projects) (Carpenters overall 3.3 (GSD 2.1); working indoors 5.2 mg/m3 (inhalable wood dust, geometric/arithmetic means)"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/wood_dust/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The largest occupational group exposed to wood dust are carpenters.",
+     "locator": "Occupational exposures overview"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Formaldehyde",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Many of them also varnish wooden floors with solvent- or water-based varnishes, some of which may release formaldehyde.",
+     "locator": "Section 1.2"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-29_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "were measured in the past during varnishing of furniture and wooden floors",
+     "locator": "Section 1.2"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Formaldehyde 15% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "IARC 100C-15 supports varnishes on wooden floors that 'may release formaldehyde' (and 100F-29 past varnishing exposures); 'resin-bonded wood boards cut or sanded' is not in the cited sources.",
+    "Band rests on AWES only (unverified).",
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "the largest exposed groups are carpenters (36,000 workers exposed), construction trades helpers and labourers (36,000 workers exposed)",
+     "locator": "Occupational exposures overview"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Construction woodworkers may be exposed to asbestos and silica in their work environment.",
+     "locator": "Section 1.2"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to asbestos in civil engineering (6.7% vs 1.7%)",
+     "locator": "Section on sector differences, paragraph before Table 50"
+    }
+   ],
+   "issues": [
+    "Basis also quotes an AWES figure that could not be verified (see summary); the verified WES figure alone gives the same band."
+   ]
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Construction woodworkers may be exposed to asbestos and silica in their work environment.",
+     "locator": "Section 1.2"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Drilling or making holes in walls (in construction trades): 16% of RCS-exposed workers",
+     "locator": "Table 12 (Drilling or making holes in walls (in construction trades): 16% of RCS-exposed workers"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Pentachlorophenol",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "no"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/117-008-Pentachlorophenol.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "biomonitoring) (Furniture joiners 61, mean plasma 0.2 mmol/L (Jones et al. 1986)",
+     "locator": "Section 1.4, Table 1.2 (biomonitoring) (Furniture joiners 61, mean plasma 0.2 mmol/L (Jones et al. 1986)"
+    }
+   ],
+   "issues": [
+    "Only evidence is one 1986 plasma biomonitoring row for furniture joiners (wood treatment) in Vol. 117 Table 1.2; it is not building carpenters handling treated timber. The English 'IARC lists it among exposures of wood workers' is not shown by the cited row, and the Chinese omits that clause. Proposed: reword to furniture joiners, or add a source for treated timber."
+   ]
+  },
+  {
+   "job": "carpenter-joiner",
+   "agent": "Solar radiation",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "no",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "locator": "Section 1 (exposure)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-15-new.pdf",
+     "opened": true,
+     "supports": "no",
+     "quote": "Spee et al. 2007) (working outdoors 2.2 (mg/m3 wood dust, carpenters on building projects)",
+     "locator": "Table 1.3 (Spee et al. 2007) (working outdoors 2.2 (mg/m3 wood dust, carpenters on building projects)"
+    },
+    {
+     "url": "https://doi.org/10.1136/oemed-2013-101651",
+     "opened": true,
+     "supports": "yes",
+     "quote": "",
+     "locator": "Industry table, construction industry: Solar UV 86% (value as transcribed in the repo's exposure-atlas/data/sectors.json; the paper is not open access, only its abstract was read)"
+    }
+   ],
+   "issues": [
+    "No cited source gives carpenters' solar exposure; the Spee 2007 row is wood-dust concentration working outdoors, not UV. Band rests on AWES only (unverified).",
+    "Prevalence figure rests on AWES (Carey 2014 / Safe Work Australia industry report) and could not be verified: the paper full text and the Safe Work Australia host were unreachable from this session and the abstract (the only part opened) has no industry figures. The value matches exposure-atlas/data/sectors.json. Proposed: have a human check the AWES construction-industry table, cite the Safe Work Australia report if that is the true origin, or set band to not_quantified."
+   ]
+  }
+ ]
+}

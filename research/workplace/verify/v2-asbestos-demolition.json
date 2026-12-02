@@ -1,0 +1,126 @@
+{
+ "_about": "V2 blind re-derivation by agent V2-construction (batch construction), 2026-12-02. Derived from d2-jobs/jobs.json and data/workplace/explorer_agents.json, with sources opened in this session (IARC PDFs from publications.iarc.who.int, CAREX Canada, Europe PMC). Saved before opening d3-links. Derivation saved first; D3 opened only afterwards for the diff. D3 prevalence bands and EU-OSHA WES/AWES figures were not re-derived (outside this blind pass); V1 should check them.",
+ "job": "asbestos-demolition",
+ "derived": [
+  {
+   "agent": "Asbestos (all forms)",
+   "type": "task_specific",
+   "tier": "T2",
+   "period": "past_and_current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, 1.3",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Asbestos, 1.3 Occupational exposure, p. 225",
+     "quote": "In 2004, approximately 61000 workers performing demolition and reconstruction work in Germany were registered in the Central Registration Agency for Employees Exposed to Asbestos Dust",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Asbestos, Section 1.3 (Williams et al. 2007a,b)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Asbestos, 1.3 Occupational exposure, p. 226",
+     "quote": "(insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers",
+     "verified": true
+    },
+    {
+     "citation": "Italian Mesothelioma Register by job title in construction (Med Lav 2023)",
+     "url": "https://europepmc.org/article/PMC/PMC10281067",
+     "locator": "Abstract",
+     "quote": "certain exposure, in descending order, insulator, plumbing, carpenter, mechanic, bricklayer, electrician, machine operator, plasterer, building contractor, painter, and laborer",
+     "verified": true
+    }
+   ],
+   "note": "Stripping, lagging, demolition; Williams 2007 gives insulators/abatement workers highest estimated 8h-TWA."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "current",
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, Table 1.3 (Lumens & Spee 2001; Tjoe-Nij 2003)",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.3, Construction rows",
+     "quote": "Demolition worker 1.1 (4.0) 82",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, Table 1.2",
+     "url": "https://publications.iarc.who.int/120",
+     "locator": "Table 1.2, p. 359",
+     "quote": "Construction: Masonry, concrete work, demolition; Quarrying: monumental stone cutting and abrasive blasting",
+     "verified": true
+    }
+   ],
+   "note": "Demolition of masonry/concrete; GM 1.1 mg/m3 respirable silica (Dutch demolition workers)."
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "type": "task_specific",
+   "tier": "T3",
+   "period": "past_and_current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds, Table 73 (blood/air lead by industry)",
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "locator": "Table 73: bridge, tunnel and highway construction: deleading/repainting",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "note": "Removal of lead paint (deleading) with blasting/scraping; bridge sector data."
+  },
+  {
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel and gasoline engine exhausts, Section 1.2 (viii) Construction, Table 1.17",
+     "url": "https://publications.iarc.who.int/download/mono105.pdf",
+     "locator": "Section 1.2 Construction; Table 1.17 (Woskie 2002 heavy/highway EC 13 µg/m3)",
+     "quote": "Construction workers above ground are exposed to much lower",
+     "verified": true
+    }
+   ],
+   "note": "Construction sites; above-ground levels lower (EC ~13 ug/m3). Weak for this job specifically."
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [
+   {
+    "agent": "Polychlorinated biphenyls",
+    "why_doubtful": "IARC Vol 107 says abatement in construction; no worker prevalence and I could not confirm it; V1 should open Vol 107. Keep only at low confidence."
+   },
+   {
+    "agent": "Chromium(VI) compounds",
+    "why_doubtful": "Single mention of chromate-paint removal with blasting (Vol 100C); no figure; mainly past. Marginal, low confidence."
+   },
+   {
+    "agent": "Engine exhaust, diesel",
+    "why_doubtful": "Agree plausible but weak (sector figure only); I also derived it at low confidence."
+   }
+  ],
+  "type_or_tier": [
+   {
+    "agent": "Asbestos (all forms)",
+    "d3": "exposure_sources T2",
+    "v2": "task_specific T2",
+    "why": "Minor: stripping/lagging/demolition are tasks; either type is defensible."
+   },
+   {
+    "agent": "Silica dust, crystalline (quartz/cristobalite)",
+    "d3": "T2",
+    "v2": "T3 initially",
+    "why": "Agree T2: measurements (demolition GM 1.1 mg/m3) are IARC Monograph exposure data. Not a disagreement."
+   }
+  ]
+ }
+}

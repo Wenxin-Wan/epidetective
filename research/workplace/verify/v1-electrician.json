@@ -1,0 +1,135 @@
+{
+ "_about": "V1 source check, batch construction, job electrician. Written 2 Dec 2026 by verification agent V1-construction (independent of D3). Every cited source was opened (IARC PDFs, WES PDF, CAREX Canada pages, Fazio 2025 via Europe PMC XML, AWES abstract via Europe PMC); every quote field was machine-matched against the source text. AWES industry-table figures could not be opened and are flagged. D3 file not edited.",
+ "job": "electrician",
+ "items": [
+  {
+   "job": "electrician",
+   "agent": "Asbestos (all forms)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/asbestos-occupational-exposures/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "the largest exposed groups are carpenters (36,000 workers exposed), construction trades helpers and labourers (36,000 workers exposed), electricians (21,000 workers exposed)",
+     "locator": "Occupational exposures overview"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "For all other occupations, with the exception of labourers, estimated 8h-TWA exposure estimates were at least 50- to 100-fold less than that of insulators.",
+     "locator": "Section 1.5, Williams et al. 2007a"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/013-asbestos-100C.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "insulators, pipefitters, boilermakers, masons, welders, sheet-metal workers, millwrights, electricians, carpenters, painters, laborers, and maintenance workers",
+     "locator": "Section 1.5"
+    },
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "exposure to asbestos in civil engineering (6.7% vs 1.7%)",
+     "locator": "Section on sector differences, paragraph before Table 50"
+    }
+   ],
+   "issues": [
+    "WES 6.7% is civil engineering, not the electricians' sector; band 'few' holds either way (AWES 4% unverified). CAREX 21,000 electricians verified.",
+    "Basis also quotes an AWES figure that could not be verified (see summary); the verified WES figure alone gives the same band."
+   ]
+  },
+  {
+   "job": "electrician",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Drilling or making holes in walls (in construction trades): 16% of RCS-exposed workers",
+     "locator": "Table 12 (Drilling or making holes in walls (in construction trades): 16% of RCS-exposed workers"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Netherlands) (Concrete drillers and grinders 0.42 (5.0) mg/m3 geometric mean respirable crystalline silica",
+     "locator": "Table 1.3, Tjoe-Nij et al. 2003 (Netherlands) (Concrete drillers and grinders 0.42 (5.0) mg/m3 geometric mean respirable crystalline silica"
+    }
+   ],
+   "issues": [
+    "No cited source names electricians for silica (D3 notes this); support is WES Table 12 'drilling or making holes in walls (in construction trades) 16%' and 100C concrete drillers (0.42 mg/m3), i.e. task evidence. Keep low/medium confidence or drop."
+   ]
+  },
+  {
+   "job": "electrician",
+   "agent": "Lead compounds, inorganic",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "yes",
+    "period": "yes",
+    "how": "no",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Handling or coming in contact with lead-containing solder: 10% of lead-exposed workers",
+     "locator": "Table 46 (Handling or coming in contact with lead-containing solder: 10% of lead-exposed workers"
+    }
+   ],
+   "issues": [
+    "Only evidence is WES Table 46 'handling or coming in contact with lead-containing solder 10%' of lead-exposed workers across all jobs; nothing links electricians. 'Contaminates hands' not sourced. Close to expert judgement alone: proposed drop unless an electrician-specific source is found."
+   ]
+  },
+  {
+   "job": "electrician",
+   "agent": "Polychlorinated biphenyls",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono107-006-PCBs-S5-S6.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Workers may be exposed during manufacturing, repair, use, and disposal of products or equipment containing PCBs.",
+     "locator": "Section 5.1"
+    }
+   ],
+   "issues": [
+    "IARC names repair of transformers and equipment containing PCBs, not electricians or building maintenance; link by task only."
+   ]
+  }
+ ]
+}
