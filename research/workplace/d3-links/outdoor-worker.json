@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-outdoor-worker.json).",
  "job": {
   "id": "outdoor-worker",
   "name": {
@@ -40,34 +40,12 @@
    "agent": "Solar radiation",
    "type": "exposure_sources",
    "tier": "T2",
-   "prevalence": [
-    {
-     "band": "most",
-     "level": "sector",
-     "sector": "Agriculture industry (Australia)",
-     "basis": "AWES (Australia): 99% probably exposed to solar UV in agriculture; sector figure.",
-     "source": {
-      "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-      "url": "https://doi.org/10.1136/oemed-2013-101651",
-      "locator": "Agriculture industry, Solar UV 99%",
-      "quote": null,
-      "verified": false
-     }
-    },
-    {
-     "band": "most",
-     "level": "sector",
-     "sector": "Construction industry (Australia)",
-     "basis": "AWES (Australia): 86% in the construction industry; sector figure.",
-     "source": {
-      "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-      "url": "https://doi.org/10.1136/oemed-2013-101651",
-      "locator": "Construction industry, Solar UV 86%",
-      "quote": null,
-      "verified": false
-     }
-    }
-   ],
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No share of outdoor workers is given. EU-OSHA WES Table 1 shows 63% of exposed workers work outside during the day, which is a circumstance share, not a prevalence. The AWES sector figures (agriculture 99%, construction 86%) are not shown: the paper could not be checked and they do not describe outdoor workers in general.",
+    "source": null
+   },
    "period": "current",
    "tasks": [
     {
@@ -125,7 +103,7 @@
      "verified": true
     }
    ],
-   "notes": "WES fieldwork Sept-Feb, so sun exposure is understated. IARC notes outdoor workers are not at substantially increased risk of melanoma (self-selection by skin type), while non-melanoma skin cancer is linked to sun."
+   "notes": "WES fieldwork Sept-Feb, so sun exposure is understated. IARC notes outdoor workers are not at substantially increased risk of melanoma (self-selection by skin type), while non-melanoma skin cancer is linked to sun. Previously two AWES sector bands (agriculture 99%, construction 86%), removed."
   },
   {
    "job": "outdoor-worker",
@@ -134,7 +112,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "IARC names municipal weed-control workers without a share.",
     "source": null
    },
@@ -153,8 +131,8 @@
     }
    ],
    "how": {
-    "en": "Council and grounds crews spray weed killer along roads and in parks.",
-    "zh": "市政、绿化人员在道路和公园喷洒除草剂。"
+    "en": "Municipal weed-control workers spray glyphosate weed killers.",
+    "zh": "市政除草作业人员喷洒草甘膦除草剂。"
    },
    "confidence": "medium",
    "sources": [
@@ -166,7 +144,7 @@
      "verified": true
     }
    ],
-   "notes": ""
+   "notes": "Coordinator: restored after reconciliation. V1 confirmed the exposure occurs (IARC Vol. 112 names municipal weed-control workers) and asked only to remove the unsourced 'roads and parks' wording; under the reconciliation rules a link V1 confirms is not dropped on V2's doubt alone."
   }
  ],
  "considered_not_included": [

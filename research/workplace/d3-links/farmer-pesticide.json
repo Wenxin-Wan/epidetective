@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Reconciled 2 Dec 2026 against V1 and V2 (rules: verify/BRIEF-RECONCILE.md; record: verify/reconcile-farmer-pesticide.json).",
  "job": {
   "id": "farmer-pesticide",
   "name": {
@@ -124,8 +124,8 @@
     }
    ],
    "how": {
-    "en": "Glyphosate weed killers are mixed and sprayed by hand or machine and reach workers through skin and air.",
-    "zh": "草甘膦除草剂配制和喷洒时，会通过皮肤和空气接触到人。"
+    "en": "Glyphosate weed killers are mixed and sprayed by hand or machine and can reach workers through skin and air.",
+    "zh": "草甘膦除草剂配制和喷洒时，可能通过皮肤和空气接触到人。"
    },
    "confidence": "high",
    "sources": [
@@ -137,7 +137,7 @@
      "verified": true
     }
    ],
-   "notes": ""
+   "notes": "IARC notes that urinary glyphosate was mostly below the limit of detection in several earlier forestry-worker studies."
   },
   {
    "job": "farmer-pesticide",
@@ -175,8 +175,8 @@
     }
    ],
    "how": {
-    "en": "Malathion insecticide reaches farm workers mainly through skin during spraying and when they re-enter treated crops.",
-    "zh": "马拉硫磷杀虫剂主要在喷药和进入刚喷过药的作物区作业时经皮肤接触。"
+    "en": "Malathion insecticide can reach farm workers when they spray it and when they re-enter treated crops; exposure varies by task.",
+    "zh": "马拉硫磷杀虫剂在喷药和进入刚喷过药的作物区作业时可能接触到工人，接触水平因工序而异。"
    },
    "confidence": "high",
    "sources": [
@@ -239,7 +239,7 @@
      "verified": true
     }
    ],
-   "notes": "EU withdrew authorisation for crops and animals in 2006 (Vol. 112); still used elsewhere."
+   "notes": "IARC (Vol. 112 publication page): most uses restricted in the US, Canada and the EU since the 1980s; still used elsewhere. The earlier claim of an EU withdrawal in 2006 was not verified and is removed."
   },
   {
    "job": "farmer-pesticide",
@@ -436,7 +436,7 @@
     "basis": "IARC exposure data give no share of farmers.",
     "source": null
    },
-   "period": "current",
+   "period": "past_and_current",
    "tasks": [
     {
      "id": "mixing-loading",
@@ -473,67 +473,14 @@
   },
   {
    "job": "farmer-pesticide",
-   "agent": "Arsenic & inorganic arsenic compounds",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "IARC exposure data give no share of farmers.",
-    "source": null
-   },
-   "period": "mainly_past",
-   "tasks": [
-    {
-     "id": "mixing-loading",
-     "en": "mixing and loading pesticides",
-     "zh": "配药"
-    },
-    {
-     "id": "spraying",
-     "en": "spraying with backpack or tractor sprayer",
-     "zh": "背负喷雾器、拖拉机喷药"
-    }
-   ],
-   "products": [
-    {
-     "en": "arsenical pesticides (legacy)",
-     "zh": "含砷农药（历史）"
-    }
-   ],
-   "how": {
-    "en": "Arsenic-based pesticides were used on crops in the past; these uses are now banned in many countries.",
-    "zh": "过去曾使用含砷农药，许多国家现已禁用。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Arsenic",
-     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
-     "locator": "Section 1.3 Use of the agents",
-     "quote": "In the agricultural industry, arsenic has historically been used in a range of applications, including pesticides, herbicides, insecticides",
-     "verified": true
-    }
-   ],
-   "notes": "IARC documents the use, not worker exposure data; farmer link is low confidence."
-  },
-  {
-   "job": "farmer-pesticide",
    "agent": "Solar radiation",
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "level": "sector",
-    "sector": "Agriculture industry (Australia)",
-    "basis": "AWES (Australia, 2011-12), agriculture industry: 99% probably exposed in their current job. Sector figure, not a figure for farmers who spray.",
-    "source": {
-     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "sector_agent, Agriculture industry",
-     "quote": null,
-     "verified": false
-    }
+    "band": "not_quantified",
+    "level": null,
+    "basis": "Sector figure from the Australian Work Exposures Study not shown: the AWES paper could not be checked from this environment. IARC Vol. 100D gives outdoor workers an annual solar dose of about 250 times the minimal erythemal dose, which is not a share of workers.",
+    "source": null
    },
    "period": "current",
    "tasks": [
@@ -561,13 +508,6 @@
    "confidence": "high",
    "sources": [
     {
-     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Agriculture industry, Solar UV 99%",
-     "quote": null,
-     "verified": false
-    },
-    {
      "citation": "IARC Monographs Vol. 100D (2012), Solar and Ultraviolet Radiation",
      "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
      "locator": "Section 1.3.1 Natural sources: occupational exposure",
@@ -575,7 +515,7 @@
      "verified": true
     }
    ],
-   "notes": "WES (EU) fieldwork ran Sept-Feb and understates sun exposure."
+   "notes": "WES (EU) fieldwork ran Sept-Feb and understates sun exposure. AWES (Carey 2014) figure not shown: the paper could not be checked from this environment. Previously 'most' at sector level (agriculture, Australia, 99%)."
   },
   {
    "job": "farmer-pesticide",
@@ -583,17 +523,10 @@
    "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
-    "band": "most",
-    "level": "sector",
-    "sector": "Agriculture industry (Australia)",
-    "basis": "AWES (Australia, 2011-12), agriculture industry: 94% probably exposed in their current job. Sector figure, not a figure for farmers who spray.",
-    "source": {
-     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "sector_agent, Agriculture industry",
-     "quote": null,
-     "verified": false
-    }
+    "band": "not_quantified",
+    "level": null,
+    "basis": "Sector figure from the Australian Work Exposures Study not shown: the AWES paper could not be checked from this environment. EU-OSHA WES Section 3.2 lists farm equipment among diesel sources but gives no figure for farmers.",
+    "source": null
    },
    "period": "current",
    "tasks": [
@@ -616,13 +549,6 @@
    "confidence": "medium",
    "sources": [
     {
-     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Agriculture industry, Diesel Engine Exhaust 94%",
-     "quote": null,
-     "verified": false
-    },
-    {
      "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
      "locator": "Section 3.2 (diesel engine exhaust)",
@@ -630,62 +556,7 @@
      "verified": true
     }
    ],
-   "notes": ""
-  },
-  {
-   "job": "farmer-pesticide",
-   "agent": "Benzene",
-   "type": "exposure_sources",
-   "tier": "T2",
-   "prevalence": {
-    "band": "most",
-    "level": "sector",
-    "sector": "Agriculture industry (Australia)",
-    "basis": "AWES (Australia, 2011-12), agriculture industry: 82% probably exposed in their current job. Sector figure, not a figure for farmers who spray.",
-    "source": {
-     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "sector_agent, Agriculture industry",
-     "quote": null,
-     "verified": false
-    }
-   },
-   "period": "current",
-   "tasks": [
-    {
-     "id": "tractor-diesel",
-     "en": "tractor and diesel equipment work",
-     "zh": "拖拉机作业"
-    }
-   ],
-   "products": [
-    {
-     "en": "petrol and fuel for farm vehicles and equipment",
-     "zh": "农用车辆、机具用汽油燃料"
-    }
-   ],
-   "how": {
-    "en": "Fuel for farm vehicles and equipment gives off benzene when handled.",
-    "zh": "给农用车辆和机具加油、使用时会接触苯。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Carey RN et al. Occupational exposure to carcinogens in Australia. Occup Environ Med 2014;71:55-62 (Australian Work Exposures Study), values as transcribed in exposure-atlas/data/sectors.json",
-     "url": "https://doi.org/10.1136/oemed-2013-101651",
-     "locator": "Agriculture industry, Benzene 82%",
-     "quote": null,
-     "verified": false
-    },
-    {
-     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.6.1, Table 20",
-     "quote": "Fuelling vehicle with petrol (not specific to any job)",
-     "verified": true
-    }
-   ],
-   "notes": "Sector survey only; the source of benzene on farms is inferred from the general WES circumstances (petrol fuelling), so low confidence."
+   "notes": "AWES (Carey 2014) figure not shown: the paper could not be checked from this environment. Previously 'most' at sector level (agriculture, Australia, 94%). V1: a better source for the how would be IARC Vol. 105 or the WES circumstance tables."
   }
  ],
  "considered_not_included": [
@@ -704,16 +575,24 @@
   {
    "agent": "Polycyclic aromatic hydrocarbons",
    "reason": "Not in the explorer; AWES 76% in agriculture."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "IARC Vol. 100C Section 1.3 documents the historic use of arsenic pesticides, not worker exposure in farming (V1 partly_supported, occurs=partly; V2 doubtful; D3 low confidence)."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "WES Table 20 circumstances are 'not specific to any job'; the farm source of benzene is inferred, the only band was an unchecked AWES figure (82%); V1 type_tier=no, occurs=partly; V2 doubtful; D3 low confidence."
   }
  ],
  "iarc_notes": [
   {
-   "evaluation": "2,4-D and chlorophenoxy herbicides (Vol. 113, 2015) and parathion, tetrachlorvinphos (Vol. 112, 2017)",
-   "group": "2B",
+   "evaluation": "2,4-D and chlorophenoxy herbicides (Vol. 113, 2018) and parathion, tetrachlorvinphos (Vol. 112, 2017)",
+   "group": null,
    "volume": "Vol. 112 (2017), Vol. 113 (2018)",
    "note": {
-    "en": "Evaluated as possibly carcinogenic (Group 2B). The explorer holds only the older class entry Chlorophenoxy herbicides (Vol. 41), so no cancer link is shown; farmers and applicators may be exposed.",
-    "zh": "被评为2B类（可能致癌）。探索器只有较早的“氯苯氧基除草剂”类条目（第41卷），故不显示癌症关联；农民和施药者可能接触。"
+    "en": "Evaluated by IARC (Vol. 112 and 113). The explorer holds only the older class entry Chlorophenoxy herbicides (Vol. 41), so no cancer link is shown; farmers and applicators may be exposed.",
+    "zh": "国际癌症研究机构已作评价（第112、113卷）。探索器只有较早的“氯苯氧基除草剂”类条目（第41卷），故不显示癌症关联；农民和施药者可能接触。"
    },
    "sources": [
     {
@@ -723,7 +602,8 @@
      "quote": null,
      "verified": false
     }
-   ]
+   ],
+   "group_note": "Group not confirmed from an opened source (V1: the Vol. 112 page lists the agents without groups); not published until confirmed (decision 13)."
   }
  ]
 }

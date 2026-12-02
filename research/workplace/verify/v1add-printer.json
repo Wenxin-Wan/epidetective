@@ -1,0 +1,135 @@
+{
+ "_about": "V1 re-check of links added by the reconcilers after the first two passes (added_from_v2). Sources opened from IARC PDFs (publications.iarc.who.int, fetched via the redirect page), Europe PMC full text and CAREX Canada HTML. Period 'no' means the source gives no support for the stated period, with a proposed value.",
+ "job": "printer",
+ "items": [
+  {
+   "job": "printer",
+   "agent": "Tetrachloroethylene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.carexcanada.ca/profile/tetrachloroethylene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The largest occupational groups exposed to tetrachloroethylene include dry cleaning, laundry and related occupations, printing press operators",
+     "locator": "Occupational Exposures Overview"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/tetrachloroethylene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "used ... in paint removers, printing inks, spot removers",
+     "locator": "Main Uses"
+    }
+   ],
+   "issues": [
+    "Supported. 'About 11,000 exposed' is all Canadian workers, not printers, so it must not be read as a printer figure. 'Ink handling' is an inference from PERC being used in printing inks; no task is named by CAREX. Consider removing 'ink handling' from the task text."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "Benzene",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Printing industry | 8 | 6416 | 6.5 | 7.2 (0-23.6)",
+     "locator": "Table 1.4 (Liang et al. 2005, China, 1960-2003)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-24.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Historically, benzene has been used as a component of inks in the printing industry",
+     "locator": "Section 1.2 Uses"
+    },
+    {
+     "url": "https://www.carexcanada.ca/profile/benzene/",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Other occupations such as steel workers, printers, rubber workers, shoemakers, laboratory technicians, and gas station employees were also identified as exposed.",
+     "locator": "Occupational Exposures"
+    }
+   ],
+   "issues": [
+    "Supported. Caveats to add: the Working Group says the Chinese data are not representative (short samples, many from poisoning follow-ups); IARC uses 'historically' for benzene in printing inks; CAREX gives no level. Period 'past_and_current' is acceptable only because of the CAREX listing; consider 'mainly_past'."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "Lead compounds, inorganic",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "moderate frequency of exposure - ... newspaper printers*, plastics workers*, rubber workers",
+     "locator": "Section 1.4.3 (PDF p. 143 exposure-frequency list)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono87.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Newspaper printing has been associated with lead exposure ... Where computerized printing techniques have replaced the traditional printing techniques, however, lead exposure is no longer a significant concern",
+     "locator": "Section 1.4.3 (PDF p. 167)"
+    }
+   ],
+   "issues": [
+    "Supported, and the second passage proves 'mainly_past'. It also supports the type-metal reading (monocasters, traditional printing), though lead is not named as type metal in that sentence. Link concerns newspaper printing, not printers in general; the how already says 'newspaper printers'. Propose adding the second quote as a source."
+   ]
+  },
+  {
+   "job": "printer",
+   "agent": "Chromium(VI) compounds",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "partly",
+    "type_tier": "no",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "partly",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100C-9.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "CAREX Canada (2011) estimates that 83000 Canadians are occupationally exposed to chromium (VI) compounds. Industries in which exposure occurred include: printing and support activities;",
+     "locator": "Section 1.5.2"
+    }
+   ],
+   "issues": [
+    "The statement is a CAREX Canada industry list relayed by IARC, for Canadian workers; the 'how' says 'IARC lists', which overstates it. No task, product or level; the industry 'printing and support activities' is wider than printers.",
+    "Weak, as V2 already said. Propose dropping the link. If kept, reword the how as 'CAREX Canada (cited in Vol. 100C) lists printing and related support activities among industries with chromium(VI) exposure; no task or level is given' and keep confidence low."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "_about": "V1 re-check of links added by the reconcilers after the first two passes (added_from_v2). Sources opened from IARC PDFs (publications.iarc.who.int, fetched via the redirect page), Europe PMC full text and CAREX Canada HTML. Period 'no' means the source gives no support for the stated period, with a proposed value.",
+ "job": "painter",
+ "items": [
+  {
+   "job": "painter",
+   "agent": "Coal-tar pitch",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "painters using coal-tar paints were exposed to concentrations of total polycyclic aromatic hydrocarbons (PAHs) in the range of 0.08-22.49 µg/m3",
+     "locator": "Section 1.4.1 (PDF pp. 144-145; text read at the end of the exposure paragraph on coal-tar enamel)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Paints containing coal tar are used in shipyards, for example in the Republic of Korea, and they account for 13% of all shipyard paints used.",
+     "locator": "Section 1.4.4 (PAHs)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Coal-tar and asphalt | Special waterproof coatings (ships, tanks, pipes) | Coal tar; Coal-tar pitches (Group 1)",
+     "locator": "Table of paint constituents (IARC 1987, Group 1)"
+    }
+   ],
+   "issues": [
+    "Period 'mainly_past' is not supported: Vol. 98 uses the present tense ('are used in shipyards', 13% of shipyard paints) and the measurements are Lee et al. 2003 (Korea) and Larson 1978 (pipeline plants). Propose 'past_and_current' (or 'mainly_past' only if another source shows decline).",
+    "The quoted sentence is about total PAHs, not pitch. Pitch itself is supported by the Vol. 98 constituent table (coal-tar pitches in waterproof ship/pipe coatings) and by coal-tar pitch volatiles up to 24 mg/m3 in pipeline coating with coal-tar enamel (Larson 1978). Propose adding the constituent-table locator and the pipeline-enamel sentence as sources, and wording 'coal-tar paints and enamels contain coal tar and coal-tar pitch'.",
+    "Locator '1.4.1, p. 144-145' is for the pipeline/Korea paragraph; the 13% and 1-hydroxypyrene data are in 1.4.4. Minor: fix the locator."
+   ]
+  }
+ ]
+}
