@@ -1,0 +1,260 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "job": {
+  "id": "healthcare-bloodborne",
+  "name": {
+   "en": "Health-care worker exposed to blood (hepatitis B and C)",
+   "zh": "接触血液的医务人员"
+  }
+ },
+ "tasks": [
+  {
+   "id": "blood-injections",
+   "en": "drawing blood and injections",
+   "zh": "抽血、注射"
+  },
+  {
+   "id": "surgery-sharps",
+   "en": "surgery and sharps handling",
+   "zh": "外科手术及锐器处理"
+  },
+  {
+   "id": "dental",
+   "en": "dental procedures",
+   "zh": "口腔操作"
+  },
+  {
+   "id": "lab-blood",
+   "en": "laboratory handling of blood samples",
+   "zh": "检验科血样处理"
+  },
+  {
+   "id": "waste-linen",
+   "en": "waste and linen handling",
+   "zh": "医疗废物和布草处理"
+  }
+ ],
+ "items": [
+  {
+   "job": "healthcare-bloodborne",
+   "agent": "Hepatitis B virus (chronic)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of workers infected or injured is used as a prevalence band; see notes.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "blood-injections",
+     "en": "drawing blood and injections",
+     "zh": "抽血、注射"
+    },
+    {
+     "id": "surgery-sharps",
+     "en": "surgery and sharps handling",
+     "zh": "外科手术及锐器处理"
+    },
+    {
+     "id": "dental",
+     "en": "dental procedures",
+     "zh": "口腔操作"
+    },
+    {
+     "id": "lab-blood",
+     "en": "laboratory handling of blood samples",
+     "zh": "检验科血样处理"
+    },
+    {
+     "id": "waste-linen",
+     "en": "waste and linen handling",
+     "zh": "医疗废物和布草处理"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Sharps injuries and blood splashes can pass hepatitis B; vaccination prevents it; long-term infection can lead to liver cancer.",
+    "zh": "锐器伤和血液溅入可传播乙肝；疫苗可预防；长期感染可能发展为肝癌。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents",
+     "url": "https://publications.iarc.who.int/download/mono100B-7_new.pdf",
+     "locator": "Vol. 100B, Hepatitis B virus, Section 1 (prevention and control)",
+     "quote": "HBV vaccination has been shown to result in a dramatic decrease in the number of HBV infections among health care workers",
+     "verified": true
+    },
+    {
+     "citation": "Prüss-Üstün A et al. Estimation of the global burden of disease attributable to contaminated sharps injuries among health-care workers. Am J Ind Med 2005;48:482-90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract, Results",
+     "quote": "16,000 HCV, 66,000 HBV, and 1,000 HIV infections may have occurred in the year 2000 worldwide among HCWs",
+     "verified": true
+    },
+    {
+     "citation": "Prevalence and control strategies of blood-borne occupational exposures among healthcare workers in Shaoxing Second Hospital from 2020 to 2025. J Int Med Res 2026",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474229/",
+     "locator": "Abstract, Results",
+     "quote": "Sharp instrument injuries accounted for 92.46% of exposures.",
+     "verified": true
+    }
+   ],
+   "notes": "WHO model: sharps injuries caused 37% of HBV, 39% of HCV and 4.4% of HIV infections in health-care workers worldwide (2000). Shaoxing (China) hospital: 252 reported events 2020-25; HBV the dominant known source pathogen (25.78%); HBV post-exposure prophylaxis only 21.21%."
+  },
+  {
+   "job": "healthcare-bloodborne",
+   "agent": "Hepatitis C virus (chronic)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of workers infected or injured is used as a prevalence band; see notes.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "blood-injections",
+     "en": "drawing blood and injections",
+     "zh": "抽血、注射"
+    },
+    {
+     "id": "surgery-sharps",
+     "en": "surgery and sharps handling",
+     "zh": "外科手术及锐器处理"
+    },
+    {
+     "id": "dental",
+     "en": "dental procedures",
+     "zh": "口腔操作"
+    },
+    {
+     "id": "lab-blood",
+     "en": "laboratory handling of blood samples",
+     "zh": "检验科血样处理"
+    },
+    {
+     "id": "waste-linen",
+     "en": "waste and linen handling",
+     "zh": "医疗废物和布草处理"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Contaminated needles and sharps can pass hepatitis C; there is no vaccine; long-term infection can lead to liver cancer.",
+    "zh": "被污染的针头和锐器可传播丙肝，目前没有疫苗；长期感染可能发展为肝癌。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents",
+     "url": "https://publications.iarc.who.int/download/mono100B-8_new.pdf",
+     "locator": "Vol. 100B, Hepatitis C virus, Section 1.2.2",
+     "quote": "occupational exposure to blood (primarily contaminated needles)",
+     "verified": true
+    },
+    {
+     "citation": "Prüss-Üstün A et al. Estimation of the global burden of disease attributable to contaminated sharps injuries among health-care workers. Am J Ind Med 2005;48:482-90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract, Results",
+     "quote": "16,000 HCV, 66,000 HBV, and 1,000 HIV infections may have occurred in the year 2000 worldwide among HCWs",
+     "verified": true
+    },
+    {
+     "citation": "Prevalence and control strategies of blood-borne occupational exposures among healthcare workers in Shaoxing Second Hospital from 2020 to 2025. J Int Med Res 2026",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474229/",
+     "locator": "Abstract, Results",
+     "quote": "Sharp instrument injuries accounted for 92.46% of exposures.",
+     "verified": true
+    }
+   ],
+   "notes": "WHO model: sharps injuries caused 37% of HBV, 39% of HCV and 4.4% of HIV infections in health-care workers worldwide (2000). Shaoxing (China) hospital: 252 reported events 2020-25; HBV the dominant known source pathogen (25.78%); HBV post-exposure prophylaxis only 21.21%."
+  },
+  {
+   "job": "healthcare-bloodborne",
+   "agent": "Human immunodeficiency virus type 1",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of workers infected or injured is used as a prevalence band; see notes.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "blood-injections",
+     "en": "drawing blood and injections",
+     "zh": "抽血、注射"
+    },
+    {
+     "id": "surgery-sharps",
+     "en": "surgery and sharps handling",
+     "zh": "外科手术及锐器处理"
+    },
+    {
+     "id": "dental",
+     "en": "dental procedures",
+     "zh": "口腔操作"
+    },
+    {
+     "id": "lab-blood",
+     "en": "laboratory handling of blood samples",
+     "zh": "检验科血样处理"
+    },
+    {
+     "id": "waste-linen",
+     "en": "waste and linen handling",
+     "zh": "医疗废物和布草处理"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "HIV can be passed on by a needle-stick or blood splash; infection raises the risk of some cancers.",
+    "zh": "针刺伤或血液溅入可能传播HIV；感染会增加某些癌症风险。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100B (2012), Biological Agents",
+     "url": "https://publications.iarc.who.int/download/mono100B-10_new.pdf",
+     "locator": "Vol. 100B, HIV-1, Section 1.2.2(b) Blood contact",
+     "quote": "Occupational transmission of HIV-1 in the health care setting has also been documented.",
+     "verified": true
+    },
+    {
+     "citation": "Prüss-Üstün A et al. Estimation of the global burden of disease attributable to contaminated sharps injuries among health-care workers. Am J Ind Med 2005;48:482-90",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16299710/",
+     "locator": "Abstract, Results",
+     "quote": "16,000 HCV, 66,000 HBV, and 1,000 HIV infections may have occurred in the year 2000 worldwide among HCWs",
+     "verified": true
+    },
+    {
+     "citation": "Prevalence and control strategies of blood-borne occupational exposures among healthcare workers in Shaoxing Second Hospital from 2020 to 2025. J Int Med Res 2026",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13474229/",
+     "locator": "Abstract, Results",
+     "quote": "Sharp instrument injuries accounted for 92.46% of exposures.",
+     "verified": true
+    }
+   ],
+   "notes": "WHO model: sharps injuries caused 37% of HBV, 39% of HCV and 4.4% of HIV infections in health-care workers worldwide (2000). Shaoxing (China) hospital: 252 reported events 2020-25; HBV the dominant known source pathogen (25.78%); HBV post-exposure prophylaxis only 21.21%."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Hepatitis D virus",
+   "reason": "Vol. 139 HDV text has no occupational transmission statement."
+  },
+  {
+   "agent": "Human papillomavirus, EBV",
+   "reason": "No occupational exposure data for clinical staff read."
+  }
+ ],
+ "iarc_notes": []
+}

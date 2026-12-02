@@ -1,0 +1,447 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. Evidence of cancer in workers from these drugs is limited; links are about handling.",
+ "job": {
+  "id": "oncology-pharmacy-staff",
+  "name": {
+   "en": "Oncology nurse and pharmacy staff handling cancer drugs",
+   "zh": "肿瘤科护士、药房配药人员"
+  }
+ },
+ "tasks": [
+  {
+   "id": "compounding",
+   "en": "preparing and compounding cytotoxic infusions",
+   "zh": "配制化疗药物"
+  },
+  {
+   "id": "administering",
+   "en": "administering chemotherapy",
+   "zh": "化疗给药"
+  },
+  {
+   "id": "spills-excreta",
+   "en": "cleaning spills and handling patient excreta",
+   "zh": "处理溢出物、患者排泄物"
+  },
+  {
+   "id": "waste-disposal",
+   "en": "waste disposal",
+   "zh": "废弃物处理"
+  },
+  {
+   "id": "transport",
+   "en": "transporting drugs",
+   "zh": "药物运送"
+  }
+ ],
+ "items": [
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Cyclophosphamide",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "NIOSH: about 8 million US health-care workers potentially exposed to hazardous drugs; no share for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    },
+    {
+     "id": "spills-excreta",
+     "en": "cleaning spills and handling patient excreta",
+     "zh": "处理溢出物、患者排泄物"
+    },
+    {
+     "id": "waste-disposal",
+     "en": "waste disposal",
+     "zh": "废弃物处理"
+    },
+    {
+     "id": "transport",
+     "en": "transporting drugs",
+     "zh": "药物运送"
+    }
+   ],
+   "products": [
+    {
+     "en": "injectable chemotherapy preparations",
+     "zh": "注射用化疗药物"
+    }
+   ],
+   "how": {
+    "en": "Preparing, giving and cleaning up after chemotherapy leaves drug traces on gloves, vials, work surfaces and patient waste that staff can touch.",
+    "zh": "配药、给药和清理时，药物残留会沾在手套、药瓶、台面和患者排泄物上，工作人员可能接触。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Connor TH et al. Evaluation of antineoplastic drug exposure of health care workers at three university-based US cancer centers. J Occup Environ Med 2010;52:1019-27",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20881620/",
+     "locator": "Abstract, Results",
+     "quote": "Cyclophosphamide was most commonly detected, followed by 5-fluorouracil.",
+     "verified": true
+    },
+    {
+     "citation": "Sottani C et al. Occupational Exposure Assessment to Antineoplastic Drugs in Nine Italian Hospital Centers over a 5-Year Survey Program. Int J Environ Res Public Health 2022;19:8601",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9321125/",
+     "locator": "Abstract",
+     "quote": "Patient care units had a frequency of positive wipe samples (59%) higher than pharmacies (44%).",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH, Hazardous Drugs Exposures in Healthcare (web page, Mar 2026)",
+     "url": "https://www.cdc.gov/niosh/healthcare/hazardous-drugs/",
+     "locator": "Who is at risk?",
+     "quote": "Healthcare workers who prepare or administer hazardous drugs (e.g., some cancer therapy, antiviral, hormone therapy, and bioengineered agents)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "exposures can occur during preparation, administration, cleaning, and contact with patient waste products",
+     "verified": true
+    }
+   ],
+   "notes": "Even with safe-handling practice, 60% of wipe samples at three US cancer centres were positive for at least one of five drugs; three of 68 urine samples were positive."
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Melphalan",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    }
+   ],
+   "products": [
+    {
+     "en": "cytotoxic drugs (tablets or injections)",
+     "zh": "细胞毒药物（片剂或注射剂）"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or give this drug can come into contact with it on skin or surfaces.",
+    "zh": "配制或给这种药的人员可能通过皮肤或物品表面接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (DHHS (NIOSH) Pub. 2025-103)",
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "locator": "Table 1 (antineoplastic and other hazardous drugs)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Named by IARC as handled by the nurses in an Italian biomonitoring study; no agent-specific workplace measurement read. Treosulfan is not on the NIOSH list text I searched."
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Chlorambucil",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    }
+   ],
+   "products": [
+    {
+     "en": "cytotoxic drugs (tablets or injections)",
+     "zh": "细胞毒药物（片剂或注射剂）"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or give this drug can come into contact with it on skin or surfaces.",
+    "zh": "配制或给这种药的人员可能通过皮肤或物品表面接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (DHHS (NIOSH) Pub. 2025-103)",
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "locator": "Table 1 (antineoplastic and other hazardous drugs)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Named by IARC as handled by the nurses in an Italian biomonitoring study; no agent-specific workplace measurement read. Treosulfan is not on the NIOSH list text I searched."
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Busulfan",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    }
+   ],
+   "products": [
+    {
+     "en": "cytotoxic drugs (tablets or injections)",
+     "zh": "细胞毒药物（片剂或注射剂）"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or give this drug can come into contact with it on skin or surfaces.",
+    "zh": "配制或给这种药的人员可能通过皮肤或物品表面接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (DHHS (NIOSH) Pub. 2025-103)",
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "locator": "Table 1 (antineoplastic and other hazardous drugs)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Named by IARC as handled by the nurses in an Italian biomonitoring study; no agent-specific workplace measurement read. Treosulfan is not on the NIOSH list text I searched."
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Etoposide",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    }
+   ],
+   "products": [
+    {
+     "en": "cytotoxic drugs (tablets or injections)",
+     "zh": "细胞毒药物（片剂或注射剂）"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or give this drug can come into contact with it on skin or surfaces.",
+    "zh": "配制或给这种药的人员可能通过皮肤或物品表面接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (DHHS (NIOSH) Pub. 2025-103)",
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "locator": "Table 1 (antineoplastic and other hazardous drugs)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Named by IARC as handled by the nurses in an Italian biomonitoring study; no agent-specific workplace measurement read. Treosulfan is not on the NIOSH list text I searched."
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Thiotepa",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    }
+   ],
+   "products": [
+    {
+     "en": "cytotoxic drugs (tablets or injections)",
+     "zh": "细胞毒药物（片剂或注射剂）"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or give this drug can come into contact with it on skin or surfaces.",
+    "zh": "配制或给这种药的人员可能通过皮肤或物品表面接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "verified": true
+    },
+    {
+     "citation": "NIOSH List of Hazardous Drugs in Healthcare Settings, 2024 (DHHS (NIOSH) Pub. 2025-103)",
+     "url": "https://www.cdc.gov/niosh/docs/2025-103/pdfs/2025-103.pdf",
+     "locator": "Table 1 (antineoplastic and other hazardous drugs)",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Named by IARC as handled by the nurses in an Italian biomonitoring study; no agent-specific workplace measurement read. Treosulfan is not on the NIOSH list text I searched."
+  },
+  {
+   "job": "oncology-pharmacy-staff",
+   "agent": "Treosulfan",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure found for this job.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "compounding",
+     "en": "preparing and compounding cytotoxic infusions",
+     "zh": "配制化疗药物"
+    },
+    {
+     "id": "administering",
+     "en": "administering chemotherapy",
+     "zh": "化疗给药"
+    }
+   ],
+   "products": [
+    {
+     "en": "cytotoxic drugs (tablets or injections)",
+     "zh": "细胞毒药物（片剂或注射剂）"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or give this drug can come into contact with it on skin or surfaces.",
+    "zh": "配制或给这种药的人员可能通过皮肤或物品表面接触。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 124 (2020), Night Shift Work, Section 1",
+     "url": "https://publications.iarc.who.int/download/C01-Section_1-124.pdf",
+     "locator": "Section 1.3.4(c) Health-care workers",
+     "quote": "nurses who worked with the antineoplastic drugs cyclophosphamide, chlorambucil, melphalan, busulfan, thiotepa, etoposide, and treosulfan",
+     "verified": true
+    }
+   ],
+   "notes": "Named by IARC as handled by the nurses in an Italian biomonitoring study; no agent-specific workplace measurement read. Treosulfan is not on the NIOSH list text I searched."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Azathioprine, carmustine, nitrogen mustard, teniposide, mitoxantrone, tamoxifen, ciclosporin, tacrolimus",
+   "reason": "On the NIOSH 2024 hazardous drugs list, but no exposure data for workers read."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "reason": "Sterilisation staff, not drug handling."
+  },
+  {
+   "agent": "Cisplatin/bleomycin combinations, MOPP",
+   "reason": "Combination regimens; no worker exposure data."
+  }
+ ],
+ "iarc_notes": []
+}

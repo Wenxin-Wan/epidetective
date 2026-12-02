@@ -1,0 +1,527 @@
+{
+ "_about": "D3 job x agent links for 'machinist'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "job": "machinist",
+ "job_name": {
+  "en": "Machinist, grinder and metal-maintenance worker",
+  "zh": "机加工、磨工、设备维修工"
+ },
+ "tasks": [
+  {
+   "id": "cutting-fluid-machining",
+   "en": "turning, milling and grinding with cutting fluid",
+   "zh": "车铣磨削（切削液）"
+  },
+  {
+   "id": "solvent-cleaning",
+   "en": "cleaning parts with solvent",
+   "zh": "溶剂清洗零件"
+  },
+  {
+   "id": "polishing-buffing",
+   "en": "polishing and buffing",
+   "zh": "抛光打磨"
+  },
+  {
+   "id": "hardmetal-grinding",
+   "en": "hard-metal tool grinding",
+   "zh": "硬质合金刀具磨削"
+  },
+  {
+   "id": "machine-maintenance",
+   "en": "machine maintenance, oil changes and repair welding",
+   "zh": "设备保养、换油、维修焊接"
+  }
+ ],
+ "iarc_notes": [],
+ "items": [
+  {
+   "job": "machinist",
+   "agent": "Mineral oils, untreated/mildly treated",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share of machinists given. EU-OSHA WES: 2.0% of all workers exposed to mineral oil mists; using straight cutting oils is the circumstance of 33% of those exposed.",
+    "source": {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.5 and Table 18",
+     "quote": "The main circumstances of exposure were using straight cutting oils (33% of those exposed)",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cutting-fluid-machining",
+     "en": "turning, milling and grinding with cutting fluid",
+     "zh": "车铣磨削（切削液）"
+    },
+    {
+     "id": "machine-maintenance",
+     "en": "machine maintenance, oil changes and repair welding",
+     "zh": "设备保养、换油、维修焊接"
+    }
+   ],
+   "products": [
+    {
+     "en": "straight (neat) cutting oils and metalworking fluids",
+     "zh": "纯油型切削油、金属加工液"
+    },
+    {
+     "en": "lubricating and hydraulic oils",
+     "zh": "润滑油、液压油"
+    }
+   ],
+   "how": {
+    "en": "Machining sprays oil mist into the air and soaks skin and clothes, especially with straight (non-water) cutting oils.",
+    "zh": "车铣磨削时油雾飘在空气里，皮肤和衣服被油浸湿，纯油型切削油尤其如此。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mineral oils, untreated or mildly treated",
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "locator": "Section 1.3.1 and Section 2",
+     "quote": "mule-spinning, metal machining and jute-processing",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mineral oils, untreated or mildly treated",
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "locator": "Section 1.3.1 Occupational exposure",
+     "quote": "Such occupations include metalworking, printing-press operating, and cotton- and jute-spinning",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Mineral oils, untreated or mildly treated",
+     "url": "https://publications.iarc.who.int/download/mono100F-19_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Untreated or mildly treated mineral oils cause cancer of the skin",
+     "verified": true
+    }
+   ],
+   "notes": "Hazard depends on how far the oil was refined and on year; older straight oils carried the evidence. Cancer: skin (scrotum observed). IARC states metal machining as an occupation with sufficient evidence for the oils."
+  },
+  {
+   "job": "machinist",
+   "agent": "Cobalt metal with tungsten carbide",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 86 (2006), Cobalt in hard metals and cobalt sulfate, gallium arsenide, indium phosphide and vanadium pentoxide, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono86-6E.pdf",
+     "locator": "Section 5.1 Exposure data",
+     "quote": "workers may be exposed during the manufacture and maintenance of hardmetal tools",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "hardmetal-grinding",
+     "en": "hard-metal tool grinding",
+     "zh": "硬质合金刀具磨削"
+    }
+   ],
+   "products": [
+    {
+     "en": "hard-metal (tungsten carbide with cobalt) tools and inserts",
+     "zh": "硬质合金（碳化钨钴）刀具、刀片"
+    }
+   ],
+   "how": {
+    "en": "Grinding and sharpening tungsten-carbide tools makes dust containing cobalt and tungsten carbide.",
+    "zh": "磨削、刃磨硬质合金刀具时产生含钴和碳化钨的粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "CAREX Canada, Cobalt profile",
+     "url": "https://www.carexcanada.ca/profile/cobalt/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "machinists and machining and tooling inspectors",
+     "verified": true
+    }
+   ],
+   "notes": "Lung cancer evidence is limited (Group 2A). Lung cancer evidence from hard-metal production workers; CAREX figure is for cobalt in general."
+  },
+  {
+   "job": "machinist",
+   "agent": "Trichloroethylene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
+     "url": "https://publications.iarc.who.int/download/mono106-001_new.pdf",
+     "locator": "Section 1.2.2 Use",
+     "quote": "Degreasing is important in all metalworking and maintenance operations",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "solvent-cleaning",
+     "en": "cleaning parts with solvent",
+     "zh": "溶剂清洗零件"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing and cleaning solvents",
+     "zh": "除油清洗溶剂"
+    }
+   ],
+   "how": {
+    "en": "Parts are washed in solvent baths or with rags, and the vapour is breathed and soaks into the skin.",
+    "zh": "用溶剂槽或抹布清洗零件，会吸入蒸气，皮肤也会吸收。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.6.2",
+     "quote": "Workers using trichloroethylene to degrease manually were exposed at a high level as well",
+     "verified": true
+    }
+   ],
+   "notes": "Use declining in some regions; Vol. 106 reports higher recent concentrations in Asia than in Europe/North America."
+  },
+  {
+   "job": "machinist",
+   "agent": "1,1,1-Trichloroethane",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.2.3 Uses",
+     "quote": "used for cold cleaning, vapour degreasing, and ultrasonic cleaning of metal parts",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "solvent-cleaning",
+     "en": "cleaning parts with solvent",
+     "zh": "溶剂清洗零件"
+    }
+   ],
+   "products": [
+    {
+     "en": "degreasing solvents (1970s-1990s)",
+     "zh": "除油清洗溶剂（上世纪70-90年代）"
+    }
+   ],
+   "how": {
+    "en": "Until the 1990s this solvent was widely used to degrease metal parts.",
+    "zh": "上世纪90年代以前，这种溶剂常用来清洗金属零件上的油污。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.2.3 Uses",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Cancer: multiple myeloma (limited)."
+  },
+  {
+   "job": "machinist",
+   "agent": "Benzene",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6",
+     "quote": "Benzene has historically been used in solvents for metal cleaning",
+     "verified": true
+    }
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "solvent-cleaning",
+     "en": "cleaning parts with solvent",
+     "zh": "溶剂清洗零件"
+    }
+   ],
+   "products": [
+    {
+     "en": "metal-cleaning solvents containing benzene (historic)",
+     "zh": "含苯的金属清洗溶剂（旧时）"
+    }
+   ],
+   "how": {
+    "en": "In the past benzene was in solvents used to clean metal parts.",
+    "zh": "过去清洗金属零件的溶剂里含苯。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.3.6",
+     "quote": null,
+     "verified": true
+    }
+   ],
+   "notes": "Source is the welding monograph; no machinist-specific data."
+  },
+  {
+   "job": "machinist",
+   "agent": "Chromium(VI) compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "CAREX Canada, Chromium (hexavalent) profile",
+     "url": "https://www.carexcanada.ca/profile/chromium_hexavalent/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "construction millwrights and industrial mechanics",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "polishing-buffing",
+     "en": "polishing and buffing",
+     "zh": "抛光打磨"
+    },
+    {
+     "id": "machine-maintenance",
+     "en": "machine maintenance, oil changes and repair welding",
+     "zh": "设备保养、换油、维修焊接"
+    }
+   ],
+   "products": [
+    {
+     "en": "stainless and chromium steels",
+     "zh": "不锈钢、铬钢"
+    }
+   ],
+   "how": {
+    "en": "Grinding, polishing and repair-welding stainless or chromium steel makes chromium VI dust and fume.",
+    "zh": "打磨、抛光和补焊不锈钢、铬钢时产生六价铬粉尘、烟尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.4 Table 44",
+     "quote": "Grinding welds",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Chromium (hexavalent) profile",
+     "url": "https://www.carexcanada.ca/profile/chromium_hexavalent/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "many workers are exposed to moderate or high levels of chromium (VI) in fabricated metal products, transportation equipment manufacturing, and machinery manufacturing",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "machinist",
+   "agent": "Nickel compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "CAREX Canada, Nickel profile",
+     "url": "https://www.carexcanada.ca/profile/nickel/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "machining tool operators",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cutting-fluid-machining",
+     "en": "turning, milling and grinding with cutting fluid",
+     "zh": "车铣磨削（切削液）"
+    },
+    {
+     "id": "polishing-buffing",
+     "en": "polishing and buffing",
+     "zh": "抛光打磨"
+    }
+   ],
+   "products": [
+    {
+     "en": "nickel alloys and stainless steel",
+     "zh": "镍合金、不锈钢"
+    }
+   ],
+   "how": {
+    "en": "Machining and sanding nickel alloys and stainless steel releases nickel dust.",
+    "zh": "加工、打磨镍合金和不锈钢时产生含镍粉尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.6",
+     "quote": "during machining or sanding metal",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "machinist",
+   "agent": "Cadmium & cadmium compounds",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No share given.",
+    "source": {
+     "citation": "CAREX Canada, Cadmium profile",
+     "url": "https://www.carexcanada.ca/profile/cadmium/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "machinists and machining and tooling inspectors",
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "cutting-fluid-machining",
+     "en": "turning, milling and grinding with cutting fluid",
+     "zh": "车铣磨削（切削液）"
+    }
+   ],
+   "products": [
+    {
+     "en": "cadmium-containing alloys and plated parts",
+     "zh": "含镉合金、镀镉件"
+    }
+   ],
+   "how": {
+    "en": "Machining cadmium-containing alloys and plated parts gives cadmium dust.",
+    "zh": "加工含镉合金、镀镉零件时产生含镉粉尘。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.2",
+     "quote": "machining of metal alloys (11%)",
+     "verified": true
+    }
+   ],
+   "notes": "WES: 11% of workers exposed to cadmium are exposed while machining metal alloys."
+  },
+  {
+   "job": "machinist",
+   "agent": "Welding fumes",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "level": "job",
+    "basis": "Vol. 118 Table 1.5, motor vehicle, agricultural and industrial mechanics and fitters: 50% (ECRHS II) and 44% (CANJEM) of job periods involved welding fumes. Figure is for the maintenance and fitter part of this job, not machinists at the machine.",
+    "source": {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
+     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
+     "locator": "Section 1.1.5, Table 1.5",
+     "quote": null,
+     "verified": true
+    }
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "machine-maintenance",
+     "en": "machine maintenance, oil changes and repair welding",
+     "zh": "设备保养、换油、维修焊接"
+    }
+   ],
+   "products": [
+    {
+     "en": "welding rods and wire",
+     "zh": "焊条、焊丝"
+    }
+   ],
+   "how": {
+    "en": "Maintenance staff weld repairs on machines, and breathe the fume.",
+    "zh": "维修工给设备补焊，会吸入焊接烟尘。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
+     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
+     "locator": "Section 6.1",
+     "quote": "Welding fumes cause cancer of the lung",
+     "verified": true
+    }
+   ],
+   "notes": "Weak match: the figure is for mechanics and fitters."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Beryllium & beryllium compounds",
+   "reason": "Machining of beryllium alloys is plausible but no machinist source read."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Brake and gasket work is documented for vehicle mechanics (WES), not machinists."
+  },
+  {
+   "agent": "Tetrachloroethylene",
+   "reason": "Degreasing use documented (Vol. 106) but no machinist exposure data."
+  },
+  {
+   "agent": "Dichloromethane",
+   "reason": "Metal degreasing 8-13% of use (Vol. 110) but no machinist data."
+  },
+  {
+   "agent": "Nitrosamines and diethanolamine (not in explorer)",
+   "reason": "Metalworking fluid additives; not explorer agents. Listed in batch summary."
+  },
+  {
+   "agent": "UV emissions from welding",
+   "reason": "Only if repair welding; covered by welder job."
+  }
+ ]
+}

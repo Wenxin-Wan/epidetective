@@ -1,0 +1,174 @@
+{
+ "_about": "D3 job x agent links, batch health-outdoor, research agent D3-health-outdoor, 2 December 2026. ",
+ "job": {
+  "id": "radiology-staff",
+  "name": {
+   "en": "Radiographer and radiology staff",
+   "zh": "放射科技师、介入放射人员"
+  }
+ },
+ "tasks": [
+  {
+   "id": "xray-ct",
+   "en": "X-ray and CT imaging",
+   "zh": "X线、CT检查"
+  },
+  {
+   "id": "fluoro-interventional",
+   "en": "fluoroscopy and interventional procedures",
+   "zh": "透视及介入手术"
+  },
+  {
+   "id": "brachy-radiotherapy",
+   "en": "brachytherapy and radiotherapy",
+   "zh": "近距离治疗、放疗"
+  },
+  {
+   "id": "nuclear-medicine",
+   "en": "nuclear medicine tracer preparation",
+   "zh": "核素药物制备"
+  },
+  {
+   "id": "mobile-radiography",
+   "en": "mobile radiography at bedside",
+   "zh": "床旁摄片"
+  }
+ ],
+ "items": [
+  {
+   "job": "radiology-staff",
+   "agent": "X- and gamma-radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "EU-OSHA WES gives 2.5% of all workers exposed to ionising radiation and circumstances, not a share of radiology staff.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "xray-ct",
+     "en": "X-ray and CT imaging",
+     "zh": "X线、CT检查"
+    },
+    {
+     "id": "fluoro-interventional",
+     "en": "fluoroscopy and interventional procedures",
+     "zh": "透视及介入手术"
+    },
+    {
+     "id": "brachy-radiotherapy",
+     "en": "brachytherapy and radiotherapy",
+     "zh": "近距离治疗、放疗"
+    },
+    {
+     "id": "mobile-radiography",
+     "en": "mobile radiography at bedside",
+     "zh": "床旁摄片"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Staff stand near X-ray, CT, fluoroscopy and radiotherapy equipment and get small doses of radiation, higher in interventional work and in the past.",
+    "zh": "工作人员在X光、CT、透视和放疗设备旁工作，会受到小剂量辐射；介入手术中较高，过去更高。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), X- and gamma-radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-7_new.pdf",
+     "locator": "Section 1 (Exposure data), Occupational exposures",
+     "quote": "Occupational exposure to radiation occurs during nuclear power production and fuel recycling, military activities, industrial operations, flying and medical procedures",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.3, Table 5",
+     "quote": "Working with or near machines that used X-rays for interventional radiography in a medical facility",
+     "verified": true
+    },
+    {
+     "citation": "A 10-year retrospective repeated cross-sectional study of occupational radiation exposure trends among radiology staff in two tertiary hospitals in Chongqing. Front Public Health 2026",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13485746/",
+     "locator": "Abstract, Results",
+     "quote": "Interventional radiology staff consistently had the highest mean doses among all categories in both hospitals.",
+     "verified": true
+    },
+    {
+     "citation": "Occupational Radiation Dose Trends in U.S. Radiologic Technologists Assisting with Fluoroscopically Guided Interventional Procedures, 1980-2020. J Vasc Interv Radiol 2024",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11194154/",
+     "locator": "Abstract, Results",
+     "quote": "Occupational doses corresponding to assistance with FGIP were generally low but varied with exposure frequency, procedure type, and proximity to patients.",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Vol. 100D: mean annual doses of US radiologic technologists fell from 100 mSv before 1940 to 2.3 mSv (1977-84). The radiographer occupation itself has no IARC group."
+  },
+  {
+   "job": "radiology-staff",
+   "agent": "Radioiodines, incl. iodine-131",
+   "type": "task_specific",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "WES: 17% of workers exposed to ionising radiation work with radioisotopes or care for patients given them; not job-specific.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "nuclear-medicine",
+     "en": "nuclear medicine tracer preparation",
+     "zh": "核素药物制备"
+    }
+   ],
+   "products": [
+    {
+     "en": "radioiodine therapy preparations",
+     "zh": "放射性碘治疗药物"
+    }
+   ],
+   "how": {
+    "en": "Staff who prepare or care for patients given iodine-131 are near its radiation.",
+    "zh": "制备放射性碘药物或护理服用者的人员会接触其辐射。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "From point sources to phantoms: refining dose rate models in nuclear medicine with Tc-99m, F-18, I-131 and Lu-177. Phys Eng Sci Med 2026",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13638693/",
+     "locator": "Abstract",
+     "quote": "Healthcare workers are often exposed to external radiation from patients who have been administered radionuclides for nuclear medicine",
+     "verified": true
+    },
+    {
+     "citation": "EU-OSHA, Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey (2025)",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.1.3, Table 5",
+     "quote": "Working with radioisotopes or caring for patients who received radioisotopes",
+     "verified": true
+    }
+   ],
+   "notes": "Measurements concern external dose rates from patients; internal intake by staff not documented in what I read."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Phosphorus-32",
+   "reason": "Medical use for patients (IARC 100D); no staff exposure data."
+  },
+  {
+   "agent": "Radium, radon, thorium, plutonium",
+   "reason": "Historical or non-medical settings in the sources read."
+  },
+  {
+   "agent": "Ethylene oxide",
+   "reason": "Sterilisation staff only; not radiology."
+  }
+ ],
+ "iarc_notes": []
+}

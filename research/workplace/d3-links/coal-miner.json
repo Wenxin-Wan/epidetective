@@ -1,0 +1,172 @@
+{
+ "_about": "D3 job x agent links for 'coal-miner'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "job": "coal-miner",
+ "job_name": "Coal miner",
+ "tasks": [
+  {
+   "id": "face-cutting",
+   "en": "cutting coal at the face",
+   "zh": "采煤机割煤"
+  },
+  {
+   "id": "heading-driving",
+   "en": "heading and roadway driving",
+   "zh": "掘进巷道"
+  },
+  {
+   "id": "drill-bolt",
+   "en": "drilling and roof bolting",
+   "zh": "打眼锚杆支护"
+  },
+  {
+   "id": "transport",
+   "en": "transport by belt and rail",
+   "zh": "皮带运输"
+  },
+  {
+   "id": "prep-plant",
+   "en": "coal preparation",
+   "zh": "选煤"
+  }
+ ],
+ "items": [
+  {
+   "job": "coal-miner",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "task_specific",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "id": "heading-driving",
+     "en": "heading and roadway driving",
+     "zh": "掘进巷道"
+    },
+    {
+     "id": "drill-bolt",
+     "en": "drilling and roof bolting",
+     "zh": "打眼锚杆支护"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Cutting and drilling rock around the coal seam makes quartz dust.",
+    "zh": "岩巷掘进和打眼产生含石英粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.2",
+     "quote": "Most occupations (underground, surface, mill) and mines (metal and non-metal, coal)",
+     "verified": true
+    },
+    {
+     "citation": "Focusing on Coal Workers' Lung Diseases: China, Australia, United States. Int J Environ Res Public Health 2018",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6266950/",
+     "locator": "Introduction; Table 1",
+     "quote": "more quartz dust is being generated through activities such as cutting or drilling rock",
+     "verified": true
+    }
+   ],
+   "notes": "China: 10,072 new silicosis cases among coal workers in 2016. WES had too few coal miners."
+  },
+  {
+   "job": "coal-miner",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Diesel machines in some underground coal mines.",
+    "zh": "部分井下煤矿使用柴油设备。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Elemental carbon vs DPM in US metal/nonmetal and Australian coal mines. J Occup Environ Hyg 2015",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4487601/",
+     "locator": "Abstract",
+     "quote": "A strong correlation between TC and EC was also found in nine underground coal mines in Australia.",
+     "verified": true
+    }
+   ],
+   "notes": "No Chinese coal mine data found."
+  },
+  {
+   "job": "coal-miner",
+   "agent": "Radon-222 & decay products",
+   "type": "exposure_sources",
+   "tier": "T3",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Some coal mines have high radon.",
+    "zh": "个别煤矿氡浓度高。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Radon in a Brazilian underground coal mine. Radiat Environ Biophys 2006",
+     "url": "https://doi.org/10.1007/s00411-006-0046-3",
+     "locator": "Abstract",
+     "quote": "A high statistically significant SMR for lung cancer mortality was observed only in the underground miners",
+     "verified": true
+    }
+   ],
+   "notes": "Single mine."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Coal dust",
+   "reason": "Not in explorer; see iarc_notes."
+  },
+  {
+   "agent": "Arsenic",
+   "reason": "Domestic coal burning, not mining."
+  }
+ ],
+ "iarc_notes": [
+  {
+   "evaluation": "Coal dust",
+   "group": "3",
+   "volume": "Vol. 68 (1997)",
+   "note": {
+    "en": "IARC could not classify coal dust as to carcinogenicity (Group 3). Silica in the dust is a carcinogen.",
+    "zh": "IARC对煤尘无法分类（3类）。粉尘中的结晶型二氧化硅致癌。"
+   },
+   "sources": [
+    {
+     "citation": "IARC List of Classifications",
+     "url": "https://monographs.iarc.who.int/wp-content/uploads/2019/02/List_of_Classifications.pdf",
+     "locator": "row Coal dust, Group 3, Vol 68, 1997",
+     "quote": "Coal dust 3 68 1997",
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

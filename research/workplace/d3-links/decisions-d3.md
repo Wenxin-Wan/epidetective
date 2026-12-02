@@ -25,3 +25,17 @@ data assembly and the pages.
    labels it "for the worker's children".
 6. **Chinese sources:** where no reachable Chinese source exists, links rest on international
    sources; that is acceptable. Do not cite unreachable pages.
+
+## Added after the energy-services batch
+7. **Neighbouring jobs:** a job page does not absorb another job's IARC evaluation. Car
+   mechanics who also spray-paint vehicles get a cross-reference to the painter page, not the
+   painter evaluation.
+8. **Low-confidence links stay in the data until verification decides.** Links resting only on
+   a tick in a job-exposure table (e.g. IARC Vol. 138's matrix table for mechanics) or on
+   abstracts of measurement studies are kept as `confidence: low`; V1 must confirm them from
+   full text or they are dropped before publication.
+9. **Jobs with no T1/T2 link** (e.g. beautician and nail technician): the page shows the
+   "not evaluated" state, with the low-confidence measurement findings only if V1 confirms
+   them from full text, plus general protection guidance and a pointer to related jobs.
+10. **Night work for drivers:** keep at low confidence unless a job-level source (e.g. Eurostat
+    night-work shares by occupation) is found.

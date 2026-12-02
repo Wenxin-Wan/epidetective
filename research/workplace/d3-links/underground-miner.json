@@ -1,0 +1,297 @@
+{
+ "_about": "D3 job x agent links for 'underground-miner'. Research agent D3-chemicals-mining, 2 December 2026. Sources: IARC Monographs (Vols 48, 100C, 100D, 100F, 105, 110, 115, 121, 136 Q&A), EU-OSHA WES 2022-23 (PDF and exposure-atlas/data/sectors.json), CAREX Canada profiles, Europe PMC papers. verified:true = source text read. Sector-level survey figures are not job-level.",
+ "job": "underground-miner",
+ "job_name": "Underground miner",
+ "tasks": [
+  {
+   "id": "rock-drilling",
+   "en": "rock drilling (jackleg, jumbo)",
+   "zh": "风钻凿岩"
+  },
+  {
+   "id": "blasting-charging",
+   "en": "blasting and charging",
+   "zh": "装药爆破"
+  },
+  {
+   "id": "mucking-loading",
+   "en": "mucking and loading",
+   "zh": "装岩运输"
+  },
+  {
+   "id": "roof-bolting",
+   "en": "roof bolting and support",
+   "zh": "锚杆支护"
+  },
+  {
+   "id": "shotcrete",
+   "en": "tunnel lining with shotcrete",
+   "zh": "隧道喷射混凝土"
+  }
+ ],
+ "items": [
+  {
+   "job": "underground-miner",
+   "agent": "Haematite mining (underground)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "mainly_past",
+   "tasks": [
+    {
+     "id": "rock-drilling",
+     "en": "rock drilling (jackleg, jumbo)",
+     "zh": "风钻凿岩"
+    },
+    {
+     "id": "blasting-charging",
+     "en": "blasting and charging",
+     "zh": "装药爆破"
+    },
+    {
+     "id": "mucking-loading",
+     "en": "mucking and loading",
+     "zh": "装岩运输"
+    },
+    {
+     "id": "roof-bolting",
+     "en": "roof bolting and support",
+     "zh": "锚杆支护"
+    },
+    {
+     "id": "shotcrete",
+     "en": "tunnel lining with shotcrete",
+     "zh": "隧道喷射混凝土"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Underground iron-ore miners breathed radon and dust; lung cancer was raised.",
+    "zh": "井下赤铁矿矿工吸入氡和粉尘，肺癌增多。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "Underground haematite mining with exposure to radon is carcinogenic to humans (Group 1).",
+     "verified": true
+    }
+   ],
+   "notes": "Chinese haematite miners (5,406): lung cancer SMR 3.7; radon and dust effects could not be separated."
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Radon-222 & decay products",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": "job",
+    "basis": "No figure for this job in the sources read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Radon gas from rock and water in the mine builds up underground and you breathe its decay products.",
+    "zh": "矿井岩石和水中的氡积聚在井下，吸入其子体。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Radon",
+     "url": "https://publications.iarc.who.int/download/mono100D-9_new.pdf",
+     "locator": "Section 2.1",
+     "quote": "cancer risks in 19 cohorts of underground miners exposed to radon have been investigated",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Radon profile",
+     "url": "https://www.carexcanada.ca/profile/radon/",
+     "locator": "Occupational exposures overview",
+     "quote": "The highest exposed workers are those involved in underground mining, especially for uranium.",
+     "verified": true
+    }
+   ],
+   "notes": "Levels vary greatly by mine; today's exposure not quantified here."
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "level": "sector",
+    "basis": "EU-OSHA WES 2022-23: 97.1% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to respirable crystalline silica in the last working week, any level.",
+    "source": {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
+     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
+     "verified": true
+    },
+    "setting": "mining of metal ores or other mining and quarrying"
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Drilling, blasting and loading rock make fine quartz dust you breathe.",
+    "zh": "凿岩、爆破、装岩产生含石英的细粉尘。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Table 1.2",
+     "quote": "Most occupations (underground, surface, mill) and mines (metal and non-metal, coal)",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4(b) Mines",
+     "quote": "estimated mean concentration of respirable silica dust were reported as 89.5 mg/m3",
+     "verified": true
+    }
+   ],
+   "notes": "Chinese gold mine, Jiangxi (Tse 2007), estimated; tin mine silica collinear with arsenic."
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Engine exhaust, diesel",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "most",
+    "level": "sector",
+    "basis": "EU-OSHA WES 2022-23: 97.5% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to diesel engine exhaust in the last working week, any level.",
+    "source": {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
+     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
+     "verified": true
+    },
+    "setting": "mining of metal ores or other mining and quarrying"
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Diesel loaders and trucks underground fill the air with exhaust.",
+    "zh": "井下柴油装载、运输设备排放尾气。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 105 (2014), Diesel exhaust",
+     "url": "https://publications.iarc.who.int/download/mono105-005-Diesel-S5-S6.pdf",
+     "locator": "Section 5.1",
+     "quote": "Miners (in settings where diesel engines are used) and tunnel construction workers are the most highly exposed occupational groups",
+     "verified": true
+    }
+   ],
+   "notes": "Only mines using diesel equipment."
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "some",
+    "level": "sector",
+    "basis": "EU-OSHA WES 2022-23: 13.1% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to arsenic in the last working week, any level.",
+    "source": {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
+     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
+     "verified": true
+    },
+    "setting": "mining of metal ores or other mining and quarrying"
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Some ores (e.g. copper, gold) contain arsenic.",
+    "zh": "部分矿石（如铜、金）含砷。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 3.8.1, Table 38",
+     "quote": "Copper or gold mined or quarried at the workplace 6% of exposed",
+     "verified": true
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "job": "underground-miner",
+   "agent": "Asbestos (all forms)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "few",
+    "level": "sector",
+    "basis": "EU-OSHA WES 2022-23: 8.6% of surveyed workers in mining of metal ores or other mining and quarrying (n=158) probably exposed to asbestos in the last working week, any level.",
+    "source": {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1 (sector text) and sectors.json sector_agent",
+     "quote": "RCS (97.1% vs 8.4%), arsenic (13.1%), asbestos (8.6%) and DEE (97.5% vs 19.9%)",
+     "verified": true
+    },
+    "setting": "mining of metal ores or other mining and quarrying"
+   },
+   "period": "past_and_current",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "A minority of mining workers are probably exposed to asbestos, source not specified.",
+    "zh": "少数矿工可能接触石棉，来源未明。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "Cavet M et al. Occupational cancer risk factors in Europe - Overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
+     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
+     "locator": "Section 4.1",
+     "quote": "asbestos (8.6% vs 1.7%)",
+     "verified": true
+    }
+   ],
+   "notes": "Circumstance not documented for mining."
+  }
+ ],
+ "considered_not_included": [
+  {
+   "agent": "Nickel; Chromium(VI)",
+   "reason": "Unsourced leads."
+  },
+  {
+   "agent": "Uranium; Erionite",
+   "reason": "Not checked."
+  },
+  {
+   "agent": "Industrial chemicals",
+   "reason": "WES: mining workers not exposed to industrial chemicals."
+  }
+ ],
+ "iarc_notes": []
+}
