@@ -1,0 +1,128 @@
+{
+ "_about": "Reconciler, batch metal, welder, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/welder.json, v1-welder.json, v2-welder.json, summary-v2-metal.md (summary-v1-metal.md was missing; its recommendations were passed on by the coordinator and checked here against the v1 files).",
+ "job": "welder",
+ "items": [
+  {
+   "agent": "Welding fumes",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "UV emissions from welding",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null where band is not_quantified (format rule 3)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 exposure_sources vs V2 T2 task_specific. Arc UV exists only while arc welding; either label is defensible."
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null where band is not_quantified (format rule 3)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific vs V2 T2 exposure_sources. Occurs with stainless/alloy steel only (Vol. 118 Table 1.1 'All SS'); task_specific is the more precise label. No real disagreement."
+   ]
+  },
+  {
+   "agent": "Nickel compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null where band is not_quantified (format rule 3)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific vs V2 T2 exposure_sources. Occurs with stainless/alloy steel only (Vol. 118 Table 1.1 'All SS'); task_specific is the more precise label. No real disagreement."
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null where band is not_quantified (format rule 3)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null where band is not_quantified (format rule 3)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null where band is not_quantified (format rule 3)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how rewritten as a co-exposure noted by IARC with no measurements (no 'breakdown products near the arc' claim)",
+    "prevalence basis now says 'chlorinated solvents', not TCE",
+    "confidence stays low"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 extra_in_d3: Not doubtful: Vol. 118 s.1.3.6 (and Vol. 106 s.1.2.2) support cleaning solvents used with welding. I missed it in my first pass. Evidence is qualitative (low confidence is right).",
+    "Coordinator note: welder TCE stays low."
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, type_tier=no, prevalence=yes, period=yes, how=no)",
+    "V2 extra_in_d3: Only support is a JEM co-exposure figure (11% of CANJEM job periods with welding fumes also benzene-exposed, 4% after 1980; Vol. 118 s.1.3.6). It is real but weak and not welder-specific; low confidence is right. Keep only as mainly_past/low or drop.",
+    "Coordinator note said welder benzene stays low; rule 1 of the brief (V2 doubtful and V1 occurs not a plain yes) requires a drop. Open question for the owner: restore at low confidence if wanted."
+   ]
+  },
+  {
+   "agent": "iarc_note: Cobalt metal (without tungsten carbide) and soluble cobalt(II) salts",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "added CAREX Canada cobalt profile and Vol. 131 cobalt chapter as sources: the WES source cited does not show the Group 2A classification"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=n/a, prevalence=yes, period=n/a, how=yes)",
+    "V2: no comment"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "_about": "Reconciler, batch metal, aluminium-smelter, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/aluminium-smelter.json, v1-aluminium-smelter.json, v2-aluminium-smelter.json, summary-v2-metal.md (summary-v1-metal.md was missing; its recommendations were passed on by the coordinator and checked here against the v1 files).",
+ "job": "aluminium-smelter",
+ "items": [
+  {
+   "agent": "Aluminium production",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: iarc_occupation T1, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Carbon electrode manufacture",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "added Vol. 92 s.5 as source (clearer than the Vol. 100F locator)",
+    "note added: Chinese study pooled electrode and pot-room workers; T1 holds for anode-plant staff only"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T1 iarc_occupation vs V2 T2 task_specific. IARC (Vol. 92, 2010) evaluated carbon electrode manufacture as an industry (Group 2A), but the smelter worker's job is aluminium production; anode/paste-plant work is one task area (Vol. 100F Table 1.2). T1 only holds for anode-plant staff; I would label it task_specific or keep T1 with that explanation.",
+    "V2 would call it task_specific T2 or keep T1 with the anode-plant caveat; kept T1 with the caveat (V1: type_tier yes)."
+   ]
+  },
+  {
+   "agent": "Coal-tar pitch",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "type task_specific -> exposure_sources (T2)",
+    "'handled hot' removed from how",
+    "note added: IARC's pitch evaluation concerns paving and roofing",
+    "added Vol. 100F coal-tar pitch s.5 as source"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, type_tier=no, prevalence=n/a, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific vs V2 T2 exposure_sources. Pitch binder is the PAH source in every Soderberg and prebake smelter (Vol. 100F s.1.2-1.3, Table 1.1 CTPV); label difference only."
+   ]
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: not_supported (occurs=partly, type_tier=no, prevalence=n/a, period=yes, how=no)",
+    "V2 extra_in_d3: Vol. 100F aluminium s.1.3 lists asbestos only as a 'potential' exposure with no data; D3 already flags low confidence/mainly_past. I rate it borderline; acceptable only as low-confidence."
+   ]
+  }
+ ]
+}

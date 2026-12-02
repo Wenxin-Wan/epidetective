@@ -1,0 +1,106 @@
+{
+ "_about": "Reconciler, batch metal, foundry-worker, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/foundry-worker.json, v1-foundry-worker.json, v2-foundry-worker.json, summary-v2-metal.md (summary-v1-metal.md was missing; its recommendations were passed on by the coordinator and checked here against the v1 files).",
+ "job": "foundry-worker",
+ "items": [
+  {
+   "agent": "Iron and steel founding",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null (not_quantified)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: iarc_occupation T1, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null (not_quantified)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: exposure_sources T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Formaldehyde",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null (not_quantified)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific vs V2 T2/T3 task_specific. Vol. 100F Table 1.1 gives measurements (core makers 200 ug/m3 geometric mean, Westberg 2005); T2 via IARC exposure data is fine."
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null (not_quantified)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null (not_quantified)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 extra_in_d3: Same Vol. 100F sentence ('cadmium in workers with non-ferrous metals'); not iron and steel founding. Low confidence appropriate, mainly_past ok."
+   ]
+  },
+  {
+   "agent": "Nickel compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "zh how and zh product aligned with en (IARC does not mention stainless steel)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Welding fumes",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "how rewritten without 'repair' (IARC does not say repair)",
+    "product 'welding rods used for casting repair' removed",
+    "added Vol. 100F foundry section 1.2.5 as the occurrence source (Vol. 118 s.6.1 only shows carcinogenicity)",
+    "confidence stays low"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=no)",
+    "V2 extra_in_d3: Occurrence is supported (Vol. 100F foundry s.1.2: fettling operations such as welding and flame cutting), but D3 cites only Vol. 118 s.6.1 (cancer in humans), which does not show foundry occurrence. Keep at low confidence but replace/add the Vol. 100F foundry locator as source."
+   ]
+  },
+  {
+   "agent": "Lead compounds, inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period past_and_current -> mainly_past (only data are a 1989 UK study)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, type_tier=yes, prevalence=n/a, period=no, how=yes)",
+    "V2 extra_in_d3: Supported only by one sentence on lead in dusts/blood lead of foundry workers (Vol. 100F foundry s.1.2); non-ferrous castings mainly. Low confidence appropriate; type exposure_sources is too generic - task_specific (non-ferrous/lead-containing castings).",
+    "V2 suggested task_specific; not applied because the source says lead was raised in all workers, not in a task."
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'shipyard-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'shipyard-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-shipyard-worker.json.",
  "job": "shipyard-worker",
  "job_name": {
   "en": "Shipyard worker",
@@ -46,7 +46,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of shipyard workers given. Vol. 118 reports shipyard fume measurements (Table 1.8) and lists shipbuilding among the industries where welding and flame cutting are done.",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
@@ -112,7 +112,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of shipyard workers given.",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
@@ -166,7 +166,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of shipyard workers given. Vol. 118: in a NIOSH shipyard cohort, 6% of welders were considered to have had high asbestos exposure.",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
@@ -248,8 +248,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share of shipyard workers given. Vol. 118 Table 1.9: shipyard manual metal arc welding of stainless steel, mean chromium VI 140 ug/m3 (range 3.6 to 640).",
+    "level": null,
+    "basis": "No share of shipyard workers given. Vol. 118 Table 1.9: shipyard manual metal arc welding of stainless steel, arithmetic mean chromium VI 140 ug/m3 (range 3.6 to 640).",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
      "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
@@ -318,8 +318,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share of shipyard workers given. Vol. 118 Table 1.9: shipbuilding, stainless-steel MMA and GMA welding, nickel 72 and 100 ug/m3 (medians).",
+    "level": null,
+    "basis": "No share of shipyard workers given. Vol. 118 Table 1.9: shipbuilding, stainless-steel MMA and GMA welding, nickel 72 and 100 ug/m3 (arithmetic means).",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
      "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
@@ -372,13 +372,13 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share of shipyard workers given.",
+    "level": null,
+    "basis": "No share of shipyard workers given. IARC Vol. 98 reports shipyard lead-paint removal measurements (USA: geometric mean 60.6 ug/m3 during sanding, Booher 1988; abrasive blasters, range of means 824-3187 ug/m3, Jarrett 2003).",
     "source": {
-     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
-     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
-     "locator": "Section 1.4.3 Occupational exposure",
-     "quote": "steel welding or cutting operations, construction, painting and printing industries",
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Section 1 Exposure data, paint removal in a shipyard (Jarrett 2003)",
+     "quote": "During removal of lead-containing paint at a shipyard in the USA, geometric mean personal exposure to lead was 60.6 µg/m3 during sanding",
      "verified": true
     }
    },
@@ -387,42 +387,42 @@
     {
      "id": "blasting-painting",
      "en": "blasting and painting hulls and tanks",
-     "zh": "船体喷砂涂装"
-    },
-    {
-     "id": "welding-cutting-hull",
-     "en": "welding and cutting hull sections",
-     "zh": "船体焊接切割"
+     "zh": "船体喷砂涂装",
+     "see_job": "painter",
+     "see_job_note": {
+      "en": "Shipyard painters: see the painter page, where IARC's evaluation of painting applies.",
+      "zh": "船厂涂装工：请看“油漆工”页面，IARC 对油漆作业的评估适用于该页。"
+     }
     }
    ],
    "products": [
     {
-     "en": "lead-based primers and paints",
-     "zh": "含铅底漆、油漆"
+     "en": "lead-based paint on old steel",
+     "zh": "旧钢板上的含铅油漆"
     }
    ],
    "how": {
-    "en": "Lead paint on old steel is released when it is blasted, ground or burned off, and lead fume comes from cutting or welding coated steel.",
-    "zh": "旧钢板上的铅漆在喷砂、打磨、烧割时会释放出铅；切割、焊接涂了铅漆的钢板也会冒铅烟。"
+    "en": "Removing old lead-containing paint from ships by abrasive blasting, sanding, chipping or grinding puts lead dust in the air.",
+    "zh": "用喷砂、打磨、铲除等方法清除船上旧的含铅油漆时，空气中会有铅尘。"
    },
-   "confidence": "low",
+   "confidence": "medium",
    "sources": [
+    {
+     "citation": "IARC Monographs Vol. 98 (2010), Painting, Firefighting, and Shiftwork",
+     "url": "https://publications.iarc.who.int/download/mono98.pdf",
+     "locator": "Section 1 Exposure data, paint removal in a shipyard (Booher 1988; Zedd 1993; Jarrett 2003)",
+     "quote": "During removal of lead-containing paint at a shipyard in the USA, geometric mean personal exposure to lead was 60.6 µg/m3 during sanding",
+     "verified": true
+    },
     {
      "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
      "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
      "locator": "Section 1.4.3 Occupational exposure",
-     "quote": "Potentially high levels of lead may occur in the following industries or workplaces",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
-     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
-     "locator": "Section 1.1.1 Pigments and fillers",
-     "quote": "Hazardous pigments and fillers",
+     "quote": "steel welding or cutting operations",
      "verified": true
     }
    ],
-   "notes": "General sources only (no shipyard measurements read). Group 2A; stomach cancer limited."
+   "notes": "Re-sourced from the general Vol. 87 and Vol. 100F lists to the shipyard measurements in Vol. 98 (checked by the reconciler against the Vol. 98 text). The welding half of the old how sentence has no shipyard source and was removed. Group 2A; stomach cancer limited. The Vol. 98 data are US yards."
   },
   {
    "job": "shipyard-worker",
@@ -431,8 +431,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given. Vol. 100C: 'sandblasting of metal surfaces' is among the main industries with exposure.",
+    "level": null,
+    "basis": "No share given. Vol. 100C lists 'Shipbuilding and repair: abrasive blasting (sand)' among industries with silica exposure.",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
      "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
@@ -464,6 +464,13 @@
     {
      "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
      "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4 industry table: Shipbuilding and repair, abrasive blasting, sand",
+     "quote": "Abrasive blasting",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
      "locator": "Section 1.4 Human exposure, occupational exposure",
      "quote": "handling or use of sand- and other silica-containing products (e.g. foundry processes, such as casting, furnace installation and repair; abrasive blasting",
      "verified": true
@@ -477,60 +484,6 @@
     }
    ],
    "notes": "Whether the abrasive contains silica depends on the yard and period; no shipyard measurements were read."
-  },
-  {
-   "job": "shipyard-worker",
-   "agent": "Arsenic & inorganic arsenic compounds",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
-    "source": {
-     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and arsenic compounds",
-     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
-     "locator": "Section 1.3 Production and use",
-     "quote": "antifouling agents in paints",
-     "verified": true
-    }
-   },
-   "period": "mainly_past",
-   "tasks": [
-    {
-     "id": "blasting-painting",
-     "en": "blasting and painting hulls and tanks",
-     "zh": "船体喷砂涂装"
-    }
-   ],
-   "products": [
-    {
-     "en": "antifouling paints containing arsenic compounds (historic)",
-     "zh": "含砷防污漆（旧时）"
-    }
-   ],
-   "how": {
-    "en": "In the past, antifouling hull paints could contain arsenic compounds, released when old coats were scraped or blasted off.",
-    "zh": "过去船底防污漆可能含砷化合物，刮除、喷砂清除旧漆时会释放出来。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100C (2012), Arsenic and arsenic compounds",
-     "url": "https://publications.iarc.who.int/download/mono100C-6_new.pdf",
-     "locator": "Section 1.3 Production and use",
-     "quote": "antifouling agents in paints",
-     "verified": true
-    },
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposure as a painter",
-     "url": "https://publications.iarc.who.int/download/mono100F-35_new.pdf",
-     "locator": "Section 1 Exposure data, table of paint ingredients",
-     "quote": "Arsenic compounds (e.g. copper aceto-arsenate) Asbestos Antifouling agents",
-     "verified": true
-    }
-   ],
-   "notes": "Historic use of arsenical antifouling agents; current use not established here."
   }
  ],
  "considered_not_included": [
@@ -565,6 +518,10 @@
   {
    "agent": "Painter (occupational)",
    "reason": "Removed as a link: a job page does not absorb another job's IARC evaluation (decisions-d3.md item 7). The painting task carries a cross-reference (see_job: painter) instead."
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Cited sources only say arsenic compounds were used as antifouling agents in paints; no source places arsenic exposure in shipyards (no shipyard measurement found), and the release of arsenic when old coats are scraped was the D3 author's inference."
   }
  ]
 }

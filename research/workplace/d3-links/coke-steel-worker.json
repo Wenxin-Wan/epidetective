@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'coke-steel-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'coke-steel-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-coke-steel-worker.json.",
  "job": "coke-steel-worker",
  "job_name": {
   "en": "Coke-oven and steel-plant worker",
@@ -41,7 +41,7 @@
    "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given; IARC evaluated the industry itself.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Coke production",
@@ -107,59 +107,12 @@
   },
   {
    "job": "coke-steel-worker",
-   "agent": "Coal-tar distillation",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
-    "source": {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during coal-tar distillation",
-     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
-     "locator": "Section 1.1",
-     "quote": "The part of coke-oven tar that is normally distillable at atmospheric pressure boils at up to",
-     "verified": true
-    }
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "tar-byproduct-plant",
-     "en": "tar and by-product plant work",
-     "zh": "化产回收（焦油）"
-    }
-   ],
-   "products": [
-    {
-     "en": "coal tar and pitch",
-     "zh": "煤焦油、沥青"
-    }
-   ],
-   "how": {
-    "en": "Tar from the ovens is processed in the by-product plant, where tar vapours and pitch are handled.",
-    "zh": "焦炉焦油在化产车间处理，会接触焦油蒸气和沥青。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during coal-tar distillation",
-     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
-     "locator": "Section 5 Evaluation",
-     "quote": "cause cancer of the skin",
-     "verified": true
-    }
-   ],
-   "notes": "IARC evaluated tar distillers as an industry; whether coke-plant by-product work equals that is not established, so T2 low."
-  },
-  {
-   "job": "coke-steel-worker",
    "agent": "Chromium(VI) compounds",
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
@@ -184,8 +137,8 @@
     }
    ],
    "how": {
-    "en": "Melting and tapping alloy steel gives chromium VI in fume.",
-    "zh": "炼钢、出钢（特别是合金钢）时烟尘中含六价铬。"
+    "en": "Melting alloy steel gives chromium VI in the fume.",
+    "zh": "熔炼合金钢时烟尘中含六价铬。"
    },
    "confidence": "medium",
    "sources": [
@@ -206,8 +159,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given. CAREX (EU) lists 68,000 workers potentially exposed in iron and steel basic industries.",
+    "level": "sector",
+    "basis": "No share of coke or steel workers given. CAREX (EU) lists 68,000 workers potentially exposed in the iron and steel basic industries (sector count, not a share).",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
      "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
@@ -247,6 +200,13 @@
      "locator": "Section 1.2",
      "quote": "may be exposed to a large number of compounds, including asbestos, silica, amines, arsenic, cadmium, lead, nickel",
      "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
+     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
+     "locator": "Section 1.4, Table 1.2 (iron and steel mills: refractory preparation and furnace repair)",
+     "quote": null,
+     "verified": true
     }
    ],
    "notes": ""
@@ -258,8 +218,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given. CAREX (EU) lists 37,100 workers exposed in iron and steel basic industries.",
+    "level": "sector",
+    "basis": "No share of steel workers given. CAREX (EU) lists 37,100 workers exposed in the iron and steel basic industries (sector count, not a share).",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
      "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
@@ -300,45 +260,56 @@
   },
   {
    "job": "coke-steel-worker",
-   "agent": "Asbestos (all forms)",
+   "agent": "Benzene",
    "type": "task_specific",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
+    "level": null,
+    "basis": "No share of workers given. IARC Vol. 120 reports measured benzene levels for coke-oven and by-product workers (USA 1978-83 average 8.46 ppm; UK 1986 means 0.31 ppm at coke ovens to 1.32 ppm for by-product workers refining benzene).",
     "source": {
-     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
-     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
-     "locator": "Section 1.2",
-     "quote": "including asbestos, silica, amines",
+     "citation": "IARC Monographs Vol. 120 (2018), Benzene",
+     "url": "https://publications.iarc.who.int/download/volume120.pdf",
+     "locator": "Section 1.3 Occupational exposure, coke ovens",
+     "quote": "Average exposure for coke oven workers in the USA during 1978-1983 was reported as 8.46 ppm",
      "verified": true
     }
    },
-   "period": "mainly_past",
+   "period": "past_and_current",
    "tasks": [
     {
      "id": "coke-oven-charging-pushing",
      "en": "charging and pushing coke ovens",
      "zh": "装煤推焦"
+    },
+    {
+     "id": "tar-byproduct-plant",
+     "en": "tar and by-product plant work",
+     "zh": "化产回收（焦油）"
     }
    ],
-   "products": [],
+   "products": [
+    {
+     "en": "coke-oven gas and crude benzene from the by-product plant",
+     "zh": "焦炉煤气和化产车间的粗苯"
+    }
+   ],
    "how": {
-    "en": "Old oven insulation could contain asbestos.",
-    "zh": "旧炉体保温材料可能含石棉。"
+    "en": "Benzene is released from coke ovens and recovered as a by-product, so oven workers and by-product plant workers breathe it.",
+    "zh": "焦炉会放出苯，苯还在化产车间作为副产品回收，炉上和化产车间的工人会吸入。"
    },
-   "confidence": "low",
+   "confidence": "medium",
    "sources": [
     {
-     "citation": "IARC Monographs Vol. 100F (2012), Coke production",
-     "url": "https://publications.iarc.who.int/download/mono100F-18_new.pdf",
-     "locator": "Section 1.2",
-     "quote": "including asbestos, silica, amines",
+     "citation": "IARC Monographs Vol. 120 (2018), Benzene",
+     "url": "https://publications.iarc.who.int/download/volume120.pdf",
+     "locator": "Section 1 exposure, coke ovens and by-product plants (Drummond 1988; van Wijngaarden & Stewart 2003)",
+     "quote": "Average exposure for coke oven workers in the USA during 1978-1983 was reported as 8.46 ppm",
      "verified": true
     }
    ],
-   "notes": "List entry only."
+   "notes": "Added from V2 (rule 5: IARC Monograph exposure section naming coke-oven and by-product workers); the 1978-86 data are old, and the page should say so. Awaiting its own V1 check. Benzene is recovered as a by-product in Vol. 100F-18 s.1.1.",
+   "added_from_v2": true
   }
  ],
  "considered_not_included": [
@@ -347,16 +318,20 @@
    "reason": "Applies to foundries; steelmaking and rolling not evaluated as such (see foundry job)."
   },
   {
-   "agent": "Benzene",
-   "reason": "Benzene is recovered as a by-product (Vol. 100F-18 1.1) but no exposure data read."
-  },
-  {
    "agent": "Arsenic, Cadmium, Lead, Nickel",
    "reason": "Only a generic list in Vol. 100F-18 1.2."
   },
   {
    "agent": "Coal gasification",
    "reason": "Different industry."
+  },
+  {
+   "agent": "Coal-tar distillation",
+   "reason": "Vol. 100F coal-tar distillation evaluates tar distillers (skin cancer), a separate industry; no source shows coke or steel workers distilling tar. By-product tar handling is already inside the Coke production link."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Only a list entry in Vol. 100F coke production s.1.2 ('may be exposed to... asbestos, silica, amines'), with no data, task or statement about oven insulation."
   }
  ]
 }

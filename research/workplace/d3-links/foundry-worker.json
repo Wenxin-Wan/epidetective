@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'foundry-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'foundry-worker'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-foundry-worker.json.",
  "job": "foundry-worker",
  "job_name": {
   "en": "Foundry worker",
@@ -41,7 +41,7 @@
    "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given; IARC evaluated the industry itself.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
@@ -115,7 +115,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "IARC Vol. 100F: 'nearly all production workers' in iron and steel foundries are exposed (qualitative statement, no percentage).",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
@@ -195,7 +195,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
@@ -254,7 +254,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
@@ -279,13 +279,13 @@
    ],
    "products": [
     {
-     "en": "stainless and alloy steel castings",
-     "zh": "不锈钢、合金钢铸件"
+     "en": "alloy steel castings",
+     "zh": "合金钢铸件"
     }
    ],
    "how": {
     "en": "Fettlers who grind, cut and weld alloy-steel castings breathe nickel-containing fume and dust.",
-    "zh": "清理合金钢、不锈钢铸件时打磨、切割、焊补，会吸入含镍的烟尘和粉尘。"
+    "zh": "清理合金钢铸件时打磨、切割、焊补，会吸入含镍的烟尘和粉尘。"
    },
    "confidence": "medium",
    "sources": [
@@ -306,7 +306,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
@@ -365,7 +365,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
@@ -383,18 +383,20 @@
      "zh": "落砂清砂、打磨铸件"
     }
    ],
-   "products": [
-    {
-     "en": "welding rods used for casting repair",
-     "zh": "铸件补焊焊条"
-    }
-   ],
+   "products": [],
    "how": {
-    "en": "Fettlers weld and flame-cut to repair and trim castings.",
-    "zh": "清理铸件的工人要补焊、气割，吸入焊接烟尘。"
+    "en": "IARC notes that fettlers are exposed to fumes from grinding, welding and flame-cutting operations on castings.",
+    "zh": "IARC 指出，清理铸件的工人在打磨、焊接和气割时会接触烟尘。"
    },
    "confidence": "low",
    "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
+     "url": "https://publications.iarc.who.int/download/mono100F-34_new.pdf",
+     "locator": "Section 1.2.5 Metals",
+     "quote": "fettlers are exposed to metal fumes and dusts from grinding, welding and flame-cutting operations",
+     "verified": true
+    },
     {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
      "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
@@ -412,7 +414,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
@@ -459,7 +461,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during iron and steel founding",
@@ -469,7 +471,7 @@
      "verified": true
     }
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [
     {
      "id": "melting-pouring",
@@ -497,7 +499,7 @@
      "verified": true
     }
    ],
-   "notes": "UK study dated 1989; stomach cancer link is limited."
+   "notes": "Single UK blood study dated 1989 (Vol. 100F); stomach cancer link is limited."
   }
  ],
  "considered_not_included": [

@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'machinist'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'machinist'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-machinist.json.",
  "job": "machinist",
  "job_name": {
   "en": "Machinist, grinder and metal-maintenance worker",
@@ -48,6 +48,27 @@
      "locator": "Occupational Exposures Overview",
      "quote": "machinists and machining and tooling inspectors",
      "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Cobalt profile",
+     "url": "https://www.carexcanada.ca/profile/cobalt/",
+     "locator": "General information (Group 2A)",
+     "quote": "In 2022, IARC re-evaluated cobalt metal without tungsten carbide",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 131 (2022), Cobalt, antimony compounds, and weapons-grade tungsten alloy: cobalt metal (without tungsten carbide) and some cobalt compounds",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-131.pdf",
+     "locator": "Section 1.4.2 Occupational exposure",
+     "quote": "The largest occupational groups exposed are likely to include welders and related machine operators",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 131 (2022), Cobalt, antimony compounds, and weapons-grade tungsten alloy: cobalt metal (without tungsten carbide) and some cobalt compounds",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-131.pdf",
+     "locator": "Section 6.4 Overall evaluation",
+     "quote": "Cobalt metal (without tungsten carbide or other metal alloys) is probably carcinogenic to humans (Group 2A).",
+     "verified": true
     }
    ]
   }
@@ -60,7 +81,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of machinists given. EU-OSHA WES: 2.0% of all workers exposed to mineral oil mists; using straight cutting oils is the circumstance of 33% of those exposed.",
     "source": {
      "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
@@ -70,7 +91,7 @@
      "verified": true
     }
    },
-   "period": "past_and_current",
+   "period": "mainly_past",
    "tasks": [
     {
      "id": "cutting-fluid-machining",
@@ -121,7 +142,7 @@
      "verified": true
     }
    ],
-   "notes": "Hazard depends on how far the oil was refined and on year; older straight oils carried the evidence. Cancer: skin (scrotum observed). IARC states metal machining as an occupation with sufficient evidence for the oils."
+   "notes": "Hazard depends on how far the oil was refined and on year; older straight oils carried the evidence. Cancer: skin (scrotum observed). IARC states metal machining as an occupation with sufficient evidence for the oils. Period mainly_past: Vol. 100F says the metalworking oils studied were likely to be highly treated, and the Group 1 evidence rests on untreated or mildly treated oils."
   },
   {
    "job": "machinist",
@@ -130,7 +151,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 86 (2006), Cobalt in hard metals and cobalt sulfate, gallium arsenide, indium phosphide and vanadium pentoxide, Section 5",
@@ -141,13 +162,7 @@
     }
    },
    "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "hardmetal-grinding",
-     "en": "hard-metal tool grinding",
-     "zh": "硬质合金刀具磨削"
-    }
-   ],
+   "tasks": [],
    "products": [
     {
      "en": "hard-metal (tungsten carbide with cobalt) tools and inserts",
@@ -155,11 +170,18 @@
     }
    ],
    "how": {
-    "en": "Grinding and sharpening tungsten-carbide tools makes dust containing cobalt and tungsten carbide.",
-    "zh": "磨削、刃磨硬质合金刀具时产生含钴和碳化钨的粉尘。"
+    "en": "Cutting tools made of hard metal contain cobalt; IARC lists the manufacture and maintenance of hard-metal tools as an exposure setting, and machinists are among the largest occupational groups exposed to cobalt.",
+    "zh": "硬质合金刀具含钴；IARC 把硬质合金工具的制造和维护列为接触场所，机械加工工人是接触钴人数最多的职业群体之一。"
    },
-   "confidence": "medium",
+   "confidence": "low",
    "sources": [
+    {
+     "citation": "IARC Monographs Vol. 86 (2006), Cobalt in hard metals and cobalt sulfate, gallium arsenide, indium phosphide and vanadium pentoxide",
+     "url": "https://publications.iarc.who.int/download/mono86-6E.pdf",
+     "locator": "Section 5.1 Exposure data (hard-metal industry)",
+     "quote": "where workers may be exposed during the manufacture and maintenance of hard",
+     "verified": true
+    },
     {
      "citation": "CAREX Canada, Cobalt profile",
      "url": "https://www.carexcanada.ca/profile/cobalt/",
@@ -168,7 +190,7 @@
      "verified": true
     }
    ],
-   "notes": "Lung cancer evidence is limited (Group 2A). Lung cancer evidence from hard-metal production workers; CAREX figure is for cobalt in general."
+   "notes": "Lung cancer evidence is limited (Group 2A) and comes from hard-metal production workers. The CAREX figure is for cobalt in general, not hard metal; no source says machinists grind or sharpen tungsten-carbide tools, so the link carries no task."
   },
   {
    "job": "machinist",
@@ -177,7 +199,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
@@ -224,7 +246,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane",
@@ -257,59 +279,26 @@
     {
      "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane",
      "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.4.4 Occupational exposure",
+     "quote": "use as a coolant and lubricant in cutting oils",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
+     "locator": "Section 1.4.4 Occupational exposure (list of occupations with exposure in epidemiological studies: mechanics and repairmen, metal-machining occupations)",
+     "quote": "machine and engine mechanics",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 130 (2021), 1,1,1-Trichloroethane",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-130.pdf",
      "locator": "Section 1.2.3 Uses",
      "quote": null,
      "verified": true
     }
    ],
-   "notes": "Cancer: multiple myeloma (limited)."
-  },
-  {
-   "job": "machinist",
-   "agent": "Benzene",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
-    "source": {
-     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
-     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
-     "locator": "Section 1.3.6",
-     "quote": "Benzene has historically been used in solvents for metal cleaning",
-     "verified": true
-    }
-   },
-   "period": "mainly_past",
-   "tasks": [
-    {
-     "id": "solvent-cleaning",
-     "en": "cleaning parts with solvent",
-     "zh": "溶剂清洗零件"
-    }
-   ],
-   "products": [
-    {
-     "en": "metal-cleaning solvents containing benzene (historic)",
-     "zh": "含苯的金属清洗溶剂（旧时）"
-    }
-   ],
-   "how": {
-    "en": "In the past benzene was in solvents used to clean metal parts.",
-    "zh": "过去清洗金属零件的溶剂里含苯。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
-     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
-     "locator": "Section 1.3.6",
-     "quote": null,
-     "verified": true
-    }
-   ],
-   "notes": "Source is the welding monograph; no machinist-specific data."
+   "notes": "Cancer: multiple myeloma (limited). Vol. 130 s.1.4.4 lists metal-machining occupations among those with exposure and names use in cutting oils."
   },
   {
    "job": "machinist",
@@ -318,7 +307,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "CAREX Canada, Chromium (hexavalent) profile",
@@ -331,33 +320,28 @@
    "period": "past_and_current",
    "tasks": [
     {
-     "id": "polishing-buffing",
-     "en": "polishing and buffing",
-     "zh": "抛光打磨"
-    },
-    {
-     "id": "machine-maintenance",
-     "en": "machine maintenance, oil changes and repair welding",
-     "zh": "设备保养、换油、维修焊接"
+     "id": "cutting-fluid-machining",
+     "en": "turning, milling and grinding with cutting fluid",
+     "zh": "车铣磨削（切削液）"
     }
    ],
    "products": [
     {
-     "en": "stainless and chromium steels",
-     "zh": "不锈钢、铬钢"
+     "en": "stainless steel and chromium-plated steel",
+     "zh": "不锈钢、镀铬钢"
     }
    ],
    "how": {
-    "en": "Grinding, polishing and repair-welding stainless or chromium steel makes chromium VI dust and fume.",
-    "zh": "打磨、抛光和补焊不锈钢、铬钢时产生六价铬粉尘、烟尘。"
+    "en": "Machining stainless steel or chromium-plated steel can give chromium VI dust.",
+    "zh": "加工不锈钢、镀铬钢时可能产生六价铬粉尘。"
    },
    "confidence": "medium",
    "sources": [
     {
      "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.8.4 Table 44",
-     "quote": "Grinding welds",
+     "locator": "Section 3.8.4, Table 44 (10% of workers exposed to chromium VI)",
+     "quote": "Machining stainless steel, chromium-plated steel, mild, ordinary or construction steel, or hard metal alloys",
      "verified": true
     },
     {
@@ -368,7 +352,7 @@
      "verified": true
     }
    ],
-   "notes": ""
+   "notes": "The EU-OSHA WES row is a circumstance of exposure for all workers exposed to chromium VI, not a share of machinists. The CAREX quote is sector-level (fabricated metal, transport equipment and machinery manufacturing)."
   },
   {
    "job": "machinist",
@@ -377,7 +361,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "CAREX Canada, Nickel profile",
@@ -429,7 +413,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "CAREX Canada, Cadmium profile",
@@ -468,53 +452,6 @@
     }
    ],
    "notes": "WES: 11% of workers exposed to cadmium are exposed while machining metal alloys."
-  },
-  {
-   "job": "machinist",
-   "agent": "Welding fumes",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "some",
-    "level": "job",
-    "basis": "Vol. 118 Table 1.5, motor vehicle, agricultural and industrial mechanics and fitters: 50% (ECRHS II) and 44% (CANJEM) of job periods involved welding fumes. Figure is for the maintenance and fitter part of this job, not machinists at the machine.",
-    "source": {
-     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
-     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
-     "locator": "Section 1.1.5, Table 1.5",
-     "quote": null,
-     "verified": true
-    }
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "machine-maintenance",
-     "en": "machine maintenance, oil changes and repair welding",
-     "zh": "设备保养、换油、维修焊接"
-    }
-   ],
-   "products": [
-    {
-     "en": "welding rods and wire",
-     "zh": "焊条、焊丝"
-    }
-   ],
-   "how": {
-    "en": "Maintenance staff weld repairs on machines, and breathe the fume.",
-    "zh": "维修工给设备补焊，会吸入焊接烟尘。"
-   },
-   "confidence": "medium",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 6 Evaluation",
-     "url": "https://publications.iarc.who.int/download/mono118-C06.pdf",
-     "locator": "Section 6.1",
-     "quote": "Welding fumes cause cancer of the lung",
-     "verified": true
-    }
-   ],
-   "notes": "Weak match: the figure is for mechanics and fitters."
   }
  ],
  "considered_not_included": [
@@ -541,6 +478,14 @@
   {
    "agent": "UV emissions from welding",
    "reason": "Only if repair welding; covered by welder job."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "Only source is a statement in the welding monograph (Vol. 118 s.1.3.6) that benzene was used in metal-cleaning solvents; it does not mention machinists or machining."
+  },
+  {
+   "agent": "Welding fumes",
+   "reason": "No source places welding in the machinist's tasks; the 50%/44% figures (Vol. 118 Table 1.5) are for motor vehicle, agricultural and industrial mechanics and fitters, and the 'some' band was cited to a cancer-evidence section."
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'aluminium-smelter'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'aluminium-smelter'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-aluminium-smelter.json.",
  "job": "aluminium-smelter",
  "job_name": {
   "en": "Aluminium smelter worker",
@@ -41,7 +41,7 @@
    "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given; IARC evaluated the industry itself.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during aluminium production",
@@ -115,7 +115,7 @@
    "tier": "T1",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given; IARC evaluated the industry itself.",
     "source": {
      "citation": "IARC Monographs Vol. 92 (2010), Some non-heterocyclic polycyclic aromatic hydrocarbons and some related exposures, Section 5",
@@ -151,6 +151,13 @@
    "confidence": "high",
    "sources": [
     {
+     "citation": "IARC Monographs Vol. 92 (2010), Some non-heterocyclic polycyclic aromatic hydrocarbons and some related exposures, Section 5",
+     "url": "https://publications.iarc.who.int/download/mono92-10.pdf",
+     "locator": "Section 5 summary, carbon electrode manufacture (Chinese study)",
+     "quote": "it is questionable how much of the excess risk may be attributed to exposures in carbon electrode manufacture",
+     "verified": true
+    },
+    {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during aluminium production",
      "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
      "locator": "Section 1.3 (anode manufacturing)",
@@ -158,16 +165,16 @@
      "verified": true
     }
    ],
-   "notes": "Group 2A; lung cancer limited. Includes Chinese study."
+   "notes": "Group 2A; lung cancer evidence limited. The Chinese study pooled carbon electrode workers and aluminium pot-room workers, and IARC says it is questionable how much of the excess risk is due to electrode manufacture: do not present it as electrode-only evidence. This evaluation applies to anode-plant and electrode work; pot-room staff are covered by the 'Aluminium production' link."
   },
   {
    "job": "aluminium-smelter",
    "agent": "Coal-tar pitch",
-   "type": "task_specific",
+   "type": "exposure_sources",
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during aluminium production",
@@ -197,8 +204,8 @@
     }
    ],
    "how": {
-    "en": "Pitch binder is handled hot in anode making and given off as fume when anodes bake or the paste is added to pots.",
-    "zh": "阳极制造中热沥青黏结剂挥发出烟，自焙阳极糊加入电解槽时也冒烟。"
+    "en": "Coal-tar pitch is the binder in anode paste, and it gives off tar fume (PAHs) when anodes bake and when the paste is added to the pots.",
+    "zh": "煤沥青是阳极糊的黏结剂，阳极焙烧、阳极糊加入电解槽时会放出含多环芳烃的焦油烟。"
    },
    "confidence": "high",
    "sources": [
@@ -208,56 +215,16 @@
      "locator": "Section 1.2.1",
      "quote": "is used in electrode manufacture, roofing and paving",
      "verified": true
-    }
-   ],
-   "notes": "Cancer: lung, bladder (limited)."
-  },
-  {
-   "job": "aluminium-smelter",
-   "agent": "Asbestos (all forms)",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
-    "source": {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during aluminium production",
-     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
-     "locator": "Section 1.3",
-     "quote": "asbestos; extreme heat",
-     "verified": true
-    }
-   },
-   "period": "mainly_past",
-   "tasks": [
+    },
     {
-     "id": "pot-relining",
-     "en": "pot relining",
-     "zh": "电解槽大修"
-    }
-   ],
-   "products": [
-    {
-     "en": "asbestos insulation and refractory materials",
-     "zh": "石棉保温、耐火材料"
-    }
-   ],
-   "how": {
-    "en": "Old pot linings and insulation could contain asbestos.",
-    "zh": "旧的电解槽内衬和保温材料可能含石棉。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 100F (2012), Occupational exposures during aluminium production",
-     "url": "https://publications.iarc.who.int/download/mono100F-22_new.pdf",
-     "locator": "Section 1.3",
-     "quote": "Other potential exposures in these occupational settings include",
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar pitch",
+     "url": "https://publications.iarc.who.int/download/mono100F-17_new.pdf",
+     "locator": "Section 5 Evaluation",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal-tar pitch as encountered in paving and roofing.",
      "verified": true
     }
    ],
-   "notes": "Only a list entry; low confidence."
+   "notes": "IARC's Group 1 evaluation of coal-tar pitch concerns pitch as encountered in paving and roofing, so the cancers attached to the pitch agent come from that evidence. Aluminium work was evaluated under 'Aluminium production' (first link)."
   }
  ],
  "considered_not_included": [
@@ -268,6 +235,10 @@
   {
    "agent": "Benzo[a]pyrene (not in explorer)",
    "reason": "Main PAH marker; not an explorer agent. Batch summary."
+  },
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Listed once among 'other potential exposures' in Vol. 100F aluminium production s.1.3 with no data; 'old pot linings and insulation' was the D3 author's inference."
   }
  ]
 }

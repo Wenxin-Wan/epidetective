@@ -1,0 +1,136 @@
+{
+ "_about": "Reconciler, batch metal, machinist, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/machinist.json, v1-machinist.json, v2-machinist.json, summary-v2-metal.md (summary-v1-metal.md was missing; its recommendations were passed on by the coordinator and checked here against the v1 files).",
+ "job": "machinist",
+ "items": [
+  {
+   "agent": "Mineral oils, untreated/mildly treated",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "period past_and_current -> mainly_past (V2, Vol. 100F)",
+    "note added on treated oils"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific, past_and_current vs V2 T2 exposure_sources, mainly_past. Vol. 100F says studied mineral oils in metalworking were 'likely to be highly treated' and the Group 1 evidence is scrotal cancer from untreated oils; current water-miscible/refined fluids are not the evaluated agent. I would set period mainly_past (or add a caveat); D3 uses past_and_current."
+   ]
+  },
+  {
+   "agent": "Cobalt metal with tungsten carbide",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "confidence medium -> low",
+    "how rewritten as V1 proposed; unsourced 'grinding and sharpening' claim removed",
+    "tasks emptied (no source puts machinists on hard-metal grinding)",
+    "added Vol. 86 s.5.1 as source (quote checked by V1)"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=partly, type_tier=yes, prevalence=n/a, period=yes, how=no)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "1,1,1-Trichloroethane",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "added Vol. 130 s.1.4.4 (metal-machining occupations; cutting oils) as better sources"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 extra_in_d3: Source is Vol. 130 s.1.2.3 (uses); I could not open Vol. 130 here. Same general-use evidence as PCE/DCM which D3 excluded (inconsistent). 1,1,1-TCA is Group 2A, explorer includes it.",
+    "V2 doubted it only because it could not open Vol. 130; V1 opened it and found it supported (occurs=yes), so rule 1 does not apply."
+   ]
+  },
+  {
+   "agent": "Benzene",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: not_supported (occurs=partly, type_tier=no, prevalence=n/a, period=yes, how=no)",
+    "V2 extra_in_d3: Only a JEM co-exposure sentence on benzene in metal-cleaning solvents (Vol. 118 s.1.3.6), not machinist-specific. Weak; mainly_past/low, consider dropping."
+   ]
+  },
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "replaced the 'Grinding welds' row (a welding circumstance) with WES Table 44 'Machining stainless steel, chromium-plated steel...'",
+    "how rewritten; polishing and repair-welding claims removed",
+    "tasks narrowed to machining",
+    "kept confidence medium"
+   ],
+   "basis": [
+    "V1: partly_supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=no)",
+    "V2 extra_in_d3: Supported by WES task tables (grinding welds; machining/sanding) and Vol. 100C (stainless-steel grinders, Stridsklev 2007); I derived Ni (T3) and Cr(VI) (borderline) as well. No real disagreement; Cr(VI) 'many workers exposed' CAREX quote is sector-level.",
+    "V1 allowed medium or low."
+   ]
+  },
+  {
+   "agent": "Nickel compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 extra_in_d3: Supported by WES task tables (grinding welds; machining/sanding) and Vol. 100C (stainless-steel grinders, Stridsklev 2007); I derived Ni (T3) and Cr(VI) (borderline) as well. No real disagreement; Cr(VI) 'many workers exposed' CAREX quote is sector-level."
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 extra_in_d3: Only EU-OSHA WES task share ('machining of metal alloys 11%'); source supports a task, not a cadmium-specific exposure in machinists. Low confidence appropriate; consider dropping.",
+    "V2 doubts it only on source type; V1 occurs=yes, so rule 1 does not apply. Stays low."
+   ]
+  },
+  {
+   "agent": "Welding fumes",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: not_supported (occurs=no, type_tier=no, prevalence=no, period=yes, how=no)",
+    "V2 extra_in_d3: Prevalence band 'some' (10-50%) is cited to Vol. 118 s.6.1, which is cancer evidence, not a prevalence figure; I found no job-level figure for machinists. Occurrence (maintenance repair welding) is plausible but needs a WES/CAREX figure; otherwise set not_quantified or drop."
+   ]
+  },
+  {
+   "agent": "iarc_note: Cobalt metal (without tungsten carbide) and soluble cobalt(II) salts",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "added the CAREX 2022 re-evaluation statement and Vol. 131 cobalt chapter (s.1.4.2, s.6.4) as sources for the Group 2A classification"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=n/a, prevalence=n/a, period=n/a, how=yes)",
+    "V2: no comment"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'welder'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'welder'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-welder.json.",
  "job": "welder",
  "job_name": {
   "en": "Welder and flame-cutter",
@@ -47,6 +47,34 @@
      "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
      "locator": "Section 3.8.3 Cobalt",
      "quote": "Exposure to cobalt occurs mostly during welding, cutting or brazing tasks (36% of those exposed)",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Cobalt profile",
+     "url": "https://www.carexcanada.ca/profile/cobalt/",
+     "locator": "Occupational Exposures Overview",
+     "quote": "The largest occupational groups exposed include welders, dental technologists, technicians and laboratory assistants, and machinists and machining and tooling inspectors.",
+     "verified": true
+    },
+    {
+     "citation": "CAREX Canada, Cobalt profile",
+     "url": "https://www.carexcanada.ca/profile/cobalt/",
+     "locator": "General information (Group 2A)",
+     "quote": "In 2022, IARC re-evaluated cobalt metal without tungsten carbide",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 131 (2022), Cobalt, antimony compounds, and weapons-grade tungsten alloy: cobalt metal (without tungsten carbide) and some cobalt compounds",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-131.pdf",
+     "locator": "Section 1.4.2 Occupational exposure",
+     "quote": "The largest occupational groups exposed are likely to include welders and related machine operators",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 131 (2022), Cobalt, antimony compounds, and weapons-grade tungsten alloy: cobalt metal (without tungsten carbide) and some cobalt compounds",
+     "url": "https://publications.iarc.who.int/download/C01-Mono01-131.pdf",
+     "locator": "Section 6.4 Overall evaluation",
+     "quote": "Cobalt metal (without tungsten carbide or other metal alloys) is probably carcinogenic to humans (Group 2A).",
      "verified": true
     }
    ]
@@ -140,7 +168,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of welders is given. EU-OSHA WES 2022-23: 2.9% of all workers probably exposed to artificial UV; two thirds of those exposed work in welding, torching, brazing, cutting or lasering of metals.",
     "source": {
      "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
@@ -211,7 +239,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of welders given. CAREX Canada: welders are the largest occupational group exposed to chromium (VI) (about 85,000 Canadians exposed in all jobs). EU-OSHA WES: welding, cutting or brazing is the circumstance of 27% of all workers exposed to chromium VI.",
     "source": {
      "citation": "CAREX Canada, Chromium (hexavalent) profile",
@@ -281,7 +309,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of welders given. CAREX Canada: welders working with stainless steel are the largest occupational group exposed to nickel (about 100,000 Canadians in all jobs). EU-OSHA WES: 33% of workers exposed to nickel are exposed through welding, cutting or brazing nickel, nickel alloys or stainless steel.",
     "source": {
      "citation": "CAREX Canada, Nickel profile",
@@ -347,7 +375,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of welders given. CAREX Canada: welders are the largest occupational group exposed to cadmium (about 25,000 Canadians in all jobs). EU-OSHA WES: welding, cutting or brazing cadmium-plated steel or hard-metal alloys is the circumstance of 24% of workers exposed to cadmium.",
     "source": {
      "citation": "CAREX Canada, Cadmium profile",
@@ -417,7 +445,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of welders given. CAREX Canada: welders are the largest occupational group exposed to lead (about 273,000 Canadians in all jobs). EU-OSHA WES: welding, cutting or brazing brass, bronze, lead alloys or lead-plated steel is the circumstance of 10% of workers exposed to lead.",
     "source": {
      "citation": "CAREX Canada, Lead profile",
@@ -487,7 +515,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share of welders given. Vol. 118: in a US shipyard cohort, 6% of welders were considered to have had high asbestos exposure (historic job-exposure matrix).",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
@@ -550,8 +578,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure for TCE alone. Vol. 118 (CANJEM): among welder occupations (sheet metal workers, mechanics, welders) 10-20% of job periods were exposed to both chlorinated solvents and welding fumes.",
+    "level": null,
+    "basis": "No figure for TCE alone. Vol. 118 (CANJEM): in the occupations sheet metal workers, mechanics and welders, 10-20% of job periods were exposed to both chlorinated solvents (any) and welding fumes.",
     "source": {
      "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
      "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
@@ -580,8 +608,8 @@
     }
    ],
    "how": {
-    "en": "Parts are cleaned with chlorinated solvents before welding, and welders breathe the solvent vapour and its breakdown products near the arc.",
-    "zh": "焊前常用氯化溶剂清洗零件，焊工会吸入溶剂蒸气，以及电弧附近产生的分解产物。"
+    "en": "IARC notes that chlorinated solvents such as trichloroethylene are used to clean coated metal together with welding; no exposure levels for welders were found.",
+    "zh": "IARC 指出，焊接时常同时用三氯乙烯等氯化溶剂清洗带涂层的金属；没有找到焊工的接触水平数据。"
    },
    "confidence": "low",
    "sources": [
@@ -601,58 +629,6 @@
     }
    ],
    "notes": "Vol. 118: the Working Group could not find reported TCE exposure levels for welders. Tetrachloroethylene (2A) is named with TCE but not linked separately."
-  },
-  {
-   "job": "welder",
-   "agent": "Benzene",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No figure for welders alone. Vol. 118 (CANJEM): 11% of job periods exposed to any welding fumes were also exposed to benzene (4% after 1980).",
-    "source": {
-     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
-     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
-     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
-     "quote": "Benzene has historically been used in solvents for metal cleaning",
-     "verified": true
-    }
-   },
-   "period": "mainly_past",
-   "tasks": [
-    {
-     "id": "arc-welding-mild-steel",
-     "en": "arc welding of mild steel",
-     "zh": "碳钢电弧焊"
-    },
-    {
-     "id": "gas-cutting-gouging",
-     "en": "gas cutting and gouging",
-     "zh": "气割、碳弧气刨"
-    }
-   ],
-   "products": [
-    {
-     "en": "metal-cleaning solvents containing benzene (historic)",
-     "zh": "含苯的金属清洗溶剂（旧时）"
-    }
-   ],
-   "how": {
-    "en": "In the past, benzene was in solvents used to clean metal before welding.",
-    "zh": "过去清洗金属零件用的溶剂里含有苯，焊接前清洗时会接触到。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "IARC Monographs Vol. 118 (2017), Welding, Molybdenum Trioxide, and Indium Tin Oxide, Section 1 Exposure Data",
-     "url": "https://publications.iarc.who.int/download/mono118-C01.pdf",
-     "locator": "Section 1.3.6 Coexposures (asbestos, solvents)",
-     "quote": "Among CANJEM job periods exposed to any welding fumes, 11% were also deemed exposed to benzene (4% after 1980)",
-     "verified": true
-    }
-   ],
-   "notes": "Mainly past: 4% of welding-exposed job periods after 1980 (Vol. 118)."
   }
  ],
  "considered_not_included": [
@@ -691,6 +667,10 @@
   {
    "agent": "Cobalt (not in explorer)",
    "reason": "Cobalt metal without tungsten carbide and soluble cobalt(II) salts (Group 2A, Vol. 131) are not explorer agents; WES: 36% of workers exposed to cobalt are exposed during welding, cutting or brazing; CAREX Canada lists welders among the largest exposed groups. Listed in the batch summary."
+  },
+  {
+   "agent": "Benzene",
+   "reason": "Vol. 118 s.1.3.6 only says benzene was historically used in metal-cleaning solvents and that 4% of job periods with welding fumes after 1980 (11% overall, any occupation) were also benzene-exposed; it does not say welders used these solvents. V1 found occurs partly and 'how' not supported, and V2 listed it as doubtful (rule 1)."
   }
  ]
 }

@@ -1,0 +1,81 @@
+{
+ "_about": "Reconciler, batch metal, electroplater, 2 Dec 2026. Rules: verify/BRIEF-RECONCILE.md. Inputs: d3-links/electroplater.json, v1-electroplater.json, v2-electroplater.json, summary-v2-metal.md (summary-v1-metal.md was missing; its recommendations were passed on by the coordinator and checked here against the v1 files).",
+ "job": "electroplater",
+ "items": [
+  {
+   "agent": "Chromium(VI) compounds",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "note: study country confirmed by V1 (Shenzhen, China)",
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Nickel compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 type_or_tier: D3 T2 task_specific vs V2 T3 task_specific. Evidence I opened is measurement studies (38 Finnish plating shops, Italian electroplaters) quoted inside Vol. 100C; T2 holds if D3 cites Vol. 100C 1.5.2 as IARC exposure data.",
+    "V2 would rate T3; V2 says T2 holds if Vol. 100C s.1.5.2 is IARC exposure data, as D3 uses it."
+   ]
+  },
+  {
+   "agent": "Acid mists, strong inorganic",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level job -> sector (CAREX EU count is for the sector)"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=yes, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Cadmium & cadmium compounds",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Trichloroethylene",
+   "action": "keep",
+   "final": "confirmed",
+   "changes": [
+    "prevalence.level set to null"
+   ],
+   "basis": [
+    "V1: supported (occurs=yes, type_tier=yes, prevalence=n/a, period=yes, how=yes)",
+    "V2 derived blind: task_specific T2, no objection to D3 link"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "drop",
+   "final": "rejected",
+   "changes": [
+    "moved to considered_not_included"
+   ],
+   "basis": [
+    "V1: not_supported (occurs=no, type_tier=no, prevalence=n/a, period=yes, how=no)",
+    "V2 extra_in_d3: Only Vol. 100C Table 1.2 'metal products - abrasive blasting'; this concerns blasting as a pre-treatment task, not plating. Low confidence is right; fine to keep as task_specific low or drop.",
+    "V2 also listed it as doubtful (rule 1)."
+   ]
+  }
+ ]
+}

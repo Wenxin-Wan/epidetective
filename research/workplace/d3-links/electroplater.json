@@ -1,5 +1,5 @@
 {
- "_about": "D3 job x agent links for 'electroplater'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text.",
+ "_about": "D3 job x agent links for 'electroplater'. Made 2026-12-02 by research agent D3-metal (batch 'metal') from IARC Monograph texts (Vols 86, 87, 92, 100C, 100F, 106, 107, 118, 130, 131), CAREX Canada profiles, the EU-OSHA Workers' Exposure Survey report and peer-reviewed measurement studies read via Europe PMC. Format D3 of research/workplace/schemas.md. Prevalence bands only where a source gives a figure for the job or its sector; otherwise not_quantified. Sector-level figures come from exposure-atlas/data/sectors.json and were checked against the EU-OSHA report text. Reconciled 2026-12-02 with V1 (source check) and V2 (blind re-derivation) under verify/BRIEF-RECONCILE.md; record in verify/reconcile-electroplater.json.",
  "job": "electroplater",
  "job_name": {
   "en": "Electroplater and metal finisher",
@@ -51,7 +51,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Chromium (VI) compounds",
@@ -103,7 +103,7 @@
      "verified": true
     }
    ],
-   "notes": "T3 study: country not confirmed from abstract."
+   "notes": "The T3 study (blood chromium in chrome plating workers) is from Shenzhen, China (Europe PMC affiliation); abstract only."
   },
   {
    "job": "electroplater",
@@ -112,7 +112,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "CAREX Canada, Nickel profile",
@@ -159,8 +159,8 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given. CAREX (EU 1990-93) estimates 67,800 workers exposed in fabricated metal products manufacture.",
+    "level": "sector",
+    "basis": "No share of electroplaters given. CAREX (EU 1990-93) estimates 67,800 workers exposed in fabricated metal products manufacture (sector count, not a share).",
     "source": {
      "citation": "IARC Monographs Vol. 100F (2012), Mists from strong inorganic acids",
      "url": "https://publications.iarc.who.int/download/mono100F-33_new.pdf",
@@ -206,7 +206,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 100C (2012), Cadmium and cadmium compounds",
@@ -260,7 +260,7 @@
    "tier": "T2",
    "prevalence": {
     "band": "not_quantified",
-    "level": "job",
+    "level": null,
     "basis": "No share given.",
     "source": {
      "citation": "IARC Monographs Vol. 106 (2014), Trichloroethylene",
@@ -299,53 +299,6 @@
     }
    ],
    "notes": ""
-  },
-  {
-   "job": "electroplater",
-   "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "type": "task_specific",
-   "tier": "T2",
-   "prevalence": {
-    "band": "not_quantified",
-    "level": "job",
-    "basis": "No share given.",
-    "source": {
-     "citation": "IARC Monographs Vol. 100C (2012), Silica dust, crystalline, in the form of quartz or cristobalite",
-     "url": "https://publications.iarc.who.int/download/mono100C-14-new.pdf",
-     "locator": "Section 1.4",
-     "quote": "sandblasting of metal surfaces",
-     "verified": true
-    }
-   },
-   "period": "past_and_current",
-   "tasks": [
-    {
-     "id": "blasting-polishing",
-     "en": "sandblasting and polishing before plating",
-     "zh": "镀前喷砂、抛光"
-    }
-   ],
-   "products": [
-    {
-     "en": "silica sand blasting abrasive",
-     "zh": "石英砂喷砂磨料"
-    }
-   ],
-   "how": {
-    "en": "Blasting parts before plating can create silica dust when the abrasive contains sand.",
-    "zh": "镀前喷砂时若磨料含石英砂，会产生硅尘。"
-   },
-   "confidence": "low",
-   "sources": [
-    {
-     "citation": "Cavet M, Matsushima A, Sanchez A. Occupational cancer risk factors in Europe: overview of the findings of the Workers' Exposure Survey. EU-OSHA, 2025",
-     "url": "https://osha.europa.eu/sites/default/files/documents/occupational-cancer-risk-factors-europe-overview-findings-WES_771_EN.pdf",
-     "locator": "Section 3.3.2",
-     "quote": "sandblasting of metal surfaces",
-     "verified": true
-    }
-   ],
-   "notes": "Depends on abrasive used."
   }
  ],
  "considered_not_included": [
@@ -360,6 +313,10 @@
   {
    "agent": "Nitrate/Lead",
    "reason": "No plating-specific source read for lead anodes."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "reason": "Both sources list 'sandblasting of metal surfaces' as an industry with silica exposure; neither connects blasting to electroplating. Blasting before plating was the D3 author's inference."
   }
  ]
 }
