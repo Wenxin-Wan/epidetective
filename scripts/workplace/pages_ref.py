@@ -131,6 +131,12 @@ def route_steps(self, r, shown):
     return out
 
 
+def inf_sentence(self, inf, jids):
+    """'Asbestos and X are documented in A and B': names in a sentence, so it goes through Site.sentence."""
+    return self.T("rf2_k_inf", agents=self.andlist([self.alink(a, self.esc(self.short(a))) for a in inf]),
+                  jobs=self.andlist(['<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in jids]))
+
+
 def clinician_page2(self):
     self.depth, self.src_used = 1, []
     T, esc = self.T, self.esc
@@ -163,9 +169,7 @@ def clinician_page2(self):
     inf_line = ""
     if inf:
         jids = sorted({j for js in infm.values() for j in js}, key=lambda j: self.jobs[j]["name"]["en"])
-        inf_line = '<p class="sub rf-inf">%s</p>' % T(
-            "rf2_k_inf", agents=self.andlist([self.alink(a, esc(self.short(a))) for a in inf]),
-            jobs=self.andlist(['<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in jids]))
+        inf_line = '<p class="sub rf-inf">%s</p>' % self.sentence(self.inf_sentence, inf, jids)
     qs = '<ol class="rf-q">%s</ol>' % "".join("<li><span>%s</span></li>" % T("clin_q%d" % i) for i in (1, 2, 3))
     btn = '<p class="no-print rf-print"><button type="button" class="btn btn-ghost j2-print" hidden>%s</button></p>' % T("v2_print")
     hero = self.hero_ref(T("clin_h1"), T("clin_lede"), path, '<h2 class="vh">%s</h2>%s%s' % (T("clin_h_q"), qs, btn))
@@ -216,13 +220,13 @@ def pat_route(self):
             if r["programmes"]:
                 part.append('<details class="j2-ev rf-more"><summary>%s</summary><p class="sub">%s</p><ul>%s</ul></details>' % (T("pw_programmes"), T("pw_amounts_note"), "".join(
                     "<li><b>%s</b>%s%s</li>" % (
-                        (('<a href="%s" rel="noopener">%s</a>' % (esc(p["url"]), self.en_only(p["name"]))) if p.get("url") else self.en_only(p["name"])),
+                        (('<a href="%s" rel="noopener">%s</a>' % (esc(p["url"]), self.en_only(p["name"], memory=True))) if p.get("url") else self.en_only(p["name"], memory=True)),
                         (" &mdash; " + self.en_only(p["who"])) if self.nm(p["who"]) else "",
                         ('<br><span class="sub">%s</span>' % self.en_only({"en": p["covers"].get("en"), "zh": p["covers"].get("zh")})) if p["covers"].get("en") or p["covers"].get("zh") else "")
                     for p in r["programmes"])))
             if r["help"]:
                 part.append('<details class="j2-ev rf-more"><summary>%s</summary><ul>%s</ul></details>' % (T("pw_help"), "".join(
-                    '<li><a href="%s" rel="noopener">%s</a></li>' % (esc(h["url"]), esc(h["name"])) if h.get("url") else "<li>%s</li>" % esc(h["name"]) for h in r["help"])))
+                    '<li><a href="%s" rel="noopener">%s</a></li>' % (esc(h["url"]), esc(self.help_name(h))) if h.get("url") else "<li>%s</li>" % esc(self.help_name(h)) for h in r["help"])))
             if jur == "cn":
                 part.append('<p class="sub">%s</p>' % T("help_cn_hotline"))
             part.append('<p class="sub">%s %s</p>' % (T("last_checked"), esc(r["last_checked"] or "")))
@@ -230,6 +234,13 @@ def pat_route(self):
         secs.append('<div class="jur-sec" data-jur="%s">%s</div>' % (key, "".join(body) or "<p>%s</p>" % T("pw_none")))
     secs.append('<div class="jur-sec" data-jur="other">%s</div>' % self.jur_other())
     return "".join(secs)
+
+
+def help_name(self, h):
+    """The name of a help line or body: its own name on Chinese pages, the English name (translated) elsewhere."""
+    if self.lang == "zh":
+        return h["name"]
+    return self.tm(h.get("name_en") or h["name"])
 
 
 def pat_tool(self):
@@ -243,9 +254,11 @@ def pat_tool(self):
             ags.append([self.nm(a["name"]), self.d[self.H["GROUP_KEY"][a["group"]]] + " (" + self.H["group_code"](self.d, a["group"]) + ")",
                         self.agent_url(a) if self.live("agent") else ""])
         names = [j["name"].get("en"), j["name"].get("zh")] + j["synonyms"].get("en", []) + j["synonyms"].get("zh", []) + j["esco"]
+        if self.native:
+            names += [self.nm(j["name"])] + self.syn(j, keep=True)
         blob[j["id"]] = {"n": self.nm(j["name"]), "a": ags, "u": self.job_url(j["id"]), "s": sorted({x for x in names if x})}
     jobs_json = json.dumps(blob, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    strings = {k[3:]: v for k, v in self.w.items() if k.startswith("pl_")}
+    strings = {k[3:]: self.T(k) for k in self.w if k.startswith("pl_")}
     str_json = json.dumps(strings, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     opts = "".join('<option value="%s"></option>' % esc(self.nm(j["name"])) for j in sorted(self.wp["jobs"], key=lambda j: self.nm(j["name"])))
     cols = (("pl_job", T("pl_job")), ("yrs", T("rf2_p_years")), ("pl_tasks", T("pl_tasks")), ("pl_products", T("pl_products")), ("pl_prot", T("pl_prot")))
@@ -291,5 +304,5 @@ def patients_page2(self):
 
 
 def attach(Site):
-    for f in (hero_ref, site_map, jobs_html, route_steps, cancers_page2, clinician_page2, pat_route, pat_tool, patients_page2):
+    for f in (hero_ref, site_map, jobs_html, route_steps, cancers_page2, inf_sentence, clinician_page2, pat_route, help_name, pat_tool, patients_page2):
         setattr(Site, f.__name__, f)

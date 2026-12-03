@@ -33,7 +33,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VERSION = "1.2"
+VERSION = "1.3"
 
 TASK_SLUG = re.compile(r"[^a-z0-9]+")
 
@@ -227,7 +227,7 @@ def build_recognition(R, agent_ids, src, counts):
             if h.get("verified") is False:
                 counts["recognition_dropped"] += 1
                 continue
-            helps.append({"name": h["name"], "url": h.get("url"), "note": h.get("note")})
+            helps.append({"name": h["name"], "name_en": h.get("name_en"), "url": h.get("url"), "note": h.get("note")})
         r["help"] = helps
         r["national_bodies"] = [{"name": bil(b.get("name")), "role": b.get("role") or b.get("what_it_is"),
                                  "url": b.get("url"), "country": b.get("country")}

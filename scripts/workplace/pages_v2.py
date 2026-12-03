@@ -32,9 +32,7 @@ def andlist(self, names):
     names = [n for n in names if n]
     if len(names) < 2:
         return "".join(names)
-    if self.lang == "zh":
-        return "、".join(names[:-1]) + "和" + names[-1]
-    return ", ".join(names[:-1]) + " and " + names[-1]
+    return self.T("list_last", a=self.sep().join(names[:-1]), b=names[-1])
 
 
 def site_short(self, cid, sentence=False):
@@ -42,10 +40,26 @@ def site_short(self, cid, sentence=False):
     s = BF.SITES.get(cid)
     if not s:
         return self.nm(self.cancer_names.get(cid) or {"en": cid})
-    n = s[2] if self.lang == "zh" else s[1]
-    if sentence and self.lang == "en" and not n.startswith(KEEP_CAPS):
+    n = s[2] if self.lang == "zh" else self.tm(s[1])
+    if sentence and self.lang != "zh" and not n.startswith(KEEP_CAPS):
         n = n[0].lower() + n[1:]
     return n
+
+
+def site_label(self, site):
+    """The short name of a cancer site (an entry of BF.SITES) for the figure, in the page's language. One that is
+    too wide for the label column even in small type (a long translation) is shown in English."""
+    if self.lang == "zh":
+        return site[2]
+    short = FIG_SHORT.get(self.lang, {}).get(site[1])
+    n = self.mem.get(site[1]) if self.native and short else self.tm(site[1])
+    if n and BF.fits(n, self.lang):
+        return n
+    if short and BF.fits(short, self.lang):
+        return short
+    if self.native:
+        self.lose(site[1], "data")           # no name that fits: reported like any missing translation
+    return site[1]
 
 
 def site_names(self, cids):
@@ -60,10 +74,35 @@ def site_names(self, cids):
     return out
 
 
+def syn(self, j, n=None, keep=False):
+    """The job's other names in the page's language: the first n, without the job's own name unless keep."""
+    own = self.nm(j["name"]).lower()
+    out = []
+    for x in j["synonyms"].get("en", []) if self.native else j["synonyms"].get(self.lang) or []:
+        if n is not None and len(out) >= n:
+            break
+        t = self.tm(x)
+        if (keep or t.lower() != own) and t.lower() not in [o.lower() for o in out]:    # two English names can share one translation
+            out.append(t)
+    return out
+
+
+def broad(self, anchor):
+    """The one label of an anchor that carries several sites (BF.BROAD), in the page's language."""
+    en, zh = BF.BROAD[anchor]
+    if self.lang == "zh":
+        return zh
+    short = FIG_SHORT.get(self.lang, {}).get(en)
+    n = self.mem.get(en) if self.native and short else self.tm(en)
+    return n if n and (BF.fits(n, self.lang) or not short) else short
+
+
 def is_job_row(m):
     return m["types"][0] == "iarc_occupation"
 
 
+FIG_SHORT = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                       "research", "workplace", "translations", "figure-labels.json"), encoding="utf-8"))
 UNREAD = re.compile(r"not (reachable|verified|read)|unverified", re.I)
 PREV_ZH = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                                       "research", "workplace", "prev-notes-zh.json"), encoding="utf-8"))
@@ -75,7 +114,7 @@ def prev_note(self, basis):
         en = basis if isinstance(basis, str) else basis.get("en")
         if en in PREV_ZH:
             return self.esc(PREV_ZH[en])
-    return self.en_only(basis)
+    return self.en_only(basis, memory=True)
 
 
 def narrow(j):
@@ -89,8 +128,8 @@ def row_name(self, m):
 
 
 def mid(self, name):
-    """An agent's name inside an English sentence: 'Asbestos' -> 'asbestos', but 'HIV-1' and 'X-rays' stay."""
-    if self.lang == "en" and len(name) > 1 and name[0].isupper() and name[1].islower():
+    """An agent's name inside a sentence: 'Asbestos' -> 'asbestos', but 'HIV-1' and 'X-rays' stay (not in Chinese)."""
+    if self.lang != "zh" and len(name) > 1 and name[0].isupper() and name[1].islower():
         return name[0].lower() + name[1:]
     return name
 
@@ -159,7 +198,7 @@ def job_marks(self, own):
                     continue
                 level = ("job_est" if ev == "est" else "job_sus") if isjob else "agent"
                 e = by.setdefault(site[0], {"anchor": site[0], "names": [], "level": level, "from": [], "nj": [0, 0]})
-                name = site[2] if self.lang == "zh" else site[1]
+                name = self.site_label(site)
                 if name not in e["names"]:
                     e["names"].append(name)
                 if BF.RANK[level] < BF.RANK[e["level"]]:
@@ -171,25 +210,27 @@ def job_marks(self, own):
                     if isjob:
                         e["nj"][ev == "sus"] += 1
     room = BF.W - BF.LX - 6
-    sep = "、" if self.lang == "zh" else ", "
+    sep = self.sep()
     for e in by.values():
         src = e.pop("from")
         e.pop("nj")
         for k in range(len(src), 0, -1):
             sub = sep.join(src[:k]) + ((" +%d" % (len(src) - k)) if k < len(src) else "")
-            if BF.text_width(sub, BF.F2) <= room:
+            if BF.text_width(sub, BF.F2, self.lang) <= room:
                 break
         else:
             sub = self.T("v2_fig_n", n=len(src))
+            if not BF.fits(sub, self.lang, BF.F2, room):
+                sub = self.in_english(self.T, "v2_fig_n", n=len(src))
         e["sub"] = sub
-        e["names"] = BF.fit_names(e["anchor"], e["names"], self.lang)
+        e["names"] = BF.fit_names(e["anchor"], e["names"], self.lang, self.broad)
     return list(by.values())
 
 
 def hero2(self, j, own, path):
     T, esc = self.T, self.esc
     name = self.jname(j)
-    syn = [esc(s) for s in (j["synonyms"].get(self.lang) or []) if s.lower() != self.nm(j["name"]).lower()][:5]
+    syn = [esc(s) for s in self.syn(j, 5)]
     marks = self.job_marks(own)
     fig = ""
     if marks:
@@ -207,7 +248,7 @@ def hero2(self, j, own, path):
             '<p class="j2-note">%s</p></div></section>' % (
                 self.rr + "index.html", self.hub(), T("nav_work"), self.printhead(self.nm(j["name"]), path), "" if fig else " nofig", name,
                 ('<p class="j2-syn">%s %s</p>' % (T("v2_also"), self.sep().join(syn))) if syn else "",
-                self.draft_box(j), self.answer(j, own), fig, top, T("v2_note")))
+                self.draft_box(j), self.sentence(self.answer, j, own), fig, top, T("v2_note")))
 
 
 def strip(self):
@@ -301,6 +342,12 @@ def meas_list(self, picked):
         '<li><span class="lv lv-%s">%s</span> %s</li>' % (l, self.T("v2_lv_" + l), self.esc(self.nm(x))) for l, x in picked)
 
 
+def task_see(self, j, m, tid):
+    """'For asbestos, see sanding': a name in a sentence, so it goes through Site.sentence."""
+    task = [t for t in j["tasks"] if t["id"] == tid][0]
+    return self.T("v2_task_see", agent=self.esc(self.row_name(m)), href="#t-" + tid, task=self.esc(self.nm(task)))
+
+
 def by_task(self, j, own, kids):
     """What protects, without saying the same thing five times: the measures that most tasks share
     come once, then each task opens to the measures that are its own."""
@@ -352,7 +399,7 @@ def by_task(self, j, own, kids):
             for m in ms:
                 for tid2, it2 in items.items():
                     if tid2 and m["agent"] in (it2["for"].get("agents") or []) and tid2 in names:
-                        ref = T("v2_task_see", agent=esc(self.row_name(m)), href="#t-" + tid2, task=esc(names[tid2]))
+                        ref = self.sentence(self.task_see, j, m, tid2)
                         if ref not in see:
                             see.append(ref)
                         break
@@ -392,7 +439,7 @@ def sentences(self, text):
 
 
 def jur_switch2(self):
-    default = "cn" if self.lang == "zh" else "eu"
+    default = "cn" if self.lang == "zh" else "eu"      # the other pages open on the European Union
     radios = "".join('<label><input type="radio" name="jur" value="%s"%s><span>%s</span></label>' % (k, " checked" if k == default else "", self.T("jur_" + k))
                      for k in JURS + ("other",))
     return ('<div class="jur-switch" id="where" data-default="%s"><fieldset><legend>%s</legend>%s</fieldset><p class="sub jur-hint">%s</p></div>'
@@ -443,7 +490,7 @@ def lim_cell(self, a, jur):
             kind = T("v2_kind_" + KIND[v["kind"]]) if v["kind"] in KIND else esc(v["kind"] or "")
             status = T("v2_st_" + v["status"])
             frac = v.get("fraction")
-            frac = (T("v2_fr_" + frac) if frac in ("inhalable", "respirable") else self.en_only(frac)) if frac else ""
+            frac = (T("v2_fr_" + frac) if frac in ("inhalable", "respirable") else self.en_only(frac, memory=True)) if frac else ""
             (more if v["status"] in seen else vals).append('<span class="lim-v"><b>%s %s</b> %s%s &middot; %s</span>' % (
                 esc(plain_number(v["value"])), self.unit(v["unit"]), kind, (", " + frac) if frac else "", status))
             seen.add(v["status"])
@@ -464,7 +511,8 @@ def rec_cell(self, a, jur):
             ('<a href="%s" rel="noopener">%s</a>' % (esc(e["url"]), esc(e.get("tableau") or ""))) if e.get("url") else esc(e.get("tableau") or "") for e in ents))
     names = []
     for e in ents:
-        n = (e.get("cancer") or {}).get(self.lang) or ""
+        c = e.get("cancer") or {}
+        n = c.get(self.lang) or (self.tm(c["en"]) if self.native and not (c.get("en") or "Not specified").startswith("Not specified") else "")
         if not n or n.startswith("Not specified") or n.startswith("未"):
             continue
         if jur == "cn" and self.lang == "zh":
@@ -475,7 +523,7 @@ def rec_cell(self, a, jur):
         if n not in names:
             names.append(n)
     if jur == "eu":
-        return T("v2_rec_listed") + ((": " if self.lang == "en" else "：") + esc(self.sep().join(names)) if 0 < len(names) <= 2
+        return T("v2_rec_listed") + ((self.H["COLON"].get(self.lang, ": ")) + esc(self.sep().join(names)) if 0 < len(names) <= 2
                                      else (" (%s)" % T("v2_rec_n", n=len(ents))) if len(names) > 2 else "")
     return esc(self.sep().join(names)) or T("v2_rec_listed")
 
@@ -535,10 +583,11 @@ def two_blocks(self, j, own):
     for m in own:
         for cid in m["cancers"]["est"]:
             by.setdefault(cid, []).append(esc(self.row_name(m)))
-    clin = "".join("<li><b>%s</b>: %s</li>" % (self.cname(cid), self.sep().join(ns)) for cid, ns in by.items())
+    co = self.colon()
+    clin = "".join("<li><b>%s</b>%s%s</li>" % (self.cname(cid), co, self.sep().join(ns)) for cid, ns in by.items())
     sus_job = [cid for m in own if is_job_row(m) for cid in m["cancers"]["sus"]]
     if sus_job:
-        clin += "<li><b>%s</b>: %s (%s)</li>" % (self.sep().join(self.cname(c) for c in sus_job),
+        clin += "<li><b>%s</b>%s%s (%s)</li>" % (self.sep().join(self.cname(c) for c in sus_job), co,
                                                  self.sep().join(esc(self.row_name(m)) for m in own if is_job_row(m) and m["cancers"]["sus"]), T("v2_limited"))
     past = [esc(self.row_name(m)) for m in own if m["period"] == "mainly_past" and not is_job_row(m)]
     a = ('<article class="j2-block" id="for-clinicians"><h2>%s</h2><p>%s</p>%s%s</article>' % (
@@ -552,7 +601,7 @@ def two_blocks(self, j, own):
 
 def how_to_read(self, j):
     T = self.T
-    lis = [T("v2_read_hazard"), "<b>%s</b> %s" % (self.d["lbl_sus"] + ":", T("def_suspected")), T("absence_1"), T("absence_2")]
+    lis = [T("v2_read_hazard"), "<b>%s</b> %s" % (self.d["lbl_sus"] + self.colon().rstrip(), T("def_suspected")), T("absence_1"), T("absence_2")]
     if j["agency_temp"]:
         lis.append(T("absence_agency"))
     lis += [T("scope_cancer_only"), T("personal_line") + " " + T("pat_not4")]
@@ -581,7 +630,7 @@ def job_page_v2(self, j):
     body = body.replace("{{SRC}}", src_html).replace('<span class="n">(0)</span>', '<span class="n">(%d)</span>' % len(self.src_used))
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": self.nm(j["name"]) + " · " + T("nav_work"),
           "url": self.H["abs_url"](self.lang, path), "inLanguage": self.lang, "datePublished": self.built, "isAccessibleForFree": True,
-          "about": {"@type": "Occupation", "name": self.nm(j["name"]), "alternateName": [s for s in j["synonyms"].get(self.lang, [])[:6]],
+          "about": {"@type": "Occupation", "name": self.nm(j["name"]), "alternateName": self.syn(j, 6, keep=True),
                     "occupationalCategory": ["ISCO-08 " + c["code"] for c in j["isco"]]},
           "author": {"@id": self.H["PERSON_ID"]}}
     return {"path": path, "title": self.nm(j["name"]) + self.H["TITLE_SEP"].get(self.lang, " · ") + T("nav_work") + " · EpiDetective",
@@ -644,7 +693,7 @@ def hub_page_v2(self):
     for f, tkey in ((wp.get("framing_eu"), "framing_eu"), (wp.get("framing"), "framing")):
         if f:
             s_ = self.src_by_n[f["src"]]
-            frame.append('%s <a href="%s" rel="noopener">%s</a>' % (T("v2_" + tkey, n=format(f["deaths"], ","), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src"))))
+            frame.append('%s <a href="%s" rel="noopener">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src"))))
     r9 = self.H["rec9"]
     code_url = self.sp + self.H["PREVENTION_PATH"] + ("" if self.lang == "en" else "?lang=" + self.lang)
     body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="ix-cols">%s</div>'
@@ -690,6 +739,6 @@ def alink(self, a, text):
 
 def attach(Site):
     Site.narrow_job = False
-    for f in (alink, mid, prev_note, short, andlist, site_short, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
+    for f in (alink, mid, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
               meas_list, by_task, sentences, src_short, unit, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

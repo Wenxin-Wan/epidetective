@@ -1,7 +1,7 @@
 {
  "_about": "Assembled by scripts/workplace/build_workplace_data.py from research/workplace/. Do not edit by hand; re-run the script when the dossiers change.",
  "meta": {
-  "version": "1.2",
+  "version": "1.3",
   "built": "2026-12-03",
   "mode": "published",
   "explorer_commit": "2a2109b19ffec9dbe6f8cca780bfef359e44dfbc",
@@ -9590,8 +9590,8 @@
      "group": "2A",
      "volume": "Vol. 131 (2022)",
      "note": {
-      "en": "EU-OSHA WES: 36% of workers exposed to cobalt are exposed during welding, cutting or brazing. Not in the explorer, so no cancer link is shown.",
-      "zh": "欧盟职业安全健康署调查：接触钴的工人中36%是在焊接、切割或钎焊时接触。钴（2A类）本站未收录，因此不显示癌症关联。"
+      "en": "EU-OSHA WES: 36% of workers exposed to cobalt are exposed during welding, cutting or brazing. Cobalt is not in the Cancer Evidence Explorer, so no cancer link is shown.",
+      "zh": "欧盟职业安全健康署调查：接触钴的工人中36%是在焊接、切割或钎焊时接触。钴（2A类）本站癌症证据库未收录，因此不显示癌症关联。"
      },
      "src": [
       85,
@@ -9621,7 +9621,6 @@
      "iron founder",
      "mold casting worker",
      "metal molder",
-     "Central control caster",
      "foundry operator",
      "foundry process operator",
      "foundry worker"
@@ -11376,8 +11375,8 @@
      "group": "2A",
      "volume": "Vol. 131 (2022)",
      "note": {
-      "en": "CAREX Canada lists machinists and machining and tooling inspectors among the largest groups exposed to cobalt. Not in the explorer.",
-      "zh": "加拿大 CAREX 将机械加工工人列为接触钴较多的职业群体。钴（2A类）本站未收录。"
+      "en": "CAREX Canada lists machinists and machining and tooling inspectors among the largest groups exposed to cobalt. Cobalt is not in the Cancer Evidence Explorer, so no cancer link is shown.",
+      "zh": "加拿大 CAREX 将机械加工工人列为接触钴较多的职业群体。钴（2A类）本站癌症证据库未收录，因此不显示癌症关联。"
      },
      "src": [
       232,
@@ -18485,7 +18484,7 @@
       "harmonized": "scripts/workplace/harmonize_d4.py"
      },
      "us": {
-      "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1)) and follow 29 CFR 1910.1003 for the 13 listed carcinogens (including benzidine, 2-naphthylamine, 4-aminodiphenyl); the standard does not apply to mixtures below 0.1% (1%) of the listed substances (1910.1003(a)(2)). Hazard communication applies (1910.1200).",
+      "en": "The employer must keep the workplace free of recognised serious hazards (OSH Act s.5(a)(1)) and follow 29 CFR 1910.1003 for the 13 listed carcinogens (including benzidine, 2-naphthylamine, 4-aminodiphenyl); the standard does not apply to mixtures that hold less than 0.1% of a listed substance, or less than 1% for some of them (1910.1003(a)(2)). Hazard communication applies (1910.1200).",
       "zh": "用人单位须使工作场所没有已知的严重危害（第5(a)(1)条），并对13种列管致癌物（含联苯胺、2-萘胺、4-氨基联苯）遵守29 CFR 1910.1003；含量低于0.1%（部分1%）的混合物不适用（1910.1003(a)(2)）。危害告知（1910.1200）适用。"
      },
      "cn": {
@@ -20270,7 +20269,7 @@
      "crusher operator",
      "aggregate worker",
      "excavator operator (quarry)",
-     "blaster",
+     "shot-firer (blaster)",
      "coal preparation plant operator",
      "sand processing operator",
      "mineral and stone processing dryer operator",
@@ -22288,8 +22287,8 @@
     },
     {
      "id": "fuel-cycle-plutonium",
-     "en": "nuclear fuel cycle and plutonium handling (added by D3)",
-     "zh": "核燃料循环与钚处理（D3补充）"
+     "en": "nuclear fuel cycle and plutonium handling",
+     "zh": "核燃料循环与钚处理"
     }
    ],
    "links": [
@@ -23430,7 +23429,7 @@
      "tyre fitter",
      "automotive maintenance technician",
      "automotive mechanic",
-     "PCV technician",
+     "bus and coach technician (PCV)",
      "road vehicle mechanic",
      "van mechanic",
      "senior bus technician"
@@ -25208,7 +25207,7 @@
      "dry cleaning worker",
      "dry cleaner",
      "laundry and dry cleaning operator",
-     "laundry and dry cleaning worke"
+     "laundry and dry cleaning worker"
     ],
     "zh": [
      "干洗店",
@@ -25655,8 +25654,8 @@
        "engineering": [],
        "administrative": [
         {
-         "en": "Industrial laundering of hospital linen has no D3 cancer link in this batch; follow the general infection and chemical rules of the workplace.",
-         "zh": "医院布草洗涤在本批次没有D3致癌关联；按所在单位的感染防控和化学品规定执行。"
+         "en": "This page lists no cancer-causing agent for the industrial laundering of hospital linen; follow the general infection and chemical rules of the workplace.",
+         "zh": "本页没有为医院布草洗涤列出致癌因素；按所在单位的感染防控和化学品规定执行。"
         }
        ],
        "ppe": []
@@ -25812,7 +25811,6 @@
      "restaurant kitchen worker",
      "canteen cook",
      "kitchen assistant",
-     "food keeper",
      "roast cook",
      "kitchen chef",
      "culinary operative",
@@ -26453,7 +26451,7 @@
      "tasks": [],
      "products": [],
      "how": {
-      "en": "IARC concluded that the work of firefighting itself causes cancer, from the mix of fire smoke, fire-ground dust and other exposures.",
+      "en": "IARC concluded that the work of firefighting itself can cause cancer, from the mix of fire smoke, fire-ground dust and other exposures.",
       "zh": "国际癌症研究机构认定，消防员这份工作本身（火场烟气、粉尘等多种接触叠加）可以致癌。"
      },
      "confidence": "high",
@@ -30634,8 +30632,8 @@
      "group": null,
      "volume": "Vol. 112 (2017), Vol. 113 (2018)",
      "note": {
-      "en": "Evaluated by IARC (Vol. 112 and 113). The explorer holds only the older class entry Chlorophenoxy herbicides (Vol. 41), so no cancer link is shown; farmers and applicators may be exposed.",
-      "zh": "国际癌症研究机构（IARC）已作评价（第112、113卷）。探索器只有较早的“氯苯氧基除草剂”类条目（第41卷），故不显示癌症关联；农民和施药者可能接触。"
+      "en": "Evaluated by IARC (Vol. 112 and 113). The Cancer Evidence Explorer holds only the older class entry Chlorophenoxy herbicides (Vol. 41), so no cancer link is shown; farmers and applicators may be exposed.",
+      "zh": "国际癌症研究机构（IARC）已作评价（第112、113卷）。本站癌症证据库只有较早的“氯苯氧基除草剂”类条目（第41卷），故不显示癌症关联；农民和施药者可能接触。"
      },
      "src": [
       209
@@ -31826,8 +31824,8 @@
      "group": null,
      "volume": "Vol. 105 (2014)",
      "note": {
-      "en": "Gasoline engine exhaust has been evaluated by IARC (Vol. 105); IARC notes exposure from petrol-powered portable equipment such as chain saws and high carbon monoxide levels in loggers. It is not in the explorer, so no cancer link is shown.",
-      "zh": "国际癌症研究机构已评价汽油机废气（第105卷）；IARC指出油锯等汽油动力便携设备和伐木工的一氧化碳接触较高。探索器无此条目，故不显示癌症关联。"
+      "en": "Gasoline engine exhaust has been evaluated by IARC (Vol. 105); IARC notes exposure from petrol-powered portable equipment such as chain saws and high carbon monoxide levels in loggers. It is not in the Cancer Evidence Explorer, so no cancer link is shown.",
+      "zh": "国际癌症研究机构已评价汽油机废气（第105卷）；IARC指出油锯等汽油动力便携设备和伐木工的一氧化碳接触较高。本站癌症证据库未收录，故不显示癌症关联。"
      },
      "src": [
       417
@@ -46530,16 +46528,19 @@
    "help": [
     {
      "name": "EU-OSHA: cancer and work",
+     "name_en": null,
      "url": "https://osha.europa.eu/en/themes/cancer-and-work",
      "note": null
     },
     {
      "name": "EUROGIP (national recognition comparisons)",
+     "name_en": null,
      "url": "https://eurogip.fr/en/",
      "note": null
     },
     {
      "name": "ETUI (European Trade Union Institute)",
+     "name_en": null,
      "url": "https://www.etui.org/",
      "note": null
     }
@@ -47078,21 +47079,25 @@
    "help": [
     {
      "name": "INRS: tableaux des maladies professionnelles (official reading of each tableau, with historical notes and prevention)",
+     "name_en": null,
      "url": "https://www.inrs.fr/publications/bdd/mp.html",
      "note": null
     },
     {
      "name": "INRS: procédure de reconnaissance des maladies professionnelles",
+     "name_en": null,
      "url": "https://www.inrs.fr/demarche/atmp/procedure-reconnaissance.html",
      "note": null
     },
     {
      "name": "FIVA: indemnisation des victimes de l'amiante (phone 0801 90 24 94; online portal FIVA Demandeur)",
+     "name_en": null,
      "url": "https://www.fiva.fr/",
      "note": null
     },
     {
      "name": "Médecin du travail / service de prévention et de santé au travail (pre-visit, état des lieux des expositions)",
+     "name_en": null,
      "url": "https://www.inrs.fr/publications/juridique/focus-juridiques/focus-juridique-suivi-post-professionnel.html",
      "note": null
     }
@@ -48340,26 +48345,31 @@
    "help": [
     {
      "name": "DOL Workers' Compensation topic page (links to state agencies)",
+     "name_en": null,
      "url": "https://www.dol.gov/general/topic/workcomp",
      "note": null
     },
     {
      "name": "DOL Energy Workers Program, (866) 888-3322",
+     "name_en": null,
      "url": "https://www.dol.gov/agencies/owcp/energy",
      "note": null
     },
     {
      "name": "WTC Health Program, 888-982-4748",
+     "name_en": null,
      "url": "https://www.cdc.gov/wtc/",
      "note": null
     },
     {
      "name": "DOJ RECA, 1-800-729-7327, claim portal",
+     "name_en": null,
      "url": "https://www.justice.gov/civil/reca",
      "note": null
     },
     {
      "name": "VA PACT Act, 800-698-2411",
+     "name_en": null,
      "url": "https://www.va.gov/pact-act/",
      "note": null
     }
@@ -48426,8 +48436,8 @@
       "zh": "劳动者（含已离职者）；由经省级卫健部门备案的职业病诊断机构作出，用人单位须配合提供资料并承担诊断费用"
      },
      "covers": {
-      "en": "《职业病分类和目录》所列职业病；诊断结论为职业病诊断证明书。依据：办法第六条、第七条、第十九条、第三十条",
-      "zh": null
+      "en": "Diseases listed in the Occupational Disease Classification and List; the result is an occupational disease diagnosis certificate. Basis: Articles 6, 7, 19 and 30 of the Diagnosis and Appraisal Measures.",
+      "zh": "《职业病分类和目录》所列职业病；诊断结论为职业病诊断证明书。依据：办法第六条、第七条、第十九条、第三十条"
      },
      "url": "https://www.gov.cn/zhengce/2021-01/04/content_5713745.htm",
      "last_checked": "2026-12-02"
@@ -48442,8 +48452,8 @@
       "zh": "对诊断有异议的当事人（劳动者或用人单位）"
      },
      "covers": {
-      "en": "设区的市级首次鉴定；省级再鉴定为最终鉴定。办法第三十四、三十五条",
-      "zh": null
+      "en": "First appraisal at the level of a city divided into districts; a second appraisal at provincial level is final. Articles 34 and 35 of the Diagnosis and Appraisal Measures.",
+      "zh": "设区的市级首次鉴定；省级再鉴定为最终鉴定。办法第三十四、三十五条"
      },
      "url": "https://www.gov.cn/zhengce/2021-01/04/content_5713745.htm",
      "last_checked": "2026-12-02"
@@ -48458,8 +48468,8 @@
       "zh": "与用人单位存在劳动关系（含事实劳动关系）的职工；用人单位、本人、近亲属或工会可申请"
      },
      "covers": {
-      "en": "“患职业病的”应当认定为工伤（条例第十四条第四项）；社保行政部门对依法取得的职业病诊断证明书不再调查核实（条例第十九条；认定办法第十三条）",
-      "zh": null
+      "en": "A worker who “has an occupational disease” must be recognised as having a work injury (Work-Injury Insurance Regulation, Article 14(4)); the social-insurance department does not investigate again an occupational disease diagnosis certificate obtained according to law (Regulation, Article 19; Recognition Measures, Article 13).",
+      "zh": "“患职业病的”应当认定为工伤（条例第十四条第四项）；社保行政部门对依法取得的职业病诊断证明书不再调查核实（条例第十九条；认定办法第十三条）"
      },
      "url": "https://www.gov.cn/gongbao/content/2011/content_1778064.htm",
      "last_checked": "2026-12-02"
@@ -48474,8 +48484,8 @@
       "zh": "经治疗伤情相对稳定后存在残疾、影响劳动能力的工伤职工"
      },
      "covers": {
-      "en": "十个伤残等级（一级最重）及生活自理障碍三个等级；用人单位、职工或其近亲属向设区的市级劳动能力鉴定委员会申请（条例第二十一至二十九条）",
-      "zh": null
+      "en": "Ten disability grades (grade 1 is the most severe) and three grades of loss of self-care; the employer, the worker or a close relative applies to the work-capacity appraisal committee of the city divided into districts (Work-Injury Insurance Regulation, Articles 21 to 29).",
+      "zh": "十个伤残等级（一级最重）及生活自理障碍三个等级；用人单位、职工或其近亲属向设区的市级劳动能力鉴定委员会申请（条例第二十一至二十九条）"
      },
      "url": "https://www.gov.cn/gongbao/content/2011/content_1778064.htm",
      "last_checked": "2026-12-02"
@@ -48490,8 +48500,8 @@
       "zh": "被认定为工伤的职工；因工死亡者的近亲属"
      },
      "covers": {
-      "en": "工伤医疗待遇、停工留薪期原工资福利不变、辅助器具、一次性伤残补助金（一至十级分别为27至7个月本人工资）、伤残津贴、一次性工亡补助金（上年度全国城镇居民人均可支配收入的20倍）等（条例第三十至四十一条）。具体金额以统筹地区规定为准",
-      "zh": null
+      "en": "Work-injury medical care, unchanged pay and benefits during the paid treatment period, assistive devices, a lump-sum disability payment (27 months of the worker’s own pay for grade 1, down to 7 months for grade 10), a disability allowance, a lump-sum death benefit (20 times the national per-person disposable income of urban residents in the previous year), and others (Work-Injury Insurance Regulation, Articles 30 to 41). Exact amounts follow the rules of the pooling area.",
+      "zh": "工伤医疗待遇、停工留薪期原工资福利不变、辅助器具、一次性伤残补助金（一至十级分别为27至7个月本人工资）、伤残津贴、一次性工亡补助金（上年度全国城镇居民人均可支配收入的20倍）等（条例第三十至四十一条）。具体金额以统筹地区规定为准"
      },
      "url": "https://www.gov.cn/gongbao/content/2011/content_1778064.htm",
      "last_checked": "2026-12-02"
@@ -48506,8 +48516,8 @@
       "zh": "应参保而未参保单位的职工；单位无营业执照/被吊销者的职工"
      },
      "covers": {
-      "en": "未参保：由该用人单位按条例规定的项目和标准支付（条例第六十二条）。无营业执照或被吊销：由该单位给予一次性赔偿，不低于条例规定的工伤保险待遇（第六十六条）。单位已解散、破产或无法提供资料：诊断机构提请用人单位所在地卫健部门调查（办法第二十五条）；企业破产时依法拨付应由单位支付的工伤保险待遇费用（条例第四十三条，修改决定第十八项）。《职业病防治法》另有“用人单位已不存在或无法确认劳动关系的职业病病人可向民政部门申请医疗救助”的规定，条文序号和现行措辞未能核对原文",
-      "zh": null
+      "en": "Employer not insured: the employer pays, by the items and standards of the Work-Injury Insurance Regulation (Article 62). No business licence, or licence revoked: that employer pays a one-off compensation not lower than the work-injury insurance benefits under the Regulation (Article 66). Employer dissolved, bankrupt or unable to supply records: the diagnosis institution asks the health department where the employer is located to investigate (Diagnosis and Appraisal Measures, Article 25); when an enterprise goes bankrupt, the work-injury benefit costs the employer owes are set aside according to law (Regulation, Article 43; item 18 of the amending decision). The Law on the Prevention and Control of Occupational Diseases also provides that patients whose employer no longer exists, or whose employment relationship cannot be confirmed, may apply to the civil affairs department for medical assistance; this page has not checked the article number or the current wording.",
+      "zh": "未参保：由该用人单位按条例规定的项目和标准支付（条例第六十二条）。无营业执照或被吊销：由该单位给予一次性赔偿，不低于条例规定的工伤保险待遇（第六十六条）。单位已解散、破产或无法提供资料：诊断机构提请用人单位所在地卫健部门调查（办法第二十五条）；企业破产时依法拨付应由单位支付的工伤保险待遇费用（条例第四十三条，修改决定第十八项）。《职业病防治法》另有“用人单位已不存在或无法确认劳动关系的职业病病人可向民政部门申请医疗救助”的规定，本页尚未核对其条文序号和现行措辞"
      },
      "url": "https://www.gov.cn/gongbao/content/2011/content_1778064.htm",
      "last_checked": "2026-12-02"
@@ -48600,7 +48610,7 @@
     },
     {
      "step": {
-      "en": "Employer not insured: it pays the benefits itself on the Regulation's items and standards; unregistered or deregistered employers must pay lump-sum compensation not lower than those benefits; on bankruptcy, the benefits owed by the employer are paid out of the liquidation by law. The Occupational Disease Law has a social-assistance route via the civil-affairs department for patients whose employer no longer exists or whose labour relationship cannot be established (this page has not checked the article number).",
+      "en": "Employer not insured: it pays the benefits itself, by the items and standards of the Work-Injury Insurance Regulation; unregistered or deregistered employers must pay lump-sum compensation not lower than those benefits; on bankruptcy, the benefits owed by the employer are paid out of the liquidation by law. The Occupational Disease Law has a social-assistance route via the civil-affairs department for patients whose employer no longer exists or whose labour relationship cannot be established (this page has not checked the article number).",
       "zh": "用人单位未参加工伤保险：由该用人单位按条例规定的项目和标准支付费用（条例第六十二条）；单位无营业执照或被吊销、撤销登记的，由该单位给予一次性赔偿，不低于条例规定的待遇（第六十六条）；企业破产的，破产清算时依法拨付应由单位支付的工伤保险待遇费用（第四十三条）。单位已不存在又无法确认劳动关系的职业病病人，法律规定可向民政部门申请医疗救助和生活救助（条文序号本页没有核对）。"
      },
      "link": "https://www.gov.cn/gongbao/content/2011/content_1778064.htm"
@@ -48681,21 +48691,25 @@
    "help": [
     {
      "name": "12320 全国统一公共卫生公益服务电话（国家卫生健康委）",
+     "name_en": "12320: national public-health service line (National Health Commission)",
      "url": "https://www.gov.cn/gongbao/content/2021/content_5581062.htm",
      "note": "号码及责任单位见国办发〔2020〕53号附表“双号并行”第9项"
     },
     {
      "name": "12333 全国人力资源和社会保障服务电话（人社部）：工伤认定、劳动能力鉴定、待遇咨询与投诉",
+     "name_en": "12333: national human resources and social security service line (Ministry of Human Resources and Social Security): work-injury recognition, work-capacity appraisal, questions and complaints about benefits",
      "url": "https://www.gov.cn/gongbao/content/2021/content_5581062.htm",
      "note": "同上，第2项"
     },
     {
      "name": "12348 全国公共法律服务专用电话（司法部）：法律咨询与法律援助",
+     "name_en": "12348: national public legal-service line (Ministry of Justice): legal advice and legal aid",
      "url": "https://www.gov.cn/gongbao/content/2021/content_5581062.htm",
      "note": "同上，第1项"
     },
     {
      "name": "12350 全国统一安全生产举报投诉电话（应急管理部）",
+     "name_en": "12350: national line for reporting work-safety violations (Ministry of Emergency Management)",
      "url": "https://www.gov.cn/gongbao/content/2021/content_5581062.htm",
      "note": "同上，第10项；工作场所危害举报可能涉及卫健与应急部门，以当地为准"
     }
@@ -48732,14 +48746,14 @@
     },
     {
      "text": {
-      "en": "Being uninsured does not remove the route: the employer pays on the Regulation's standards, and unregistered employers owe lump-sum compensation.",
+      "en": "Being uninsured does not remove the route: the employer pays by the standards of the Work-Injury Insurance Regulation, and unregistered employers owe lump-sum compensation.",
       "zh": "未参保并不等于无路可走：条例规定应参保而未参保的，由用人单位按条例标准支付；无营业执照单位亦须一次性赔偿（第六十二、六十六条）。"
      },
      "src": 725
     },
     {
      "text": {
-      "en": "Diagnosed after leaving or retiring: the Regulation's deadlines run from the date of diagnosis or appraisal as an occupational disease, not from the date of leaving. Local practice on former workers varies; ask the local human resources and social security bureau.",
+      "en": "Diagnosed after leaving or retiring: the deadlines of the Work-Injury Insurance Regulation run from the date of diagnosis or appraisal as an occupational disease, not from the date of leaving. Local practice on former workers varies; ask the local human resources and social security bureau.",
       "zh": "离职、退休后确诊：条例第十七条的时限从“被诊断、鉴定为职业病之日”起算，而不是从离职日起算。对已离岗者的具体受理口径，地方做法不同，需向当地人社部门核实。"
      },
      "src": 726
@@ -49083,7 +49097,7 @@
   {
    "scope": "World",
    "measure": "deaths per year",
-   "value": "about 292,000 deaths from occupational carcinogens (cancer rows of Table 1 summed by D7 agent); of which asbestos about 209,500 (lung 177,614; mesothelioma 23,104; ovary 5,464; larynx 3,299) and silica 42,258, diesel exhaust 14,728",
+   "value": "about 292,000 deaths from occupational carcinogens (the cancer rows of Table 1, added up for this page); of which asbestos about 209,500 (lung 177,614; mesothelioma 23,104; ovary 5,464; larynx 3,299) and silica 42,258, diesel exhaust 14,728",
    "year": "2016",
    "covers": "WHO/ILO Joint Estimates, 14 carcinogen pairs and 19 risk factors in total (1.88 million work-related deaths from all 19 risk factors incl. injuries and lung disease). Silicosis and asbestosis (non-cancer) not included.",
    "status": "derived_by_us",
@@ -49093,7 +49107,7 @@
   {
    "scope": "World",
    "measure": "deaths per year",
-   "value": "1,879,890 (95% UR 1,835,140-1,924,640) deaths from all 19 occupational risk factors",
+   "value": "1,879,890 (95% uncertainty range 1,835,140-1,924,640) deaths from all 19 occupational risk factors",
    "year": "2016",
    "covers": "All work-related deaths in the WHO/ILO estimate (injuries, lung disease, long hours, carcinogens), not cancer only",
    "status": "usable_with_caveat",
@@ -50342,7 +50356,7 @@
   {
    "citation": "Global, regional and national burden of disease attributable to 19 selected occupational risk factors for 183 countries, 2000-2016: WHO/ILO Joint Estimates. Scand J Work Environ Health 2022 (doi 10.5271/sjweh.4001)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9045235/",
-   "locator": "Table 1, 2016 deaths columns, cancer rows summed by the D7 agent (asbestos 177,614+5,464+3,299+23,104; silica 42,258; diesel 14,728; arsenic 7,589; nickel 7,301; others)",
+   "locator": "Table 1, 2016 deaths columns, cancer rows added up for this page (asbestos 177,614+5,464+3,299+23,104; silica 42,258; diesel 14,728; arsenic 7,589; nickel 7,301; others)",
    "quote": null,
    "verified": true,
    "n": 149

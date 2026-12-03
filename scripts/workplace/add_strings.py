@@ -4,7 +4,8 @@
 
 strings.json is {"key": {"en": "...", "zh": "..."}, ...}. Every key must carry both
 languages and neither may be empty; the script refuses otherwise, and it refuses to
-leave i18n/workplace/en.json and zh.json with different keys.
+leave i18n/workplace/en.json and zh.json with different keys. The files of fr, es and ru
+(same keys as en, or fewer: a missing key shows the English string) are filled by the translators.
 """
 import json
 import os
