@@ -17,6 +17,7 @@ Labels sit in one column to the right of the body and are pushed apart so that
 no two overlap; check() raises if they ever do.
 """
 
+import os
 import unicodedata
 
 S = 0.72            # scale of the explorer's figure
@@ -70,7 +71,7 @@ ORGANS = [
 ]
 _TRACHEA = "M0 90V124M0 124L-12 136M0 124L12 136"
 
-# ---- where a mark sits (explorer coordinates; the viewer's right side where organs are paired) ----
+# ---- where a mark sits (the drawing's coordinates; the viewer's right side where organs are paired) ----
 ANCHORS = {
     "brain": (4, 15), "eye": (8, 37), "nose": (0, 45), "npx": (3, 52), "mouth": (0, 59), "saliv": (13, 60),
     "throat": (0, 68), "larynx": (0, 79), "thyroid": (8, 89), "lymph": (55, 112), "breast": (34, 124),
@@ -80,6 +81,43 @@ ANCHORS = {
     "anus": (0, 304), "vagina": (0, 299), "vulva": (0, 306), "penis": (0, 308), "testis": (7, 313),
     "blood": (33, 338), "bone": (31, 404),
 }
+# ---- the second drawing (body_shape2.py), shown to the site owner before it replaces the first ----
+NEW = os.environ.get("WORK_FIGURE") == "2"
+DOT = (6.2, 4)
+if NEW:
+    import body_shape2 as _B2
+    S, DOT = _B2.S, _B2.DOT
+    H_BODY = TOP + _B2.SOLE * S + 6
+    ORGANS, _TRACHEA, ANCHORS = _B2.ORGANS, _B2.TRACHEA, _B2.ANCHORS
+
+
+def _outline2():
+    """The whole silhouette as one path: the half of body_shape2, mirrored, joined at the crotch."""
+    d, stops = "M0 1", [(0, 1)]
+    for s in _B2.HALF:
+        d += "C%s" % " ".join(_n(v) for v in s)
+        stops.append((s[4], s[5]))
+    ex, ey = stops[-1]
+    d += "Q0 %s %s %s" % (_n(_B2.CROTCH), _n(-ex), _n(ey))
+    for k in range(len(_B2.HALF) - 1, -1, -1):
+        s, p = _B2.HALF[k], stops[k]
+        d += "C%s %s %s %s %s %s" % (_n(-s[2]), _n(s[3]), _n(-s[0]), _n(s[1]), _n(-p[0]), _n(p[1]))
+    return d + "Z"
+
+
+def _skin():
+    """The body without its organs."""
+    if not NEW:
+        return ('<path class="bf-skin" d="%s"/><path class="bf-skin" d="%s"/><path class="bf-skin" transform="scale(-1 1)" d="%s"/>'
+                % (_outline(), _ARM, _ARM))
+    out = ['<path class="bf-skin" d="%s"/><path class="bf-skin" transform="scale(-1 1)" d="%s"/><path class="bf-skin" d="%s"/>'
+           % (_B2.EAR, _B2.EAR, _outline2())]
+    for d, mirror in _B2.FORM:
+        p = '<path class="bf-form" d="%s"/>' % d
+        out.append(p + ('<g transform="scale(-1 1)">%s</g>' % p if mirror else ""))
+    return "".join(out)
+
+
 # anchors that light up an organ shape
 SHAPE = {"lung": "lung", "pleura": None, "liver": "liver", "stomach": "stomach", "bile": "bile", "panc": "panc",
          "kidney": "kidney", "colon": "colon", "rectum": "rectum", "bladder": "bladder", "brain": "brain",
@@ -280,12 +318,16 @@ def figure(marks, lang="en", title=""):
             lit[k] = m["level"]
     out = ['<svg class="bf" viewBox="0 0 %d %s" role="img" aria-label="%s" focusable="false">' % (W, _n(height), esc(title))]
     out.append('<g transform="translate(%d %d) scale(%s)">' % (CX, TOP, S))
-    out.append('<path class="bf-skin" d="%s"/><path class="bf-skin" d="%s"/><path class="bf-skin" transform="scale(-1 1)" d="%s"/>' % (_outline(), _ARM, _ARM))
-    out.append('<path class="bf-tube" stroke-width="5.4" d="%s"/>' % _TRACHEA)
+    out.append(_skin())
+    out.append('<path class="bf-tube" stroke-width="%s" d="%s"/>' % ("5" if NEW else "5.4", _TRACHEA))
     for key, kind, d, mirror in ORGANS:
         cls = "bf-o" + (" bf-on bf-%s" % lit[key] if key in lit else "")
         if kind == "f":
             p = '<path class="%s" d="%s"/>' % (cls, d)
+        elif NEW:               # a tube: its wall, then its inside
+            w = float(kind[1:])
+            p = ('<path class="%s bf-st" style="stroke-width:%s" d="%s"/><path class="bf-si%s" style="stroke-width:%s" d="%s"/>'
+                 % (cls, _n(w), d, cls[4:], _n(w - 2), d))
         else:
             p = '<path class="%s bf-st" stroke-width="%s" d="%s"/>' % (cls, kind[1:], d)
         out.append(p + ('<g transform="scale(-1 1)">%s</g>' % p if mirror else ""))
@@ -294,7 +336,7 @@ def figure(marks, lang="en", title=""):
     for m, (top, bot) in zip(marks, boxes):
         mx, my = xy(m["anchor"])
         ly = top + (F1 + 4) / 2
-        r = 6.2 if m["level"] != "agent" else 4
+        r = DOT[0] if m["level"] != "agent" else DOT[1]
         lines.append('<path class="bf-lead" d="M%s %sL%s %sH%s"/>' % (_n(mx), _n(my), _n(ELBOW), _n(ly), _n(LX - 5)))
         dots.append('<circle class="bf-dot bf-%s" cx="%s" cy="%s" r="%s"/>' % (m["level"], _n(mx), _n(my), _n(r)))
         line = " · ".join(m["names"])
