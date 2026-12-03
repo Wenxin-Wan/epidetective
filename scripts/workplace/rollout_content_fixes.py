@@ -14,6 +14,8 @@ radiology staff, "rubber cement" for rubber workers).
 Each removal is also a question for the research data: should the job have that link?
   - roofer, carpenter and joiner, firefighter (wildland fire): solar radiation
   - construction labourer: lead
+  (answered on 3 Dec 2026, see v12_links.py: roofer x solar radiation and construction labourer x lead
+  were added and their measures put back; the others stay out)
   - electrician: silica dust, and PCBs in old transformers and capacitors
 """
 import json
@@ -65,9 +67,8 @@ JOBS = {
     "asbestos-demolition": (["Wash off wet cement or mortar"],
                             "removed the wet-cement measure (no chromium-6 link on this job)."),
     "carpenter-joiner": (SUN, "removed three sun measures (no solar radiation link on this job)."),
-    "roofer": (SUN, "removed three sun measures (no solar radiation link on this job; open question whether roofers should carry that link)."),
-    "construction-labourer": (["The employer should find out before the job whether lead is in old paint", "No eating, drinking or smoking where lead dust is"],
-                              "removed two lead measures (no lead link on this job)."),
+    # roofer (sun) and construction-labourer (lead) were here; both links were added in v1.2 and the measures
+    # are back (scripts/workplace/v12_links.py)
     "electrician": (["Where there is a choice, use materials with little or no crystalline silica", "Do not cut, open or burn old transformers"],
                     "removed the silica-materials measure and the old-transformer (PCB) measure (no silica or PCB link on this job; "
                     "open question whether electricians should carry those links)."),

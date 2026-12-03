@@ -1,0 +1,39 @@
+{
+ "_about": "Independent check, 3 Dec 2026, of a link added after the first publication (see scripts/workplace/v12_links.py). The checker fetched each source again and looked for the quote and for reasons to refuse the link.",
+ "job": "roofer",
+ "items": [
+  {
+   "job": "roofer",
+   "agent": "Solar radiation",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40056460%20AND%20SRC:MED&resultType=core&format=json",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Farm hands, roofers, concrete placers, and other occupations within craft and related trades were among the highest exposed",
+     "locator": "Abstract, Results"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29603236%20AND%20SRC:MED&resultType=core&format=json",
+     "opened": true,
+     "supports": "yes",
+     "quote": "some of which are exposed at very high levels that is roofers 361.8 SED",
+     "locator": "Abstract"
+    }
+   ],
+   "issues": [
+    "Only the abstracts were read; the full texts are behind a paywall.",
+    "The Wurtz value is modelled and the abstract gives no figure for roofers; the Grandahl abstract does not say how many roofers were measured."
+   ]
+  }
+ ]
+}
