@@ -38,7 +38,7 @@ DLANGS = ("en", "zh")               # the languages the data carries text in
 NATIVE = ("fr", "es", "ru")         # rendered from the English data through the translation memory
 # functions that only pass a text on: a unit's "where" names the caller above them
 PASS_ON = {"T", "nm", "tm", "lose", "where", "en_only", "sentence", "jname", "aname", "cname", "short", "ag_short", "row_name",
-           "site_short", "site_label", "site_names", "ag_sites", "syn", "organ_name", "prev_note", "<lambda>", "<listcomp>", "<genexpr>", "<dictcomp>"}
+           "site_short", "site_label", "site_names", "help_name", "ag_sites", "syn", "organ_name", "prev_note", "<lambda>", "<listcomp>", "<genexpr>", "<dictcomp>"}
 # What is out once WORKPLACE_PUBLISHED is True: the hub, the job pages and the method page.
 # The agent pages, the cancers page, the clinician card and the patients page are not built until
 # they are redone in the second design; add their kinds here then ("agent", "cancers", "clinician", "patients").
@@ -58,6 +58,23 @@ JURS = ("eu", "us", "cn")
 
 class Missing(Exception):
     pass
+
+
+class Memory(dict):
+    """The translation memory of one language ({English text: translation}); it notes which entries the pages used,
+    so that the build can say which are left over from an earlier wording."""
+    def __init__(self, d=()):
+        super().__init__(d)
+        self.used = set()
+
+    def get(self, k, default=None):
+        if k in self:
+            self.used.add(k)
+        return super().get(k, default)
+
+    def __getitem__(self, k):
+        self.used.add(k)
+        return super().__getitem__(k)
 
 
 class Site:
@@ -415,7 +432,7 @@ def method_page(self):
     burden = []
     for b in self.wp["burden"]:
         burden.append('<tr><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s %s</td></tr>' % (
-            esc(T("th_scope")), esc(self.nm(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(b["year"]),
+            esc(T("th_scope")), esc(self.nm(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(self.tm(b["year"]) if re.search(r"[A-Za-z]{3}", str(b["year"])) else b["year"]),
             esc(T("th_source")), self.cites([b["src"]]) if b.get("src") else "",
             ('<span class="sub">%s</span>' % esc(T("bstat_" + b["status"]))) if b.get("status") and ("bstat_" + b["status"]) in self.w else ""))
     burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (

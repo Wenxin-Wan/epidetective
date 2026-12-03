@@ -49,8 +49,17 @@ def site_short(self, cid, sentence=False):
 def site_label(self, site):
     """The short name of a cancer site (an entry of BF.SITES) for the figure, in the page's language. One that is
     too wide for the label column even in small type (a long translation) is shown in English."""
-    n = site[2] if self.lang == "zh" else self.tm(site[1])
-    return n if BF.fits(n, self.lang) else site[1]
+    if self.lang == "zh":
+        return site[2]
+    short = FIG_SHORT.get(self.lang, {}).get(site[1])
+    n = self.mem.get(site[1]) if self.native and short else self.tm(site[1])
+    if n and BF.fits(n, self.lang):
+        return n
+    if short and BF.fits(short, self.lang):
+        return short
+    if self.native:
+        self.lose(site[1], "data")           # no name that fits: reported like any missing translation
+    return site[1]
 
 
 def site_names(self, cids):
@@ -73,7 +82,7 @@ def syn(self, j, n=None, keep=False):
         if n is not None and len(out) >= n:
             break
         t = self.tm(x)
-        if keep or t.lower() != own:
+        if (keep or t.lower() != own) and t.lower() not in [o.lower() for o in out]:    # two English names can share one translation
             out.append(t)
     return out
 
@@ -81,13 +90,19 @@ def syn(self, j, n=None, keep=False):
 def broad(self, anchor):
     """The one label of an anchor that carries several sites (BF.BROAD), in the page's language."""
     en, zh = BF.BROAD[anchor]
-    return zh if self.lang == "zh" else self.tm(en)
+    if self.lang == "zh":
+        return zh
+    short = FIG_SHORT.get(self.lang, {}).get(en)
+    n = self.mem.get(en) if self.native and short else self.tm(en)
+    return n if n and (BF.fits(n, self.lang) or not short) else short
 
 
 def is_job_row(m):
     return m["types"][0] == "iarc_occupation"
 
 
+FIG_SHORT = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                       "research", "workplace", "translations", "figure-labels.json"), encoding="utf-8"))
 UNREAD = re.compile(r"not (reachable|verified|read)|unverified", re.I)
 PREV_ZH = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
                                       "research", "workplace", "prev-notes-zh.json"), encoding="utf-8"))

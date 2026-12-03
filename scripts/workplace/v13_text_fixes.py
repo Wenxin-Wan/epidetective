@@ -10,6 +10,7 @@ source, visible on the live pages:
     a researcher's note; they now have an English text and a Chinese text
   - research shorthand shown to readers ("D3", "in this batch", "the explorer", "summed by D7 agent")
   - a task name that carried "(added by D3)"
+  - the four national help lines for China had a Chinese name only; they now have an English name too
   - job names in the search list that were cut short or not understandable
 """
 import json
@@ -25,7 +26,7 @@ COVERS_EN = [
     "A worker who “has an occupational disease” must be recognised as having a work injury (Work-Injury Insurance Regulation, Article 14(4)); the social-insurance department does not investigate again an occupational disease diagnosis certificate obtained according to law (Regulation, Article 19; Recognition Measures, Article 13).",
     "Ten disability grades (grade 1 is the most severe) and three grades of loss of self-care; the employer, the worker or a close relative applies to the work-capacity appraisal committee of the city divided into districts (Work-Injury Insurance Regulation, Articles 21 to 29).",
     "Work-injury medical care, unchanged pay and benefits during the paid treatment period, assistive devices, a lump-sum disability payment (27 months of the worker’s own pay for grade 1, down to 7 months for grade 10), a disability allowance, a lump-sum death benefit (20 times the national per-person disposable income of urban residents in the previous year), and others (Work-Injury Insurance Regulation, Articles 30 to 41). Exact amounts follow the rules of the pooling area.",
-    "Employer not insured: the employer pays, by the items and standards of the Work-Injury Insurance Regulation (Article 62). No business licence, or licence revoked: the unit pays a one-off compensation not lower than the work-injury insurance benefits under the Regulation (Article 66). Employer dissolved, bankrupt or unable to supply records: the diagnosis institution asks the health department where the employer is located to investigate (Diagnosis and Appraisal Measures, Article 25); when an enterprise goes bankrupt, the work-injury benefit costs the employer owes are set aside according to law (Regulation, Article 43; item 18 of the amending decision). The Law on the Prevention and Control of Occupational Diseases also provides that patients whose employer no longer exists, or whose employment relationship cannot be confirmed, may apply to the civil affairs department for medical assistance; this page has not checked the article number or the current wording.",
+    "Employer not insured: the employer pays, by the items and standards of the Work-Injury Insurance Regulation (Article 62). No business licence, or licence revoked: that employer pays a one-off compensation not lower than the work-injury insurance benefits under the Regulation (Article 66). Employer dissolved, bankrupt or unable to supply records: the diagnosis institution asks the health department where the employer is located to investigate (Diagnosis and Appraisal Measures, Article 25); when an enterprise goes bankrupt, the work-injury benefit costs the employer owes are set aside according to law (Regulation, Article 43; item 18 of the amending decision). The Law on the Prevention and Control of Occupational Diseases also provides that patients whose employer no longer exists, or whose employment relationship cannot be confirmed, may apply to the civil affairs department for medical assistance; this page has not checked the article number or the current wording.",
 ]
 NOTE_ZH = ("条文序号和现行措辞未能核对原文", "本页尚未核对其条文序号和现行措辞")
 
@@ -82,6 +83,14 @@ TEXTS = [
      "1,879,890 (95% UR 1,835,140-1,924,640) deaths", "1,879,890 (95% uncertainty range 1,835,140-1,924,640) deaths", None, None),
 ]
 
+# China: the four national help lines had a Chinese name only (text before the first bracket of the Chinese name)
+HELP_EN = {
+    "12320": "12320: national public-health service line (National Health Commission)",
+    "12333": "12333: national human resources and social security service line (Ministry of Human Resources and Social Security): work-injury recognition, work-capacity appraisal, questions and complaints about benefits",
+    "12348": "12348: national public legal-service line (Ministry of Justice): legal advice and legal aid",
+    "12350": "12350: national line for reporting work-safety violations (Ministry of Emergency Management)",
+}
+
 # search names of jobs: (job id, old, new or None to take it out)
 SYNONYMS = [
     ("dry-cleaner", "laundry and dry cleaning worke", "laundry and dry cleaning worker"),
@@ -137,9 +146,14 @@ def main():
         if p.get("covers") != en:
             p["covers"] = en
             n += 1
+    for h in d.get("where_to_get_help", []):
+        en = HELP_EN.get(h["name"][:5])
+        if en and h.get("name_en") != en:
+            h["name_en"] = en
+            n += 1
     if n:
         dump(path, d, style)
-        done.append("%d programme lines for China now in English and Chinese" % n)
+        done.append("%d programme lines and help lines for China now in English and Chinese" % n)
 
     # 2. research shorthand in texts that readers see
     n = 0

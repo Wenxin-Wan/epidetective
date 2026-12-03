@@ -51,6 +51,7 @@ ATLAS_URL = "https://epidetective.com/exposure-atlas/"
 # (a missing key shows the English string) and their data text comes from the translation memory
 # research/workplace/translations/<lang>.json, {English text: translation} (a missing text shows English).
 # WORK_TM_EXPORT=<dir> writes <dir>/units.json, what is still to translate; WORK_TM_STRICT=1 fails the build while any is.
+# WORK_TM_PRUNE=1 removes from the memory the entries no page uses (left over when an English text changes).
 WORKPLACE_PUBLISHED = True
 WORKPLACE_LANGS = ("en", "zh", "fr", "es", "ru")
 WORKPLACE_NATIVE = ("fr", "es", "ru")
@@ -1001,7 +1002,7 @@ def write_robots():
         fh.write("\n".join(lines) + "\n")
 
 
-def report_translations(units):
+def report_translations(units, memory=None):
     """What fr, es and ru asked for and did not find (see site_pages.Site.lose): one line per language; with
     WORK_TM_EXPORT=<dir> the list for the translators in <dir>/units.json; with WORK_TM_STRICT=1 the build fails."""
     rows = sorted(units.values(), key=lambda u: (u["kind"] != "ui", u["where"], u["en"]))
@@ -1019,6 +1020,14 @@ def report_translations(units):
         lost = [u for u in rows if l in u["langs"]]
         print("workplace %s: %d texts not translated yet (shown in English)" % (l, len(lost)))
         short += ["%s: %s %r" % (l, u["kind"], (u["key"] or u["en"])[:90]) for u in lost[:20]]
+    for l, mem in sorted((memory or {}).items()):
+        # entries no page asked for: left over from an English text that has since changed
+        idle = sorted(set(mem) - mem.used)
+        if idle:
+            print("translation memory %s: %d entries no page uses%s" % (l, len(idle), "" if os.environ.get("WORK_TM_PRUNE") else " (WORK_TM_PRUNE=1 removes them)"))
+            if os.environ.get("WORK_TM_PRUNE"):
+                with open(os.path.join(WORKPLACE_MEMORY, "%s.json" % l), "w", encoding="utf-8") as fh:
+                    fh.write(json.dumps({k: mem[k] for k in sorted(mem) if k in mem.used}, ensure_ascii=False, indent=1) + "\n")
     if os.environ.get("WORK_TM_STRICT") and short:
         raise SystemExit("WORK_TM_STRICT: texts without a translation (up to 20 per language):\n  " + "\n  ".join(short))
 
@@ -1105,7 +1114,7 @@ def main():
     wmem = {}
     for l in WORKPLACE_NATIVE:
         with open(os.path.join(WORKPLACE_MEMORY, "%s.json" % l), encoding="utf-8") as fh:
-            wmem[l] = json.load(fh)
+            wmem[l] = site_pages.Memory(json.load(fh))
         wprob += ["translation memory %s: empty entry for %r" % (l, k[:60]) for k, v in wmem[l].items() if not str(v).strip()]
     wunits = {}
     if wprob:
@@ -1305,7 +1314,7 @@ def main():
 
     write_sitemap(posts, wp_urls if WORKPLACE_PUBLISHED else ())
     write_robots()
-    report_translations(wunits)
+    report_translations(wunits, wmem)
 
     print("Built %d pages across %d languages:" % (len(written), len(LANGS)))
     for w in written:

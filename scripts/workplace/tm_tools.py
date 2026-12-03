@@ -12,8 +12,11 @@ for a translator, check what comes back, and file it.
   python3 scripts/workplace/tm_tools.py check  <dir> <lang>
         compares <dir>/<lang>/b001.json ... ({"id": "translation"}) with the batches: every id answered,
         placeholders, tags, numbers and addresses kept; prints the problems
-  python3 scripts/workplace/tm_tools.py merge  <units.json> <dir> <lang>
-        files the checked translations into the two files the build reads
+  python3 scripts/workplace/tm_tools.py merge  <units.json> <dir> <lang> [--names]
+        files the checked translations into the two files the build reads; --names for a batch of official
+        names, where a text may stay the same as the English
+  python3 scripts/workplace/tm_tools.py audit  <lang>
+        checks the two files as they stand in the repository, after corrections made by hand
   python3 scripts/workplace/tm_tools.py review <units.json> <dir> <lang> [parts]
         writes <dir>/review/<lang>-1.json ... for a second reader: every sentence put together by the pages,
         all text on rules, rights and recognition, and every fifth protective measure, as {"id", "en", "tr"}
@@ -187,11 +190,15 @@ def check(out, lang, quiet=False):
     return bad, missing
 
 
-def merge(units_path, out, lang):
+NAME_ONLY = ("same as the English", "no Cyrillic letters")
+
+
+def merge(units_path, out, lang, names=False):
+    """names: the batch holds official names, which may stay as they are in the English."""
     units = load(units_path)
     got = answers(out, lang)
     bad, _missing = check(out, lang, quiet=True)
-    skip = {b[1] for b in bad}
+    skip = {b[1] for b in bad if not (names and b[2] in NAME_ONLY)}
     ui_path = os.path.join(ROOT, "i18n", "workplace", lang + ".json")
     tm_path = os.path.join(ROOT, "research", "workplace", "translations", lang + ".json")
     ui = load(ui_path) if os.path.exists(ui_path) else {}
@@ -209,6 +216,23 @@ def merge(units_path, out, lang):
     dump(ui_path, ui)
     dump(tm_path, dict(sorted(tm.items())))
     print("%s: %d filed (%d interface strings, %d texts in the memory); %d left out for problems" % (lang, n, len(ui), len(tm), len(skip)))
+
+
+def audit(lang):
+    """The two files the build reads, as they stand: every translation against its English."""
+    en_ui = load(os.path.join(ROOT, "i18n", "workplace", "en.json"))
+    ui = load(os.path.join(ROOT, "i18n", "workplace", lang + ".json"))
+    tm = load(os.path.join(ROOT, "research", "workplace", "translations", lang + ".json"))
+    bad = []
+    for k, tr in ui.items():
+        bad += [("string " + k, p) for p in problems(en_ui.get(k, ""), tr, lang)]
+    for en, tr in tm.items():
+        bad += [(en[:70], p) for p in problems(en, tr, lang) if p not in NAME_ONLY]
+    for b in bad:
+        print("%s  | %s" % (b[1], b[0]))
+    print("%s: %d interface strings (%d of %d keys), %d texts in the memory, %d problems" % (
+        lang, len(ui), len(set(ui) & set(en_ui)), len(en_ui), len(tm), len(bad)))
+    return bad
 
 
 LEGAL = ("rules", "pat_route", "route_steps", "rec_cell", "rights", "recognition")
@@ -240,8 +264,10 @@ if __name__ == "__main__":
         split(a[1], a[2], opt.get("--glossary"), int(opt.get("--chars", 7000)))
     elif len(a) == 3 and a[0] == "check":
         sys.exit(1 if check(a[1], a[2])[0] else 0)
-    elif len(a) == 4 and a[0] == "merge":
-        merge(a[1], a[2], a[3])
+    elif len(a) in (4, 5) and a[0] == "merge" and a[4:] in ([], ["--names"]):
+        merge(a[1], a[2], a[3], names=len(a) == 5)
+    elif len(a) == 2 and a[0] == "audit":
+        sys.exit(1 if audit(a[1]) else 0)
     elif len(a) in (4, 5) and a[0] == "review":
         review(a[1], a[2], a[3], int(a[4]) if len(a) == 5 else 2)
     else:

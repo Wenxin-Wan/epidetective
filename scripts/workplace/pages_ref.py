@@ -220,13 +220,13 @@ def pat_route(self):
             if r["programmes"]:
                 part.append('<details class="j2-ev rf-more"><summary>%s</summary><p class="sub">%s</p><ul>%s</ul></details>' % (T("pw_programmes"), T("pw_amounts_note"), "".join(
                     "<li><b>%s</b>%s%s</li>" % (
-                        (('<a href="%s" rel="noopener">%s</a>' % (esc(p["url"]), self.en_only(p["name"], memory=False))) if p.get("url") else self.en_only(p["name"], memory=False)),
+                        (('<a href="%s" rel="noopener">%s</a>' % (esc(p["url"]), self.en_only(p["name"], memory=True))) if p.get("url") else self.en_only(p["name"], memory=True)),
                         (" &mdash; " + self.en_only(p["who"])) if self.nm(p["who"]) else "",
                         ('<br><span class="sub">%s</span>' % self.en_only({"en": p["covers"].get("en"), "zh": p["covers"].get("zh")})) if p["covers"].get("en") or p["covers"].get("zh") else "")
                     for p in r["programmes"])))
             if r["help"]:
                 part.append('<details class="j2-ev rf-more"><summary>%s</summary><ul>%s</ul></details>' % (T("pw_help"), "".join(
-                    '<li><a href="%s" rel="noopener">%s</a></li>' % (esc(h["url"]), esc(h["name"])) if h.get("url") else "<li>%s</li>" % esc(h["name"]) for h in r["help"])))
+                    '<li><a href="%s" rel="noopener">%s</a></li>' % (esc(h["url"]), esc(self.help_name(h))) if h.get("url") else "<li>%s</li>" % esc(self.help_name(h)) for h in r["help"])))
             if jur == "cn":
                 part.append('<p class="sub">%s</p>' % T("help_cn_hotline"))
             part.append('<p class="sub">%s %s</p>' % (T("last_checked"), esc(r["last_checked"] or "")))
@@ -234,6 +234,13 @@ def pat_route(self):
         secs.append('<div class="jur-sec" data-jur="%s">%s</div>' % (key, "".join(body) or "<p>%s</p>" % T("pw_none")))
     secs.append('<div class="jur-sec" data-jur="other">%s</div>' % self.jur_other())
     return "".join(secs)
+
+
+def help_name(self, h):
+    """The name of a help line or body: its own name on Chinese pages, the English name (translated) elsewhere."""
+    if self.lang == "zh":
+        return h["name"]
+    return self.tm(h.get("name_en") or h["name"])
 
 
 def pat_tool(self):
@@ -297,5 +304,5 @@ def patients_page2(self):
 
 
 def attach(Site):
-    for f in (hero_ref, site_map, jobs_html, route_steps, cancers_page2, inf_sentence, clinician_page2, pat_route, pat_tool, patients_page2):
+    for f in (hero_ref, site_map, jobs_html, route_steps, cancers_page2, inf_sentence, clinician_page2, pat_route, help_name, pat_tool, patients_page2):
         setattr(Site, f.__name__, f)
