@@ -1,8 +1,7 @@
-"""The body figure of a job page: a static SVG drawn at build time.
+"""The body figure of a job page: a static SVG drawn at build time, so it reads with JavaScript off and prints.
 
-The outline and the organ shapes are those of the Cancer Evidence Explorer
-(figureSVG in cancer-evidence-explorer/index.html), ported from JavaScript and drawn
-without script, so the figure reads with JavaScript off and prints.
+The body itself (outline, form lines, organ shapes and where a mark sits) is in body_shape.py: a person standing in
+the anatomical position, with true proportions.
 
 figure(marks, lang) -> (svg text, [(anchor, label)] in reading order)
 
@@ -17,102 +16,42 @@ Labels sit in one column to the right of the body and are pushed apart so that
 no two overlap; check() raises if they ever do.
 """
 
-import os
 import unicodedata
 
-S = 0.72            # scale of the explorer's figure
-CX, TOP = 80, 8     # where the figure's x=0, y=0 land in the viewBox
-W = 352             # viewBox width; the label column starts at LX
+import body_shape as _B
+
+S = _B.S                    # scale of the drawing to the viewBox
+CX, TOP = 80, 8             # where the drawing's x=0, y=0 land in the viewBox
+W = 352                     # viewBox width; the label column starts at LX
 LX, ELBOW = 170, 158
-H_BODY = TOP + 481 * S + 6
-
-# ---- the outline, mirrored from one side (explorer) ----
-_R = [[11, 1, 22, 11, 22, 26], [22, 38, 20, 44, 17, 50], [15, 56, 12, 60, 9, 62], [10.5, 64, 11, 66, 11, 70], [11, 74, 11, 77, 11, 81],
-      [14, 86, 38, 86, 52, 91], [62, 93, 68, 97, 70, 105], [68, 112, 58, 118, 53, 128], [52, 142, 51, 152, 49, 164], [48, 182, 41, 196, 39, 214],
-      [38, 236, 54, 254, 53, 278], [53, 300, 53, 320, 50, 342], [48, 360, 45, 372, 44, 388], [44, 402, 48, 410, 46, 424], [45, 436, 40, 444, 37, 452],
-      [36, 462, 46, 466, 47, 474], [47, 480, 28, 481, 24, 476], [22, 466, 24, 458, 25, 452], [24, 440, 21, 430, 22, 418], [23, 404, 19, 396, 20, 386], [20, 358, 11, 340, 9, 318]]
-_ARM = ("M60 90C70 89 78 97 80 110C82 134 85 160 86 186C88 210 93 236 95 258C96 268 100 278 100 294C100 306 95 312 91 309"
-        "C87 306 87 296 85 286C83 268 78 238 74 214C72 200 72 190 72 184C70 160 64 136 60 118C58 108 57 98 60 90Z")
-
-
-def _outline():
-    d, stops = "M0 1", [(0, 1)]
-    for s in _R:
-        d += "C%s" % " ".join(_n(v) for v in s)
-        stops.append((s[4], s[5]))
-    ex, ey = stops[-1]
-    d += "Q0 %s %s %s" % (_n(ey - 20), _n(-ex), _n(ey))
-    for k in range(len(_R) - 1, -1, -1):
-        s, p = _R[k], stops[k]
-        d += "C%s %s %s %s %s %s" % (_n(-s[2]), _n(s[3]), _n(-s[0]), _n(s[1]), _n(-p[0]), _n(p[1]))
-    return d + "Z"
+H_BODY = TOP + _B.SOLE * S + 6
+DOT = _B.DOT                # radius of a mark: the job itself, an agent in the job
+ORGANS, _TRACHEA, ANCHORS = _B.ORGANS, _B.TRACHEA, _B.ANCHORS
 
 
 def _n(v):
     return ("%.1f" % v).rstrip("0").rstrip(".")
 
 
-# ---- organ shapes (explorer); the key is what a mark's anchor may light up ----
-# (key, kind, path, mirrored): kind "f" a filled shape, "s" a stroked tube with its width
-ORGANS = [
-    ("kidney", "f", "M37 214C32 208 26 212 26 224C26 238 32 245 36 241C40 236 41 220 37 214Z", True),
-    ("colon", "s7", "M-34 266L-34 245Q-34 237 -26 237L26 237Q34 237 34 245L34 266Q34 278 22 281Q10 284 6 292", False),
-    ("rectum", "s5.5", "M6 288C3 294 1 298 0 303", False),
-    ("panc", "f", "M-10 216C-2 210 14 212 30 220C33 224 29 228 23 227C10 226 -2 228 -10 223Z", False),
-    ("liver", "f", "M-45 176C-30 172 -8 174 10 184C6 198 -8 208 -26 207C-40 205 -49 192 -45 176Z", False),
-    ("bile", "f", "M-14 202C-18 206 -17 214 -12 215C-8 215 -7 208 -10 202Z", False),
-    ("stomach", "f", "M12 178C26 172 40 182 38 202C36 218 20 222 12 214C8 208 18 204 17 196C16 190 8 190 12 178Z", False),
-    ("eso", "s3.2", "M2 92C3 128 8 160 12 184", False),
-    ("lung", "f", "M-6 108C-20 100 -40 112 -43 142C-45 162 -38 174 -24 172C-12 170 -7 158 -6 140Z", False),
-    ("lung", "f", "M6 108C20 100 40 112 43 142C45 162 38 174 24 172C14 170 9 166 8 160C14 152 12 136 6 130Z", False),
-    ("thyroid", "f", "M-12 86C-12 83 -6 83 -3 87L3 87C6 83 12 83 12 86C13 92 9 96 6 95C3 94 2 91 0 91C-2 91 -3 94 -6 95C-9 96 -13 92 -12 86Z", False),
-    ("brain", "f", "M-15 20C-16 9 -8 4 0 4C8 4 16 9 15 20C15 25 8 28 0 28C-8 28 -15 25 -15 20Z", False),
-    ("bladder", "f", "M-9 272C-9 266 9 266 9 272C9 282 4 288 0 288C-4 288 -9 282 -9 272Z", False),
-]
-_TRACHEA = "M0 90V124M0 124L-12 136M0 124L12 136"
-
-# ---- where a mark sits (the drawing's coordinates; the viewer's right side where organs are paired) ----
-ANCHORS = {
-    "brain": (4, 15), "eye": (8, 37), "nose": (0, 45), "npx": (3, 52), "mouth": (0, 59), "saliv": (13, 60),
-    "throat": (0, 68), "larynx": (0, 79), "thyroid": (8, 89), "lymph": (55, 112), "breast": (34, 124),
-    "eso": (5, 126), "lung": (25, 142), "pleura": (42, 152), "liver": (-18, 190), "stomach": (27, 196),
-    "bile": (-12, 208), "panc": (16, 219), "kidney": (33, 226), "skin": (84, 204), "colon": (34, 256),
-    "ovary": (19, 268), "bladder": (0, 277), "cervix": (0, 290), "prostate": (0, 291), "rectum": (3, 297),
-    "anus": (0, 304), "vagina": (0, 299), "vulva": (0, 306), "penis": (0, 308), "testis": (7, 313),
-    "blood": (33, 338), "bone": (31, 404),
-}
-# ---- the second drawing (body_shape2.py), shown to the site owner before it replaces the first ----
-NEW = os.environ.get("WORK_FIGURE") == "2"
-DOT = (6.2, 4)
-if NEW:
-    import body_shape2 as _B2
-    S, DOT = _B2.S, _B2.DOT
-    H_BODY = TOP + _B2.SOLE * S + 6
-    ORGANS, _TRACHEA, ANCHORS = _B2.ORGANS, _B2.TRACHEA, _B2.ANCHORS
-
-
-def _outline2():
-    """The whole silhouette as one path: the half of body_shape2, mirrored, joined at the crotch."""
+def _outline():
+    """The whole silhouette as one path: the half in body_shape.py, mirrored, joined at the crotch."""
     d, stops = "M0 1", [(0, 1)]
-    for s in _B2.HALF:
+    for s in _B.HALF:
         d += "C%s" % " ".join(_n(v) for v in s)
         stops.append((s[4], s[5]))
     ex, ey = stops[-1]
-    d += "Q0 %s %s %s" % (_n(_B2.CROTCH), _n(-ex), _n(ey))
-    for k in range(len(_B2.HALF) - 1, -1, -1):
-        s, p = _B2.HALF[k], stops[k]
+    d += "Q0 %s %s %s" % (_n(_B.CROTCH), _n(-ex), _n(ey))
+    for k in range(len(_B.HALF) - 1, -1, -1):
+        s, p = _B.HALF[k], stops[k]
         d += "C%s %s %s %s %s %s" % (_n(-s[2]), _n(s[3]), _n(-s[0]), _n(s[1]), _n(-p[0]), _n(p[1]))
     return d + "Z"
 
 
 def _skin():
-    """The body without its organs."""
-    if not NEW:
-        return ('<path class="bf-skin" d="%s"/><path class="bf-skin" d="%s"/><path class="bf-skin" transform="scale(-1 1)" d="%s"/>'
-                % (_outline(), _ARM, _ARM))
+    """The body without its organs: the ears, the silhouette, then the form lines."""
     out = ['<path class="bf-skin" d="%s"/><path class="bf-skin" transform="scale(-1 1)" d="%s"/><path class="bf-skin" d="%s"/>'
-           % (_B2.EAR, _B2.EAR, _outline2())]
-    for d, mirror in _B2.FORM:
+           % (_B.EAR, _B.EAR, _outline())]
+    for d, mirror in _B.FORM:
         p = '<path class="bf-form" d="%s"/>' % d
         out.append(p + ('<g transform="scale(-1 1)">%s</g>' % p if mirror else ""))
     return "".join(out)
@@ -319,17 +258,15 @@ def figure(marks, lang="en", title=""):
     out = ['<svg class="bf" viewBox="0 0 %d %s" role="img" aria-label="%s" focusable="false">' % (W, _n(height), esc(title))]
     out.append('<g transform="translate(%d %d) scale(%s)">' % (CX, TOP, S))
     out.append(_skin())
-    out.append('<path class="bf-tube" stroke-width="%s" d="%s"/>' % ("5" if NEW else "5.4", _TRACHEA))
+    out.append('<path class="bf-tube" stroke-width="5" d="%s"/>' % _TRACHEA)
     for key, kind, d, mirror in ORGANS:
         cls = "bf-o" + (" bf-on bf-%s" % lit[key] if key in lit else "")
         if kind == "f":
             p = '<path class="%s" d="%s"/>' % (cls, d)
-        elif NEW:               # a tube: its wall, then its inside
+        else:                   # a tube: its wall, then its inside
             w = float(kind[1:])
             p = ('<path class="%s bf-st" style="stroke-width:%s" d="%s"/><path class="bf-si%s" style="stroke-width:%s" d="%s"/>'
                  % (cls, _n(w), d, cls[4:], _n(w - 2), d))
-        else:
-            p = '<path class="%s bf-st" stroke-width="%s" d="%s"/>' % (cls, kind[1:], d)
         out.append(p + ('<g transform="scale(-1 1)">%s</g>' % p if mirror else ""))
     out.append("</g>")
     lines, dots, labels = [], [], []
