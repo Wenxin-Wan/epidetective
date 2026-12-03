@@ -1,11 +1,11 @@
-"""Pages of the Work and cancer section (en and zh), rendered for build_site.py.
+"""Pages of the Work and cancer section (en, zh, fr, es, ru), rendered for build_site.py.
 
 build_site.py calls `render_all(H, wp, wstr, main_d, lang, published)` once per
 language and writes what comes back; nothing here touches the disk except reading
 the templates. H is a dict of the build's helpers (see build_site.py): url helpers,
 tool_link, esc, plain, swatch, group_code, vol_text, fill, LOGO, constants.
 
-Page map (the same slugs in both languages; zh under /zh/):
+Page map (the same slugs in every language; the others under /zh/, /fr/ ...):
     work.html                      hub (templates/work-hub.html)
     work/<job-id>.html             job page
     work/agent/<slug>.html         agent page
@@ -14,11 +14,18 @@ Page map (the same slugs in both languages; zh under /zh/):
     work/patients.html             private list for the doctor + pathways
     work/method.html               method, sources, versions, terms, privacy, citation
 Everything stays noindex until WORKPLACE_PUBLISHED is True (see build_site.py).
+
+Text in fr, es and ru has three sources (see Site.T, Site.nm, Site.sentence): interface strings in
+i18n/workplace/<lang>.json; a translation memory for data text, {English text: translation}, in
+research/workplace/translations/<lang>.json; and whole sentences, which are assembled in English
+and looked up finished in the same memory. Anything missing stays English and is collected as a unit
+(see Site.lose), which build_site.py counts, exports (WORK_TM_EXPORT) or refuses (WORK_TM_STRICT).
 """
 import json
 import os
 import posixpath
 import re
+import sys
 
 import pages_agent
 import pages_ref
@@ -26,7 +33,12 @@ import pages_v2
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TPL = os.path.join(HERE, "templates")
-WLANGS = ("en", "zh")
+WLANGS = ("en", "zh", "fr", "es", "ru")
+DLANGS = ("en", "zh")               # the languages the data carries text in
+NATIVE = ("fr", "es", "ru")         # rendered from the English data through the translation memory
+# functions that only pass a text on: a unit's "where" names the caller above them
+PASS_ON = {"T", "nm", "tm", "lose", "where", "en_only", "sentence", "jname", "aname", "cname", "short", "ag_short", "row_name",
+           "site_short", "site_label", "site_names", "ag_sites", "syn", "organ_name", "prev_note", "<lambda>", "<listcomp>", "<genexpr>", "<dictcomp>"}
 # What is out once WORKPLACE_PUBLISHED is True: the hub, the job pages and the method page.
 # The agent pages, the cancers page, the clinician card and the patients page are not built until
 # they are redone in the second design; add their kinds here then ("agent", "cancers", "clinician", "patients").
@@ -48,9 +60,15 @@ class Missing(Exception):
 
 
 class Site:
-    def __init__(self, H, wp, wstr, main_d, lang, published):
-        self.H, self.wp, self.w, self.d, self.lang, self.published = H, wp, wstr[lang], main_d[lang], lang, published
+    def __init__(self, H, wp, wstr, main_d, lang, published, mem=None, units=None):
+        self.H, self.wp, self.d, self.lang, self.published = H, wp, main_d[lang], lang, published
         self.wstr, self.main_d = wstr, main_d
+        self.native = lang in NATIVE
+        # fr, es and ru: the English strings, overridden by the keys their file has
+        self.w = dict(wstr["en"], **wstr[lang]) if self.native else wstr[lang]
+        self.mem = (mem or {}).get(lang) or {}      # English text -> translation
+        self.units = units if units is not None else {}   # shared by the languages: what was asked for and not found
+        self.cur = ""                                # path of the page being made, for the units' "where"
         self.esc = H["esc"]
         self.missing = set()
         self.jobs = {j["id"]: j for j in wp["jobs"]}
@@ -68,26 +86,80 @@ class Site:
             self.missing.add(key)
             return "[" + key + "]"
         s = self.w[key]
+        if self.native and key not in self.wstr[self.lang]:
+            self.lose(s, "ui", key)
         for k, v in kw.items():
             s = s.replace("{" + k + "}", str(v))
         return s
 
+    def where(self):
+        f = sys._getframe(1)
+        while f and f.f_code.co_name in PASS_ON:
+            f = f.f_back
+        return "%s %s" % (self.cur, f.f_code.co_name if f else "")
+
+    def lose(self, en, kind, key=""):
+        """Note that fr/es/ru asked for this English text (an interface string by its key) and did not find it."""
+        u = self.units.setdefault((kind == "ui", key or en), {"en": en, "kind": kind, "key": key, "where": self.where(), "langs": []})
+        if self.lang not in u["langs"]:
+            u["langs"].append(self.lang)
+
+    def tm(self, en, kind="data"):
+        """An English text in the page's language through the translation memory; the English itself if it is not there."""
+        if not self.native or not en:
+            return en
+        t = self.mem.get(en)
+        if t:
+            return t
+        self.lose(en, kind)
+        return en
+
+    def in_english(self, fn, *a, **kw):
+        """fn(*a, **kw) with this Site switched to English (strings, data text, names, list joins)."""
+        keep = self.lang, self.d, self.w, self.native
+        self.lang, self.d, self.w, self.native = "en", self.main_d["en"], self.wstr["en"], False
+        try:
+            return fn(*a, **kw)
+        finally:
+            self.lang, self.d, self.w, self.native = keep
+
+    def sentence(self, fn, *a, **kw):
+        """A sentence put together from a template and names. en and zh: fn as it is. fr, es and ru need articles,
+        gender and case, so the sentence is assembled in English and the finished text looked up in the memory."""
+        if not self.native:
+            return fn(*a, **kw)
+        return self.tm(self.in_english(fn, *a, **kw), "sentence")
+
     def nm(self, x):
-        """A {en, zh} value in the page's language, falling back to English."""
+        """A {en, zh} value in the page's language; fr, es and ru take the English text through the memory."""
         if x is None:
             return ""
         if isinstance(x, str):
-            return x
-        return x.get(self.lang) or x.get("en") or ""
+            return self.tm(x)
+        return x.get(self.lang) or self.tm(x.get("en") or "")
 
-    def en_only(self, x):
-        """A string that exists only in English on a zh page: marked lang=en."""
+    def en_only(self, x, memory=None):
+        """Text that exists in English (and zh) only, marked lang=en where it stays English. fr, es and ru translate it
+        through the memory if it is data text (a {en, zh} value, or memory=True) and leave it if it is a title or a
+        quotation (a string, or memory=False)."""
         if isinstance(x, dict):
             v = x.get(self.lang)
             if v:
                 return self.esc(v)
             x = x.get("en") or ""
+            memory = True if memory is None else memory
+        if memory and self.native and x:
+            if self.mem.get(x):
+                return self.esc(self.mem[x])
+            self.lose(x, "data")
         return ('<span lang="en">%s</span>' % self.esc(x)) if (self.lang != "en" and x) else self.esc(x)
+
+    def num(self, n):
+        """A whole number with the thousands separator of the page's language."""
+        return format(n, ",").replace(",", {"fr": "\u202f", "es": "\u00a0", "ru": "\u00a0"}.get(self.lang, ","))
+
+    def colon(self):
+        return " : " if self.lang == "fr" else ": "
 
     @property
     def rr(self):                       # path from this page to the language root
@@ -286,8 +358,8 @@ class Site:
         for aid in agent_ids:
             a = self.agents[aid]
             if a.get("eval_url"):
-                iarc.append('<li><a href="%s" rel="noopener">%s</a>: IARC %s</li>' % (
-                    self.esc(a["eval_url"]), self.aname(a), self.esc(self.vol_year(a))))
+                iarc.append('<li><a href="%s" rel="noopener">%s</a>: %s %s</li>' % (
+                    self.esc(a["eval_url"]), self.aname(a), self.T("iarc_abbr"), self.esc(self.vol_year(a))))
         out = ""
         if iarc:
             out += '<h3>%s</h3><ul class="iarc-evals">%s</ul>' % (self.T("iarc_evals"), "".join(iarc))
@@ -327,7 +399,7 @@ def classify(self, html):
 
 
 def organ_name(self, organ):
-    return self.T("organ_" + re.sub(r"[^a-z]+", "_", organ.lower()).strip("_")) if ("organ_" + re.sub(r"[^a-z]+", "_", organ.lower()).strip("_")) in self.w else organ
+    return self.T("organ_" + re.sub(r"[^a-z]+", "_", organ.lower()).strip("_")) if ("organ_" + re.sub(r"[^a-z]+", "_", organ.lower()).strip("_")) in self.w else self.nm(organ)
 
 
 def method_page(self):
@@ -342,7 +414,7 @@ def method_page(self):
     burden = []
     for b in self.wp["burden"]:
         burden.append('<tr><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s %s</td></tr>' % (
-            esc(T("th_scope")), esc(b["scope"]), esc(T("th_value")), esc(b["value"]), esc(T("th_year")), esc(b["year"]),
+            esc(T("th_scope")), esc(self.nm(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(b["year"]),
             esc(T("th_source")), self.cites([b["src"]]) if b.get("src") else "",
             ('<span class="sub">%s</span>' % esc(T("bstat_" + b["status"]))) if b.get("status") and ("bstat_" + b["status"]) in self.w else ""))
     burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
@@ -376,14 +448,15 @@ Site.method_page, Site.organ_name = method_page, organ_name
 
 
 def search_index(self):
-    """assets/workplace/search-<lang>.json: names, synonyms, tasks, products and agents of both languages."""
+    """assets/workplace/search-<lang>.json: names, synonyms, tasks, products and agents, in English and Chinese
+    and, on fr, es and ru pages, in the page's language."""
     wp = self.wp
-    self.depth = 0
+    self.depth, self.cur = 0, "assets/workplace/search-%s.json" % self.lang
     sec_name = {j: self.nm(s["name"]) for s in wp["sectors"] for j in s["jobs"]}
     out = []
     for j in wp["jobs"]:
         kw = []
-        for lang in WLANGS:
+        for lang in DLANGS:
             kw.append(j["name"].get(lang) or "")
             kw += j["synonyms"].get(lang, [])
             kw += [self.nm(t) if lang == self.lang else (t.get(lang) or "") for t in j["tasks"]]
@@ -391,31 +464,40 @@ def search_index(self):
         kw += j["esco"]
         for l in j["links"]:
             a = self.agents[l["agent"]]
-            kw += [a["name"]["en"], a["name"]["zh"]] + [p.get(lang) or "" for p in l["products"] for lang in WLANGS]
+            kw += [a["name"]["en"], a["name"]["zh"]] + [p.get(lang) or "" for p in l["products"] for lang in DLANGS]
+            if self.native:
+                kw += [self.nm(a["name"])] + [self.nm(p) for p in l["products"]]
+        if self.native:
+            kw += self.syn(j, keep=True) + [self.nm(t) for t in j["tasks"]]
         kw = sorted({k.strip() for k in kw if k and k.strip()})
         out.append({"t": "job", "n": self.nm(j["name"]), "u": self.job_url(j["id"]).replace("work/", "work/", 1), "s": sec_name.get(j["id"], ""), "k": kw,
                     "c": len([l for l in j["links"] if l.get("concerns") != "children"])})
     for a in wp["agents"]:
         out.append({"t": "agent", "n": self.nm(a["name"]), "u": "work/agent/%s.html" % a["slug"], "s": self.d[self.H["GROUP_KEY"][a["group"]]],
-                    "k": sorted({a["name"]["en"], a["name"]["zh"]})})
+                    "k": sorted({a["name"]["en"], a["name"]["zh"]} | ({self.nm(a["name"])} if self.native else set()))})
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
 Site.search_index = search_index
 
 
-def render_all(H, wp, wstr, main_d, lang, published):
-    """[(path under the language root, html)] and the search index text.
+def render_all(H, wp, wstr, main_d, lang, published, mem=None, units=None):
+    """The Site and its pages [(path under the language root, html)].
     Once published, only the kinds in LIVE_KINDS are built; before that, every page is (all noindex)."""
-    site = Site(H, wp, wstr, main_d, lang, published)
+    site = Site(H, wp, wstr, main_d, lang, published, mem, units)
+
+    def page(path, make, *args):
+        site.cur = path
+        return make(*args)
+
     # the hub and the job pages are the second design (pages_v2.py)
-    pages = [site.hub_page_v2()]
-    pages += [site.job_page_v2(j) for j in wp["jobs"] if j["links"]]
+    pages = [page("work.html", site.hub_page_v2)]
+    pages += [page("work/%s.html" % j["id"], site.job_page_v2, j) for j in wp["jobs"] if j["links"]]
     if site.live("agent"):
-        pages += [site.agent_page_v2(a) for a in wp["agents"]] + [site.agents_page_v2()]
+        pages += [page("work/agent/%s.html" % a["slug"], site.agent_page_v2, a) for a in wp["agents"]] + [page("work/agents.html", site.agents_page_v2)]
     for kind, make in (("cancers", site.cancers_page2), ("clinician", site.clinician_page2), ("patients", site.patients_page2), ("method", site.method_page)):
         if site.live(kind):
-            pages.append(make())
+            pages.append(page("work/%s.html" % kind, make))
     if os.environ.get("WORK_V2_REPORT"):      # each job's answer and figure labels, to be read by a person
         pages_v2.check_all(site, wp, os.environ["WORK_V2_REPORT"])
         if site.live("agent"):
@@ -443,19 +525,18 @@ def unlink_missing(path, text, built):
     return A_EL.sub(one, text)
 
 
-def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
+def build_pages(H, wp, wstr, main_d, lang, published, shared, templates, mem=None, units=None):
     """Every workplace page of one language, composed in the shell:
-    [(relative path under the language's root, html text)], plus the search index
-    as the last item with its site-root path."""
-    H = dict(H, WORK_TOC=shared["WORK_TOC"], WORK_SECTORS=shared["WORK_SECTORS"])
-    site, pages = render_all(H, wp, wstr, main_d, lang, published)
+    [(relative path under the language's root, html text)] and the search index text.
+    mem is {lang: {English text: translation}}; units collects what fr, es and ru asked for and did not find."""
+    site, pages = render_all(H, wp, wstr, main_d, lang, published, mem, units)
     d = main_d[lang]
     out = []
     fill = H["fill"]
     for page in pages:
         # the page's depth is where it lives, whatever state the last render left behind
         path = page["path"]
-        site.depth = path.count("/")
+        site.depth, site.cur = path.count("/"), path
         ctx = dict(d)
         ctx.update(shared)
         for k, v in site.w.items():
@@ -489,17 +570,24 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
                       '<a href="%s" hreflang="%s">%s</a>' % (site.other(o, path), o, label))
         ctx["LANGSWITCH"] = "".join(sw)
         ctx["WP_OTHERLANGS"] = " &middot; ".join(
-            '<a href="%s" hreflang="%s" lang="%s">%s</a>' % (site.other(o, "work.html"), o, o, main_d[o]["lang_name"]) for o in ("fr", "es", "ru"))
+            '<a href="%s" hreflang="%s" lang="%s">%s</a>' % (site.other(o, path), o, o, main_d[o]["lang_name"]) for o in WLANGS if o != lang)
+        # fr, es and ru: a plain notice at the top of the page that it was machine-translated, with the English page as the reference
+        ctx["WP_MT"] = ('<div class="wrap"><p class="w-mt" role="note">%s</p></div>' % site.T("mt_notice", href=site.other("en", path))) if site.native else ""
         ctx["WP_JSONLD"] = ('<script type="application/ld+json">\n%s\n</script>' % json.dumps(page["ld"], ensure_ascii=False, indent=2).replace("</", "<\\/")) if page.get("ld") else ""
         if page["class"] == "w-hub":
             ctx.update(page["extra"])
-            main = fill(templates["work-hub.html"], ctx, "%s/work.html" % lang)
+            tpl_text = templates["work-hub.html"]
+            main = fill(tpl_text, ctx, "%s/work.html" % lang)
         else:
             ctx["WP_HERO"], ctx["WP_BODY"] = page["hero"], page["body"]
             tpl = {"w-job": "work-job.html", "w-job2": "work-job.html", "w-agent": "work-agent.html", "w-cancers": "work-cancers.html", "w-cancers2": "work-cancers.html", "w-clin2": "work-clinician.html", "w-pat2": "work-patients.html",
                    "w-clin": "work-clinician.html", "w-agents": "work-agents.html", "w-patients": "work-patients.html", "w-method": "work-method.html"}[page["class"]]
-            main = fill(templates[tpl], ctx, "%s/%s" % (lang, path))
+            tpl_text = templates[tpl]
+            main = fill(tpl_text, ctx, "%s/%s" % (lang, path))
         ctx["WP_MAIN"] = main
+        if site.native:                    # the interface strings the page's templates take, whether a file has them or not
+            for key in set(re.findall(r"\{\{w_(\w+)\}\}", templates["work-shell.html"] + tpl_text)):
+                site.T(key)
         out.append((path, fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))))
     if site.missing:
         raise SystemExit("workplace strings missing in %s: %s" % (lang, sorted(site.missing)))
@@ -544,18 +632,23 @@ def merged(self, j, children=False):
     return sorted(out, key=self.rank)
 
 
+def band_sector(self, pv):
+    """'in construction': where a share of workers exposed was measured (a name in a phrase, so it goes through Site.sentence)."""
+    return self.T("band_sector", name=self.esc(re.sub(r"\s*\(sector\)\s*$", "", pv.get("setting") or "") or self.T("band_sector_unnamed")))
+
+
 def band_chip(self, m):
     out = []
     for pv in m["prev"]:
         if pv["band"] == "not_quantified":
             continue
-        where = self.T("band_job") if pv["level"] == "job" else self.T("band_sector", name=self.esc(re.sub(r"\s*\(sector\)\s*$", "", pv.get("setting") or "") or self.T("band_sector_unnamed")))
+        where = self.T("band_job") if pv["level"] == "job" else self.sentence(self.band_sector, pv)
         out.append('<span class="chip b-%s">%s <span class="band-where">%s</span></span>' % (pv["band"], self.T("band_" + pv["band"]), where))
     return "".join(out)
 
 
 Site.det, Site.merged = det, merged
-Site.band_chip = band_chip
+Site.band_chip, Site.band_sector = band_chip, band_sector
 pages_v2.attach(Site)
 pages_agent.attach(Site)
 pages_ref.attach(Site)

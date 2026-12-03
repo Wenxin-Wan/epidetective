@@ -67,5 +67,27 @@ const SHOTS = Object.fromEntries((process.env.WORK_SHOTS || '').split(',').filte
   await p.fill('#wsearch', '电焊');
   await p.waitForTimeout(450);
   console.log(`zh search "电焊": ${await p.evaluate(() => [...document.querySelectorAll('.ix-sec li')].filter(r => r.offsetParent !== null).map(r => r.innerText.split('\n')[0]).join(' | '))}`);
+  // fr, es, ru: English words still find jobs; a job name with accents or Cyrillic letters is found again in capitals and without accents
+  const sp = [];
+  for (const l of ['fr', 'es', 'ru']) {
+    await p.goto(`${BASE}${l}/work.html`, { waitUntil: 'networkidle' });
+    const count = () => p.evaluate(() => [...document.querySelectorAll('.ix-sec li')].filter(r => r.offsetParent !== null).length);
+    await p.fill('#wsearch', 'welding');
+    await p.waitForTimeout(450);
+    const en = await count();
+    const names = await p.evaluate(() => [...document.querySelectorAll('.ix-n')].map(e => e.textContent));
+    const name = names.find(n => /[^\u0000-\u007f]/.test(n));
+    let msg = 'no job name with accents on this page';
+    if (name) {
+      const plain = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      await p.fill('#wsearch', plain);
+      await p.waitForTimeout(450);
+      const found = await count();
+      msg = `"${plain}" -> ${found} jobs`;
+      if (!found) sp.push(`${l}: search "${plain}" finds nothing`);
+    }
+    console.log(`${l} search: "welding" ${en} jobs | ${msg}`);
+  }
+  console.log('fr/es/ru search problems:', sp.length, sp.join('; '));
   await b.close();
 })();

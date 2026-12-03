@@ -13,7 +13,7 @@
   };
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function norm(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   /* ---------- jurisdiction switch ---------- */
@@ -77,7 +77,7 @@
   $$(".j2-print").forEach(function (b) { b.hidden = false; b.addEventListener("click", function () { window.print(); }); });
 
   /* ---------- hub: the search box filters the job index ---------- */
-  var box = $("#find.ix-search");
+  var box = $("#find.ix-search"), STEM = ["fr", "es", "ru"].indexOf(document.documentElement.lang) < 0;      // the -ing/-er stemming is English
   if (box) {
     var input = $("#wsearch", box), status = $(".ix-status"), data = null, loading = false;
     var irows = $$(".ix-sec li"), isecs = $$(".ix-sec"), byHref = {};
@@ -95,7 +95,7 @@
       var total = 0;
       for (var i = 0; i < toks.length; i++) {
         var t = toks[i], best = 99;
-        if (t.length > 5 && /(ing|ers?)$/.test(t) && !(e._n.indexOf(t) >= 0)) t = t.replace(/(ing|ers?)$/, "");   // welding -> weld
+        if (STEM && t.length > 5 && /(ing|ers?)$/.test(t) && !(e._n.indexOf(t) >= 0)) t = t.replace(/(ing|ers?)$/, "");   // welding -> weld
         if (e._n.indexOf(t) === 0) best = 0; else if (e._n.indexOf(t) > 0) best = 1;
         if (best > 1) for (var j = 0; j < e._k.length; j++) {
           var p = e._k[j].indexOf(t);
@@ -197,7 +197,7 @@
   "use strict";
   var box = document.querySelector("#find.ag-search");
   if (!box) return;
-  function norm(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
   var input = box.querySelector("#wsearch"), status = document.querySelector(".ix-status"), data = null, loading = false;
   var secs = Array.prototype.slice.call(document.querySelectorAll(".ix-sec")), rows = {};
   secs.forEach(function (s) { Array.prototype.forEach.call(s.querySelectorAll("li"), function (li) { rows[li.querySelector("a").getAttribute("href")] = li; }); });
