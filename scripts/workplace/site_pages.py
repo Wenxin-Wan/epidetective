@@ -20,6 +20,8 @@ import os
 import posixpath
 import re
 
+import pages_agent
+import pages_ref
 import pages_v2
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -29,6 +31,8 @@ WLANGS = ("en", "zh")
 # The agent pages, the cancers page, the clinician card and the patients page are not built until
 # they are redone in the second design; add their kinds here then ("agent", "cancers", "clinician", "patients").
 LIVE_KINDS = {"hub", "job", "method"}
+# to look at page kinds that are not live yet: WORK_PREVIEW_KINDS=agent,agents,cancers,clinician,patients python3 build_site.py
+LIVE_KINDS |= set(filter(None, os.environ.get("WORK_PREVIEW_KINDS", "").split(",")))
 # the change log on the method page: (version, date, string key), oldest first
 CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2")]
 UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
@@ -554,12 +558,14 @@ def render_all(H, wp, wstr, main_d, lang, published):
     pages = [site.hub_page_v2()]
     pages += [site.job_page_v2(j) for j in wp["jobs"] if j["links"]]
     if site.live("agent"):
-        pages += [site.agent_page(a) for a in wp["agents"]] + [site.agents_page()]
-    for kind, make in (("cancers", site.cancers_page), ("clinician", site.clinician_page), ("patients", site.patients_page), ("method", site.method_page)):
+        pages += [site.agent_page_v2(a) for a in wp["agents"]] + [site.agents_page_v2()]
+    for kind, make in (("cancers", site.cancers_page2), ("clinician", site.clinician_page2), ("patients", site.patients_page2), ("method", site.method_page)):
         if site.live(kind):
             pages.append(make())
     if os.environ.get("WORK_V2_REPORT"):      # each job's answer and figure labels, to be read by a person
         pages_v2.check_all(site, wp, os.environ["WORK_V2_REPORT"])
+        if site.live("agent"):
+            pages_agent.check_all(site, wp, os.environ["WORK_V2_REPORT"])
     return site, pages
 
 
@@ -636,7 +642,7 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates):
             main = fill(templates["work-hub.html"], ctx, "%s/work.html" % lang)
         else:
             ctx["WP_HERO"], ctx["WP_BODY"] = page["hero"], page["body"]
-            tpl = {"w-job": "work-job.html", "w-job2": "work-job.html", "w-agent": "work-agent.html", "w-cancers": "work-cancers.html",
+            tpl = {"w-job": "work-job.html", "w-job2": "work-job.html", "w-agent": "work-agent.html", "w-cancers": "work-cancers.html", "w-cancers2": "work-cancers.html", "w-clin2": "work-clinician.html", "w-pat2": "work-patients.html",
                    "w-clin": "work-clinician.html", "w-agents": "work-agents.html", "w-patients": "work-patients.html", "w-method": "work-method.html"}[page["class"]]
             main = fill(templates[tpl], ctx, "%s/%s" % (lang, path))
         ctx["WP_MAIN"] = main
@@ -797,3 +803,5 @@ Site.band_chip = band_chip
 Site.agent_page, Site.agents_page = agent_page, agents_page
 Site.limits_table = limits_table
 pages_v2.attach(Site)
+pages_agent.attach(Site)
+pages_ref.attach(Site)

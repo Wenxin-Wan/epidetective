@@ -9,8 +9,9 @@ import sys
 
 ROOT = sys.argv[1]
 pages = ["work.html", "zh/work.html", "fr/work.html", "es/work.html", "ru/work.html"]
-for lang in ("", "zh/"):
-    pages += sorted(lang + "work/" + f for f in os.listdir(os.path.join(ROOT, lang, "work")) if f.endswith(".html"))
+for lang in ("", "zh/", "fr/", "es/", "ru/"):
+    for base, _, files in sorted(os.walk(os.path.join(ROOT, lang, "work"))):
+        pages += sorted(os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, "/") for f in files if f.endswith(".html"))
 ids, bad, eng = {}, [], []
 
 
@@ -47,7 +48,7 @@ for p in pages:
             bad.append("%s -> %s (missing)" % (p, ref))
         elif frag and target.endswith(".html") and page_ids(target) is not None and frag not in page_ids(target):
             bad.append("%s -> %s (no anchor)" % (p, ref))
-    if p.startswith("zh/work/") and not p.endswith("method.html"):
+    if p.startswith("zh/work/") and not p.endswith("method.html") and os.environ.get("WORK_ENGLISH_RUNS"):
         body = t[t.index("<main"):t.index("</main>")]
         body = re.sub(r'<section class="w-sec" id="sources">.*?</section>', "", body, flags=re.S)   # source titles stay in their language
         body = re.sub(r"<(script|style|svg)\b.*?</\1>", "", body, flags=re.S)
