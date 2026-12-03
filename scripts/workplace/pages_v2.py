@@ -425,7 +425,7 @@ def by_task(self, j, own, kids):
 
 # ---------- 3. rules where you work ----------
 KIND = {"8-h TWA": "twa", "PEL-TWA": "twa", "REL-TWA": "twa", "PC-TWA": "twa", "STEL": "stel", "REL-STEL": "stel", "PC-STEL": "stel",
-        "ceiling": "ceil", "REL-ceiling": "ceil", "peak": "peak", "biological limit value": "bio"}
+        "ceiling": "ceil", "REL-ceiling": "ceil", "peak": "peak", "biological limit value": "bio", "MAC": "mac"}
 
 
 def sentences(self, text):
@@ -464,7 +464,15 @@ def unit(self, u):
         return self.T("v2_u_blood")
     if u in ("fibres/cm3", "fibers/cm3") and not (u == "fibers/cm3" and self.lang == "en"):
         return self.T("v2_u_fibres")
-    return self.esc(u.replace("ug/", "µg/").replace("m3", "m³"))
+    u = u.replace("ug/", "µg/").replace("m3", "m³")
+    if self.lang == "ru":      # as the Russian text writes them: мг/м³, мкг/м³
+        u = u.replace("mg/", "мг/").replace("µg/", "мкг/").replace("pg ", "пг ").replace("/m³", "/м³")
+    return self.esc(u)
+
+
+def decimal(self, t):
+    """The decimal sign of the page's language: 0,5 in French, Spanish and Russian."""
+    return t.replace(".", ",") if self.lang in ("fr", "es", "ru") else t
 
 
 def plain_number(x):
@@ -490,9 +498,10 @@ def lim_cell(self, a, jur):
             kind = T("v2_kind_" + KIND[v["kind"]]) if v["kind"] in KIND else esc(v["kind"] or "")
             status = T("v2_st_" + v["status"])
             frac = v.get("fraction")
-            frac = (T("v2_fr_" + frac) if frac in ("inhalable", "respirable") else self.en_only(frac, memory=True)) if frac else ""
+            # a named fraction has its own string; any other is a label of the row ({en, zh}), which fr, es and ru take from the memory
+            frac = (T("v2_fr_" + frac) if frac in ("inhalable", "respirable", "total") else self.en_only(frac, memory=True)) if frac else ""
             (more if v["status"] in seen else vals).append('<span class="lim-v"><b>%s %s</b> %s%s &middot; %s</span>' % (
-                esc(plain_number(v["value"])), self.unit(v["unit"]), kind, (", " + frac) if frac else "", status))
+                esc(self.decimal(plain_number(v["value"]))), self.unit(v["unit"]), kind, (("，" if self.lang == "zh" else ", ") + frac) if frac else "", status))
             seen.add(v["status"])
     src = self.src_short(num[0])
     # the other values of the same legal status open in place
@@ -740,5 +749,5 @@ def alink(self, a, text):
 def attach(Site):
     Site.narrow_job = False
     for f in (alink, mid, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
-              meas_list, by_task, sentences, src_short, unit, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
+              meas_list, by_task, sentences, src_short, unit, decimal, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

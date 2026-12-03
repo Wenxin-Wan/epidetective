@@ -20,6 +20,11 @@ for a translator, check what comes back, and file it.
   python3 scripts/workplace/tm_tools.py review <units.json> <dir> <lang> [parts]
         writes <dir>/review/<lang>-1.json ... for a second reader: every sentence put together by the pages,
         all text on rules, rights and recognition, and every fifth protective measure, as {"id", "en", "tr"}
+  python3 scripts/workplace/tm_tools.py reviewall <dir> <lang> [units.json]
+        writes <dir>/review2/<lang>-1.json ...: every text of the language as it stands in the repository, for
+        a reviser; units.json, if given, adds the page that uses each text
+  python3 scripts/workplace/tm_tools.py apply  <accepted.json> <lang>
+        files corrections accepted after a review ({"id": "new translation"}); each is tested first
 """
 import glob
 import json
@@ -257,8 +262,80 @@ def review(units_path, out, lang, parts=2):
     print("%s: %d texts for a second reader, in %d files (%d characters)" % (lang, len(picked), parts, sum(len(x["en"]) + len(x["tr"]) for x in picked)))
 
 
+def text_id(en):
+    import hashlib
+    return "tm:" + hashlib.sha1(en.encode("utf-8")).hexdigest()[:12]
+
+
+def committed(lang):
+    """Every text of a language as the build reads it: {id: (English, translation, kind, key)}."""
+    en_ui = load(os.path.join(ROOT, "i18n", "workplace", "en.json"))
+    ui = load(os.path.join(ROOT, "i18n", "workplace", lang + ".json"))
+    tm = load(os.path.join(ROOT, "research", "workplace", "translations", lang + ".json"))
+    out = {"ui:" + k: (en_ui[k], v, "ui", k) for k, v in ui.items() if k in en_ui}
+    out.update({text_id(en): (en, tr, "tm", en) for en, tr in tm.items()})
+    return out
+
+
+def reviewall(out, lang, units_path=None, chars=110000):
+    """All committed text of a language for a reviser, in files of about `chars` characters, one text per line."""
+    where = {}
+    for u in (load(units_path) if units_path else []):
+        where.setdefault("ui:" + u["key"] if u["kind"] == "ui" else text_id(u["en"]), u.get("where", ""))
+    rows = [{"id": i, "where": where.get(i, ""), "en": en, "tr": tr}
+            for i, (en, tr, _kind, _key) in committed(lang).items() if en.strip() != tr.strip()]
+    rows.sort(key=lambda r: (0 if r["id"].startswith("ui:") else 1, re.sub(r"^(zh|fr|es|ru)/", "", r["where"].split(" ")[0]), r["id"]))
+    parts, size = [[]], 0
+    for r in rows:
+        n = len(r["en"]) + len(r["tr"])
+        if size + n > chars and parts[-1]:
+            parts.append([])
+            size = 0
+        parts[-1].append(r)
+        size += n
+    os.makedirs(os.path.join(out, "review2"), exist_ok=True)
+    for i, p in enumerate(parts):
+        with open(os.path.join(out, "review2", "%s-%d.json" % (lang, i + 1)), "w", encoding="utf-8") as fh:
+            fh.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in p) + "\n]\n")
+    print("%s: %d texts for a reviser in %d files (%d characters)" % (lang, len(rows), len(parts), sum(len(r["en"]) + len(r["tr"]) for r in rows)))
+
+
+def apply_fixes(path, lang, write=True):
+    """Corrections accepted after review ({id: new translation}) go into the two files the build reads."""
+    have = committed(lang)
+    ui_path = os.path.join(ROOT, "i18n", "workplace", lang + ".json")
+    tm_path = os.path.join(ROOT, "research", "workplace", "translations", lang + ".json")
+    ui, tm = load(ui_path), load(tm_path)
+    n, bad = 0, []
+    for i, new in load(path).items():
+        if i not in have:
+            bad.append((i, "no such text"))
+            continue
+        en, old, kind, key = have[i]
+        new = tidy(en, new, lang)
+        p = problems(en, new, lang)
+        if p:
+            bad.append((i, "; ".join(p)))
+            continue
+        if new != old:
+            (ui if kind == "ui" else tm)[key] = new
+            n += 1
+    for b in bad:
+        print("%s  | %s" % b)
+    if write and n:
+        dump(ui_path, ui)
+        dump(tm_path, dict(sorted(tm.items())))
+    print("%s: %d corrections %s, %d refused" % (lang, n, "filed" if write else "would be filed", len(bad)))
+    return bad
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if len(a) in (3, 4) and a[0] == "reviewall":
+        reviewall(a[1], a[2], a[3] if len(a) == 4 else None)
+        sys.exit(0)
+    if len(a) == 3 and a[0] == "apply":
+        sys.exit(1 if apply_fixes(a[1], a[2]) else 0)
     if len(a) >= 3 and a[0] == "split":
         opt = dict(zip(a[3::2], a[4::2]))
         split(a[1], a[2], opt.get("--glossary"), int(opt.get("--chars", 7000)))

@@ -32,3 +32,47 @@ GBZ 2.1—2019 的正文（表 1 化学物质、表 2 粉尘）在本会话可�
 - 官方来源：国家卫健委网站的修改单 PDF 为官方副本。强制性国家职业卫生标准按 GB 5.1 公开免费阅读，但本次未找到再利用许可的明文；展示数值并链接原文似无问题，整页转载标准文本之前需请示。
 - 第三方镜像（codeofchina、chemicalwatch、reach24h 等）为商业或转载站，不得作为引用依据或转载；本次只用其搜索摘要提示值，且已标 `verified: false`。
 - 需要所有者批准的网络放行：wsbz.nhc.gov.cn、niohp.chinacdc.cn、nirp.chinacdc.cn、wjw.sz.gov.cn、www.chinacdc.cn，或允许用户直接提供标准 PDF。有了正文后，可在约半小时内补全本文件。
+
+## Update of 2026-12-03: the 2019 text was read
+
+The base text of GBZ 2.1-2019 could not be reached in the first round. It was read on 2026-12-03 in two copies:
+
+- A copy supplied by the site owner: PDF of 53 pages made with Word 2010 on 29 Aug 2019,
+  SHA-256 `349a44ea961780ba9b52dec9356e54a31722cc46e17f001482464d62cfd02047`.
+- The copy on the China CDC site,
+  <https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf>: PDF of 53 pages made with
+  Word 2010 on 6 Sep 2019, SHA-256 `1fda5167317a55be7db01f98645bb50ae9c514127fcc3d95dbf90010264a0d02`.
+  Every row links to this copy.
+
+Neither file is in the repository.
+
+How the rows were read. Each of the 37 rows with values was read once from the text layer and once,
+independently, from the rendered page (by a second reader who did not see the first reading). The two readings
+agreed on every value. `scripts/workplace/cn_limits.py <text dump>` repeats the check by script (row number,
+CAS number and values together on the page) and passes on both copies.
+
+The two copies differ on pages 7 to 37 in 22 places. All but one are names and layout (for example
+"N,N-二甲基甲酰胺" for "二甲基甲酰胺"). The one that matters: Table 2, no. 34, asbestos fibres. The earlier
+file prints "0.8 f/m3", the later one "0.8 f/mL". The later one is used (0.8 f/mL = 0.8 fibres per cm3;
+the 2007 edition also had f/ml).
+
+What the pages show.
+
+- 37 agents have values (36 from the 2019 text, benzene from Amendment 1).
+- 39 agents are marked verified with no values, which the pages show as "No specific limit": 23 are jobs,
+  industries or processes, and 16 are substances for which Tables 1 and 2 have no row of their own (searched
+  by CAS number and by the Chinese and English names). The note of each row says which.
+- 6 radiation agents stay unverified ("Not checked yet"): their limits are in GB 18871-2002, which was not read.
+
+Rows that stand for more than the agent's name says, or less:
+
+- Strong inorganic acid mists: the row is for sulfuric acid and sulfur trioxide.
+- Cobalt metal with tungsten carbide: the general row for cobalt and its compounds.
+- alpha-Chlorinated toluenes and benzoyl chloride: only benzyl chloride has a row (MAC 5 mg/m3).
+- Polychlorinated biphenyls: the row is for chlorodiphenyl with 54% chlorine.
+- Trivalent antimony: the row is for antimony and all its compounds.
+- Bitumens (both agents): the row is for petroleum asphalt fume, measured as benzene-soluble matter.
+- Wood dust: the row is for hardwood dust, as total dust.
+- Automotive gasoline: no value shown. Row no. 236 (solvent gasolines, 300 mg/m3) is for solvent grades.
+
+Table 3 (biological limits) was not used.
