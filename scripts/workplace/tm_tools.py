@@ -14,6 +14,9 @@ for a translator, check what comes back, and file it.
         placeholders, tags, numbers and addresses kept; prints the problems
   python3 scripts/workplace/tm_tools.py merge  <units.json> <dir> <lang>
         files the checked translations into the two files the build reads
+  python3 scripts/workplace/tm_tools.py review <units.json> <dir> <lang> [parts]
+        writes <dir>/review/<lang>-1.json ... for a second reader: every sentence put together by the pages,
+        all text on rules, rights and recognition, and every fifth protective measure, as {"id", "en", "tr"}
 """
 import glob
 import json
@@ -177,6 +180,28 @@ def merge(units_path, out, lang):
     print("%s: %d filed (%d interface strings, %d texts in the memory); %d left out for problems" % (lang, n, len(ui), len(tm), len(skip)))
 
 
+LEGAL = ("rules", "pat_route", "route_steps", "rec_cell", "rights", "recognition")
+LEGAL_KEYS = ("retaliation", "v2_duty", "rights", "rec_", "recognition", "jur_", "pat_", "rf2_p", "hazard", "mt_notice", "v2_note")
+MEASURES = ("meas_list", "by_task", "top3_text")
+
+
+def review(units_path, out, lang, parts=2):
+    got = answers(out, lang)
+    picked, k = [], 0
+    for u in load(units_path):
+        fn = u.get("where", "").split(" ")[-1]
+        take = u["kind"] == "sentence" or fn in LEGAL or (u["kind"] == "ui" and u.get("key", "").startswith(LEGAL_KEYS))
+        if not take and fn in MEASURES:
+            k += 1
+            take = k % 5 == 0
+        if take and u["id"] in got:
+            picked.append({"id": u["id"], "en": u["en"], "tr": got[u["id"]]})
+    size = -(-len(picked) // parts)
+    for i in range(parts):
+        dump(os.path.join(out, "review", "%s-%d.json" % (lang, i + 1)), picked[i * size:(i + 1) * size])
+    print("%s: %d texts for a second reader, in %d files (%d characters)" % (lang, len(picked), parts, sum(len(x["en"]) + len(x["tr"]) for x in picked)))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "split":
@@ -186,5 +211,7 @@ if __name__ == "__main__":
         sys.exit(1 if check(a[1], a[2])[0] else 0)
     elif len(a) == 4 and a[0] == "merge":
         merge(a[1], a[2], a[3])
+    elif len(a) in (4, 5) and a[0] == "review":
+        review(a[1], a[2], a[3], int(a[4]) if len(a) == 5 else 2)
     else:
         sys.exit(__doc__)
