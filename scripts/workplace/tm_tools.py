@@ -92,8 +92,33 @@ URL = re.compile(r"https?://[^\s\"<>）)]+")
 CYR = re.compile(r"[А-Яа-яЁё]")
 
 
+CHROME6 = re.compile(r"(?i)(chromium|chrome|cromo|хром)(-| |\u00a0)(6|VI)\b")
+THOUSANDS = {"fr": "\u202f", "es": "\u00a0", "ru": "\u00a0"}      # as Site.num() writes them
+
+
 def digits(s):
-    return sorted(re.findall(r"\d+", TAG.sub(" ", s)))
+    """The numbers of a text. "Chromium-6" is a name: its translations may write it without the 6."""
+    return sorted(re.findall(r"\d+", CHROME6.sub(r"\1", TAG.sub(" ", s))))
+
+
+def tidy(en, tr, lang):
+    """House style that a script can settle: the thousands separator of the language for every number the
+    English writes with a comma, and for French the no-break space before ? ! : ; and inside « », and ’."""
+    for m in re.finditer(r"(?<![\d.])(?<!\d,)\d{1,3}(?:,\d{3})+(?!\d|,\d)", en):
+        groups = m.group(0).split(",")
+        loose = r"(?<![\d.,])" + r"[ \u00a0\u202f.,]?".join(groups) + r"(?![\d])"
+        tr = re.sub(loose, THOUSANDS[lang].join(groups), tr)
+    if lang == "fr":
+        parts = re.split(r"(<[^>]*>|https?://[^\s\"<>）)]+|&[a-z]+;|&#\d+;)", tr)
+        for i in range(0, len(parts), 2):
+            t = parts[i].replace("'", "\u2019")
+            t = re.sub(r"[ \u00a0\u202f]+([?!;])", "\u202f\\1", t)
+            t = re.sub(r"[ \u00a0\u202f]+:(?=\s|$)", "\u00a0:", t)
+            t = re.sub(r"«[ \u00a0\u202f]*", "«\u00a0", t)
+            t = re.sub(r"[ \u00a0\u202f]*»", "\u00a0»", t)
+            parts[i] = t
+        tr = "".join(parts)
+    return tr
 
 
 def problems(en, tr, lang):
@@ -132,7 +157,13 @@ def answers(out, lang):
         got.update(load(pre))
     for f in sorted(glob.glob(os.path.join(out, lang, "b*.json"))):
         got.update(load(f))
-    return got
+    fix = os.path.join(out, lang, "fixes.json")         # corrections after review, by id; they win
+    if os.path.exists(fix):
+        got.update(load(fix))
+    en = {}
+    for f in glob.glob(os.path.join(out, "in", "b*.json")):
+        en.update({u["id"]: u["en"] for u in load(f)})
+    return {k: (tidy(en[k], v, lang) if k in en and isinstance(v, str) else v) for k, v in got.items()}
 
 
 def check(out, lang, quiet=False):
