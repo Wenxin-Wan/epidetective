@@ -420,6 +420,14 @@ def unit(self, u):
     return self.esc(u.replace("ug/", "µg/").replace("m3", "m³"))
 
 
+def plain_number(x):
+    """A limit value as people write it: 0.00007, never 7e-05."""
+    if isinstance(x, float):
+        t = ("%.10f" % x).rstrip("0").rstrip(".")
+        return t or "0"
+    return str(x)
+
+
 def lim_cell(self, a, jur):
     """One agent's limit: the first value of each legal status; the other values open in place."""
     T, esc = self.T, self.esc
@@ -437,7 +445,7 @@ def lim_cell(self, a, jur):
             frac = v.get("fraction")
             frac = (T("v2_fr_" + frac) if frac in ("inhalable", "respirable") else self.en_only(frac)) if frac else ""
             (more if v["status"] in seen else vals).append('<span class="lim-v"><b>%s %s</b> %s%s &middot; %s</span>' % (
-                esc(str(v["value"])), self.unit(v["unit"]), kind, (", " + frac) if frac else "", status))
+                esc(plain_number(v["value"])), self.unit(v["unit"]), kind, (", " + frac) if frac else "", status))
             seen.add(v["status"])
     src = self.src_short(num[0])
     # the other values of the same legal status open in place

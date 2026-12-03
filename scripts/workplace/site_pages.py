@@ -29,6 +29,8 @@ WLANGS = ("en", "zh")
 # The agent pages, the cancers page, the clinician card and the patients page are not built until
 # they are redone in the second design; add their kinds here then ("agent", "cancers", "clinician", "patients").
 LIVE_KINDS = {"hub", "job", "method"}
+# the change log on the method page: (version, date, string key), oldest first
+CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2")]
 UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
 STATIC = ("agents", "cancers", "clinician", "patients", "method")
 GROUPS = ["1", "2A", "2B"]
@@ -495,8 +497,9 @@ def method_page(self):
         sec(T("method_h_period"), "<p>%s</p>" % T("method_period"), "period"),
         sec(T("method_h_limits"), "<p>%s</p>" % T("method_limits"), "limits"),
         sec(T("method_h_burden"), "<p>%s</p>%s" % (T("method_burden"), burden_t), "burden"),
-        sec(T("method_h_versions"), "<p>%s</p>%s<h3>%s</h3><ul><li><b>v%s</b> (%s): %s</li></ul>" % (
-            T("method_versions", v=self.version, d=self.built), stats, T("method_h_changes"), self.version, self.built, T("method_change_1")), "versions"),
+        sec(T("method_h_versions"), "<p>%s</p>%s<h3>%s</h3><ul>%s</ul>" % (
+            T("method_versions", v=self.version, d=self.built), stats, T("method_h_changes"),
+            "".join("<li><b>v%s</b> (%s): %s</li>" % (v, d, T(k)) for v, d, k in reversed(CHANGES))), "versions"),
         sec(T("method_h_reviewers"), "<p>%s</p>" % T("method_reviewers"), "reviewers"),
         sec(T("method_h_terms"), "<p>%s</p>" % T("method_terms"), "terms"),
         sec(T("method_h_privacy"), "<p>%s</p>" % T("method_privacy"), "privacy"),
