@@ -190,3 +190,63 @@
     form.hidden = false; draw();
   }
 })();
+
+/* === agent pages: start === */
+/* agents index: the search box filters the rows (the hub's script filters jobs, so this page has its own) */
+(function () {
+  "use strict";
+  var box = document.querySelector("#find.ag-search");
+  if (!box) return;
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+  var input = box.querySelector("#wsearch"), status = document.querySelector(".ix-status"), data = null, loading = false;
+  var secs = Array.prototype.slice.call(document.querySelectorAll(".ix-sec")), rows = {};
+  secs.forEach(function (s) { Array.prototype.forEach.call(s.querySelectorAll("li"), function (li) { rows[li.querySelector("a").getAttribute("href")] = li; }); });
+  function load(cb) {
+    if (data) return cb();
+    if (loading) return;
+    loading = true;
+    fetch(box.getAttribute("data-index")).then(function (r) { return r.json(); }).then(function (d) {
+      data = {};
+      d.forEach(function (e) { if (e.t === "agent") data[e.u.replace(/^work\//, "")] = [norm(e.n)].concat((e.k || []).map(norm)); });
+      loading = false; cb();
+    }).catch(function () { loading = false; });
+  }
+  function apply(q) {
+    var toks = norm(q).split(/\s+/).filter(Boolean), n = 0;
+    status.textContent = "";
+    Object.keys(rows).forEach(function (h) {
+      var names = data[h] || [], ok = toks.every(function (t) { return names.some(function (x) { return x.indexOf(t) >= 0; }); });
+      rows[h].hidden = toks.length > 0 && !ok;
+      if (!rows[h].hidden) n++;
+    });
+    secs.forEach(function (s) { s.hidden = !Array.prototype.some.call(s.querySelectorAll("li"), function (li) { return !li.hidden; }); });
+    if (toks.length) status.textContent = n ? box.getAttribute("data-count").replace("{n}", n) : box.getAttribute("data-none");
+  }
+  input.addEventListener("input", function () { load(function () { apply(input.value); }); });
+  Array.prototype.forEach.call(box.querySelectorAll(".search-chip"), function (b) {
+    b.addEventListener("click", function () { input.value = b.getAttribute("data-q"); input.focus(); load(function () { apply(input.value); }); });
+  });
+  input.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") {
+      var first = Object.keys(rows).filter(function (h) { return !rows[h].hidden; })[0];
+      if (first && input.value.trim()) { ev.preventDefault(); window.location.href = first; }
+    } else if (ev.key === "Escape") { input.value = ""; if (data) apply(""); }
+  });
+})();
+/* === agent pages: end === */
+
+/* === reference pages: start === */
+/* Patients page: while the agent pages are not published, the list shows an agent's name without a link. */
+(function () {
+  "use strict";
+  var ol = document.getElementById("pl-items");
+  if (!ol || !window.MutationObserver) return;
+  function fix() {
+    Array.prototype.forEach.call(ol.querySelectorAll(".pl-agents a"), function (a) {
+      if (!a.getAttribute("href")) { var s = document.createElement("span"); s.textContent = a.textContent; a.parentNode.replaceChild(s, a); }
+    });
+  }
+  new MutationObserver(fix).observe(ol, { childList: true, subtree: true });
+  fix();
+})();
+/* === reference pages: end === */
