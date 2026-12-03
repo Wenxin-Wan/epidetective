@@ -17,6 +17,8 @@ Labels sit in one column to the right of the body and are pushed apart so that
 no two overlap; check() raises if they ever do.
 """
 
+import unicodedata
+
 S = 0.72            # scale of the explorer's figure
 CX, TOP = 80, 8     # where the figure's x=0, y=0 land in the viewBox
 W = 352             # viewBox width; the label column starts at LX
@@ -141,8 +143,39 @@ F1, F2 = 13.5, 10.6          # font sizes of a label's two lines (viewBox units)
 RANK = {"job_est": 0, "job_sus": 1, "agent": 2}
 
 
-def text_width(s, size):
-    """A safe estimate of a string's width in the page's serif (wide enough, never too narrow)."""
+def _wide_width(ch):
+    """Width in em of one character of a French, Spanish or Russian label, a little above what the serif (bold or regular)
+    measures, by letter class: accented letters count as their base letter."""
+    o = ord(ch)
+    if o >= 0x2E80:
+        return 1.0
+    if 0x400 <= o < 0x530:
+        if ch.lower() == ch:
+            return 0.96 if ch in "щшюфжым" else 0.7
+        return 1.1 if ch in "ЩШЮЖЫМФ" else 0.84
+    if ch in "œæŒÆ":
+        return 1.0
+    base = unicodedata.normalize("NFD", ch)[0]
+    if base == " ":
+        return 0.3
+    if base in "il.,:;'’|!·()[]/-":
+        return 0.4
+    if base in "mM":
+        return 1.0 if base == "m" else 1.05
+    if base in "wW":
+        return 0.9 if base == "w" else 1.05
+    if base.isupper():
+        return 0.84
+    if base.isdigit():
+        return 0.56
+    return 0.5 if base in "fjrst" else 0.67
+
+
+def text_width(s, size, lang="en"):
+    """A safe estimate of a string's width in the page's serif (wide enough, never too narrow). en and zh keep their
+    first, coarse model; fr, es and ru use the letter classes of _wide_width (checked against the font in a browser)."""
+    if lang not in ("en", "zh"):
+        return sum(_wide_width(ch) for ch in s) * size
     w = 0.0
     for ch in s:
         o = ord(ch)
@@ -159,19 +192,35 @@ def text_width(s, size):
     return w * size
 
 
+MIN_SCALE = 0.8             # a long label may be set this much smaller before it is replaced by a shorter one
+
+
+def fits(s, lang="en", size=F1 * MIN_SCALE, room=None):
+    """Does the string fit the label column at this size (by default, the smallest a label may be set in)?"""
+    return text_width(s, size, lang) <= (W - 2 - LX if room is None else room)
+
+
+def label_size(line, lang="en"):
+    """Font size of a label's first line: F1, or smaller (down to MIN_SCALE) if the line is too wide for the column."""
+    return F1 * min(1.0, (W - 2 - LX) / max(text_width(line, F1, lang), 1))
+
+
 # one label for an anchor that carries several sites, when their names side by side do not fit
 BROAD = {"throat": ("Mouth and throat cancer", "口腔、咽喉癌"), "mouth": ("Mouth and lip cancer", "口腔癌、唇癌")}
 
 
-def fit_names(anchor, names, lang):
-    """The names of the sites at one anchor, as they fit on the label line."""
-    if LX + text_width(" · ".join(names), F1) <= W - 2:
+def fit_names(anchor, names, lang, broad=None):
+    """The names of the sites at one anchor, as they fit on the label line. `broad(anchor)` is the one label of an anchor
+    that carries several sites, in the page's language (default: English, or Chinese)."""
+    if LX + text_width(" · ".join(names), F1, lang) <= W - 2:
         return names
     if anchor in BROAD:
-        return [BROAD[anchor][1 if lang == "zh" else 0]]
+        b = broad(anchor) if broad else BROAD[anchor][1 if lang == "zh" else 0]
+        if fits(b, lang):
+            return [b]
     for k in range(len(names) - 1, 0, -1):
         cut = names[:k] + ["+%d" % (len(names) - k)]
-        if LX + text_width(" · ".join(cut), F1) <= W - 2:
+        if LX + text_width(" · ".join(cut), F1, lang) <= W - 2:
             return cut
     return names[:1]
 
@@ -210,20 +259,20 @@ def layout(marks):
     return [(t, t + h) for t, h in zip(tops, hs)], height
 
 
-def check(boxes, marks):
+def check(boxes, marks, lang="en"):
     for (a, b), (c, _d) in zip(boxes, boxes[1:]):
         if c < b - 0.01:
             raise ValueError("body figure: labels overlap (%s)" % ", ".join(m["anchor"] for m in marks))
     for m in marks:
-        for line, size in ((" · ".join(m["names"]), F1), (m.get("sub") or "", F2)):
-            if LX + text_width(line, size) > W - 2:
+        for line, size in ((" · ".join(m["names"]), F1 * MIN_SCALE), (m.get("sub") or "", F2)):
+            if LX + text_width(line, size, lang) > W - 2:
                 raise ValueError("body figure: label too wide: %r" % line)
 
 
 def figure(marks, lang="en", title=""):
     marks = sorted(marks, key=lambda m: (xy(m["anchor"])[1], -xy(m["anchor"])[0]))
     boxes, height = layout(marks)
-    check(boxes, marks)
+    check(boxes, marks, lang)
     lit = {}
     for m in marks:
         k = SHAPE.get(m["anchor"])
@@ -248,7 +297,10 @@ def figure(marks, lang="en", title=""):
         r = 6.2 if m["level"] != "agent" else 4
         lines.append('<path class="bf-lead" d="M%s %sL%s %sH%s"/>' % (_n(mx), _n(my), _n(ELBOW), _n(ly), _n(LX - 5)))
         dots.append('<circle class="bf-dot bf-%s" cx="%s" cy="%s" r="%s"/>' % (m["level"], _n(mx), _n(my), _n(r)))
-        t = '<text class="bf-t1%s" x="%d" y="%s">%s</text>' % (" bf-b" if m["level"] != "agent" else "", LX, _n(top + F1), esc(" · ".join(m["names"])))
+        line = " · ".join(m["names"])
+        small = label_size(line, lang)
+        t = '<text class="bf-t1%s" x="%d" y="%s"%s>%s</text>' % (" bf-b" if m["level"] != "agent" else "", LX, _n(top + F1),
+                                                              (' style="font-size:%spx"' % _n(small)) if small < F1 else "", esc(line))
         if m.get("sub"):
             t += '<text class="bf-t2" x="%d" y="%s">%s</text>' % (LX, _n(top + F1 + 3 + F2), esc(m["sub"]))
         labels.append('<a class="bf-l bf-%s" href="#in-this-work" data-site="%s">%s</a>' % (m["level"], m["anchor"], t))

@@ -57,16 +57,16 @@ def ag_sites(self, cids):
     """Cancer sites for a sentence, each said once, lower-case in English."""
     out = []
     for n in self.site_names(cids):
-        if self.lang == "en" and not n.startswith(P.KEEP_CAPS):
+        if not n.startswith(P.KEEP_CAPS):
             n = self.mid(n)
         out.append(self.esc(n))
     return self.andlist(out)
 
 
 def ag_mid(self, name):
-    """An agent's name inside an English sentence: '1,1,1-Trichloroethane' -> '1,1,1-trichloroethane',
-    'ortho-Toluidine' -> 'ortho-toluidine'; 'HIV-1', 'X-rays' and 'DDT' stay."""
-    if self.lang != "en":
+    """An agent's name inside a sentence: '1,1,1-Trichloroethane' -> '1,1,1-trichloroethane',
+    'ortho-Toluidine' -> 'ortho-toluidine'; 'HIV-1', 'X-rays' and 'DDT' stay (not in Chinese)."""
+    if self.lang == "zh":
         return name
     return re.sub(r"^((?:[\d,]+-|ortho-|meta-|para-)*)([A-Z])(?=[a-z])", lambda m: m.group(1) + m.group(2).lower(), name)
 
@@ -126,12 +126,16 @@ def ag_marks(self, a):
                 e = by[site[0]] = {"anchor": site[0], "names": [], "level": level, "sub": ""}
             elif BF.RANK[level] >= BF.RANK[e["level"]] and e["level"] != level:
                 continue                      # a suspected site is not added to a mark that is established
-            name = site[2] if self.lang == "zh" else site[1]
+            name = self.site_label(site)
             if name not in e["names"]:
                 e["names"].append(name)
     for e in by.values():
-        e["names"] = BF.fit_names(e["anchor"], e["names"], self.lang)
+        e["names"] = BF.fit_names(e["anchor"], e["names"], self.lang, self.broad)
     return list(by.values())
+
+
+def ag_fig_title(self, a):
+    return self.T("ag2_fig_title", agent=self.nm(a["name"]))
 
 
 def ag_figure(self, a):
@@ -139,14 +143,14 @@ def ag_figure(self, a):
     if not marks:
         return ""
     T = self.T
-    svg, _order = BF.figure(marks, self.lang, T("ag2_fig_title", agent=self.nm(a["name"])))
+    svg, _order = BF.figure(marks, self.lang, self.sentence(self.ag_fig_title, a))
     levels = {m["level"] for m in marks}
     legend = "".join('<li><span class="bfk bfk-%s"></span>%s</li>' % (k, T("ag2_fig_k_" + k[4:])) for k in ("job_est", "job_sus") if k in levels)
     lists = ""
     for ev, key in (("est", "lbl_est"), ("sus", "lbl_sus")):
         cids = [c["id"] for c in a["cancers"] if c["ev"] == ev]
         if cids:
-            lists += "<li>%s: %s</li>" % (self.d[key], self.ag_sites(cids))
+            lists += "<li>%s%s%s</li>" % (self.d[key], self.colon(), self.ag_sites(cids))
     return ('<figure class="j2-fig" aria-labelledby="j2-fig-cap">%s<figcaption id="j2-fig-cap"><ul class="bf-key">%s</ul></figcaption>'
             '<ul class="vh">%s</ul></figure>' % (svg, legend, lists))
 
@@ -163,7 +167,7 @@ def ag_hero(self, a, rows, path):
                 self.rr + "index.html", self.hub(), T("nav_work"), self.wurl("agents.html"), T("ag2_ix_list"),
                 self.printhead(self.nm(a["name"]), path), "" if fig else " nofig", T("ag2_eyebrow"), self.aname(a),
                 P.GKEY.get(g, "g3"), self.H["group_code"](self.d, g), esc(self.vol_year(a)), self.draft_box(),
-                self.ag_answer(a, rows), fig, T("v2_note")))
+                self.sentence(self.ag_answer, a, rows), fig, T("v2_note")))
 
 
 # ---------- 1. where it is met at work ----------
@@ -321,5 +325,5 @@ def check_all(site, wp, report=None):
 
 
 def attach(Site):
-    for f in (ag_short, ag_rows, ag_sites, ag_mid, ag_answer, ag_marks, ag_figure, ag_hero, ag_chips, ag_row, ag_at_work, ag_what, ag_rules, agent_page_v2, agents_page_v2):
+    for f in (ag_short, ag_fig_title, ag_rows, ag_sites, ag_mid, ag_answer, ag_marks, ag_figure, ag_hero, ag_chips, ag_row, ag_at_work, ag_what, ag_rules, agent_page_v2, agents_page_v2):
         setattr(Site, f.__name__, f)
