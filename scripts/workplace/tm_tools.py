@@ -51,8 +51,11 @@ def split(units_path, out, glossary=None, chars=7000):
     for part in ("agents", "cancers", "terms"):
         names.update(gl.get(part, {}))
     pre = {l: {} for l in LANGS}
-    todo = []
+    todo, seen = [], set()
     for u in units:
+        if u["id"] in seen:                 # two interface keys with the same English text: translated once
+            continue
+        seen.add(u["id"])
         hit = names.get(u["en"])
         if hit and u["kind"] != "ui" and all(hit.get(l) for l in LANGS):
             for l in LANGS:
