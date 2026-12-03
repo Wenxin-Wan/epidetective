@@ -1,0 +1,41 @@
+{
+ "_about": "Independent check, 3 Dec 2026, of a link added after the first publication (see scripts/workplace/v12_links.py). The checker fetched each source again and looked for the quote and for reasons to refuse the link.",
+ "job": "construction-labourer",
+ "items": [
+  {
+   "job": "construction-labourer",
+   "agent": "Lead compounds, inorganic",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "n/a",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Labourers M 60 38 15.5 NR 11.2 1.2–50 NR Reynolds et al. (1999)",
+     "locator": "Table 73, p. 157"
+    },
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10398939%20AND%20SRC:MED&resultType=core&format=json",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Blood lead levels for painters and laborers were significantly higher than other trade groups, and levels for electricians were significantly lower",
+     "locator": "Abstract, Results"
+    }
+   ],
+   "issues": [
+    "The IARC row does not itself say construction; that comes from the Reynolds abstract (union construction trades, Iowa and Illinois).",
+    "The trades were chosen as high risk, so the level does not stand for all construction labourers.",
+    "IARC gives n = 60 and an arithmetic mean of 11.2 µg/dL; the abstract gives n = 80 and a geometric mean of 7.6. The full text was not read.",
+    "Measurements are from 1994 to 1996; no present-day level was found."
+   ]
+  }
+ ]
+}

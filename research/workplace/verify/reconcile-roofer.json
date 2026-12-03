@@ -42,15 +42,18 @@
   },
   {
    "agent": "Solar radiation",
-   "action": "drop",
-   "final": "rejected",
+   "action": "add",
+   "final": "pending_v1",
    "changes": [
-    "moved to considered_not_included"
+    "moved to considered_not_included",
+    "back from considered_not_included (3 Dec 2026)"
    ],
    "basis": [
     "V1: partly_supported (occurs=partly, prevalence=no, how=yes)",
     "V2 derived blind: exposure_sources T2 current low",
-    "V2 extra_in_d3: Sector-level only (construction); plausible but no roofer-specific source; keep at low confidence or not_quantified."
+    "V2 extra_in_d3: Sector-level only (construction); plausible but no roofer-specific source; keep at low confidence or not_quantified.",
+    "Added again 3 Dec 2026 after a second round of research found sources that name the job.",
+    "Independent check of the addition: verify/v1add-roofer.json"
    ]
   },
   {

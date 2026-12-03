@@ -329,6 +329,56 @@
     }
    ],
    "notes": "Small share of lead-exposed workers; Group 2A (stomach cancer, limited)."
+  },
+  {
+   "job": "roofer",
+   "agent": "Solar radiation",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "Measured doses and a job-exposure matrix exist for roofers, but no share of roofers exposed is given.",
+    "source": null,
+    "level": null
+   },
+   "period": "current",
+   "tasks": [
+    {
+     "id": "outdoors",
+     "en": "working at height in the sun",
+     "zh": "高处日晒作业"
+    }
+   ],
+   "products": [],
+   "how": {
+    "en": "Roofing is work in the open, so roofers spend long hours in direct and reflected sun on skin and eyes.",
+    "zh": "屋面工整天在户外作业，皮肤和眼睛长时间受到直射和屋面反射的阳光。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "Wurtz et al. 2025, A quantitative solar ultraviolet radiation job-exposure matrix for Europe. Ann Work Expo Health 69(4):415-428 (abstract read)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40056460%20AND%20SRC:MED&resultType=core&format=json",
+     "locator": "Abstract, Results",
+     "quote": "Farm hands, roofers, concrete placers, and other occupations within craft and related trades were among the highest exposed",
+     "verified": true
+    },
+    {
+     "citation": "Grandahl et al. 2018, Measurements of Solar Ultraviolet Radiation Exposure at Work and at Leisure in Danish Workers. Photochem Photobiol 94:807-814 (abstract read)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29603236%20AND%20SRC:MED&resultType=core&format=json",
+     "locator": "Abstract",
+     "quote": "some of which are exposed at very high levels that is roofers 361.8 SED",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100D (2012), Solar and Ultraviolet Radiation",
+     "url": "https://publications.iarc.who.int/download/mono100D-6_new.pdf",
+     "locator": "Section 1.3.1 Natural sources (outdoor workers as a class; no trade named)",
+     "quote": "the annual solar exposure dose for outdoor workers is typically around 250 times the MED",
+     "verified": true
+    }
+   ],
+   "notes": "Added 3 Dec 2026. A European job-exposure matrix (2025) and Danish dosimeter measurements (2018) name roofers among the most exposed trades; only the abstracts were read. IARC Vol. 100D names no trade."
   }
  ],
  "considered_not_included": [
@@ -351,10 +401,6 @@
   {
    "agent": "Night shift work",
    "reason": "No source."
-  },
-  {
-   "agent": "Solar radiation",
-   "reason": "V1: occurs only 'partly'; no source names roofers' sun exposure (IARC 100D generic outdoor dose; WES Table 1 lists reflective roofing iron for all solar-exposed workers); V2 doubtful, sector-level only."
   }
  ]
 }

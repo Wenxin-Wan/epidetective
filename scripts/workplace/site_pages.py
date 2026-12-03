@@ -30,11 +30,9 @@ WLANGS = ("en", "zh")
 # What is out once WORKPLACE_PUBLISHED is True: the hub, the job pages and the method page.
 # The agent pages, the cancers page, the clinician card and the patients page are not built until
 # they are redone in the second design; add their kinds here then ("agent", "cancers", "clinician", "patients").
-LIVE_KINDS = {"hub", "job", "method"}
-# to look at page kinds that are not live yet: WORK_PREVIEW_KINDS=agent,agents,cancers,clinician,patients python3 build_site.py
-LIVE_KINDS |= set(filter(None, os.environ.get("WORK_PREVIEW_KINDS", "").split(",")))
+LIVE_KINDS = {"hub", "job", "method", "agent", "agents", "cancers", "clinician", "patients"}
 # the change log on the method page: (version, date, string key), oldest first
-CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2")]
+CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2"), ("1.2", "2026-12-03", "method_change_3")]
 UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
 STATIC = ("agents", "cancers", "clinician", "patients", "method")
 GROUPS = ["1", "2A", "2B"]
@@ -328,151 +326,8 @@ def classify(self, html):
     return html
 
 
-def cancers_page(self):
-    self.depth, self.src_used = 1, []
-    T, esc = self.T, self.esc
-    path = "work/cancers.html"
-    groups = {}
-    for c in self.wp["cancers"]:
-        groups.setdefault(c["organ"] or "", []).append(c)
-    secs = []
-    for organ in sorted(groups):
-        items = []
-        for c in sorted(groups[organ], key=lambda c: c["name"]["en"]):
-            ests = [self.agents[x["id"]] for x in c["agents"] if x["ev"] == "est"]
-            suss = [self.agents[x["id"]] for x in c["agents"] if x["ev"] == "sus"]
-            al = lambda ls: self.sep().join('<a href="%s">%s</a>' % (self.agent_url(a), self.aname(a)) for a in sorted(ls, key=lambda a: a["name"]["en"])) or "&ndash;"
-            jl = self.sep().join('<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in c["jobs"]) or "&ndash;"
-            items.append('<tr id="c-%d"><th scope="row" data-label="%s">%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s</td></tr>' % (
-                len(items), esc(T("th_cancer")), self.cname(c["id"]), esc(self.d["lbl_est"]), al(ests), esc(self.d["lbl_sus"]), al(suss), esc(T("th_jobs")), jl))
-        secs.append('<section class="w-sec"><h2>%s</h2><div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div></section>' % (
-            esc(self.organ_name(organ)), esc(self.organ_name(organ)), T("th_cancer"), self.d["lbl_est"], self.d["lbl_sus"], T("th_jobs"), "".join(items)))
-    hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s</p>%s</div></section>' % (
-        self.rr + "index.html", self.hub(), T("nav_work"), T("cancers_h1"), T("cancers_lede"), self.draft_box()))
-    body = self.hazard() + '<p class="def"><b>%s</b> %s</p><p class="sub">%s</p>' % (self.d["lbl_sus"] + ":", T("def_suspected"), T("rec_intro")) + "".join(secs) + \
-        '<p class="sub">%s</p>' % T("cancers_note") + self.cite_block(T("cancers_h1"), path)
-    return {"path": path, "title": T("cancers_h1") + self.H["TITLE_SEP"].get(self.lang, " · ") + "EpiDetective", "desc": T("cancers_lede"),
-            "hero": hero, "body": body, "ld": None, "class": "w-cancers"}
-
-
 def organ_name(self, organ):
     return self.T("organ_" + re.sub(r"[^a-z]+", "_", organ.lower()).strip("_")) if ("organ_" + re.sub(r"[^a-z]+", "_", organ.lower()).strip("_")) in self.w else organ
-
-
-def clinician_page(self):
-    self.depth, self.src_used = 1, []
-    T, esc = self.T, self.esc
-    path = "work/clinician.html"
-    rows = []
-    for c in sorted(self.wp["cancers"], key=lambda c: c["name"]["en"]):
-        ests = sorted([self.agents[x["id"]] for x in c["agents"] if x["ev"] == "est"], key=lambda a: a["name"]["en"])
-        suss = sorted([self.agents[x["id"]] for x in c["agents"] if x["ev"] == "sus"], key=lambda a: a["name"]["en"])
-        if not ests:
-            continue
-        jobs = sorted({jl["job"] for x in c["agents"] if x["ev"] == "est" for jl in self.agents[x["id"]]["jobs"]})
-        rows.append('<tr><th scope="row" data-label="%s">%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td></tr>' % (
-            esc(T("th_cancer")), self.cname(c["id"]), esc(T("th_est_agents")), self.sep().join(self.aname(a) for a in ests),
-            esc(T("th_typical_jobs")), self.sep().join('<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in jobs[:5])
-            + (" " + T("and_more") if len(jobs) > 5 else "")))
-    hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s</p>%s</div></section>' % (
-        self.rr + "index.html", self.hub(), T("nav_work"), T("clin_h1"), T("clin_lede"), self.draft_box()))
-    body = (self.printhead(T("clin_h1"), path)
-            + '<section class="w-sec"><h2>%s</h2><ol class="w-q">%s</ol></section>' % (T("clin_h_q"), "".join("<li>%s</li>" % T("clin_q%d" % i) for i in (1, 2, 3)))
-            + '<section class="w-sec"><h2>%s</h2><div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div><p class="sub">%s</p></section>' % (
-                T("clin_h_table"), esc(T("clin_h_table")), T("th_cancer"), T("th_est_agents"), T("th_typical_jobs"), "".join(rows), T("clin_table_note"))
-            + '<!-- DATA HOOK: a sourced latency table by cancer site (data/workplace/latency.json) replaces the general statement below when it exists -->'
-            + '<section class="w-sec"><h2>%s</h2><p>%s</p></section>' % (T("clin_h_latency"), T("clin_latency"))
-            + '<section class="w-sec"><h2>%s</h2><p>%s</p><p class="sub">%s</p><p class="sub">%s</p></section>' % (T("clin_h_refer"), T("clin_refer"), T("rec_intro"), T("clin_not_screening"))
-            + self.hazard() + self.cite_block(T("clin_h1"), path))
-    return {"path": path, "title": T("clin_h1") + self.H["TITLE_SEP"].get(self.lang, " · ") + "EpiDetective", "desc": T("clin_lede"),
-            "hero": hero, "body": body, "ld": None, "class": "w-clin"}
-
-
-def pathway_html(self):
-    T, esc = self.T, self.esc
-    rec = self.wp["recognition"]
-    secs = []
-    for key, jurs in (("eu", ("eu", "fr")), ("us", ("us",)), ("cn", ("cn",))):
-        body = []
-        for jur in jurs:
-            r = rec.get(jur)
-            if not r:
-                continue
-            h = "<h3>%s</h3>" % (T("jur_eu") if jur == "eu" else T("fr_detail") if jur == "fr" else T("jur_" + jur))
-            part = ["<p>%s</p>" % self.en_only(r["summary"]) if self.nm(r["summary"]) else ""]
-            if r["pathway"]:
-                part.append("<h4>%s</h4><ol class=\"w-steps\">%s</ol>" % (T("pw_steps"), "".join(
-                    "<li>%s%s</li>" % (self.en_only(p["step"]), (' <a href="%s" rel="noopener">%s</a>' % (esc(p["link"]), T("official_link"))) if p.get("link") else "")
-                    for p in r["pathway"])))
-            if r["time_limits"]:
-                part.append("<h4>%s</h4><p class=\"sub\"><b>%s</b></p><ul>%s</ul>" % (T("pw_deadlines"), T("pw_deadline_warn"), "".join(
-                    "<li>%s %s</li>" % (self.en_only(t["text"]), self.cites([t["src"]]) if t.get("src") else "") for t in r["time_limits"])))
-            if r.get("realities"):
-                part.append('<details class="ac-ev"><summary>%s</summary><ul>%s</ul></details>' % (T("pw_realities"), "".join(
-                    "<li>%s %s</li>" % (self.en_only(t["text"]), self.cites([t["src"]]) if t.get("src") else "") for t in r["realities"])))
-            if r["programmes"]:
-                part.append('<details class="ac-ev"><summary>%s</summary><p class="sub">%s</p><ul>%s</ul></details>' % (T("pw_programmes"), T("pw_amounts_note"), "".join(
-                    "<li><b>%s</b>%s %s</li>" % (
-                        (('<a href="%s" rel="noopener">%s</a>' % (esc(p["url"]), self.en_only(p["name"]))) if p.get("url") else self.en_only(p["name"])),
-                        (" &mdash; " + self.en_only(p["who"])) if self.nm(p["who"]) else "",
-                        ("<br><span class=\"sub\">%s</span>" % self.en_only({"en": p["covers"].get("en"), "zh": p["covers"].get("zh")})) if p["covers"].get("en") or p["covers"].get("zh") else "")
-                    for p in r["programmes"])))
-            if r["help"]:
-                part.append('<details class="ac-ev"><summary>%s</summary><ul>%s</ul></details>' % (T("pw_help"), "".join(
-                    '<li><a href="%s" rel="noopener">%s</a></li>' % (esc(h_["url"]), esc(h_["name"])) if h_.get("url") else "<li>%s</li>" % esc(h_["name"]) for h_ in r["help"])))
-            part.append('<p class="sub">%s %s</p>' % (T("last_checked"), esc(r["last_checked"] or "")))
-            body.append(h + "".join(part))
-        secs.append('<div class="jur-sec" data-jur="%s">%s</div>' % (key, "".join(body) or "<p>%s</p>" % T("pw_none")))
-    secs.append('<div class="jur-sec" data-jur="other"><h3>%s</h3>%s</div>' % (T("jur_other"), self.jur_other()))
-    return "".join(secs)
-
-
-def patients_page(self):
-    self.depth, self.src_used = 1, []
-    T, esc = self.T, self.esc
-    path = "work/patients.html"
-    blob = {}
-    for j in self.wp["jobs"]:
-        ags = []
-        for l in sorted([l for l in j["links"] if l.get("concerns") != "children"], key=self.rank):
-            a = self.agents[l["agent"]]
-            ags.append([self.nm(a["name"]), self.d[self.H["GROUP_KEY"][a["group"]]] + " (" + self.H["group_code"](self.d, a["group"]) + ")", self.agent_url(a)])
-        names = [j["name"].get("en"), j["name"].get("zh")] + j["synonyms"].get("en", []) + j["synonyms"].get("zh", []) + j["esco"]
-        blob[j["id"]] = {"n": self.nm(j["name"]), "a": ags, "u": self.job_url(j["id"]), "s": sorted({x for x in names if x})}
-    jobs_json = json.dumps(blob, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    strings = {k[3:]: v for k, v in self.w.items() if k.startswith("pl_")}
-    str_json = json.dumps(strings, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    opts = "".join('<option value="%s"></option>' % esc(self.nm(j["name"])) for j in sorted(self.wp["jobs"], key=lambda j: self.nm(j["name"])))
-    hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s</p>%s</div></section>' % (
-        self.rr + "index.html", self.hub(), T("nav_work"), T("pat_h1"), T("pat_lede"), self.draft_box()))
-    form = ('<form class="pl-form" id="pl-form" autocomplete="off"><div class="pl-row"><label for="pl-job">%s</label>'
-            '<input id="pl-job" name="job" list="pl-jobs" maxlength="120" required><datalist id="pl-jobs">%s</datalist><p class="sub">%s</p></div>'
-            '<div class="pl-row two"><div><label for="pl-from">%s</label><input id="pl-from" name="from" inputmode="numeric" maxlength="9" placeholder="1998"></div>'
-            '<div><label for="pl-to">%s</label><input id="pl-to" name="to" maxlength="9" placeholder="2008"></div></div>'
-            '<div class="pl-row"><label for="pl-tasks">%s</label><textarea id="pl-tasks" name="tasks" rows="2" maxlength="600"></textarea></div>'
-            '<div class="pl-row"><label for="pl-products">%s</label><textarea id="pl-products" name="products" rows="2" maxlength="600"></textarea></div>'
-            '<div class="pl-row"><label for="pl-prot">%s</label><textarea id="pl-prot" name="prot" rows="2" maxlength="600"></textarea></div>'
-            '<p><button class="btn btn-solid" type="submit">%s</button></p></form>' % (
-                T("pl_job"), opts, T("pl_job_hint"), T("pl_from"), T("pl_to"), T("pl_tasks"), T("pl_products"), T("pl_prot"), T("pl_add")))
-    tool = ('<section class="w-sec" id="list"><h2>%s</h2><div id="pl-app" data-lang="%s"><noscript><p class="w-placeholder">%s</p></noscript>%s'
-            '<div id="pl-print"><div class="pl-head"><p class="ph-t">%s</p><p class="sub">%s</p></div><ol id="pl-items"></ol><p id="pl-empty" class="sub">%s</p></div>'
-            '<div class="pl-actions"><button class="btn btn-solid" type="button" id="pl-printbtn">%s</button> <button class="btn btn-ghost" type="button" id="pl-clear">%s</button>'
-            '<label class="pl-keep"><input type="checkbox" id="pl-keep"> %s</label></div><p class="privacy" id="pl-privacy">%s</p></div>'
-            '<script type="application/json" id="pl-jobs-data">%s</script><script type="application/json" id="pl-str">%s</script></section>' % (
-                T("pat_h_tool"), self.lang, T("pl_nojs"), form, T("pat_print_title"), T("pat_print_sub"), T("pl_empty"),
-                T("pl_print"), T("pl_clear"), T("pl_keep"), T("pat_privacy"), jobs_json, str_json))
-    steps = '<ol class="w-steps big">%s</ol>' % "".join("<li>%s</li>" % T("pat_step%d" % i) for i in range(1, 6))
-    body = (self.printhead(T("pat_h1"), path)
-            + '<aside class="notbox" role="note"><h2>%s</h2><ul>%s</ul></aside>' % (T("pat_not_h"), "".join("<li>%s</li>" % T("pat_not%d" % i) for i in range(1, 6)))
-            + self.hazard("patient")
-            + '<section class="w-sec"><h2>%s</h2>%s</section>' % (T("pat_h_steps"), steps)
-            + tool
-            + '<section class="w-sec jur-scope" id="pathway"><h2>%s</h2><p>%s</p>%s<p class="jur-prompt" hidden>%s</p>%s</section>' % (
-                T("pat_h_pathway"), T("pat_pathway_intro"), self.jur_switch(), T("jur_prompt"), pathway_html(self))
-            + '<section class="w-sec" id="support"><h2>%s</h2><p>%s</p></section>' % (T("pat_h_support"), T("pat_support"))
-            + '<section class="w-sec" id="sources"><h2>%s</h2>%s</section>' % (T("h_sources"), self.sources_html()))
-    return {"path": path, "title": T("pat_h1") + self.H["TITLE_SEP"].get(self.lang, " · ") + "EpiDetective", "desc": T("pat_lede"),
-            "hero": hero, "body": body, "ld": None, "class": "w-patients"}
 
 
 def method_page(self):
@@ -517,8 +372,7 @@ def method_page(self):
             "hero": hero, "body": body, "ld": None, "class": "w-method"}
 
 
-Site.cancers_page, Site.clinician_page = cancers_page, clinician_page
-Site.patients_page, Site.method_page, Site.organ_name = patients_page, method_page, organ_name
+Site.method_page, Site.organ_name = method_page, organ_name
 
 
 def search_index(self):
@@ -700,108 +554,8 @@ def band_chip(self, m):
     return "".join(out)
 
 
-def limits_table(self, agent_ids, jur):
-    T, esc = self.T, self.esc
-    rows, unchecked = [], []
-    for aid in agent_ids:
-        a = self.agents[aid]
-        ents = a["limits"].get(jur, [])
-        if any(e["values"] for e in ents):
-            # a listed process ("no specific limit") next to a numeric limit for the same agent reads as a contradiction
-            ents = [e for e in ents if e["values"]]
-        if not ents:
-            unchecked.append('<a href="%s">%s</a>' % (self.agent_url(a), self.aname(a)))
-            continue
-        for e in ents:
-            if e["values"]:
-                vals = "<br>".join("<b>%s %s</b> <span class=\"sub\">%s%s</span>" % (
-                    esc(str(v["value"])), esc(v["unit"] or ""), esc(v["kind"] or ""),
-                    (", " + esc(v["fraction"])) if v.get("fraction") else "") for v in e["values"])
-                # one status per value: an OSHA PEL is binding, a NIOSH REL is a recommendation
-                status = "<br>".join(T("status_" + v["status"]) for v in e["values"])
-            else:
-                vals = T("limit_none") + self.limit_note(e)
-                status = ""
-            sub = ('<br><span class="sub">%s</span>' % esc(e["substance"])) if e.get("substance") and e["substance"] != a["name"]["en"] else ""
-            basis = "%s<br><span class=\"sub\">%s &middot; %s %s</span>" % (
-                self.limit_src(e), self.limit_year(e).replace("&ndash;", ""), T("last_checked"), esc(e.get("last_checked") or ""))
-            rows.append('<tr><th scope="row" data-label="%s"><a href="%s">%s</a>%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s" class="c-basis">%s</td></tr>' % (
-                esc(T("th_agent")), self.agent_url(a), self.aname(a), sub, esc(T("th_limit")), vals,
-                esc(T("th_status")), status, esc(T("th_source")), basis))
-    out = ""
-    if rows:
-        out += ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable limits"><caption>%s</caption>'
-                '<thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col" class="c-basis">%s</th></tr></thead><tbody>%s</tbody></table></div>'
-                % (esc(T("h_limits")), T("limit_caption"), T("th_agent"), T("th_limit"), T("th_status"), T("th_source"), "".join(rows)))
-    else:
-        out += '<p class="sub">%s</p>' % T("limit_caption")
-    if unchecked:
-        out += '<p class="sub">%s %s</p>' % (T("limit_unchecked_list"), self.sep().join(unchecked))
-    return out
-
-
-def agent_page(self, a):
-    self.depth, self.src_used = 2, []
-    T, esc = self.T, self.esc
-    path = "work/agent/%s.html" % a["slug"]
-    d = self.d
-    cx = a["context"][self.lang if a["context"][self.lang].get("what") else "en"]
-    est, sus = self.agent_cancers(a, "est"), self.agent_cancers(a, "sus")
-    hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s &middot; %s</p>%s</div></section>' % (
-        self.rr + "index.html", self.hub(), T("nav_work"), self.aname(a), self.group_label(a["group"]), esc(self.vol_year(a)), self.draft_box()))
-    out = [self.printhead(self.nm(a["name"]), path), self.hazard()]
-    out.append('<section class="w-sec" id="cancers"><h2>%s</h2><dl class="w-dl"><dt class="ev-est">%s</dt><dd>%s</dd><dt class="ev-sus">%s</dt><dd>%s</dd></dl><p class="def"><b>%s</b> %s</p><p class="sub">%s</p></section>' % (
-        T("h_agent_cancers"), d["lbl_est"], self.sep().join(est) or T("none"), d["lbl_sus"], self.sep().join(sus) or T("none"),
-        d["lbl_sus"] + ":", T("def_suspected"), esc(self.group_term(a["group"])) + " " + T("absence_2")))
-    if cx.get("what"):
-        more = "".join("<p>%s</p>" % esc(cx[k]) for k in ("found_in", "who") if cx.get(k))
-        out.append('<section class="w-sec" id="about"><h2>%s</h2><p>%s</p>%s<p class="sub">%s</p></section>' % (
-            T("h_agent_about"), esc(cx["what"]), ('<details class="ac-ev"><summary>%s</summary>%s</details>' % (T("more"), more)) if more else "", T("from_explorer")))
-    items = []
-    for jl in a["jobs"]:
-        j = self.jobs[jl["job"]]
-        l = next(x for x in j["links"] if x["agent"] == a["id"] and x["type"] == jl["type"])
-        tasks = {t["id"]: self.nm(t) for t in j["tasks"]}
-        items.append('<li class="ajob"><a class="aj-name" href="%s#a-%s">%s</a> <span class="chip">%s</span> %s%s%s<p class="ac-how">%s</p><details class="ac-ev"><summary>%s</summary><p>%s</p><p>%s %s</p></details></li>' % (
-            self.job_url(j["id"]), a["slug"], self.jname(j), T("type_" + l["type"]), self.tier_badge(l["tier"]),
-            (' <span class="badge st-children">%s</span>' % T("for_children")) if l.get("concerns") == "children" else "",
-            "".join('<span class="chip task">%s</span>' % esc(tasks.get(t, t)) for t in l["tasks"]),
-            esc(self.nm(l["how"])), T("evidence_details"), esc(self.nm(l["how"])), esc(T("tier_long_" + l["tier"].lower())), self.cites(l["src"])))
-    out.append('<section class="w-sec" id="jobs"><h2>%s</h2><ul class="ajobs">%s</ul></section>' % (T("h_agent_jobs"), "".join(items)))
-    secs = []
-    for jur in JURS:
-        secs.append('<div class="jur-sec" data-jur="%s"><h3>%s</h3>%s%s</div>' % (jur, T("jur_" + jur), self.limits_table([a["id"]], jur), ('<p class="sub">%s</p>' % T("limit_us_note")) if jur == "us" else ""))
-    secs.append('<div class="jur-sec" data-jur="other"><h3>%s</h3>%s</div>' % (T("jur_other"), self.jur_other()))
-    o1 = self.det("limits", T("h_limits"), self.jur_switch() + '<p class="jur-prompt" hidden>%s</p>' % T("jur_prompt") + "".join(secs)).replace('<section class="w-sec"', '<section class="w-sec jur-scope"', 1)
-    o2 = self.det("recognition", T("h_recognition"), self.recognition_html([a["id"]])).replace('<section class="w-sec"', '<section class="w-sec jur-scope"', 1)
-    out += [o1, o2, '<p class="w-explorer"><a class="btn btn-solid" href="%s">%s &rarr;</a></p>' % (esc(self.H["tool_link"]("cancer", "exposure", a["id"], self.lang)), T("open_explorer"))]
-    out.append(self.det("sources", T("h_sources"), "{{SRC}}", open_=False, count=0))
-    body = classify(self, "".join(out))
-    body = body.replace("{{SRC}}", self.sources_html([a["id"]]) + self.cite_block(self.nm(a["name"]) + " · " + T("nav_work"), path)).replace('<span class="n">(0)</span>', '<span class="n">(%d)</span>' % len(self.src_used))
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": self.nm(a["name"]) + " · " + T("nav_work"), "url": self.H["abs_url"](self.lang, path),
-          "inLanguage": self.lang, "isAccessibleForFree": True, "author": {"@id": self.H["PERSON_ID"]}}
-    return {"path": path, "title": self.nm(a["name"]) + self.H["TITLE_SEP"].get(self.lang, " · ") + T("nav_work") + " · EpiDetective",
-            "desc": T("agent_desc", agent=self.nm(a["name"])), "hero": hero, "body": body, "ld": ld, "class": "w-agent"}
-
-
-def agents_page(self):
-    self.depth, self.src_used = 1, []
-    T, esc = self.T, self.esc
-    path = "work/agents.html"
-    li = "".join('<li><a href="%s">%s</a></li>' % (self.agent_url(a), self.aname(a)) for a in sorted(self.wp["agents"], key=lambda a: self.nm(a["name"])))
-    hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s</p>%s</div></section>' % (
-        self.rr + "index.html", self.hub(), T("nav_work"), T("agents_h1"), T("hub_agents_note"), self.draft_box()))
-    body = ('<section class="w-sec"><h2>%s</h2><ul class="hub-jobs">%s</ul></section><div class="work"><h2 class="hub-h2">%s</h2><p class="lede">%s</p>'
-            '<nav class="work-toc" aria-labelledby="work-toc-h"><div class="label" id="work-toc-h">%s</div>%s</nav>%s</div>' % (
-                T("agents_h_pages"), li, T("hub_h_iarc"), self.d["work_lede"], self.d["work_toc"], self.H["WORK_TOC"], self.H["WORK_SECTORS"]))
-    return {"path": path, "title": T("agents_h1") + self.H["TITLE_SEP"].get(self.lang, " · ") + "EpiDetective", "desc": T("hub_agents_note"),
-            "hero": hero, "body": body, "ld": None, "class": "w-agents"}
-
-
 Site.det, Site.merged = det, merged
 Site.band_chip = band_chip
-Site.agent_page, Site.agents_page = agent_page, agents_page
-Site.limits_table = limits_table
 pages_v2.attach(Site)
 pages_agent.attach(Site)
 pages_ref.attach(Site)

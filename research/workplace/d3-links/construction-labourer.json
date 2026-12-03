@@ -391,6 +391,43 @@
     }
    ],
    "notes": "Creosote Group 2A (lung, skin: limited). Quote is part of a list sentence."
+  },
+  {
+   "job": "construction-labourer",
+   "agent": "Lead compounds, inorganic",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "prevalence": {
+    "band": "not_quantified",
+    "basis": "US study 1994-96 (IARC Vol. 87 Table 73): mean blood lead 11.2 µg/dL in 60 labourers (range 1.2 to 50); no share of labourers exposed is given.",
+    "source": null,
+    "level": null
+   },
+   "period": "unknown",
+   "tasks": [],
+   "products": [],
+   "how": {
+    "en": "Labourers on bridge and highway renovation and on remodelling jobs can take in lead; a US study in 1994 to 1996 found their blood lead the highest of five building trades.",
+    "zh": "在桥梁、公路翻修和房屋改造工地干活的普工可能接触到铅；美国1994至1996年的一项研究发现，在五个建筑工种里他们的血铅最高。"
+   },
+   "confidence": "low",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 87 (2006), Inorganic and organic lead compounds",
+     "url": "https://publications.iarc.who.int/download/mono87-14.pdf",
+     "locator": "Table 73, Lead concentrations in blood of occupationally exposed subjects: miscellaneous, p. 157, USA 1994-96",
+     "quote": "Labourers M 60 38 15.5 NR 11.2 1.2–50 NR Reynolds et al. (1999)",
+     "verified": true
+    },
+    {
+     "citation": "Reynolds et al. 1999, Prevalence of elevated blood leads and exposure to lead in construction trades in Iowa and Illinois. Am J Ind Med 36:307-316 (abstract read)",
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10398939%20AND%20SRC:MED&resultType=core&format=json",
+     "locator": "Abstract, Results",
+     "quote": "Blood lead levels for painters and laborers were significantly higher than other trade groups, and levels for electricians were significantly lower",
+     "verified": true
+    }
+   ],
+   "notes": "Added 3 Dec 2026. Blood-lead measurements from the 1990s in union members of trades chosen as high risk (Iowa and Illinois); the present-day position is not documented. The IARC table row does not say 'construction'; that comes from the study it cites."
   }
  ],
  "considered_not_included": [
@@ -421,10 +458,6 @@
   {
    "agent": "Wood dust",
    "reason": "V1: occurs only 'partly'; no source names labourers (IARC Vol. 100C says only that the construction sector has the highest wood dust levels); inference from sector alone."
-  },
-  {
-   "agent": "Lead compounds, inorganic",
-   "reason": "V1: occurs only 'partly'; WES Table 46 'stripping old paint' is a general lead circumstance, no source names labourers; V2 doubtful."
   }
  ]
 }
