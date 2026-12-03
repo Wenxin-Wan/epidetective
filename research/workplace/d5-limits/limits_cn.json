@@ -1,63 +1,99 @@
 {
- "_about": "D5 China (agent D5b), 2026-12-02. Exposure limits from GBZ 2.1-2019 (Chemical hazardous agents) with Amendments 1 (2022) and 2 (2024, in force 2025-05-01). Only benzene was read from an official copy; other values come from web-search summaries of non-official mirrors and are verified:false. Rows with empty values were not retrievable, not 'no limit'. Radiation limits (GB 18871-2002) not checked against text; see summary_cn.md.",
+ "_about": "China: exposure limits from GBZ 2.1-2019 (chemical hazardous agents) with Amendments 1 (2022) and 2 (2024, in force 2025-05-01). Benzene was read from the official copy of Amendment 1. All other rows were read on 2026-12-03 from the 2019 text, twice and independently, in two copies (one supplied by the site owner, one on the China CDC site; see summary_cn.md), and are written by scripts/workplace/cn_limits.py. A verified row with no values means the standard has no row for the agent. The radiation agents are not verified: their limits are in GB 18871-2002, which was not read.",
  "items": [
   {
    "agent": "1,1,1-Trichloroethane",
-   "substance_in_source": null,
+   "substance_in_source": "1,1,1-三氯乙烷",
    "substance_en": "1,1,1-Trichloroethane",
    "substance_zh_explorer": "1,1,1-三氯乙烷",
-   "cas": null,
-   "values": [],
+   "cas": "71-55-6",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 900,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
    "notations": [],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 250",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "1,1,1-Trichloroethane"
   },
   {
    "agent": "1,2-Dichloropropane",
    "substance_in_source": "1,2-二氯丙烷",
    "substance_en": "1,2-Dichloropropane",
    "cas": "78-87-5",
-   "values": [],
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 350,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 500,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
    "notations": [
     "carcinogen G1"
    ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 (number and values not seen)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 82",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "G1 mark per a search summary; no values retrieved."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "1,2-Dichloropropane"
   },
   {
    "agent": "1,3-Butadiene",
-   "substance_in_source": null,
+   "substance_in_source": "1,3-丁二烯",
    "substance_en": "1,3-Butadiene",
    "substance_zh_explorer": "1,3-丁二烯",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "106-99-0",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 5,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 48",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "1,3-Butadiene"
   },
   {
    "agent": "2-Mercaptobenzothiazole",
@@ -68,15 +104,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "2-Naphthylamine",
@@ -87,15 +123,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "4-Aminobiphenyl",
@@ -106,15 +142,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "4-Chloro-ortho-toluidine",
@@ -125,15 +161,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Acheson process (occupational)",
@@ -144,53 +180,90 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Acid mists, strong inorganic",
-   "substance_in_source": null,
+   "substance_in_source": "硫酸及三氧化硫",
    "substance_en": "Strong acid mists",
    "substance_zh_explorer": "强无机酸雾",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "7664-93-9; 7446-11-9",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 1,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 2,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 178",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. The row is for sulfuric acid and sulfur trioxide; other strong acids have their own rows.",
+   "substance_en_source": "Sulfuric acid and sulfur trioxide"
   },
   {
    "agent": "Acrylonitrile",
-   "substance_in_source": null,
+   "substance_in_source": "丙烯腈",
    "substance_en": "Acrylonitrile",
    "substance_zh_explorer": "丙烯腈",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "107-13-1",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 1,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 2,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G2B"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 24",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Acrylonitrile"
   },
   {
    "agent": "Aluminium production",
@@ -201,15 +274,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Art glass / glass containers / pressed ware manufacture",
@@ -220,34 +293,55 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Asbestos (all forms)",
-   "substance_in_source": null,
+   "substance_in_source": "石棉（石棉含量>10%）",
    "substance_en": "Asbestos",
    "substance_zh_explorer": "石棉",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "1332-21-4",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.8,
+     "unit": "fibres/cm3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.8,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "total dust with more than 10% asbestos",
+      "zh": "总尘，石棉含量超过 10%"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "title": "GBZ 2.1-2019, Table 2 (consolidated with Amendments 1 and 2 in force)",
+    "row": "Table 2, no. 34",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. The fibre limit is printed as 0.8 f/mL, which is 0.8 fibres per cm3; the standard lists the dust limit first. The copy supplied by the site owner (file of 29 Aug 2019) misprints the unit as f/m3; the copy on the China CDC site (file of 6 Sep 2019) has f/mL.",
+   "substance_en_source": "Asbestos (asbestos > 10%)"
   },
   {
    "agent": "Auramine production",
@@ -258,15 +352,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Benzidine",
@@ -277,40 +371,59 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Beryllium & beryllium compounds",
-   "substance_in_source": null,
+   "substance_in_source": "铍及其化合物（按Be计）",
    "substance_en": "Beryllium",
    "substance_zh_explorer": "铍及铍化合物",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "7440-41-7",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.0005,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 0.001,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 222",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Beryllium and compounds, as Be"
   },
   {
    "agent": "Bis(chloromethyl)ether; chloromethyl methyl ether",
-   "substance_in_source": "氯甲醚",
+   "substance_in_source": "氯甲醚；双氯甲醚",
    "substance_en": "Chloromethyl methyl ether",
-   "cas": "107-30-2",
+   "cas": "107-30-2; 542-88-1",
    "values": [
     {
      "kind": "MAC",
@@ -321,56 +434,85 @@
     }
    ],
    "notations": [
-    "carcinogen G1 (unconfirmed: table layout garbled)"
+    "carcinogen G1"
    ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 (number not seen); critical effect lung cancer",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 200 and no. 266",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Bis(chloromethyl) ether (CAS 542-88-1, 双氯甲醚) not found separately; check the standard."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. Two rows, no. 200 and no. 266, each with a MAC of 0.005.",
+   "substance_en_source": "Chloromethyl methyl ether; bis(chloromethyl) ether"
   },
   {
    "agent": "Bitumens (hard, mastic asphalt work)",
-   "substance_in_source": null,
+   "substance_in_source": "石油沥青烟（按苯溶物计）",
    "substance_en": "Bitumens (hard, mastic asphalt work)",
    "substance_zh_explorer": "沥青（硬质，玛蹄脂沥青作业）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "8052-42-4",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 5,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "as benzene-soluble matter",
+      "zh": "按苯溶物计"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G2B"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 262",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Asphalt (petroleum) fume, as benzene-soluble matter"
   },
   {
    "agent": "Bitumens (oxidized, roofing)",
-   "substance_in_source": null,
+   "substance_in_source": "石油沥青烟（按苯溶物计）",
    "substance_en": "Bitumens (oxidized, roofing)",
    "substance_zh_explorer": "沥青（氧化型，屋面作业）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "8052-42-4",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 5,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "as benzene-soluble matter",
+      "zh": "按苯溶物计"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G2B"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 262",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Asphalt (petroleum) fume, as benzene-soluble matter"
   },
   {
    "agent": "Cadmium & cadmium compounds",
@@ -398,14 +540,15 @@
    ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 no. 113 (via search summary of scanned copies)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 113",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Critical effect: kidney damage. One other summary showed a truncated PC-TWA; 0.01 judged more likely. Not read directly."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Cadmium and compounds, as Cd"
   },
   {
    "agent": "Carbon electrode manufacture",
@@ -416,15 +559,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Carpentry and joinery",
@@ -435,34 +578,46 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Chromium(VI) compounds",
-   "substance_in_source": null,
+   "substance_in_source": "三氧化铬、铬酸盐、重铬酸盐（按Cr计）",
    "substance_en": "Chromium-6",
    "substance_zh_explorer": "六价铬化合物",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "1333-82-0; 18540-29-9",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.05,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1",
+    "sensitiser (敏)"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 254",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Chromium trioxide, chromate, dichromate, as Cr"
   },
   {
    "agent": "Coal gasification",
@@ -473,15 +628,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Coal-tar distillation",
@@ -492,72 +647,119 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Coal-tar pitch",
-   "substance_in_source": null,
+   "substance_in_source": "煤焦油沥青挥发物（按苯溶物计）",
    "substance_en": "Coal-tar pitch",
    "substance_zh_explorer": "煤焦油沥青",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "65996-93-2",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.2,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "as benzene-soluble matter",
+      "zh": "按苯溶物计"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 213",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Coal tar pitch volatiles, as benzene-soluble matter"
   },
   {
    "agent": "Cobalt metal with tungsten carbide",
-   "substance_in_source": null,
+   "substance_in_source": "钴及其化合物（按Co计）",
    "substance_en": "Hard metal (cobalt with tungsten carbide)",
    "substance_zh_explorer": "硬质合金（钴与碳化钨）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "7440-48-4",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.05,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 0.1,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G2B",
+    "sensitiser (敏)"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 116",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. The general row for cobalt and its compounds; the standard has no row for hard metal.",
+   "substance_en_source": "Cobalt and compounds, as Co"
   },
   {
    "agent": "Coke production",
-   "substance_in_source": null,
+   "substance_in_source": "焦炉逸散物（按苯溶物计）",
    "substance_en": "Coke production",
    "substance_zh_explorer": "焦炭生产",
    "cas": null,
-   "values": [],
-   "notations": [],
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.1,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "as benzene-soluble matter",
+      "zh": "按苯溶物计"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 156",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Coke oven emissions, as benzene-soluble matter"
   },
   {
    "agent": "Creosotes",
@@ -568,34 +770,45 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Dichloromethane",
-   "substance_in_source": null,
+   "substance_in_source": "二氯甲烷",
    "substance_en": "Dichloromethane (paint stripper)",
    "substance_zh_explorer": "二氯甲烷（脱漆剂溶剂）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "75-09-2",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 200,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G2A"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 85",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Dichloromethane"
   },
   {
    "agent": "Dry cleaning",
@@ -606,34 +819,46 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Ethylene oxide",
-   "substance_in_source": null,
+   "substance_in_source": "环氧乙烷",
    "substance_en": "Ethylene oxide",
    "substance_zh_explorer": "环氧乙烷",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "75-21-8",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 2,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1",
+    "skin (皮)"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 127",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Ethylene oxide"
   },
   {
    "agent": "Firefighter (occupational)",
@@ -644,34 +869,46 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Formaldehyde",
-   "substance_in_source": null,
+   "substance_in_source": "甲醛",
    "substance_en": "Formaldehyde",
    "substance_zh_explorer": "甲醛",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "50-00-0",
+   "values": [
+    {
+     "kind": "MAC",
+     "value": 0.5,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "sensitiser (敏)",
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 149",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Formaldehyde"
   },
   {
    "agent": "Haematite mining (underground)",
@@ -682,15 +919,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Hairdresser or barber (occupational)",
@@ -701,34 +938,53 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Hydrazine",
-   "substance_in_source": null,
+   "substance_in_source": "肼",
    "substance_en": "Hydrazine",
    "substance_zh_explorer": "肼（联氨）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "302-01-2",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.06,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 0.13,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G2A"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 157",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Hydrazine"
   },
   {
    "agent": "Iron and steel founding",
@@ -739,15 +995,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Isopropyl alcohol manufacture (strong acids)",
@@ -758,15 +1014,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Leather dust",
@@ -777,15 +1033,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Magenta production",
@@ -796,15 +1052,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Mineral oils, untreated/mildly treated",
@@ -815,53 +1071,91 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "N,N-Dimethylformamide",
-   "substance_in_source": null,
+   "substance_in_source": "二甲基甲酰胺",
    "substance_en": "Dimethylformamide (DMF)",
    "substance_zh_explorer": "二甲基甲酰胺（DMF）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "68-12-2",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 20,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G2A"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 73",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Dimethylformamide (DMF)"
   },
   {
    "agent": "Nickel compounds",
-   "substance_in_source": null,
+   "substance_in_source": "镍及其无机化合物（按Ni计）",
    "substance_en": "Nickel compounds",
    "substance_zh_explorer": "镍化合物",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "7440-02-0",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 1,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "nickel metal and insoluble compounds",
+      "zh": "金属镍与难溶性镍化合物"
+     },
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.5,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "soluble nickel compounds",
+      "zh": "可溶性镍化合物"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1 (nickel compounds)",
+    "carcinogen G2B (metal and alloys)",
+    "sensitiser (敏)"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 221",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Nickel and inorganic compounds, as Ni"
   },
   {
    "agent": "Night shift work",
@@ -872,15 +1166,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Non-arsenical insecticides (application)",
@@ -891,15 +1185,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Painter (maternal occupational)",
@@ -910,15 +1204,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Painter (occupational)",
@@ -929,34 +1223,46 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Pentachlorophenol",
-   "substance_in_source": null,
+   "substance_in_source": "五氯酚及其钠盐",
    "substance_en": "Pentachlorophenol (wood preservative)",
    "substance_zh_explorer": "五氯苯酚（木材防腐剂）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "87-86-5",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.3,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G2B"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 286",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Pentachlorophenol and sodium salts"
   },
   {
    "agent": "Petroleum refining (occupational)",
@@ -967,15 +1273,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Polychlorophenols & sodium salts (mixed)",
@@ -986,15 +1292,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row. Only pentachlorophenol and its sodium salts have a row (Table 1, no. 286)."
   },
   {
    "agent": "Printing processes",
@@ -1005,15 +1311,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Rubber manufacturing industry",
@@ -1024,15 +1330,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Shale oils",
@@ -1043,19 +1349,19 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Silica dust, crystalline (quartz/cristobalite)",
-   "substance_in_source": "矽尘（游离SiO2含量10%~50%）",
+   "substance_in_source": "矽尘",
    "substance_en": "Silica dust (free SiO2 10-50%)",
    "cas": "14808-60-7",
    "values": [
@@ -1063,28 +1369,77 @@
      "kind": "PC-TWA",
      "value": 1,
      "unit": "mg/m3",
-     "fraction": "total dust",
-     "note": "free SiO2 10%-50%"
+     "fraction": {
+      "en": "total dust, 10% to 50% free silica",
+      "zh": "总尘，游离 SiO2 含量 10%～50%"
+     },
+     "note": ""
     },
     {
      "kind": "PC-TWA",
      "value": 0.7,
      "unit": "mg/m3",
-     "fraction": "respirable",
-     "note": "free SiO2 10%-50%"
+     "fraction": {
+      "en": "respirable dust, 10% to 50% free silica",
+      "zh": "呼尘，游离 SiO2 含量 10%～50%"
+     },
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.7,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "total dust, over 50% and up to 80% free silica",
+      "zh": "总尘，游离 SiO2 含量 50%～80%"
+     },
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.3,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "respirable dust, over 50% and up to 80% free silica",
+      "zh": "呼尘，游离 SiO2 含量 50%～80%"
+     },
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.5,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "total dust, over 80% free silica",
+      "zh": "总尘，游离 SiO2 含量超过 80%"
+     },
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.2,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "respirable dust, over 80% free silica",
+      "zh": "呼尘，游离 SiO2 含量超过 80%"
+     },
+     "note": ""
     }
    ],
-   "notations": [],
+   "notations": [
+    "carcinogen G1 (crystalline)"
+   ],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 2 (dusts), 矽尘 rows by free-SiO2 content (via search summary of secondary sites)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "title": "GBZ 2.1-2019, Table 2 (consolidated with Amendments 1 and 2 in force)",
+    "row": "Table 2, no. 40",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Rows for >50-80% and >80% free SiO2 and any G1 mark were not retrieved. Rule per summary: dusts with free SiO2 >=10% (asbestos excepted) follow the silica rows."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Silica dust"
   },
   {
    "agent": "Silicon carbide, fibrous",
@@ -1095,15 +1450,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row. Only a row for silicon carbide dust exists (Table 2, no. 38), not for the fibres."
   },
   {
    "agent": "Soot (chimney sweeps)",
@@ -1114,34 +1469,53 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Styrene",
-   "substance_in_source": null,
+   "substance_in_source": "苯乙烯",
    "substance_en": "Styrene",
    "substance_zh_explorer": "苯乙烯",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "100-42-5",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 50,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 100,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G2B"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 17",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Styrene"
   },
   {
    "agent": "Sulfur mustard",
@@ -1152,15 +1526,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "Tetrachloroethylene",
@@ -1173,7 +1547,7 @@
      "value": 200,
      "unit": "mg/m3",
      "fraction": null,
-     "note": "column alignment inferred from summary"
+     "note": ""
     }
    ],
    "notations": [
@@ -1181,14 +1555,15 @@
    ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 no. 268 (via search summary of mirrored copy)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 268",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Not read directly."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Tetrachloroethylene"
   },
   {
    "agent": "Textile manufacturing industry",
@@ -1199,15 +1574,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host. Many of these rows are exposure circumstances (processes/industries), not substances, and have no limit by nature."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "A kind of work, not a substance: the standard sets no limit for it. The agents met in this work have their own rows."
   },
   {
    "agent": "Trichloroethylene",
@@ -1229,33 +1604,43 @@
    ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 no. 251 (via search summary of mirrored copy)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 251",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Critical effect: central nervous system damage. Not read directly."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Trichloroethylene"
   },
   {
    "agent": "Trivalent antimony",
-   "substance_in_source": null,
+   "substance_in_source": "锑及其化合物（按Sb计）",
    "substance_en": "Antimony (trivalent)",
    "substance_zh_explorer": "锑（三价）",
-   "cas": null,
-   "values": [],
+   "cas": "7440-36-0",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.5,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
    "notations": [],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 281",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. The row covers antimony and all its compounds.",
+   "substance_en_source": "Antimony and compounds, as Sb"
   },
   {
    "agent": "Vinyl chloride",
@@ -1271,40 +1656,54 @@
      "note": ""
     }
    ],
-   "notations": [],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 no. 207 (as quoted by a search-engine summary of a mirrored copy)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 207",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Value only seen through a web-search summary of a non-official mirror; PC-STEL and remark column (G1 mark expected as IARC Group 1) not seen."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Vinyl chloride"
   },
   {
    "agent": "Welding fumes",
-   "substance_in_source": null,
+   "substance_in_source": "电焊烟尘",
    "substance_en": "Welding fumes",
    "substance_zh_explorer": "焊接烟尘",
    "cas": null,
-   "values": [],
-   "notations": [],
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 4,
+     "unit": "mg/m3",
+     "fraction": "total",
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G2B"
+   ],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "title": "GBZ 2.1-2019, Table 2 (consolidated with Amendments 1 and 2 in force)",
+    "row": "Table 2, no. 6",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Welding fume"
   },
   {
    "agent": "Wood dust",
-   "substance_in_source": "木粉尘",
+   "substance_in_source": "木粉尘（硬）",
    "substance_en": "Wood dust",
    "cas": null,
    "values": [
@@ -1312,67 +1711,91 @@
      "kind": "PC-TWA",
      "value": 3,
      "unit": "mg/m3",
-     "fraction": "total dust",
-     "note": "per one secondary source"
-    },
-    {
-     "kind": "PC-STEL",
-     "value": 5,
-     "unit": "mg/m3",
-     "fraction": "total dust",
-     "note": "per one secondary source"
+     "fraction": {
+      "en": "total dust, hardwood",
+      "zh": "总尘，硬木"
+     },
+     "note": ""
     }
    ],
-   "notations": [],
+   "notations": [
+    "carcinogen G1",
+    "sensitiser (敏)"
+   ],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 2 (dusts) (via secondary source)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "title": "GBZ 2.1-2019, Table 2 (consolidated with Amendments 1 and 2 in force)",
+    "row": "Table 2, no. 25",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "Single secondary source; G1 mark not confirmed. Do not publish before checking the standard."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Wood dust (hard)"
   },
   {
    "agent": "alpha-Chlorinated toluenes & benzoyl chloride",
-   "substance_in_source": null,
+   "substance_in_source": "苄基氯",
    "substance_en": "Chlorinated toluenes and benzoyl chloride",
    "substance_zh_explorer": "氯代甲苯类和苯甲酰氯",
-   "cas": null,
-   "values": [],
-   "notations": [],
-   "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
-   },
-   "applies_from": null,
-   "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
-  },
-  {
-   "agent": "ortho-Toluidine",
-   "substance_in_source": "邻甲苯胺",
-   "substance_en": "o-Toluidine",
-   "cas": "95-53-4",
-   "values": [],
+   "cas": "100-44-7",
+   "values": [
+    {
+     "kind": "MAC",
+     "value": 5,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "benzyl chloride only",
+      "zh": "仅苄基氯"
+     },
+     "note": ""
+    }
+   ],
    "notations": [
-    "carcinogen G1"
+    "carcinogen G2A"
    ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": "Table 1 (number and values not seen)",
-    "url": "https://files.chemicalwatch.com/GBZ2.1-2019.pdf"
+    "row": "Table 1, no. 19",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "A summary stated the 2019 edition marks o-toluidine G1; no limit values retrieved."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. Only benzyl chloride has a row; benzal chloride, benzotrichloride and benzoyl chloride have none.",
+   "substance_en_source": "Benzyl chloride"
+  },
+  {
+   "agent": "ortho-Toluidine",
+   "substance_in_source": "N-甲苯胺；O-甲苯胺",
+   "substance_en": "o-Toluidine",
+   "cas": "95-53-4",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 2,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G1 (o-toluidine)"
+   ],
+   "legal_source": {
+    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "row": "Table 1, no. 137",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
+   },
+   "applies_from": "2020-04-01",
+   "transitional": null,
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "N-Methyl aniline; o-Toluidine"
   },
   {
    "agent": "Benzene",
@@ -1419,15 +1842,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row."
   },
   {
    "agent": "X- and gamma-radiation",
@@ -1507,41 +1930,84 @@
   },
   {
    "agent": "Arsenic & inorganic arsenic compounds",
-   "substance_in_source": null,
+   "substance_in_source": "砷及其无机化合物（按As计）",
    "substance_en": "Arsenic",
    "substance_zh_explorer": "砷及无机砷化合物",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "7440-38-2",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.01,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    },
+    {
+     "kind": "PC-STEL",
+     "value": 0.02,
+     "unit": "mg/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 259",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Arsenic and inorganic compounds, as As"
   },
   {
    "agent": "Lead compounds, inorganic",
-   "substance_in_source": null,
+   "substance_in_source": "铅及其无机化合物（按Pb计）",
    "substance_en": "Inorganic lead",
    "substance_zh_explorer": "无机铅化合物",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "7439-92-1",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.05,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "lead dust",
+      "zh": "铅尘"
+     },
+     "note": ""
+    },
+    {
+     "kind": "PC-TWA",
+     "value": 0.03,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "lead fume",
+      "zh": "铅烟"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G2B (lead)",
+    "carcinogen G2A (inorganic lead compounds)"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 224",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Lead and inorganic compounds, as Pb"
   },
   {
    "agent": "Automotive gasoline",
@@ -1552,34 +2018,45 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row. Row no. 236 (solvent gasolines, PC-TWA 300 mg/m3) is for solvent grades, not motor fuel."
   },
   {
    "agent": "2,3,7,8-TCDD (dioxin)",
-   "substance_in_source": null,
+   "substance_in_source": "二噁英类化合物",
    "substance_en": "Dioxin (TCDD)",
    "substance_zh_explorer": "二噁英（TCDD）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "1746-01-6",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 30,
+     "unit": "pg TEQ/m3",
+     "fraction": null,
+     "note": ""
+    }
+   ],
+   "notations": [
+    "carcinogen G1"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 66",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree. The unit is picograms of toxic equivalents (TEQ) per cubic metre, for the whole dioxin group.",
+   "substance_en_source": "Polychlorinated dibenzo-p-dioxins and polychlorinated dibenzofurans"
   },
   {
    "agent": "Erionite",
@@ -1590,15 +2067,15 @@
    "values": [],
    "notations": [],
    "legal_source": {
-    "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
+    "title": "GBZ 2.1-2019, Tables 1 and 2 (consolidated with Amendments 1 and 2 in force)",
     "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Tables 1 and 2 searched by CAS number and by the Chinese and English names: no row. Only a general row for zeolite dust exists (Table 2, no. 8)."
   },
   {
    "agent": "Uranium, mixture of isotopes",
@@ -1621,22 +2098,37 @@
   },
   {
    "agent": "Polychlorinated biphenyls",
-   "substance_in_source": null,
+   "substance_in_source": "氯联苯（54%氯）",
    "substance_en": "PCBs",
    "substance_zh_explorer": "多氯联苯（PCBs）",
-   "cas": null,
-   "values": [],
-   "notations": [],
+   "cas": "11097-69-1",
+   "values": [
+    {
+     "kind": "PC-TWA",
+     "value": 0.5,
+     "unit": "mg/m3",
+     "fraction": {
+      "en": "PCB with 54% chlorine",
+      "zh": "含氯 54% 的氯联苯"
+     },
+     "note": ""
+    }
+   ],
+   "notations": [
+    "skin (皮)",
+    "carcinogen G2A"
+   ],
    "legal_source": {
     "title": "GBZ 2.1-2019, Table 1 (consolidated with Amendments 1 and 2 in force)",
-    "row": null,
-    "url": "https://www.nhc.gov.cn/fzs/c100048/202211/477f7ef490d345008fddfb0db3638b2e/files/1733125130945_79360.pdf"
+    "row": "Table 1, no. 202",
+    "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020220826468162167916.pdf"
    },
-   "applies_from": null,
+   "applies_from": "2020-04-01",
    "transitional": null,
-   "last_checked": "2026-12-02",
-   "verified": false,
-   "notes": "No value retrieved: full text of GBZ 2.1-2019 Table 1 could not be read from any reachable host."
+   "last_checked": "2026-12-03",
+   "verified": true,
+   "notes": "Read from the text layer and, independently, from the rendered page; both readings agree.",
+   "substance_en_source": "Chlorodiphenyl (54% Cl)"
   },
   {
    "agent": "Plutonium",
