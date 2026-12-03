@@ -1,12 +1,15 @@
-"""The second drawing of the body figure: a person standing in the anatomical position (arms a little away from the
-trunk, palms forward, feet slightly apart) with true proportions, about 7.5 heads tall. Drawn by curves for this
-site; no picture was traced. One neutral figure: it has no sex characteristics.
+"""The body of the body figure: a person standing in the anatomical position (arms a little away from the trunk,
+palms forward, feet slightly apart) with true proportions, about 7.5 heads tall. Drawn by curves for this site;
+no picture was traced. One neutral figure: it has no sex characteristics.
 
-Coordinates: x = 0 on the midline, y = 0 at the top of the head, 480 at the ankles' floor line (the toes reach 484).
-Landmarks used: chin 62, shoulders 86 to 106, armpit 128, lower end of the lungs 150, waist 190, hips 230,
-crotch 252, knees 342, ankles 454. body_figure.py draws it when WORK_FIGURE=2.
+Coordinates: x = 0 on the midline, y = 0 at the top of the head, 480 at the floor (the toes reach 484).
+Landmarks: chin 62, shoulders 86 to 106, armpit 128, lower end of the lungs 150, waist 190, hips 230, crotch 252,
+knees 342, ankles 454. body_figure.py draws it and sets the labels.
+
+ORGANS: (key, kind, path, mirrored). The key is what a mark's anchor may light up; kind "f" is a filled shape,
+"s" with a width is a tube. ANCHORS: where a mark sits (the viewer's right side where organs are paired).
 """
-S = 0.76                    # scale to the viewBox: the body is drawn a little taller than the first drawing
+S = 0.76                    # scale to the viewBox
 SOLE = 485                  # lowest point of the drawing
 DOT = (5.6, 3.8)            # radius of a mark: the job itself, an agent in the job
 
