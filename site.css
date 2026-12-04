@@ -396,91 +396,45 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .btn-ghost:hover{text-decoration-color:var(--ink)}
 .inst-actions{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;margin-top:4px}
 
-/* ---------- home: the two explorers as map sheets ---------- */
-.sheets{display:grid;gap:clamp(20px,2.4vw,32px)}
-@media (min-width:900px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tool-sheet{position:relative;display:flex;flex-direction:column;gap:20px;min-width:0;background:var(--paper-hi);
-  border:1px solid var(--ink);padding:clamp(22px,2.6vw,36px)}
-/* side by side, the two sheets share their rows, so the names, the legends,
-   the source panels and the actions line up across them */
+/* ---------- home: the four tools as four equal plates ---------- */
+.sheets{display:grid;gap:clamp(16px,2vw,28px)}
+@media (min-width:560px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.sheets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tool-sheet{position:relative;display:flex;flex-direction:column;gap:18px;min-width:0;background:var(--paper-hi);
+  border:1px solid var(--ink);padding:20px}
+/* side by side, the plates share their rows, so the pictures, the names, the
+   legends and the actions line up across them */
 @supports (grid-template-rows:subgrid){
-  @media (min-width:900px){
-    .tool-sheet{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:22px;align-content:start}
-    .ts-acts{align-self:end}
+  @media (min-width:560px){
+    .tool-sheet{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:18px;align-content:start}
+    .ts-acts{align-self:start;margin-top:0}
+    .ts-legend{align-self:start}
   }
 }
 .tool-sheet::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
-/* the atlas: one sheet across both columns, its parts in two columns of its own
-   (name and figures on the left, the source panel on the right) */
-@media (min-width:900px){
-  .tool-sheet.ts-wide{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-rows:auto auto auto;column-gap:clamp(28px,3.4vw,52px);row-gap:22px;align-content:start}
-  .ts-wide .ts-head{grid-column:1;grid-row:1}
-  .ts-wide .ts-legend{grid-column:1;grid-row:2;align-self:start}
-  .ts-wide .ts-src{grid-column:2;grid-row:1/3}
-  .ts-wide .ts-start{grid-column:1;grid-row:3}
-  .ts-wide .ts-acts{grid-column:2;grid-row:3;align-self:end}
-}
-/* Work and cancer: a slim sheet across both columns, the name and question on the left, the action on the right */
-@media (min-width:900px){
-  .tool-sheet.ts-work{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-rows:auto;column-gap:clamp(28px,3.4vw,52px);align-items:center}
-  .ts-work .ts-acts{justify-self:start;align-self:center;margin-top:0}
-}
-.ts-work .ts-name h3{font-size:clamp(1.5rem,2vw,1.9rem)}
+/* the whole plate opens the tool; the second link stays its own target */
+.tool-sheet .btn::after{content:"";position:absolute;inset:0}
+.tool-sheet .tlink{position:relative;z-index:1}
+.ts-name{min-width:0}
+.ts-name h3{font-size:1.3rem;font-weight:600;line-height:1.12;letter-spacing:-.014em;font-variation-settings:var(--display)}
+.ts-q{margin:10px 0 0;color:var(--ink-soft);font-size:1rem;line-height:1.5}
+/* the tool's own picture, drawn from the same data: a framed square */
+.ts-inset{width:100%;aspect-ratio:1;border:1px solid var(--rule);background-color:transparent;background-repeat:no-repeat;
+  background-position:center;background-size:90%;filter:sepia(.22) saturate(.75)}
 /* the globe fills its square; no sepia over the atlas's own colours */
 .ts-inset-atlas{background-size:94%;filter:none}
-.ts-head{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,9vw,150px);gap:24px;align-items:start}
-/* the tool's name, set broad and large: the sheet's title */
-.ts-name h3{font-size:clamp(1.85rem,2.5vw,2.45rem);font-weight:600;line-height:1.06;letter-spacing:-.014em;
-  max-width:16ch}
-.ts-q{margin:14px 0 0;color:var(--ink-soft);font-size:1.0625rem;line-height:1.5;max-width:44ch}
-/* the network drawing as a map inset (inline from build_site.py) */
-.ts-inset{aspect-ratio:1;border:1px solid var(--rule);background-color:transparent;background-repeat:no-repeat;
-  background-position:center;background-size:90%;filter:sepia(.22) saturate(.75)}
-/* the two key figures, set as the sheet's legend: the count large and bold,
-   the words beside it */
+/* Work and cancer: no picture yet, the frame stays empty */
+.ts-inset-blank{filter:none}
+/* the legend: the count in figures, the words under it */
 .ts-legend{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-.ts-legend li{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;min-width:0;padding:16px 0 15px;
-  border-bottom:1px solid var(--rule)}
-.ts-legend b{flex:none;font-family:var(--serif);font-weight:600;font-size:clamp(2.35rem,3vw,3.1rem);
-  line-height:1;letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;color:var(--ink);
-  font-variation-settings:var(--display)}
-.ts-legend span{font-family:var(--serif);font-size:1.0625rem;line-height:1.3;color:var(--ink-soft)}
-/* the source of the evidence, in a ruled panel recessed into the sheet: who
-   produces it and why it can be trusted, and the way to How we check */
-.ts-src{display:flex;flex-direction:column;min-width:0;padding:18px 20px 8px;background:var(--paper);
-  border:1px solid var(--rule);border-top:2px solid var(--brown)}
-.ts-src .label{margin:0}
-.ts-src-name{margin:6px 0 0;font-size:clamp(1.22rem,1.45vw,1.4rem);font-weight:600;line-height:1.25;
-  letter-spacing:-.006em;color:var(--ink)}
-.ts-src-why{margin:10px 0 0;font-size:.97rem;line-height:1.55;color:var(--ink-soft);max-width:64ch}
-.ts-src-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 18px;
-  margin:auto 0 0;padding-top:6px}
-.ts-src-go a{display:inline-flex;align-items:center;min-height:40px;font-size:.97rem;font-weight:500;color:var(--ink);
-  text-decoration:underline;text-decoration-color:var(--brown);text-decoration-thickness:1px;text-underline-offset:5px}
-.ts-src-go a:hover{text-decoration-color:var(--ink)}
-.ts-ver{font-size:.82rem;color:var(--ink-faint);font-variant-numeric:lining-nums}
-/* a few places to start, each opening its entry in the tool */
-/* (align-content: in the shared row the lines stay together at the top) */
-.ts-start{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:0 18px;margin:0;
-  font-size:.95rem;line-height:1.5}
-.ts-start .label{flex-basis:100%;margin-bottom:0}
-.ts-start a{display:inline-flex;align-items:center;gap:7px;min-height:34px;color:var(--ink);font-size:.95rem;
-  text-decoration:underline;text-decoration-color:rgba(34,36,31,.28);text-underline-offset:4px;text-decoration-thickness:1px}
-.ts-start a:hover{text-decoration-color:var(--ink)}
-.ts-acts{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-html[lang="zh"] .ts-q{max-width:22em}
-html[lang="zh"] .ts-name h3{font-size:clamp(1.6rem,2.2vw,2.1rem);max-width:none}
-html[lang="zh"] .ts-src-why{max-width:34em}
-@media (max-width:520px){
-  .ts-head{grid-template-columns:minmax(0,1fr) 84px;gap:16px}
-  /* on a phone the words go under the count */
-  .ts-legend{column-gap:20px}
-  .ts-legend li{flex-direction:column;align-items:flex-start;gap:6px}
-  .ts-src{padding:16px 16px 6px}
-}
+  grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.ts-legend li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:12px 0 11px;border-bottom:1px solid var(--rule)}
+.ts-legend b{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1;letter-spacing:-.015em;
+  font-variant-numeric:lining-nums tabular-nums;font-variation-settings:var(--display)}
+.ts-legend span{font-family:var(--serif);font-size:.9375rem;line-height:1.3;color:var(--ink-soft);overflow-wrap:anywhere;hyphens:auto}
+.ts-acts{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;margin-top:auto}
+.ts-acts .tlink{font-size:.9375rem}
+@media (max-width:559px){.ts-inset{width:min(100%,260px)}}
 
 /* ---------- the labels as a map key (explorer.html, chronic.html) ---------- */
 /* Each label's height is drawn as contour rings around a summit (the most

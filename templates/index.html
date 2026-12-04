@@ -116,115 +116,71 @@
   </div>
 </section>
 
-<!-- The two explorers as map sheets (and the atlas as a wide third sheet): the question each answers, two key
-     figures set as a legend, the source of its evidence in a ruled panel (who
-     produces it, why it can be trusted, and the way to How we check), a few
-     places to start, the two actions, and its network as an inset (both
-     pictures inline from build_site.py, no request). The figures come split by
-     build_site.py (FIG_*); the other counts (links, languages, the agents and
-     outcomes beyond the map) are on the tools' About pages. The source notes
-     say only what How we check and the About pages say. -->
+<!-- The four tools as four equal plates (Dec 2026): a square picture, the
+     name, the question the tool answers, two key figures set as a legend, and
+     the actions. Work and cancer comes first; its picture is left blank for
+     now (an empty frame). The three other pictures are inline from
+     build_site.py, no request. The figures come split by build_site.py
+     (FIG_*); the sources of the evidence are on How we check and on the
+     tools' About pages. -->
 <section class="sec wrap tools" id="instruments" aria-labelledby="tools-h">
   <div class="sec-bar">
     <h2 id="tools-h">{{inst_h2}}</h2>
     <p class="label">{{inst_label}}</p>
   </div>
   <div class="sheets">
+    <article class="tool-sheet" aria-labelledby="t4-h">
+      <div class="ts-inset ts-inset-blank" aria-hidden="true"></div>
+      <div class="ts-name">
+        <h3 id="t4-h">{{nav_work}}</h3>
+        <p class="ts-q">{{home_work_q}}</p>
+      </div>
+      <ul class="ts-legend">
+        <li>{{FIG_WORK_M1}}</li><li>{{FIG_WORK_M2}}</li>
+      </ul>
+      <div class="ts-acts">
+        <a class="btn btn-solid" href="{{URL_WORK}}">{{inst_t1_btn_open}}</a>
+      </div>
+    </article>
     <article class="tool-sheet" aria-labelledby="t1-h">
-      <div class="ts-head">
-        <div class="ts-name">
-          <h3 id="t1-h">{{inst_t1_name}}</h3>
-          <p class="ts-q">{{tool1_q}}</p>
-        </div>
-        <div class="ts-inset" style="{{THUMB_CANCER_BG}}" aria-hidden="true"></div>
+      <div class="ts-inset" style="{{THUMB_CANCER_BG}}" aria-hidden="true"></div>
+      <div class="ts-name">
+        <h3 id="t1-h">{{inst_t1_name}}</h3>
+        <p class="ts-q">{{tool1_q}}</p>
       </div>
       <ul class="ts-legend">
         <li>{{FIG_T1_M1}}</li><li>{{FIG_T1_M2}}</li>
       </ul>
-      <div class="ts-src">
-        <p class="label">{{home_src_from}}</p>
-        <p class="ts-src-name">{{tool1_src}}</p>
-        <p class="ts-src-why">{{tool1_src_note}}</p>
-        <p class="ts-src-go"><a href="{{URL_HWC}}#cancer">{{hwc_home_btn}}</a></p>
-      </div>
-      <p class="ts-start"><span class="label">{{tool_start}}</span>
-        <a href="{{TL_LUNG}}"><svg class="tri tri-o" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_lung}}</a>
-        <a href="{{TL_BREAST}}"><svg class="tri tri-o" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_breast}}</a>
-        <a href="{{TL_TOBACCO}}"><svg class="tri tri-c" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_tobacco}}</a>
-        <a href="{{TL_ALCOHOL}}"><svg class="tri tri-c" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_alcohol}}</a></p>
       <div class="ts-acts">
         <a class="btn btn-solid" href="{{URL_TOOL}}">{{inst_t1_btn_open}}</a>
         <a class="tlink" href="{{URL_EXPLORER}}">{{inst_t1_btn_about}}</a>
       </div>
     </article>
     <article class="tool-sheet" aria-labelledby="t2-h">
-      <div class="ts-head">
-        <div class="ts-name">
-          <h3 id="t2-h">{{inst_t2_name}}</h3>
-          <p class="ts-q">{{tool2_q}}</p>
-        </div>
-        <div class="ts-inset ts-inset-chronic" style="{{THUMB_CHRONIC_BG}}" aria-hidden="true"></div>
+      <div class="ts-inset ts-inset-chronic" style="{{THUMB_CHRONIC_BG}}" aria-hidden="true"></div>
+      <div class="ts-name">
+        <h3 id="t2-h">{{inst_t2_name}}</h3>
+        <p class="ts-q">{{tool2_q}}</p>
       </div>
       <ul class="ts-legend">
         <li>{{FIG_T2_M1}}</li><li>{{FIG_T2_M2}}</li>
       </ul>
-      <!-- the version of the tool's data stays small, beside the link -->
-      <div class="ts-src">
-        <p class="label">{{home_src_from}}</p>
-        <p class="ts-src-name">{{tool2_src}}</p>
-        <p class="ts-src-why">{{tool2_src_note}}</p>
-        <p class="ts-src-go"><a href="{{URL_HWC}}#chronic">{{hwc_home_btn}}</a> <span class="ts-ver">{{tool2_ver}}</span></p>
-      </div>
-      <p class="ts-start"><span class="label">{{tool_start}}</span>
-        <a href="{{TL_STROKE}}"><svg class="tri tri-o" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_stroke}}</a>
-        <a href="{{TL_T2D}}"><svg class="tri tri-o" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_t2d}}</a>
-        <a href="{{TL_DEMENTIA}}"><svg class="tri tri-o" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_dementia}}</a>
-        <a href="{{TL_CHD}}"><svg class="tri tri-o" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn_chd}}</a></p>
-      <!-- the secondary action opens this tool's About page (chronic.html) -->
       <div class="ts-acts">
         <a class="btn btn-solid" href="{{URL_TOOL2}}">{{inst_t2_btn_open}}</a>
         <a class="tlink" href="{{URL_CHRONIC}}">{{inst_t2_btn_about}}</a>
       </div>
     </article>
-    <!-- the Carcinogen Exposure Atlas (preview, English only): one wide sheet
-         under the two explorers, the same parts set in two columns; its inset is
-         assets/atlas-map.svg (scripts/make_atlas_svg.py) -->
-    <article class="tool-sheet ts-wide" aria-labelledby="t3-h">
-      <div class="ts-head">
-        <div class="ts-name">
-          <h3 id="t3-h">{{inst_t3_name}}</h3>
-          <p class="ts-q">{{tool3_q}}</p>
-        </div>
-        <div class="ts-inset ts-inset-atlas" style="{{THUMB_ATLAS_BG}}" aria-hidden="true"></div>
+    <article class="tool-sheet" aria-labelledby="t3-h">
+      <div class="ts-inset ts-inset-atlas" style="{{THUMB_ATLAS_BG}}" aria-hidden="true"></div>
+      <div class="ts-name">
+        <h3 id="t3-h">{{inst_t3_name}}</h3>
+        <p class="ts-q">{{tool3_q}}</p>
       </div>
       <ul class="ts-legend">
         <li>{{FIG_T3_M1}}</li><li>{{FIG_T3_M2}}</li>
       </ul>
-      <div class="ts-src">
-        <p class="label">{{home_src_from}}</p>
-        <p class="ts-src-name">{{tool3_src}}</p>
-        <p class="ts-src-why">{{tool3_src_note}}</p>
-        <p class="ts-src-go"><a href="{{URL_TOOL3}}#how">{{tool3_how}}</a> <span class="ts-ver">{{tool3_ver}}</span></p>
-      </div>
-      <p class="ts-start"><span class="label">{{tool_start}}</span>
-        <a href="{{TL3_ASBESTOS}}"><svg class="tri tri-c" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn3_asbestos}}</a>
-        <a href="{{TL3_RADON}}"><svg class="tri tri-c" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn3_radon}}</a>
-        <a href="{{TL3_SUN}}"><svg class="tri tri-c" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn3_sun}}</a>
-        <a href="{{TL3_AIR}}"><svg class="tri tri-c" viewBox="0 0 10 9" aria-hidden="true"><path d="M5 .9 9.2 8.1H.8z"/></svg>{{tn3_air}}</a></p>
       <div class="ts-acts">
         <a class="btn btn-solid" href="{{URL_TOOL3}}">{{inst_t3_btn_open}}</a>
-        <a class="tlink" href="{{URL_TOOL3}}#work">{{inst_t3_btn_work}}</a>
-      </div>
-    </article>
-    <!-- Work and cancer: the job-centred section (en and zh hubs; fr, es and ru link their own hub,
-         which carries a notice that the job lookup is in English and Chinese) -->
-    <article class="tool-sheet ts-work" aria-labelledby="t4-h">
-      <div class="ts-name">
-        <h3 id="t4-h">{{nav_work}}</h3>
-        <p class="ts-q">{{home_work_q}}</p>
-      </div>
-      <div class="ts-acts">
-        <a class="btn btn-solid" href="{{URL_WORK}}">{{home_work_btn}}</a>
       </div>
     </article>
   </div>

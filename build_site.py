@@ -1172,6 +1172,9 @@ def main():
             shared[key] = ATLAS_URL + "#layer=" + layer
         for k in FIG_KEYS:
             shared["FIG_" + k[5:].upper()] = fig_row(d[k])
+        # Work and cancer: the counts come from the data, the words from i18n
+        shared["FIG_WORK_M1"] = fig_row(d["home_work_m1"].replace("{n}", str(len(wp["jobs"]))))
+        shared["FIG_WORK_M2"] = fig_row(d["home_work_m2"].replace("{n}", str(len(wp["agents"]))))
         for g in GROUP_KEY:
             shared["GRP_" + g] = group_code(d, g)
 
