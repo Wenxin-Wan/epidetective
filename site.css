@@ -416,7 +416,8 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .tool-sheet .btn::after{content:"";position:absolute;inset:0}
 .tool-sheet .tlink{position:relative;z-index:1}
 .ts-name{min-width:0}
-.ts-name h3{font-size:1.3rem;font-weight:600;line-height:1.12;letter-spacing:-.014em;font-variation-settings:var(--display)}
+/* the name: the heaviest cut the site's font has (600), at the text optical size, which is sturdier */
+.ts-name h3{font-size:clamp(1.5rem,1.8vw,1.7rem);font-weight:600;line-height:1.12;letter-spacing:-.012em;font-variation-settings:"opsz" 16;overflow-wrap:anywhere}
 .ts-q{margin:10px 0 0;color:var(--ink-soft);font-size:1rem;line-height:1.5}
 /* the tool's own picture, drawn from the same data: a framed square */
 .ts-inset{width:100%;aspect-ratio:1;border:1px solid var(--rule);background-color:transparent;background-repeat:no-repeat;
