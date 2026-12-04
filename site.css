@@ -425,7 +425,9 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .tool-sheet .tlink{position:relative;z-index:1}
 .ts-name{min-width:0}
 /* the name: the bold cut (700), loaded for these names only */
-.ts-name h3{font-family:"Source Serif 4 Bold",var(--serif);font-size:clamp(1.5rem,1.8vw,1.7rem);font-weight:700;line-height:1.12;letter-spacing:-.012em;font-variation-settings:normal;overflow-wrap:anywhere}
+.ts-name h3{font-family:"Source Serif 4 Bold",var(--serif);font-size:clamp(1.6rem,2vw,1.85rem);font-weight:700;line-height:1.12;letter-spacing:-.012em;font-variation-settings:normal;overflow-wrap:anywhere}
+/* Chinese: the same size and weight (the general zh h3 rule is smaller), with room between the lines */
+html[lang="zh"] .ts-name h3{font-size:clamp(1.6rem,2vw,1.85rem);font-weight:700;line-height:1.3}
 .ts-q{margin:10px 0 0;color:var(--ink-soft);font-size:1rem;line-height:1.5}
 /* the tool's own picture, drawn from the same data: a framed square */
 .ts-inset{width:100%;aspect-ratio:1;border:1px solid var(--rule);background-color:transparent;background-repeat:no-repeat;
