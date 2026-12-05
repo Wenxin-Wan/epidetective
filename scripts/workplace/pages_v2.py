@@ -769,7 +769,7 @@ def hub_page_v2(self):
     for f, tkey in ((wp.get("framing_eu"), "framing_eu"), (wp.get("framing"), "framing")):
         if f:
             s_ = self.src_by_n[f["src"]]
-            frame.append('%s <a href="%s" rel="noopener" aria-label="%s">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src") + ": " + s_["citation"]), esc(T("framing_src"))))
+            frame.append('%s <a href="%s" rel="noopener" aria-label="%s">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src") + (" : " if self.lang == "fr" else ": ") + s_["citation"]), esc(T("framing_src"))))
     r9 = self.H["rec9"]
     code_url = self.sp + self.H["PREVENTION_PATH"] + ("" if self.lang == "en" else "?lang=" + self.lang)
     body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="ix-cols">%s</div>'
