@@ -41,7 +41,21 @@ EN_NAME_FIX = {
     "Mesothelioma (lining of lungs/abdomen)": "Mesothelioma (lining of the lungs or abdomen)",
     "Upper aerodigestive tract (mouth/throat/voice-box)": "Upper aerodigestive tract (mouth, throat and voice box)",
     'PFOA ("forever chemical")': "PFOA (\u201cforever chemical\u201d)",
+    "Chromium-6": "Chromium(VI)",
 }
+# every blood cancer says so in its name (job pages have no group heading); merged into a name's own brackets
+BLOOD_GLOSS = {"en": ("a blood cancer", " (", ")", "; "), "zh": ("\u4e00\u79cd\u8840\u6db2\u80bf\u7624", "\uff08", "\uff09", "\uff1b")}
+# a plain-words name shown once on each page that lists the agent (the agent table row, the agents index)
+AKA = {"Chromium(VI) compounds": {"en": "hexavalent chromium", "zh": None}}
+
+
+def blood_gloss(name, lang):
+    g, lp, rp, sep = BLOOD_GLOSS[lang]
+    if not name or g in name:
+        return name
+    if name.endswith(rp):
+        return name[:-len(rp)] + sep + g + rp
+    return name + lp + g + rp
 
 TASK_SLUG = re.compile(r"[^a-z0-9]+")
 
@@ -348,6 +362,9 @@ def main():
     # prose style on the work pages ('and', not '&'; curly quotes; plain words); the snapshot itself stays as the explorer has it
     for c in cancers_by_id.values():
         c["name"]["en"] = EN_NAME_FIX.get(c["name"]["en"], c["name"]["en"].replace(" & ", " and "))
+        if c.get("organ") == "Lymphoid & haematopoietic":
+            for lg in BLOOD_GLOSS:
+                c["name"][lg] = blood_gloss(c["name"].get(lg), lg)
     for a in agents_by_id.values():
         a["name"]["en"] = EN_NAME_FIX.get(a["name"]["en"], a["name"]["en"])
 
@@ -517,6 +534,7 @@ def main():
             "id": aid, "slug": a["slug"], "name": a["name"], "group": a["group"],
             "category": a.get("category"), "vol": a["iarc_vol"], "year": a["iarc_year"],
             "eval_url": a.get("evaluation_url"),
+            "aka": AKA.get(aid),
             "cancers": [{"id": c["cancer"], "ev": "est" if c["evidence"] == "Sufficient" else "sus"}
                         for c in a["cancers"]],
             "context": cx,

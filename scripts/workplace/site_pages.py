@@ -250,6 +250,12 @@ class Site:
     def aname(self, a):
         return self.esc(self.nm(a["name"]))
 
+    def aka(self, a):
+        """The plain-words name of an agent with a technical label (chromium(VI): hexavalent chromium), once per page."""
+        k = a.get("aka") or {}
+        v = k.get("zh") if self.lang == "zh" else self.tm(k.get("en"))
+        return ' <span class="aka">(%s)</span>' % self.esc(v) if v else ""
+
     def jname(self, j):
         return self.esc(self.nm(j["name"]))
 

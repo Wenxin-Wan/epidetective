@@ -200,8 +200,8 @@
   .stroke{margin:30px 0 0;height:26px}
 
   .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:22px 6px}
-  .chip{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--rule);background:transparent;
-        color:var(--ink-soft);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .chip{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--ink);background:transparent;
+        color:var(--ink-soft);border-radius:0;padding:6px 14px;cursor:pointer}
   .chip:hover{border-color:var(--ink);color:var(--ink)}
   .chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .chip .n{color:inherit;opacity:.8;margin-left:6px;font-variant-numeric:lining-nums tabular-nums}
@@ -262,11 +262,11 @@
   .mode-compact .item:not(.open) h2{flex:1 1 auto;min-width:0;margin:0;padding-right:0}
   .mode-compact .item:not(.open) h2 button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.45}
   .mode-compact .item:not(.open) .tog{top:15px}
-  /* A segmented control, not another loose chip: joined pill, hairline
+  /* A segmented control, not another loose chip: joined square, hairline
      divider, ink-filled active half — a different shape so it reads as a
      display-density switch rather than one more category filter. */
   .view{margin-left:auto;display:inline-flex;align-items:center;gap:12px}
-  .seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+  .seg{display:inline-flex;border:1px solid var(--ink);border-radius:0;overflow:hidden}
   .seg-btn{display:inline-flex;align-items:center;min-height:34px;border:0;background:var(--paper);color:var(--ink-soft);cursor:pointer;
            padding:6px 14px}
   .seg-btn+.seg-btn{border-left:1px solid var(--ink)}
@@ -383,7 +383,7 @@ var STRINGS = {
     viewLabel:"Show", viewCompact:"Overview", viewFull:"In full",
     key1:'Sources: journal articles are linked by DOI; conference items link their published abstracts; roles link the consortium sites. The full publication record lives at <a href="https://orcid.org/0000-0002-1957-4034" rel="noopener">ORCID 0000-0002-1957-4034</a> and <a href="https://scholar.google.com/citations?user=xkxHpUsAAAAJ" rel="noopener">Google Scholar</a>. Conference abstracts and works in review are listed only where a public record exists.',
     key2:'EpiDetective is a personal project by Wenxin Wan, independent of IARC and WHO. <a href="../about.html">About the developer</a> · <a href="../about.html#cite">How to cite</a> · <a href="../about.html#contact">Contact</a>',
-    key3:"Non-commercial: EpiDetective is not for profit in any way. It sells nothing, shows no advertising and earns no money for anyone."
+    key3:"EpiDetective is non-commercial: it sells nothing, shows no advertising and earns no money."
   },
   zh: {
     skip:"跳到正文",
@@ -399,7 +399,7 @@ var STRINGS = {
     viewLabel:"显示", viewCompact:"总览", viewFull:"全部展开",
     key1:'来源说明：期刊论文以 DOI 链接；会议条目链接已发表的摘要；联盟职责链接项目官网。完整发表记录见 <a href="https://orcid.org/0000-0002-1957-4034" rel="noopener">ORCID 0000-0002-1957-4034</a> 与 <a href="https://scholar.google.com/citations?user=xkxHpUsAAAAJ" rel="noopener">Google Scholar</a>。会议摘要与审稿中的工作，仅在已有公开记录时列出。',
     key2:'EpiDetective 是万汶鑫的个人项目，独立于 IARC 与 WHO。<a href="../zh/about.html">关于开发者</a> · <a href="../zh/about.html#cite">如何引用</a> · <a href="../zh/about.html#contact">联系方式</a>',
-    key3:"非商业声明：EpiDetective 完全不以营利为目的。本站不出售任何产品或服务，不刊登广告，任何人均不从中获取收入。"
+    key3:"EpiDetective 是非商业项目：不出售任何东西，不刊登广告，也不赚钱。"
   }
 };
 
@@ -439,7 +439,7 @@ var GROUPS = [
          zh:"把 IARC《致癌物专论》的按部位证据表（185 种暴露、68 种癌症、469 条关联）变成可探索的工具，提供十种语言，每种暴露的科学档案（卷号、年份、文献）一键可达。统计范围：凡是 IARC 按癌症部位分类的表格（第 1 至 141 卷）对某一种具体癌症列出了至少达到“有限”级别的人类证据的因素，都计入在内，并按本工具的说明作了调整。搜索还能找到 IARC 评估过、但没有指出具体癌症部位的另外 874 种因素，例如咖啡（3 类）。"},
       links:[[{en:"Open the tool",zh:"打开工具"},{en:"https://tools.epidetective.com/cancer/?lang=en",zh:"https://tools.epidetective.com/cancer/?lang=zh"}],[{en:"How it works",zh:"工具说明"},{en:"../explorer.html",zh:"../zh/explorer.html"}]] },
     { k:"tool", sel:true, date:{en:"Aug 2026",zh:"2026年8月"},
-      t:{en:"Chronic Disease Evidence Explorer",zh:"慢性病证据图谱"},
+      t:{en:"Chronic Disease Evidence Explorer",zh:"慢性病证据探索器"},
       d:{en:"The sister instrument for everything beyond cancer: 124 risk factors, 45 diseases, 356 graded links and 75 related-outcome links shown for context, drawn from GBD Burden of Proof, Lancet Commissions, pooled cohort consortia and published meta-analyses — forest plots on a shared axis, a per-estimate audit trail, and a 641-source reference index. It is in ten languages and every claim links to its source. Version 1.4 followed in September 2026, after every flagged link had been checked again against its source. Version 2.0 (October 2026) added an operational grading table, a related-outcome layer, a stated review-counting rule and a per-link changelog.",
          zh:"癌症之外的姊妹工具：124 个危险因素、45 种疾病、356 条分级关联和 75 条仅供参考的相关结局关联，取自 GBD Burden of Proof、《柳叶刀》委员会报告、大型队列联盟与已发表的荟萃分析——共享坐标轴的森林图、逐条估计的溯源记录、641 个来源的参考文献索引。提供十种语言，每个论断都链接到出处。2026 年 9 月发布 1.4 版，此前所有被标记的关联都已对照原始来源重新核查。2026 年 10 月发布 2.0 版，新增可操作的分级规则表、相关结局层、明确的综述计数规则和逐条关联的更新记录。"},
       links:[[{en:"Open the tool",zh:"打开工具"},{en:"https://tools.epidetective.com/chronic/?lang=en",zh:"https://tools.epidetective.com/chronic/?lang=zh"}],[{en:"The instruments",zh:"工具一览"},{en:"../#instruments",zh:"../zh/#instruments"}]] },

@@ -20,12 +20,14 @@ HIER = ["eliminate_substitute", "engineering", "administrative", "ppe"]
 JURS = ("eu", "us", "cn")
 GKEY = {"1": "g1", "2A": "g2a", "2B": "g2b"}
 KEEP_CAPS = ("Kaposi", "Hodgkin")
+# the "(a blood cancer)" of a name, left out inside a sentence (build_workplace_data.BLOOD_GLOSS)
+BLOOD_GLOSS = re.compile(r" \(a blood cancer\)|; a blood cancer(?=\))|（一种血液肿瘤）|；一种血液肿瘤(?=）)")
 
 
 # ---------- small helpers ----------
 def short(self, a):
     """An agent's name without its bracketed gloss: 'Silica dust (quartz or cristobalite)' -> 'Silica dust'."""
-    return re.split(r"\s*[（(]", self.nm(a["name"]))[0].strip()
+    return re.split(r"\s+\(|\s*（", self.nm(a["name"]))[0].strip()   # 'Chromium(VI)' and 'Bis(chloromethyl)ether' stay whole
 
 
 def andlist(self, names):
@@ -39,7 +41,8 @@ def site_short(self, cid, sentence=False):
     """The short name of a cancer site, as on the figure; lower-case inside an English sentence."""
     s = BF.SITES.get(cid)
     if not s:
-        return self.nm(self.cancer_names.get(cid) or {"en": cid})
+        n = self.nm(self.cancer_names.get(cid) or {"en": cid})
+        return BLOOD_GLOSS.sub("", n) if sentence else n
     n = s[2] if self.lang == "zh" else self.tm(s[1])
     if sentence and self.lang != "zh" and not n.startswith(KEEP_CAPS):
         n = n[0].lower() + n[1:]
@@ -327,7 +330,7 @@ def agent_row(self, j, m):
             '<td data-label="%s"><p>%s</p>%s<details class="j2-ev"><summary>%s</summary>%s</details></td>'
             '<td data-label="%s">%s</td></tr>' % (
                 " j2-job" if is_job_row(m) else "", a["slug"], " ".join(sorted(sites)), self.dot(a),
-                self.alink(a, esc(self.row_name(m))), grade,
+                self.alink(a, esc(self.row_name(m))) + self.aka(a), grade,
                 esc(T("v2_th_where")), esc(self.nm(m["how"])), ('<p class="j2-chips">%s</p>' % self.band_chip(m)) if self.band_chip(m) else "",
                 T("v2_evidence"), "".join(ev), esc(T("v2_th_cancers")), self.cancers_cell(m)))
 

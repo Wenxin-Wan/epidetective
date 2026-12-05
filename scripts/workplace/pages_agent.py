@@ -300,7 +300,7 @@ def agents_page_v2(self):
             n = job_count(a)
             lis.append('<li><a href="agent/%s.html"><span class="ix-n">%s</span><span class="ag-r"><span class="ag-g"><span class="mk %s" aria-hidden="true"></span>'
                        '<span class="gc">%s</span></span><span class="ag-n">%s</span></span></a></li>' % (
-                           a["slug"], self.aname(a), P.GKEY.get(a["group"], "g3"), self.ag_group_text(a),
+                           a["slug"], self.aname(a) + self.aka(a), P.GKEY.get(a["group"], "g3"), self.ag_group_text(a),
                            T("ag2_ix_jobs_1") if n == 1 else T("ag2_ix_jobs_n", n=n)))
         if lis:
             secs.append('<section class="ix-sec"><h2>%s</h2><ul>%s</ul></section>' % (T(cat_key(cat)), "".join(lis)))
