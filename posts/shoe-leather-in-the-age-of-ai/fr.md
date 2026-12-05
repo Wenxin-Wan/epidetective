@@ -74,15 +74,15 @@ Dans une [conférence publiée par la suite en 1985](https://doi.org/10.1093/ije
 
 - Bann D, Lowther E, Wright L, Kovalchuk Y. [Why can’t epidemiology be automated (yet)?](https://doi.org/10.1093/ije/dyaf210) *Int J Epidemiol* 2026;55:dyaf210.
 - Brynjolfsson E, Chandar B, Chen R. [Canaries in the coal mine? Six facts about the recent employment effects of artificial intelligence](https://digitaleconomy.stanford.edu/wp-content/uploads/2025/08/Canaries_BrynjolfssonChandarChen.pdf). Stanford Digital Economy Lab working paper, first released August 2025; version of August 2026.
-- Centers for Disease Control. [Angiosarcoma of the liver among polyvinyl chloride workers, Kentucky](https://www.cdc.gov/mmwr/preview/mmwrhtml/00046136.htm). *MMWR* 1974;23:49-50; reprinted with commentary 1997.
-- Freedman DA. [Statistical models and shoe leather](https://www.jstor.org/stable/270939). *Sociol Methodol* 1991;21:291-313.
+- Centers for Disease Control. [Angiosarcoma of the liver among polyvinyl chloride workers, Kentucky](https://www.cdc.gov/mmwr/preview/mmwrhtml/00046136.htm). *MMWR* 1974;23:49–50; reprinted with commentary 1997.
+- Freedman DA. [Statistical models and shoe leather](https://www.jstor.org/stable/270939). *Sociol Methodol* 1991;21:291–313.
 - Gallegos A. [OpenAI withdraws three preprints a day after releasing 722 manuscripts on unsolved math problems](https://retractionwatch.com/2026/10/08/openai-withdraws-preprints-722-manuscripts-unsolved-math-problems/). Retraction Watch, 8 October 2026.
-- Hanson MA, Gómez Barreiro P, Crosetto P, Brockington D. [The strain on scientific publishing](https://doi.org/10.1162/qss_a_00327). *Quant Sci Stud* 2024;5:823-843.
-- Herbst AL, Ulfelder H, Poskanzer DC. [Adenocarcinoma of the vagina: association of maternal stilbestrol therapy with tumor appearance in young women](https://doi.org/10.1056/NEJM197104222841604). *N Engl J Med* 1971;284:878-881.
+- Hanson MA, Gómez Barreiro P, Crosetto P, Brockington D. [The strain on scientific publishing](https://doi.org/10.1162/qss_a_00327). *Quant Sci Stud* 2024;5:823–843.
+- Herbst AL, Ulfelder H, Poskanzer DC. [Adenocarcinoma of the vagina: association of maternal stilbestrol therapy with tumor appearance in young women](https://doi.org/10.1056/NEJM197104222841604). *N Engl J Med* 1971;284:878–881.
 - Kakaes K. [AI proved the quasi-Riemann hypothesis. What happens now?](https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/) *Quanta Magazine*, 19 October 2026.
-- Krosnick JA. [Response strategies for coping with the cognitive demands of attitude measures in surveys](https://doi.org/10.1002/acp.2350050305). *Appl Cogn Psychol* 1991;5:213-236.
+- Krosnick JA. [Response strategies for coping with the cognitive demands of attitude measures in surveys](https://doi.org/10.1002/acp.2350050305). *Appl Cogn Psychol* 1991;5:213–236.
 - Larson HJ. [The biggest pandemic risk? Viral misinformation](https://www.nature.com/articles/d41586-018-07034-4). *Nature* 2018;562:309.
-- Rose G. [Sick individuals and sick populations](https://doi.org/10.1093/ije/14.1.32). *Int J Epidemiol* 1985;14:32-38 (reprinted 2001;30:427-432).
-- Schoenfeld JD, Ioannidis JPA. [Is everything we eat associated with cancer? A systematic cookbook review](https://pubmed.ncbi.nlm.nih.gov/23193004/). *Am J Clin Nutr* 2013;97:127-134.
+- Rose G. [Sick individuals and sick populations](https://doi.org/10.1093/ije/14.1.32). *Int J Epidemiol* 1985;14:32–38 (reprinted 2001;30:427–432).
+- Schoenfeld JD, Ioannidis JPA. [Is everything we eat associated with cancer? A systematic cookbook review](https://pubmed.ncbi.nlm.nih.gov/23193004/). *Am J Clin Nutr* 2013;97:127–134.
 - Suchak T, Aliu AE, Harrison C, et al. [Explosion of formulaic research articles, including inappropriate study designs and false discoveries, based on the NHANES US national health database](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3003152). *PLOS Biol* 2025;23:e3003152.
 - World Health Organization. [Infodemic](https://www.who.int/health-topics/infodemic). Health topic page.

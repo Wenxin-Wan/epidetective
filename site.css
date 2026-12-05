@@ -206,6 +206,10 @@ html[lang="zh"] .mark{font-family:"Source Serif 4","Source Serif 4 Fallback",Geo
   .mark{font-size:1.375rem;gap:10px}
   .mark-i{width:28px;height:28px}
 }
+@media (max-width:440px){
+  .menu{gap:0 14px}
+  .menu a{font-size:.95rem}
+}
 
 /* ---------- type ---------- */
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:var(--display-track);text-wrap:balance;margin:0;
@@ -359,6 +363,7 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
   color:var(--ink);font:inherit;font-size:1rem;line-height:1.3;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
 .search-input:focus{outline:0}
 .search-input::placeholder{color:var(--ink-faint);opacity:1}
+@media (max-width:380px){.search-input::placeholder{font-size:.875rem}}
 .search-go{flex:none;display:grid;place-items:center;width:50px;min-height:44px;border:0;background:transparent;
   color:var(--ink);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
 .search-go:hover{background:var(--ink);color:var(--paper)}
@@ -415,7 +420,7 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 @supports (grid-template-rows:subgrid){
   @media (min-width:560px){
     .tool-sheet{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:18px;align-content:start}
-    .ts-acts{align-self:start;margin-top:0}
+    .tool-sheet .ts-acts{align-self:start;margin-top:0}
     .ts-legend{align-self:start}
   }
 }
@@ -482,6 +487,8 @@ html[lang="zh"] .key-cols,html[lang="zh"] .key-dl dt{font-size:.8rem}
 .key-count{grid-column:2;margin:4px 0 0;font-size:1.6rem;font-weight:400;line-height:1;font-variant-numeric:lining-nums tabular-nums;
   font-variation-settings:var(--display)}
 .key-cols{display:none}
+.key-u{font-size:.8rem;color:var(--ink-faint);text-transform:lowercase}
+@media (min-width:1000px){.key-u{display:none}}
 .key-old .key-n,.key-old dd{color:var(--ink-faint)}
 .key-old .key-n{font-size:1rem}
 /* the two link strokes of the cancer tool's map */
@@ -521,7 +528,7 @@ html[lang="zh"] .key-cols,html[lang="zh"] .key-dl dt{font-size:.8rem}
 .lesson{display:grid;gap:30px 64px;padding-bottom:clamp(30px,3.6vw,46px);border-bottom:1px solid var(--rule)}
 @media (min-width:900px){.lesson{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
 .lesson h3{font-size:clamp(1.35rem,2vw,1.6rem);font-weight:500;line-height:1.2}
-.lesson-k{margin:10px 0 20px;font-size:clamp(1.06rem,1.3vw,1.19rem);line-height:1.45;color:var(--ink);max-width:36ch}
+.lesson-k{margin:10px 0 20px;font-size:clamp(1.06rem,1.3vw,1.19rem);line-height:1.45;color:var(--ink);max-width:36ch;text-wrap:balance}
 .qa-a{margin:0;padding-inline-start:16px;border-inline-start:2px solid var(--brown)}
 .qa-a p{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-soft);max-width:60ch}
 .qa-src{margin:8px 0 0;font-family:var(--serif);font-size:.84rem;line-height:1.45;color:var(--ink-faint)}
@@ -733,7 +740,7 @@ html[lang="zh"] .about-text .about-lead{max-width:29.5em}
 .tl-txt{min-width:0}
 .tl-card .r{font-family:var(--serif);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
   font-weight:600;color:var(--ink-faint);display:block}
-.tl-card .w{font-family:var(--serif);font-size:1.15rem;font-weight:500;display:block;margin-top:6px;line-height:1.3}
+.tl-card .w{font-family:var(--serif);font-size:1.15rem;font-weight:500;display:block;margin-top:6px;line-height:1.3;text-wrap:balance}
 .tl-card .arr{flex:none;font-size:1.15rem;line-height:1;transition:transform .5s var(--ease)}
 .tl-card:hover .arr{transform:translateX(5px)}
 .tl-card:hover{border-color:var(--ink)}
@@ -790,6 +797,7 @@ html[lang="zh"] .about-text .about-lead{max-width:29.5em}
 
 /* ---------- footer ---------- */
 .foot{margin-top:var(--sec);background:var(--paper);color:var(--ink);border-top:1px solid var(--ink)}
+main:has(> .cta-band:last-child) + .foot{margin-top:0}
 .foot .wrap{padding-block:48px 40px}
 .foot .mark{font-size:1.45rem}
 .foot .tag{color:var(--ink-soft);margin:8px 0 0;max-width:42ch}
@@ -848,7 +856,7 @@ html[lang="zh"] .about-text .about-lead{max-width:29.5em}
 .game-intro p{color:var(--ink-soft);margin:0 0 14px;max-width:54ch}
 .game-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 18px;margin:18px 0 22px;
   padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.game-facts div{display:grid;gap:2px}
+.game-facts div{display:grid;gap:2px;align-content:start}
 .game-facts b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
 .game-facts span{font-family:var(--serif);font-size:.88rem;color:var(--ink-faint)}
 .howto{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px;counter-reset:step}
@@ -885,8 +893,8 @@ html[lang="zh"] .about-text .about-lead{max-width:29.5em}
 .gc-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .game-card h2,.game-card h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.2;margin:0;letter-spacing:0}
 .game-card p{margin:0;color:var(--ink-soft);font-size:.95rem}
-.game-card .inst-meta{gap:2px 16px;line-height:1.5}
-.game-card .inst-actions{margin-top:auto;padding-top:6px}
+.game-card .inst-meta{gap:2px 16px;line-height:1.5;margin-top:auto}
+.game-card .inst-actions{padding-top:6px}
 .game-card .chip.on-stage{display:none;background:var(--ink);color:var(--paper);padding:3px 8px}
 .game-card.is-on .chip.on-stage{display:inline-block}
 .game-more{margin:22px 0 0}
@@ -971,6 +979,7 @@ html[lang="zh"] .ex-steps p{max-width:34em}
   text-transform:uppercase;font-weight:600;color:var(--ink-faint);margin-bottom:4px}
 .lbl-table .old th,.lbl-table .old td{color:var(--ink-faint);font-size:.88rem}
 .term-link{display:inline-block;margin-top:8px;font-size:.88rem}
+.lbl-note .term-link{display:inline;margin-top:0}
 .lbl-note{margin:20px 0 0;max-width:72ch;color:var(--ink-soft);font-size:.94rem;
           border-inline-start:2px solid var(--brown);padding-inline-start:16px}
 /* phones: the first column stays in view while the rest scrolls; a soft

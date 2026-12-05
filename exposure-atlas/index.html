@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carcinogen Exposure Atlas · EpiDetective</title>
+<title>Carcinogen Exposure Atlas — EpiDetective</title>
 <meta name="description" content="How common exposure to known and probable causes of cancer, as classified by IARC, is country by country, at work and over time. A personal project by Wenxin Wan; every figure is traced to its source.">
 <!-- REVISION GATE: remove this meta at public launch -->
 <meta name="robots" content="noindex,nofollow">
@@ -277,7 +277,7 @@
       </div>
       <div data-mp="m1">
         <p>Each map layer comes from one published source, named on the layer with its year and terms of use. Figures taken from papers and reports were saved with their source files, and a script checked that every figure and its quotation appear in those files; figures read from images were checked by a second reader.</p>
-        <p>The atlas estimates nothing for a country its source leaves blank. Where a country has no figure for the year chosen, its latest earlier figure is shown, marked with its own year, if it is recent enough (within 1 to 10 years, depending on the layer). Regional panels show the median and range of the countries in each region. The only step the atlas models itself is the illustration in the work section, which applies the six EU countries' sector rates to each region's workforce and says so.</p>
+        <p>The atlas estimates nothing for a country its source leaves blank. Where a country has no figure for the year chosen, its latest earlier figure is shown, marked with its own year, if it is recent enough (within 1 to 10 years, depending on the layer). Regional panels show the median and range of the countries in each region. The only step the atlas models itself is the illustration in the work section, which applies the six EU countries’ sector rates to each region’s workforce and says so.</p>
         <p>How common an exposure is says little on its own about how many cancers it causes. A country where many people are exposed to a weak cause can have fewer cancers than a country where fewer people are exposed to a strong one, and the amount and duration of exposure matter too. The Cancer Evidence Explorer gives the evidence that each agent causes cancer.</p>
       </div>
       <div data-mp="m2" hidden>
@@ -285,7 +285,7 @@
         <p><b>Reported</b>: measured in national surveys or compiled from national statistics, as published.</p>
         <p><b>Study-based</b>: pooled from published studies that differ in design and year.</p>
         <p><b>Policy</b>: a law or programme that limits exposure.</p>
-        <p><b>Summary exposure value</b> (SEV): the GBD study's measure, the share of people exposed weighted by how much each level of exposure raises risk, from 0 to 100. For a yes-or-no exposure such as secondhand smoke it equals the share of people exposed.</p>
+        <p><b>Summary exposure value</b> (SEV): the GBD study’s measure, the share of people exposed weighted by how much each level of exposure raises risk, from 0 to 100. For a yes-or-no exposure such as second-hand smoke it equals the share of people exposed.</p>
       </div>
       <div data-mp="m3" hidden><div style="overflow-x:auto"><table class="srcs" id="srcs"></table></div></div>
     </div>
@@ -434,7 +434,7 @@ Promise.all(['data/index.json','geo/world.geojson','data/regulation.json','data/
   .map(u=>fetch(u).then(r=>r.json()))).then(([idx,geo,reg,sect,cards,ag])=>{
   IDX=idx; GEO=geo; REG=reg; SECT=sect; CARDS=cards; AGENTS=ag; MARKERS=geo.markers||[]; BORDERS=geo.borders||[];
   HIGH=new Set(Object.entries(sect.ilo.eu_rates).filter(([,v])=>v>=55).map(([g])=>g));
-  document.getElementById('built').textContent=idx.built;
+  document.getElementById('built').textContent=new Date(idx.built+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   echarts.registerMap('who-world',{type:'FeatureCollection',features:GEO.features});
   MAP_ASPECT=mapAspect();
   readHash(); buildTabs(); initMap(); buildWork(); buildStories(); buildCards(); buildMethods(); buildSearch();
@@ -442,7 +442,7 @@ Promise.all(['data/index.json','geo/world.geojson','data/regulation.json','data/
     try{ if(map && map.getDom().clientWidth){ MAPLAY=fitMapBox(); map.resize(); render(); } }catch(e){}
     try{ if(trend && trend.getDom().clientWidth) trend.resize(); }catch(e){}
   },90); });
-}).catch(e=>{ console.error(e); document.getElementById('q').textContent='The data could not be loaded. If you opened this file directly, serve the folder over http.'; });
+}).catch(e=>{ console.error(e); document.getElementById('q').textContent='The map could not be loaded. Check your internet connection and reload the page.'; });
 
 function readHash(){
   const h=new URLSearchParams(location.hash.slice(1));
@@ -769,7 +769,7 @@ function buildWork(){
   const I=SECT.ilo, ag=I.aggregates;
   const row=a=>`<div class="ill"><span>${esc(a.label)}${a.kind==='region'?` <span class="note">${a.n_countries} countries</span>`:''}</span><span class="b"><span style="width:${a.illustration.value}%"></span></span><span class="v">${fmt(a.illustration.value,0)}%</span></div>`;
   document.getElementById('illus').innerHTML=
-    `<p class="note" style="margin:0 0 8px">Share of workers who would be exposed to at least one carcinogen if each sector's exposure matched the six EU countries surveyed, given how each region's workforce is spread across sectors (ILO, ${I.year}).</p>`+
+    `<p class="note" style="margin:0 0 8px">Share of workers who would be exposed to at least one carcinogen if each sector’s exposure matched the six EU countries surveyed, given how each region’s workforce is spread across sectors (ILO, ${I.year}).</p>`+
     `<div class="ill head"><span>World</span><span></span><span></span></div>`+row(ag.find(a=>a.kind==='world'))+
     `<div class="ill head"><span>By region</span><span></span><span></span></div>`+ag.filter(a=>a.kind==='region').sort((a,b)=>b.illustration.value-a.illustration.value).map(row).join('')+
     `<div class="ill head"><span>By income group</span><span></span><span></span></div>`+ag.filter(a=>a.kind==='income').map(row).join('')+
@@ -785,7 +785,7 @@ function buildWork(){
   }
   sel.innerHTML=opts; sel.value='WORLD';
   const drawE=()=>{ const v=sel.value; const e= v.length===3? I.countries[v] : ag.find(a=>a.key===v);
-    document.getElementById('empbars').innerHTML= e? empBars(e)+`<p class="note">At the six EU countries' sector rates, ${fmt(e.illustration.value,0)}% of these workers would be exposed to at least one carcinogen. Employment: ${fmt(e.total_thousands/1000,1)} million people.</p>` : ''; };
+    document.getElementById('empbars').innerHTML= e? empBars(e)+`<p class="note">At the six EU countries’ sector rates, ${fmt(e.illustration.value,0)}% of these workers would be exposed to at least one carcinogen. Employment: ${fmt(e.total_thousands/1000,1)} million people.</p>` : ''; };
   sel.onchange=drawE; drawE();
 }
 
