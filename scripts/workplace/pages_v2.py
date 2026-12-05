@@ -71,6 +71,8 @@ def site_names(self, cids):
         n = self.site_short(c, True)
         if n not in out:
             out.append(n)
+    if self.lang == "en" and "other skin cancer" in out and "melanoma" not in out:
+        out[out.index("other skin cancer")] = "skin cancer"      # 'other' only where melanoma is named too
     return out
 
 
@@ -128,10 +130,34 @@ def row_name(self, m):
 
 
 def mid(self, name):
-    """An agent's name inside a sentence: 'Asbestos' -> 'asbestos', but 'HIV-1' and 'X-rays' stay (not in Chinese)."""
-    if self.lang != "zh" and len(name) > 1 and name[0].isupper() and name[1].islower():
-        return name[0].lower() + name[1:]
+    """An agent's name inside a sentence: 'Asbestos' -> 'asbestos', '1,3-Butadiene' -> '1,3-butadiene',
+    'ortho-Toluidine' -> 'ortho-toluidine'; 'HIV-1' and 'X-rays' stay. Not in Chinese."""
+    if self.lang == "zh":
+        return name
+    if self.lang == "en":
+        name = name.replace(" & ", " and ")
+    m = re.match(r"(?:[\d,]+-|ortho-|meta-|para-)?", name)
+    i = m.end()
+    if len(name) > i + 1 and name[i].isupper() and name[i + 1].islower():
+        return name[:i] + name[i].lower() + name[i + 1:]
     return name
+
+
+def count_text(self, n, one, many, few=None):
+    """A count with its noun: the key for 'one' (n = 1), 'many', and in Russian the three forms
+    (1, 21 ... / 2-4, 22-24 ... / the rest), falling back to 'many' where a language has no such key."""
+    if self.lang == "ru":
+        if n % 10 == 1 and n % 100 != 11:
+            k = one
+        elif n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+            k = few
+        else:
+            k = many
+    else:
+        k = one if n == 1 else many
+    if not k or k not in self.w:
+        k = many
+    return self.T(k, n=n)
 
 
 def dot(self, a, past=False):
@@ -219,7 +245,7 @@ def job_marks(self, own):
             if BF.text_width(sub, BF.F2, self.lang) <= room:
                 break
         else:
-            sub = self.T("v2_fig_n", n=len(src))
+            sub = self.count_text(len(src), "v2_fig_n_1", "v2_fig_n", "v2_fig_n_few")
             if not BF.fits(sub, self.lang, BF.F2, room):
                 sub = self.in_english(self.T, "v2_fig_n", n=len(src))
         e["sub"] = sub
@@ -316,7 +342,7 @@ def in_work(self, j, own, kids):
     notes = ""
     if j["iarc_notes"]:
         notes = '<div class="j2-notes"><p class="k">%s</p><ul>%s</ul></div>' % (T("iarc_notes_h"), "".join(
-            "<li><b>%s</b> (%s) %s %s</li>" % (self.en_only(x["evaluation"]), self.en_only(x["volume"] or ""), esc(self.nm(x["note"])), self.cites(x["src"]))
+            "<li><b>%s</b> (%s). %s %s</li>" % (self.en_only(x["evaluation"]), ", ".join(([self.H["group_code"](self.d, x["group"])] if x.get("group") else []) + [self.en_only(x["volume"] or "")]), esc(self.nm(x["note"])), self.cites(x["src"]))
             for x in j["iarc_notes"]))
     return ('<section class="w-sec j2-sec" id="in-this-work"><h2>%s</h2><ul class="j2-legend">%s</ul>'
             '<p class="j2-filter" hidden data-t="%s"><span></span> <button type="button" class="j2-all">%s</button></p>'
@@ -462,7 +488,7 @@ def unit(self, u):
     u = u or ""
     if "Pb/100 ml" in u:
         return self.T("v2_u_blood")
-    if u in ("fibres/cm3", "fibers/cm3") and not (u == "fibers/cm3" and self.lang == "en"):
+    if u in ("fibres/cm3", "fibers/cm3"):
         return self.T("v2_u_fibres")
     u = u.replace("ug/", "µg/").replace("m3", "m³")
     if self.lang == "ru":      # as the Russian text writes them: мг/м³, мкг/м³
@@ -663,7 +689,7 @@ def job_marks_row(self, j):
     if len(rest) > 10:
         marks.append('<span class="mk-more">+%d</span>' % (len(rest) - 10))
     if rest:
-        words.append(self.T("v2_ix_agents_1" if len(rest) == 1 else "v2_ix_agents_n", n=len(rest)))
+        words.append(self.count_text(len(rest), "v2_ix_agents_1", "v2_ix_agents_n", "v2_ix_agents_few"))
     if not own:
         words.append(self.T("v2_ix_none"))
     return "".join(marks), self.sep().join(words)
@@ -702,7 +728,7 @@ def hub_page_v2(self):
     for f, tkey in ((wp.get("framing_eu"), "framing_eu"), (wp.get("framing"), "framing")):
         if f:
             s_ = self.src_by_n[f["src"]]
-            frame.append('%s <a href="%s" rel="noopener">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src"))))
+            frame.append('%s <a href="%s" rel="noopener" aria-label="%s">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src") + ": " + s_["citation"]), esc(T("framing_src"))))
     r9 = self.H["rec9"]
     code_url = self.sp + self.H["PREVENTION_PATH"] + ("" if self.lang == "en" else "?lang=" + self.lang)
     body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="ix-cols">%s</div>'
@@ -748,6 +774,6 @@ def alink(self, a, text):
 
 def attach(Site):
     Site.narrow_job = False
-    for f in (alink, mid, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
+    for f in (alink, mid, count_text, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
               meas_list, by_task, sentences, src_short, unit, decimal, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

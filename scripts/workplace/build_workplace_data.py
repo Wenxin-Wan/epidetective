@@ -33,7 +33,15 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VERSION = "1.5"
+VERSION = "1.6"
+
+# English names as the work pages show them (the explorer's own wording differs in a few places)
+EN_NAME_FIX = {
+    "Larynx (voice-box) cancer": "Laryngeal (voice-box) cancer",
+    "Mesothelioma (lining of lungs/abdomen)": "Mesothelioma (lining of the lungs or abdomen)",
+    "Upper aerodigestive tract (mouth/throat/voice-box)": "Upper aerodigestive tract (mouth, throat and voice box)",
+    'PFOA ("forever chemical")': "PFOA (\u201cforever chemical\u201d)",
+}
 
 TASK_SLUG = re.compile(r"[^a-z0-9]+")
 
@@ -66,7 +74,7 @@ class Sources:
         self.by_key = {}
 
     def key(self, s):
-        return (s.get("url") or "", s.get("citation") or s.get("title") or "", s.get("locator") or "")
+        return (s.get("url") or "", s.get("citation") or s.get("title") or "", s.get("locator") or "", s.get("quote") or "")
 
     def add(self, s):
         if not s:
@@ -337,6 +345,11 @@ def main():
     snap_raw = open(os.path.join(ROOT, "data", "workplace", "explorer_agents.json"), "rb").read()
     agents_by_id = {a["id"]: a for a in snap["agents"]}
     cancers_by_id = {c["id"]: c for c in snap["cancers"]}
+    # prose style on the work pages ('and', not '&'; curly quotes; plain words); the snapshot itself stays as the explorer has it
+    for c in cancers_by_id.values():
+        c["name"]["en"] = EN_NAME_FIX.get(c["name"]["en"], c["name"]["en"].replace(" & ", " and "))
+    for a in agents_by_id.values():
+        a["name"]["en"] = EN_NAME_FIX.get(a["name"]["en"], a["name"]["en"])
 
     jobs_raw = load_jobs(R)
     status = (jload(os.path.join(R, "verify", "status.json")) or {})
