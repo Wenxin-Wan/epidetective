@@ -116,7 +116,8 @@ SITES = {
     "Vagina": ("vagina", "Vaginal cancer", "阴道癌"),
     "Vulva": ("vulva", "Vulval cancer", "外阴癌"),
 }
-F1, F2 = 13.5, 10.6          # font sizes of a label's two lines (viewBox units)
+F1, F2 = 13.5, 12.0          # font sizes of a label's two lines (viewBox units); the second line is set at 10.6 on wide
+                             # screens and at the full 12 on phones (work.css), so its room and fit are reckoned at 12
 RANK = {"job_est": 0, "job_sus": 1, "agent": 2}
 
 

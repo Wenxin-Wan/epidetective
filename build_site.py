@@ -94,7 +94,7 @@ OG_IMAGES = {
             "zh": "EpiDetective。癌症证据探索器。万汶鑫的个人项目。数据：《IARC 致癌物专论》。",
             "fr": "EpiDetective. Explorateur des preuves sur le cancer. Un projet personnel de Wenxin Wan. Données : Monographies du CIRC.",
             "es": "EpiDetective. Explorador de evidencia sobre el cáncer. Un proyecto personal de Wenxin Wan. Datos: Monografías del CIIC.",
-            "ru": "EpiDetective. Атлас доказательств: рак. Личный проект Вэньсинь Вань. Данные: Монографии МАИР.",
+            "ru": "EpiDetective. Обозреватель доказательств о раке. Личный проект Вэньсинь Вань. Данные: Монографии МАИР.",
         },
     },
     # The About page of the chronic tool shares the tool's own card (chronic.png,
@@ -103,10 +103,10 @@ OG_IMAGES = {
         "file": "chronic.png",
         "alt": {
             "en": "EpiDetective. Chronic Disease Evidence Explorer. What affects the risk of chronic disease. A personal project by Wenxin Wan. Data: published reviews and meta-analyses.",
-            "zh": "EpiDetective。慢性病证据图谱。影响慢性病风险的因素。万汶鑫的个人项目。数据：已发表的综述和荟萃分析。",
-            "fr": "EpiDetective. Atlas des preuves : maladies chroniques. Ce qui influence le risque de maladie chronique. Un projet personnel de Wenxin Wan. Données : revues et méta-analyses publiées.",
-            "es": "EpiDetective. Atlas de evidencia: enfermedades crónicas. Qué influye en el riesgo de las enfermedades crónicas. Un proyecto personal de Wenxin Wan. Datos: revisiones y metaanálisis publicados.",
-            "ru": "EpiDetective. Атлас доказательств: хронические болезни. От чего зависит риск хронических болезней. Личный проект Вэньсинь Вань. Данные: опубликованные обзоры и метаанализы.",
+            "zh": "EpiDetective。慢性病证据探索器。影响慢性病风险的因素。万汶鑫的个人项目。数据：已发表的综述和荟萃分析。",
+            "fr": "EpiDetective. Explorateur des preuves sur les maladies chroniques. Ce qui influence le risque de maladie chronique. Un projet personnel de Wenxin Wan. Données : revues et méta-analyses publiées.",
+            "es": "EpiDetective. Explorador de evidencia sobre enfermedades crónicas. Qué influye en el riesgo de las enfermedades crónicas. Un proyecto personal de Wenxin Wan. Datos: revisiones y metaanálisis publicados.",
+            "ru": "EpiDetective. Обозреватель доказательств о хронических болезнях. От чего зависит риск хронических болезней. Личный проект Вэньсинь Вань. Данные: опубликованные обзоры и метаанализы.",
         },
     },
     "about.html": {
