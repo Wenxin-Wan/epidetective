@@ -44,7 +44,7 @@ EU_EN = ("In the EU, Directive 2004/37/EC (consolidated text, including the amen
          "carcinogens (category 1A or 1B) and the processes in its Annex I, which since 2017 include work "
          "generating respirable crystalline silica dust, skin contact with used engine oils, diesel engine "
          "exhaust and, since 2026, welding fumes. It does not cover every agent IARC classifies.")
-EU_ZH = ("在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第(EU)2026/2450号指令）"
+EU_ZH = ("在欧盟，第2004/37/EC号指令（合并文本，含截至2024年的修订及2026年10月通过的第 (EU) 2026/2450 号指令）"
          "要求雇主在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），"
          "并提供卫生措施和防护装备（第10条）以及信息和培训（第11条）；健康监护由各成员国安排（第14条）。"
          "该指令适用于其涵盖的致癌物和工艺：被列为1A或1B类致癌物的物质，以及附件一所列工艺；自2017年起，"
@@ -52,7 +52,7 @@ EU_ZH = ("在欧盟，第2004/37/EC号指令（合并文本，含截至2024年�
          "它并不涵盖IARC分类的所有因素。")
 ASB_EN = (" Asbestos work also falls under Directive 2009/148/EC (as amended by 2023/2668): exposure must be "
           "reduced to a minimum (Art. 6) and asbestos must be identified before demolition or maintenance (Art. 11).")
-ASB_ZH = ("石棉作业另受第2009/148/EC号指令（经第(EU)2023/2668号指令修订）约束：接触须降到最低（第6条），"
+ASB_ZH = ("石棉作业另受第2009/148/EC号指令（经第 (EU) 2023/2668 号指令修订）约束：接触须降到最低（第6条），"
           "拆除或维修前须查明是否存在石棉（第11条）。")
 RAD_EN = (" Ionising radiation falls under Directive 2013/59/Euratom: doses must be kept as low as reasonably "
           "achievable (Art. 5), and the dose limit for workers is 20 mSv in a single year (Art. 9(2); a higher "

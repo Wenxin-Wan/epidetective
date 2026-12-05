@@ -203,6 +203,8 @@ a.chip:hover{border-color:var(--ink)}.chip.task{background:var(--paper-deep);whi
    ===================================================================== */
 /* the site menu wraps as everywhere else on the site; on a phone its links are a little tighter */
 @media (max-width:440px){.wp .menu{gap:0 14px}.wp .menu a{font-size:.95rem}}
+/* when the language row wraps under the menu, the divider before it would stand alone at the left */
+@media (max-width:700px){.wp .top .langs::before{display:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 /* marks: one per agent; colour = IARC group, ring = mostly in the past, square = the job itself. Borders, so they print. */
 .mk{--c:var(--ev-ncl);display:inline-block;flex:none;box-sizing:border-box;width:11px;height:11px;border:2px solid var(--c);background:var(--c);border-radius:50%;vertical-align:-.04em;margin-inline-end:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -267,7 +269,7 @@ html[lang="zh"] .wp .j2-top3 h2{letter-spacing:0;font-size:.9rem}
 .j2-strip li:nth-child(odd){border-inline-end:1px solid var(--rule)}
 .j2-strip a{display:flex;flex-direction:column;gap:2px;height:100%;min-height:56px;padding:10px 12px 10px 0;text-decoration:none}
 .j2-strip li:nth-child(even) a{padding-inline-start:12px}
-.j2-strip a b{font-weight:600;line-height:1.25}.j2-strip a span{font-size:.86rem;color:var(--ink-soft);line-height:1.35}
+.j2-strip a b{font-weight:600;line-height:1.25}html[lang="zh"] .j2-strip a b{text-wrap:pretty}.j2-strip a span{font-size:.86rem;color:var(--ink-soft);line-height:1.35}
 .j2-strip a:hover b{text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:3px}
 @media (min-width:900px){
   .j2-strip ul{grid-template-columns:repeat(4,1fr)}

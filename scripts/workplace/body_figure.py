@@ -92,7 +92,7 @@ SITES = {
     "Multiple myeloma": ("blood", "Multiple myeloma", "多发性骨髓瘤"),
     "Myelodysplastic syndrome": ("blood", "Myelodysplastic syndrome", "骨髓增生异常综合征"),
     "NHL - positive for t(14;18)": ("lymph", "Lymphoma", "淋巴瘤"),
-    "Nasal cavity & paranasal sinus": ("nose", "Nose and sinus cancer", "鼻腔鼻窦癌"),
+    "Nasal cavity & paranasal sinus": ("nose", "Nose and sinus cancer", "鼻腔及鼻窦癌"),
     "Nasopharynx": ("npx", "Nasopharyngeal cancer", "鼻咽癌"),
     "Non-Hodgkin lymphoma (all combined)": ("lymph", "Lymphoma", "淋巴瘤"),
     "Oesophagus": ("eso", "Food-pipe cancer", "食管癌"),

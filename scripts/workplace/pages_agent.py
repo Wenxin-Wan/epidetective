@@ -147,10 +147,14 @@ def ag_figure(self, a):
     levels = {m["level"] for m in marks}
     legend = "".join('<li><span class="bfk bfk-%s"></span>%s</li>' % (k, T("ag2_fig_k_" + k[4:])) for k in ("job_est", "job_sus") if k in levels)
     lists = ""
+    said = set()
     for ev, key in (("est", "lbl_est"), ("sus", "lbl_sus")):
-        cids = [c["id"] for c in a["cancers"] if c["ev"] == ev]
+        # a site named as established is not named again as suspected (as in ag_answer)
+        cids = [c["id"] for c in a["cancers"] if c["ev"] == ev and not (ev == "sus" and set(self.site_names([c["id"]])) <= said)]
         if cids:
             lists += "<li>%s%s%s</li>" % (self.d[key], self.colon(), self.ag_sites(cids))
+        if ev == "est":
+            said = set(self.site_names(cids))
     return ('<figure class="j2-fig" aria-labelledby="j2-fig-cap">%s<figcaption id="j2-fig-cap"><ul class="bf-key">%s</ul></figcaption>'
             '<ul class="vh">%s</ul></figure>' % (svg, legend, lists))
 
@@ -276,7 +280,7 @@ def agent_page_v2(self, a):
            self.det("sources", T("h_sources"), "{{SRC}}", open_=False, count=0)]
     body = "".join(out)
     src_html = self.sources_html([a["id"]]) + self.cite_block(self.nm(a["name"]) + " · " + T("nav_work"), path)
-    body = body.replace("{{SRC}}", src_html).replace('<span class="n">(0)</span>', '<span class="n">(%d)</span>' % len(self.src_used))
+    body = body.replace("{{SRC}}", src_html).replace('<span class="n">%s</span>' % self.paren(0), '<span class="n">%s</span>' % self.paren(len(self.src_used)))
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": self.nm(a["name"]) + " · " + T("nav_work"), "url": self.H["abs_url"](self.lang, path),
           "inLanguage": self.lang, "isAccessibleForFree": True, "author": {"@id": self.H["PERSON_ID"]}}
     return {"path": path, "title": self.nm(a["name"]) + self.H["TITLE_SEP"].get(self.lang, " · ") + T("nav_work") + " · EpiDetective",

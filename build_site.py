@@ -637,7 +637,7 @@ def date_text(iso, lang):
     """2026-11-08 -> '8 November 2026', '2026年11月8日', '8 novembre 2026' ..."""
     y, m, d = (int(x) for x in iso.split("-"))
     if lang == "zh":
-        return "%d年%d月%d日" % (y, m, d)
+        return "%d 年 %d 月 %d 日" % (y, m, d)
     if lang == "es":
         return "%d de %s de %d" % (d, MONTHS["es"][m - 1], y)
     if lang == "ru":

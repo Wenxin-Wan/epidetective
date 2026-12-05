@@ -103,8 +103,8 @@ def cancers_page2(self):
     present = [g for g in GROUPS if any(a["group"] == g for rows in groups.values() for _r, ags in rows for a, _e in ags)]
     jump = '<nav class="rf-jump" aria-labelledby="rf-jump-h"><p class="label" id="rf-jump-h">%s</p><ul>%s</ul></nav>' % (
         T("rf2_c_jump"), "".join('<li><a href="#o-%s">%s</a></li>' % (slug(o), esc(self.organ_name(o))) for o in organs))
-    key = "".join('<li><span class="mk %s"></span>%s&nbsp;<span class="gc">(%s)</span></li>' % (
-        GKEY[g], self.grp_word(g), self.H["group_code"](d, g)) for g in present)
+    key = "".join('<li><span class="mk %s"></span>%s%s<span class="gc">%s</span></li>' % (
+        GKEY[g], self.grp_word(g), "" if self.lang == "zh" else "&nbsp;", self.paren(self.H["group_code"](d, g))) for g in present)
     legend = '<div class="rf-key"><ul class="j2-legend">%s</ul><p>%s</p></div>' % (key, T("rf2_c_legend"))
     head = '<tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr>' % (
         T("th_cancer"), T("rf2_c_th_agents"), T("rf2_c_th_jobs"))
@@ -299,7 +299,7 @@ def patients_page2(self):
     support = '<section class="w-sec rf-sec" id="support"><h2>%s</h2><p class="rf-lede-s">%s</p></section>' % (T("pat_h_support"), T("pat_support"))
     body = steps + self.pat_tool() + pathway + support + self.det("sources", T("h_sources"), "{{SRC}}", open_=False, count=0)
     body = body.replace("{{SRC}}", self.sources_html() + self.cite_block(T("pat_h1"), path)).replace(
-        '<span class="n">(0)</span>', '<span class="n">(%d)</span>' % len(self.src_used))
+        '<span class="n">%s</span>' % self.paren(0), '<span class="n">%s</span>' % self.paren(len(self.src_used)))
     return {"path": path, "title": T("pat_h1") + self.H["TITLE_SEP"].get(self.lang, " · ") + "EpiDetective", "desc": T("pat_lede"),
             "hero": self.hero_ref(T("pat_h1"), lede, path, note), "body": body, "ld": None, "class": "w-pat2"}
 

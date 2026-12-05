@@ -196,12 +196,25 @@ class Site:
             self.lose(x, "data")
         return ('<span lang="en">%s</span>' % self.esc(x)) if (self.lang != "en" and x) else self.esc(x)
 
+    def scope_name(self, scope):
+        """The jurisdiction of a background figure. In Chinese the data codes (EU, US, China, World, France) are written out."""
+        if self.lang == "zh":
+            key = {"EU": "jur_eu", "US": "jur_us", "China": "jur_cn"}.get(scope)
+            if key:
+                return self.T(key)
+            return {"World": "\u5168\u7403", "France": "\u6cd5\u56fd"}.get(scope) or self.nm(scope)
+        return self.nm(scope)
+
     def num(self, n):
         """A whole number with the thousands separator of the page's language."""
         return format(n, ",").replace(",", {"fr": "\u202f", "es": "\u00a0", "ru": "\u00a0"}.get(self.lang, ","))
 
     def colon(self):
-        return " : " if self.lang == "fr" else ": "
+        return {"fr": " : ", "zh": "\uff1a"}.get(self.lang, ": ")
+
+    def paren(self, x):
+        """(x) in the page's language: full-width brackets in Chinese."""
+        return ("\uff08%s\uff09" if self.lang == "zh" else "(%s)") % x
 
     @property
     def rr(self):                       # path from this page to the language root
@@ -400,8 +413,8 @@ class Site:
         for aid in agent_ids:
             a = self.agents[aid]
             if a.get("eval_url"):
-                iarc.append('<li><a href="%s" rel="noopener">%s</a>: %s %s</li>' % (
-                    self.esc(a["eval_url"]), self.aname(a), self.T("iarc_abbr"), self.esc(self.vol_year(a))))
+                iarc.append('<li><a href="%s" rel="noopener">%s</a>%s%s %s</li>' % (
+                    self.esc(a["eval_url"]), self.aname(a), self.colon(), self.T("iarc_abbr"), self.esc(self.vol_year(a))))
         out = ""
         if iarc:
             out += '<h3>%s</h3><ul class="iarc-evals">%s</ul>' % (self.T("iarc_evals"), "".join(iarc))
@@ -426,6 +439,9 @@ class Site:
 
     def cite_block(self, title, path):
         url = self.H["abs_url"](self.lang, path)
+        if self.lang == "zh":
+            return ('<p class="cite-block" id="cite"><span class="k">%s</span>\u4e07\u6c76\u946b. %s. EpiDetective, v%s, %s. <a href="%s">%s</a></p>'
+                    % (self.T("cite_label"), self.esc(title), self.version, self.built, self.esc(url), self.esc(url)))
         return ('<p class="cite-block" id="cite"><span class="k">%s</span> %s. %s, v%s, %s. <a href="%s">%s</a></p>'
                 % (self.T("cite_label"), self.esc(title), self.T("cite_author"), self.version, self.built, self.esc(url), self.esc(url)))
 
@@ -467,13 +483,13 @@ def method_page(self):
     burden = []
     for b in self.wp["burden"]:
         burden.append('<tr><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s %s</td></tr>' % (
-            esc(T("th_scope")), esc(self.nm(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(self.tm(b["year"]) if re.search(r"[A-Za-z]{3}", str(b["year"])) else b["year"]),
+            esc(T("th_scope")), esc(self.scope_name(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(self.tm(b["year"]) if re.search(r"[A-Za-z]{3}", str(b["year"])) else b["year"]),
             esc(T("th_source_status")), self.cites([b["src"]]) if b.get("src") else "",
             ('<span class="sub">%s</span>' % esc(T("bstat_" + b["status"]))) if b.get("status") and ("bstat_" + b["status"]) in self.w else ""))
     burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact w-burden"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
         esc(T("method_h_burden")), T("th_scope"), T("th_value"), T("th_year"), T("th_source_status"), "".join(burden)))
     mailto = self.H["mailto_report"](self.d, self.lang)
-    dl = ('<ul><li><a href="%sdata/workplace/workplace.json" download>workplace.json</a> (%s)</li></ul>' % (self.sp, T("method_dl_note")))
+    dl = ('<ul><li><a href="%sdata/workplace/workplace.json" download>workplace.json</a>%s%s</li></ul>' % (self.sp, "" if self.lang == "zh" else " ", self.paren(T("method_dl_note"))))
     body = "".join([
         sec(T("method_h_what"), "<p>%s</p><p>%s%s%s</p>" % (T("personal_line"), T("method_what"), "" if self.lang == "zh" else " ", T("agent_def")), "what"),
         sec(T("method_h_links"), "<p>%s</p>%s<p>%s</p>" % (T("method_links"), tiers, T("method_tier4")), "links"),
@@ -583,6 +599,29 @@ UNIT_G = re.compile(r"(?<![^\W\d_])(?<!/)(m|u|\u00b5|\u03bc)g/m3(?!\w)")
 UNIT_RU = re.compile(r"(?<![^\W\d_])(?<!/)(\u043c\u043a|\u043c)\u0433/\u043c3(?!\w)")
 
 
+HAN_THEN_LAT = re.compile(r"([\u4e00-\u9fff])(?=[A-Za-z0-9(])")
+HAN_PAREN = re.compile(r" ?\(([^()]*[\u4e00-\u9fff][^()]*)\)")
+LAT_THEN_HAN = re.compile(r"([A-Za-z0-9%)])(?=[\u4e00-\u9fff])")
+
+
+def zh_tidy(html):
+    """Chinese pages, text only: a space between Chinese and Latin letters or numbers, and none after a full-width colon."""
+    parts = TAGS.split(html)
+    prev = ""
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if t:
+            if prev.endswith("\uff1a") and t.startswith(" "):
+                t = t[1:]
+            t = HAN_PAREN.sub("\uff08\\1\uff09", t)
+            t = LAT_THEN_HAN.sub(r"\1 ", HAN_THEN_LAT.sub(r"\1 ", t)).replace("\uff1a ", "\uff1a")
+            if t.endswith("\uff1a "):
+                t = t[:-1]
+            parts[i] = t
+            prev = t
+    return "".join(parts)
+
+
 def units_sup(html):
     """mg/m3 -> mg/m\u00b3 and ug/m3 -> \u00b5g/m\u00b3 wherever they are written out in the text of a page
     (not in tags, attributes or scripts): '39.3 mg/m3', '(4.0) mg/m3', 'units ug/m3', '\u043c\u0433/\u043c3'."""
@@ -673,13 +712,16 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates, mem=Non
             tpl_text = templates[tpl]
             main = fill(tpl_text, ctx, "%s/%s" % (lang, path))
         main = units_sup(main)
+        if lang == "zh":
+            main = zh_tidy(main)
         if lang == "en":
             main = curly(main)
         ctx["WP_MAIN"] = main
         if site.native:                    # the interface strings the page's templates take, whether a file has them or not
             for key in set(re.findall(r"\{\{w_(\w+)\}\}", templates["work-shell.html"] + tpl_text)):
                 site.T(key)
-        out.append((path, fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))))
+        shell = fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))
+        out.append((path, zh_tidy(shell) if lang == "zh" else shell))
     if site.missing:
         raise SystemExit("workplace strings missing in %s: %s" % (lang, sorted(site.missing)))
     built = {p for p, _ in out}
@@ -697,7 +739,7 @@ def det(self, ident, title, body, open_=True, count=None):
     """A collapsible section. Open in the HTML (so it reads without JavaScript and prints);
     work.js closes it on narrow screens. Sources stay closed."""
     return ('<section class="w-sec" id="%s"><details class="w-det"%s><summary><h2>%s%s</h2></summary><div class="w-det-body">%s</div></details></section>'
-            % (ident, " open" if open_ else "", title, (' <span class="n">(%d)</span>' % count) if count is not None else "", body))
+            % (ident, " open" if open_ else "", title, (' <span class="n">%s</span>' % self.paren(count)) if count is not None else "", body))
 
 
 def merged(self, j, children=False):
