@@ -621,13 +621,14 @@ def rules(self, j, own):
 
 # ---------- 4. two short blocks ----------
 ZH_ORG_NOTES = {"France, link only": "法国，仅链接", "UK, good practice": "英国，良好实践", "UK, as good practice": "英国，良好实践",
-                "UK": "英国", "via 中国政府网": "经中国政府网", "via eCFR": "经 eCFR", "OSHA text": "OSHA 文本"}
+                "UK": "英国", "via 中国政府网": "经中国政府网", "via eCFR": "经 eCFR", "OSHA text": "OSHA 文本",
+                "European silica agreement": "欧洲二氧化硅协议", "S.T.O.P. campaign": "S.T.O.P. 宣传活动"}
 
 
 def linkout_text(self, lo):
     """(organisation, colon, title) of an official-guidance link, each in the page's language. The title is marked with its own
     language where that is not the page's; in Chinese the glosses in the organisation name ('INRS (France, link only)') are
-    written in Chinese and set in full-width brackets, and 'link only' moves out of the title."""
+    written in Chinese and set in full-width brackets, 'link only' moves out of the title, and a French page is said to be in French."""
     esc = self.esc
     org, title = lo.get("org", ""), lo.get("title", "")
     if self.lang == "zh":
@@ -639,10 +640,12 @@ def linkout_text(self, lo):
         if t != title:
             title = t
             note = note if "仅链接" in note else (note + "，仅链接" if note else "仅链接")
+        if lo.get("lang") == "fr":
+            note = note + "，法语" if note else "法语"
         if note:
             org = "%s\uff08%s\uff09" % (org, note)
         if lo.get("lang") == "zh":
-            title = title.replace("(", "\uff08").replace(")", "\uff09")
+            title = re.sub(r"\s*\(", "\uff08", title).replace(")", "\uff09")
     lang = lo.get("lang") or "en"
     t = esc(title)
     if lang != self.lang and title:

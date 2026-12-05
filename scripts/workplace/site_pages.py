@@ -406,7 +406,7 @@ class Site:
             if s.get("verified"):
                 loc = (", <span class=\"loc\">%s</span>" % self.esc(s["locator"])) if s["locator"] else ""
             else:  # never opened (site unreachable): no locator, no quote, say so
-                loc, q = ' <span class="loc">(%s)</span>' % self.T("src_not_opened"), ""
+                loc, q = '%s<span class="loc">%s</span>' % ("" if self.lang == "zh" else " ", self.paren(self.T("src_not_opened"))), ""
             lis.append('<li id="src-%d"><a href="%s" rel="noopener">%s</a>%s%s</li>' % (
                 i + 1, self.esc(s["url"]), self.esc(s["citation"]), loc, q))
         iarc = []
@@ -739,7 +739,7 @@ def det(self, ident, title, body, open_=True, count=None):
     """A collapsible section. Open in the HTML (so it reads without JavaScript and prints);
     work.js closes it on narrow screens. Sources stay closed."""
     return ('<section class="w-sec" id="%s"><details class="w-det"%s><summary><h2>%s%s</h2></summary><div class="w-det-body">%s</div></details></section>'
-            % (ident, " open" if open_ else "", title, (' <span class="n">%s</span>' % self.paren(count)) if count is not None else "", body))
+            % (ident, " open" if open_ else "", title, ('%s<span class="n">%s</span>' % ("" if self.lang == "zh" else " ", self.paren(count))) if count is not None else "", body))
 
 
 def merged(self, j, children=False):
