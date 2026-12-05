@@ -39,7 +39,7 @@ D3SRC_PCB = S("Measurement of polychlorinated biphenyls with hand wipes and matc
 
 RESP_NOTE = ("PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face and you must be trained in it; an ordinary dust mask does not stop vapours or fine fume.",
              "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住蒸气和很细的烟尘。")
-SDS = ("Ask for the safety data sheet (SDS, 安全技术说明书) of every product and of the metal or coating you work on. Your employer must have it at the workplace and train you on it.",
+SDS = ("Ask for the safety data sheet (SDS) of every product and of the metal or coating you work on. Your employer must have it at the workplace and train you on it.",
        "要求看到每种材料以及所加工金属、涂层的安全技术说明书（SDS）。用人单位应当把它放在工作场所，并对你进行培训。")
 MON = ("Ask whether your exposure has been measured for your task and where the results are. Under Chinese rules the employer must test regularly and tell workers the results.",
        "问一问：你这个岗位的接触浓度测过没有，结果在哪里。按国内规定，用人单位须定期检测并向劳动者公布结果。")

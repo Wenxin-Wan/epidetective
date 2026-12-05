@@ -71,6 +71,9 @@ def site_names(self, cids):
         n = self.site_short(c, True)
         if n not in out:
             out.append(n)
+    for other, plain, mel in (("other skin cancer", "skin cancer", "melanoma"), ("其他皮肤癌", "皮肤癌", "黑色素瘤")):
+        if other in out and mel not in out:
+            out[out.index(other)] = plain      # 'other' only where melanoma is named too
     return out
 
 
@@ -82,6 +85,8 @@ def syn(self, j, n=None, keep=False):
         if n is not None and len(out) >= n:
             break
         t = self.tm(x)
+        if self.lang == "zh" and not keep and t in self.nm(j["name"]):      # a name already in the job's title
+            continue
         if (keep or t.lower() != own) and t.lower() not in [o.lower() for o in out]:    # two English names can share one translation
             out.append(t)
     return out
@@ -128,10 +133,34 @@ def row_name(self, m):
 
 
 def mid(self, name):
-    """An agent's name inside a sentence: 'Asbestos' -> 'asbestos', but 'HIV-1' and 'X-rays' stay (not in Chinese)."""
-    if self.lang != "zh" and len(name) > 1 and name[0].isupper() and name[1].islower():
-        return name[0].lower() + name[1:]
+    """An agent's name inside a sentence: 'Asbestos' -> 'asbestos', '1,3-Butadiene' -> '1,3-butadiene',
+    'ortho-Toluidine' -> 'ortho-toluidine'; 'HIV-1' and 'X-rays' stay. Not in Chinese."""
+    if self.lang == "zh":
+        return name
+    if self.lang == "en":
+        name = name.replace(" & ", " and ")
+    m = re.match(r"(?:[\d,]+-|ortho-|meta-|para-)?", name)
+    i = m.end()
+    if len(name) > i + 1 and name[i].isupper() and name[i + 1].islower():
+        return name[:i] + name[i].lower() + name[i + 1:]
     return name
+
+
+def count_text(self, n, one, many, few=None):
+    """A count with its noun: the key for 'one' (n = 1), 'many', and in Russian the three forms
+    (1, 21 ... / 2-4, 22-24 ... / the rest), falling back to 'many' where a language has no such key."""
+    if self.lang == "ru":
+        if n % 10 == 1 and n % 100 != 11:
+            k = one
+        elif n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+            k = few
+        else:
+            k = many
+    else:
+        k = one if n == 1 else many
+    if not k or k not in self.w:
+        k = many
+    return self.T(k, n=n)
 
 
 def dot(self, a, past=False):
@@ -219,7 +248,7 @@ def job_marks(self, own):
             if BF.text_width(sub, BF.F2, self.lang) <= room:
                 break
         else:
-            sub = self.T("v2_fig_n", n=len(src))
+            sub = self.count_text(len(src), "v2_fig_n_1", "v2_fig_n", "v2_fig_n_few")
             if not BF.fits(sub, self.lang, BF.F2, room):
                 sub = self.in_english(self.T, "v2_fig_n", n=len(src))
         e["sub"] = sub
@@ -262,6 +291,9 @@ def strip(self):
 def cancers_cell(self, m):
     est = [self.cname(c) for c in m["cancers"]["est"]]
     sus = [self.cname(c) for c in m["cancers"]["sus"]]
+    if self.lang == "zh":      # a short qualifier such as （所有类型） stays on one line
+        est, sus = [re.sub("\uff08[^\uff09]{1,6}\uff09", lambda q: '<span class="nw">%s</span>' % q.group(0), n) for n in est], \
+                   [re.sub("\uff08[^\uff09]{1,6}\uff09", lambda q: '<span class="nw">%s</span>' % q.group(0), n) for n in sus]
     out = []
     if est:
         out.append('<span class="c-est">%s</span>' % self.sep().join(est))
@@ -311,12 +343,14 @@ def in_work(self, j, own, kids):
     if not body:
         return '<section class="w-sec j2-sec" id="in-this-work"><h2>%s</h2><p class="w-placeholder">%s</p></section>' % (T("v2_h_in"), T("no_links"))
     gs = [g for g in GROUPS if any(self.agents[m["agent"]]["group"] == g for m in own)]
-    legend = "".join('<li><span class="mk %s"></span>%s&nbsp;<span class="gc">(%s)</span></li>' % (GKEY[g], self.grp_word(g), self.H["group_code"](self.d, g)) for g in gs)
+    legend = "".join('<li><span class="mk %s"></span>%s%s<span class="gc">%s</span></li>' % (GKEY[g], self.grp_word(g), "" if self.lang == "zh" else "&nbsp;", self.paren(self.H["group_code"](self.d, g))) for g in gs)
     legend += "<li>%s</li>" % T("v2_legend_c")
     notes = ""
     if j["iarc_notes"]:
         notes = '<div class="j2-notes"><p class="k">%s</p><ul>%s</ul></div>' % (T("iarc_notes_h"), "".join(
-            "<li><b>%s</b> (%s) %s %s</li>" % (self.en_only(x["evaluation"]), self.en_only(x["volume"] or ""), esc(self.nm(x["note"])), self.cites(x["src"]))
+            ("<li><b>%s</b>（%s）%s %s</li>" if self.lang == "zh" else "<li><b>%s</b> (%s). %s %s</li>") % (
+                self.en_only(x["evaluation"], memory=False), ("，" if self.lang == "zh" else ", ").join(([self.H["group_code"](self.d, x["group"])] if x.get("group") else []) + [self.en_only(x["volume"] or "", memory=False)]),
+                esc(self.nm(x["note"])), self.cites(x["src"]))
             for x in j["iarc_notes"]))
     return ('<section class="w-sec j2-sec" id="in-this-work"><h2>%s</h2><ul class="j2-legend">%s</ul>'
             '<p class="j2-filter" hidden data-t="%s"><span></span> <button type="button" class="j2-all">%s</button></p>'
@@ -417,7 +451,7 @@ def by_task(self, j, own, kids):
     outs = [lo for lo in c.get("link_outs") or [] if not UNREAD.search(lo.get("title", ""))]
     if outs:
         extra += '<details class="j2-ev"><summary>%s</summary><ul class="linkouts">%s</ul></details>' % (T("v2_linkouts", n=len(outs)), "".join(
-            '<li><a href="%s" rel="noopener">%s: %s</a></li>' % (esc(lo["url"]), esc(lo.get("org", "")), self.en_only(lo.get("title", ""))) for lo in outs))
+            '<li><a href="%s" rel="noopener">%s%s%s</a></li>' % ((esc(lo["url"]),) + self.linkout_text(lo)) for lo in outs))
     return ('<section class="w-sec j2-sec" id="by-task"><h2>%s</h2><p class="j2-lede">%s</p>%s<p class="k j2-acc-h">%s</p><div class="j2-acc">%s</div>'
             '<p class="sub j2-mask">%s</p><div class="j2-more">%s</div></section>' % (
                 T("v2_h_tasks"), T("protect_employer_first"), head, T("v2_acc_h"), "".join(rows), T("mask_note"), extra))
@@ -462,7 +496,7 @@ def unit(self, u):
     u = u or ""
     if "Pb/100 ml" in u:
         return self.T("v2_u_blood")
-    if u in ("fibres/cm3", "fibers/cm3") and not (u == "fibers/cm3" and self.lang == "en"):
+    if u in ("fibres/cm3", "fibers/cm3"):
         return self.T("v2_u_fibres")
     u = u.replace("ug/", "µg/").replace("m3", "m³")
     if self.lang == "ru":      # as the Russian text writes them: мг/м³, мкг/м³
@@ -586,6 +620,39 @@ def rules(self, j, own):
 
 
 # ---------- 4. two short blocks ----------
+ZH_ORG_NOTES = {"France, link only": "法国，仅链接", "UK, good practice": "英国，良好实践", "UK, as good practice": "英国，良好实践",
+                "UK": "英国", "via 中国政府网": "经中国政府网", "via eCFR": "经 eCFR", "OSHA text": "OSHA 文本",
+                "European silica agreement": "欧洲二氧化硅协议", "S.T.O.P. campaign": "S.T.O.P. 宣传活动"}
+
+
+def linkout_text(self, lo):
+    """(organisation, colon, title) of an official-guidance link, each in the page's language. The title is marked with its own
+    language where that is not the page's; in Chinese the glosses in the organisation name ('INRS (France, link only)') are
+    written in Chinese and set in full-width brackets, 'link only' moves out of the title, and a French page is said to be in French."""
+    esc = self.esc
+    org, title = lo.get("org", ""), lo.get("title", "")
+    if self.lang == "zh":
+        m = re.match(r"^(.*?)\s*\((.*)\)$", org)
+        note = ""
+        if m:
+            org, note = m.group(1), ZH_ORG_NOTES.get(m.group(2), m.group(2))
+        t = re.sub(r"\s*\(link only(?:; French)?\)$", "", title)
+        if t != title:
+            title = t
+            note = note if "仅链接" in note else (note + "，仅链接" if note else "仅链接")
+        if lo.get("lang") == "fr":
+            note = note + "，法语" if note else "法语"
+        if note:
+            org = "%s\uff08%s\uff09" % (org, note)
+        if lo.get("lang") == "zh":
+            title = re.sub(r"\s*\(", "\uff08", title).replace(")", "\uff09")
+    lang = lo.get("lang") or "en"
+    t = esc(title)
+    if lang != self.lang and title:
+        t = '<span lang="%s">%s</span>' % (lang, t)
+    return esc(org), self.colon(), t
+
+
 def two_blocks(self, j, own):
     T, esc = self.T, self.esc
     by = {}
@@ -636,7 +703,7 @@ def job_page_v2(self, j):
     all_ids = [m["agent"] for m in own + kids]
     # the count and the list are known only now, after every citation was made
     src_html = self.sources_html(all_ids) + self.cite_block(self.nm(j["name"]) + " · " + T("nav_work"), path)
-    body = body.replace("{{SRC}}", src_html).replace('<span class="n">(0)</span>', '<span class="n">(%d)</span>' % len(self.src_used))
+    body = body.replace("{{SRC}}", src_html).replace('<span class="n">%s</span>' % self.paren(0), '<span class="n">%s</span>' % self.paren(len(self.src_used)))
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": self.nm(j["name"]) + " · " + T("nav_work"),
           "url": self.H["abs_url"](self.lang, path), "inLanguage": self.lang, "datePublished": self.built, "isAccessibleForFree": True,
           "about": {"@type": "Occupation", "name": self.nm(j["name"]), "alternateName": self.syn(j, 6, keep=True),
@@ -663,7 +730,7 @@ def job_marks_row(self, j):
     if len(rest) > 10:
         marks.append('<span class="mk-more">+%d</span>' % (len(rest) - 10))
     if rest:
-        words.append(self.T("v2_ix_agents_1" if len(rest) == 1 else "v2_ix_agents_n", n=len(rest)))
+        words.append(self.count_text(len(rest), "v2_ix_agents_1", "v2_ix_agents_n", "v2_ix_agents_few"))
     if not own:
         words.append(self.T("v2_ix_none"))
     return "".join(marks), self.sep().join(words)
@@ -702,20 +769,21 @@ def hub_page_v2(self):
     for f, tkey in ((wp.get("framing_eu"), "framing_eu"), (wp.get("framing"), "framing")):
         if f:
             s_ = self.src_by_n[f["src"]]
-            frame.append('%s <a href="%s" rel="noopener">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src"))))
+            frame.append('%s <a href="%s" rel="noopener" aria-label="%s">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src") + (" : " if self.lang == "fr" else ": ") + s_["citation"]), esc(T("framing_src"))))
     r9 = self.H["rec9"]
     code_url = self.sp + self.H["PREVENTION_PATH"] + ("" if self.lang == "en" else "?lang=" + self.lang)
     body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="ix-cols">%s</div>'
             '<p class="sub">%s</p></section>'
             '<nav class="j2-strip hub-strip" aria-labelledby="hub-strip-h"><p class="label" id="hub-strip-h">%s</p><ul>%s</ul></nav>'
-            '%s<details class="hub-about"><summary>%s</summary><div>%s<p><b>%s %d.</b> %s <a href="%s">%s</a></p>'
+            '%s<details class="hub-about"><summary>%s</summary><div>%s<p><b>%s</b>%s%s <a href="%s">%s</a></p>'
             '<p><a href="work/method.html">%s</a></p><p><a href="%s">%s</a></p><p>%s</p></div></details>' % (
                 esc(T("hub_h_jobs")), key, "".join(secs), T("v2_note"), T("v2_strip_h"), doors,
                 ('<p class="hub-more"><a href="work/agents.html">%s</a> &middot; <a href="work/cancers.html">%s</a></p>' % (
                     T("hub_more_agents"), T("hub_more_cancers"))) if self.live("agent") and self.live("cancers") else "",
                 T("v2_hub_about"),
                 ('<p>%s %s</p>' % (T("v2_frame_lead"), T("v2_frame_join").join(frame))) if frame else "",
-                T("hub_rec9"), r9["number"], esc(r9["title"][self.lang]), esc(code_url), T("hub_rec9_link"),
+                (T("hub_rec9", n=r9["number"]) if self.lang == "zh" else "%s %d." % (T("hub_rec9"), r9["number"])),
+                "" if self.lang == "zh" else " ", esc(r9["title"][self.lang]), esc(code_url), T("hub_rec9_link"),
                 T("hub_more_method"), esc(self.H["tool_link"]("chronic", None, None, self.lang)), T("hub_beyond"), T("personal_line")))
     return {"path": "work.html", "title": T("hub_title"), "desc": T("hub_desc"), "hero": "", "body": "", "ld": None, "class": "w-hub", "body_class": "w-hub2",
             "extra": {"WP_SEARCH": search, "WP_HUB_BODY": body}}
@@ -748,6 +816,6 @@ def alink(self, a, text):
 
 def attach(Site):
     Site.narrow_job = False
-    for f in (alink, mid, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
+    for f in (linkout_text, alink, mid, count_text, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
               meas_list, by_task, sentences, src_short, unit, decimal, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

@@ -637,7 +637,7 @@ def date_text(iso, lang):
     """2026-11-08 -> '8 November 2026', '2026年11月8日', '8 novembre 2026' ..."""
     y, m, d = (int(x) for x in iso.split("-"))
     if lang == "zh":
-        return "%d年%d月%d日" % (y, m, d)
+        return "%d 年 %d 月 %d 日" % (y, m, d)
     if lang == "es":
         return "%d de %s de %d" % (d, MONTHS["es"][m - 1], y)
     if lang == "ru":
@@ -1175,6 +1175,8 @@ def main():
         # Work and cancer: the counts come from the data, the words from i18n
         shared["FIG_WORK_M1"] = fig_row(d["home_work_m1"].replace("{n}", str(len(wp["jobs"]))))
         shared["FIG_WORK_M2"] = fig_row(d["home_work_m2"].replace("{n}", str(len(wp["agents"]))))
+        # the counts in the question card on the explorer page come from the same data
+        d["qa_k3"] = d["qa_k3"].replace("{jobs}", str(len(wp["jobs"]))).replace("{agents}", str(len(wp["agents"])))
         for g in GROUP_KEY:
             shared["GRP_" + g] = group_code(d, g)
 

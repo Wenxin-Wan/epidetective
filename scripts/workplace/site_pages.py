@@ -45,12 +45,36 @@ PASS_ON = {"T", "nm", "tm", "lose", "where", "en_only", "sentence", "jname", "an
 LIVE_KINDS = {"hub", "job", "method", "agent", "agents", "cancers", "clinician", "patients"}
 # the change log on the method page: (version, date, string key), oldest first
 CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2"), ("1.2", "2026-12-03", "method_change_3"),
-           ("1.3", "2026-12-03", "method_change_4"), ("1.4", "2026-12-03", "method_change_5"), ("1.5", "2026-12-03", "method_change_6")]
+           ("1.3", "2026-12-03", "method_change_4"), ("1.4", "2026-12-03", "method_change_5"), ("1.5", "2026-12-03", "method_change_6"),
+           ("1.6", "2026-12-05", "method_change_7")]
 UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
 STATIC = ("agents", "cancers", "clinician", "patients", "method")
 GROUPS = ["1", "2A", "2B"]
 TYPES = ("iarc_occupation", "exposure_sources", "task_specific")
 HIER = ["eliminate_substitute", "engineering", "administrative", "ppe"]
+
+
+MONTHS = {
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "fr": ["janvier", "f\u00e9vrier", "mars", "avril", "mai", "juin", "juillet", "ao\u00fbt", "septembre", "octobre", "novembre", "d\u00e9cembre"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "ru": ["\u044f\u043d\u0432\u0430\u0440\u044f", "\u0444\u0435\u0432\u0440\u0430\u043b\u044f", "\u043c\u0430\u0440\u0442\u0430", "\u0430\u043f\u0440\u0435\u043b\u044f", "\u043c\u0430\u044f", "\u0438\u044e\u043d\u044f",
+           "\u0438\u044e\u043b\u044f", "\u0430\u0432\u0433\u0443\u0441\u0442\u0430", "\u0441\u0435\u043d\u0442\u044f\u0431\u0440\u044f", "\u043e\u043a\u0442\u044f\u0431\u0440\u044f", "\u043d\u043e\u044f\u0431\u0440\u044f", "\u0434\u0435\u043a\u0430\u0431\u0440\u044f"],
+}
+
+
+def long_date(iso, lang):
+    """2026-12-03 -> '3 December 2026', '2026\u5e7412\u67083\u65e5', '3 d\u00e9cembre 2026', '3 de diciembre de 2026', '3 \u0434\u0435\u043a\u0430\u0431\u0440\u044f 2026 \u0433\u043e\u0434\u0430'."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    if lang == "zh":
+        return "%d\u5e74%d\u6708%d\u65e5" % (y, m, d)
+    if lang == "es":
+        return "%d de %s de %d" % (d, MONTHS["es"][m - 1], y)
+    if lang == "ru":
+        return "%d %s %d \u0433\u043e\u0434\u0430" % (d, MONTHS["ru"][m - 1], y)
+    if lang == "fr":
+        return "%s %s %d" % ("1er" if d == 1 else d, MONTHS["fr"][m - 1], y)
+    return "%d %s %d" % (d, MONTHS["en"][m - 1], y)
 
 
 JURS = ("eu", "us", "cn")
@@ -172,12 +196,25 @@ class Site:
             self.lose(x, "data")
         return ('<span lang="en">%s</span>' % self.esc(x)) if (self.lang != "en" and x) else self.esc(x)
 
+    def scope_name(self, scope):
+        """The jurisdiction of a background figure. In Chinese the data codes (EU, US, China, World, France) are written out."""
+        if self.lang == "zh":
+            key = {"EU": "jur_eu", "US": "jur_us", "China": "jur_cn"}.get(scope)
+            if key:
+                return self.T(key)
+            return {"World": "\u5168\u7403", "France": "\u6cd5\u56fd"}.get(scope) or self.nm(scope)
+        return self.nm(scope)
+
     def num(self, n):
         """A whole number with the thousands separator of the page's language."""
         return format(n, ",").replace(",", {"fr": "\u202f", "es": "\u00a0", "ru": "\u00a0"}.get(self.lang, ","))
 
     def colon(self):
-        return " : " if self.lang == "fr" else ": "
+        return {"fr": " : ", "zh": "\uff1a"}.get(self.lang, ": ")
+
+    def paren(self, x):
+        """(x) in the page's language: full-width brackets in Chinese."""
+        return ("\uff08%s\uff09" if self.lang == "zh" else "(%s)") % x
 
     @property
     def rr(self):                       # path from this page to the language root
@@ -369,15 +406,15 @@ class Site:
             if s.get("verified"):
                 loc = (", <span class=\"loc\">%s</span>" % self.esc(s["locator"])) if s["locator"] else ""
             else:  # never opened (site unreachable): no locator, no quote, say so
-                loc, q = ' <span class="loc">(%s)</span>' % self.T("src_not_opened"), ""
+                loc, q = '%s<span class="loc">%s</span>' % ("" if self.lang == "zh" else " ", self.paren(self.T("src_not_opened"))), ""
             lis.append('<li id="src-%d"><a href="%s" rel="noopener">%s</a>%s%s</li>' % (
                 i + 1, self.esc(s["url"]), self.esc(s["citation"]), loc, q))
         iarc = []
         for aid in agent_ids:
             a = self.agents[aid]
             if a.get("eval_url"):
-                iarc.append('<li><a href="%s" rel="noopener">%s</a>: %s %s</li>' % (
-                    self.esc(a["eval_url"]), self.aname(a), self.T("iarc_abbr"), self.esc(self.vol_year(a))))
+                iarc.append('<li><a href="%s" rel="noopener">%s</a>%s%s %s</li>' % (
+                    self.esc(a["eval_url"]), self.aname(a), self.colon(), self.T("iarc_abbr"), self.esc(self.vol_year(a))))
         out = ""
         if iarc:
             out += '<h3>%s</h3><ul class="iarc-evals">%s</ul>' % (self.T("iarc_evals"), "".join(iarc))
@@ -386,11 +423,25 @@ class Site:
         return out
 
     def vol_year(self, a):
-        return self.H["vol_text"](self.d, a["vol"], a["year"]) if re.match(r"^[\dA-Za-z]+$", a["vol"]) else \
-            "%s %s, %s" % (self.d["work_vol"].split(" ")[0], a["vol"], a["year"])
+        """'Vol. 100C · evaluated 2009', 'Vols 14, 100C; Suppl. 7 · evaluated 2009': the volumes listed, the supplement last, the year labelled."""
+        parts = [x.strip() for x in a["vol"].split(",")]
+        sup = [re.sub(r"^Sup\s*", "", x) for x in parts if x.startswith("Sup")]
+        vols = [x for x in parts if not x.startswith("Sup")]
+        year = a["year"]
+        sepv = "\u3001" if self.lang == "zh" else ", "
+        if not vols:
+            return self.T("vol_sup", n=sepv.join(sup), year=year)
+        if len(vols) == 1:
+            return self.T("vol_1_sup" if sup else "vol_1", n=vols[0], sup=sepv.join(sup), year=year)
+        if not sup:
+            return self.T("vol_n", vols=sepv.join(vols), year=year)
+        return self.T("vol_n_sup", vols=sepv.join(vols), sup=sepv.join(sup), year=year)
 
     def cite_block(self, title, path):
         url = self.H["abs_url"](self.lang, path)
+        if self.lang == "zh":
+            return ('<p class="cite-block" id="cite"><span class="k">%s</span>\u4e07\u6c76\u946b. %s. EpiDetective, v%s, %s. <a href="%s">%s</a></p>'
+                    % (self.T("cite_label"), self.esc(title), self.version, self.built, self.esc(url), self.esc(url)))
         return ('<p class="cite-block" id="cite"><span class="k">%s</span> %s. %s, v%s, %s. <a href="%s">%s</a></p>'
                 % (self.T("cite_label"), self.esc(title), self.T("cite_author"), self.version, self.built, self.esc(url), self.esc(url)))
 
@@ -432,23 +483,23 @@ def method_page(self):
     burden = []
     for b in self.wp["burden"]:
         burden.append('<tr><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s</td><td data-label="%s">%s %s</td></tr>' % (
-            esc(T("th_scope")), esc(self.nm(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(self.tm(b["year"]) if re.search(r"[A-Za-z]{3}", str(b["year"])) else b["year"]),
-            esc(T("th_source")), self.cites([b["src"]]) if b.get("src") else "",
+            esc(T("th_scope")), esc(self.scope_name(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(self.tm(b["year"]) if re.search(r"[A-Za-z]{3}", str(b["year"])) else b["year"]),
+            esc(T("th_source_status")), self.cites([b["src"]]) if b.get("src") else "",
             ('<span class="sub">%s</span>' % esc(T("bstat_" + b["status"]))) if b.get("status") and ("bstat_" + b["status"]) in self.w else ""))
-    burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
-        esc(T("method_h_burden")), T("th_scope"), T("th_value"), T("th_year"), T("th_source"), "".join(burden)))
+    burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact w-burden"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
+        esc(T("method_h_burden")), T("th_scope"), T("th_value"), T("th_year"), T("th_source_status"), "".join(burden)))
     mailto = self.H["mailto_report"](self.d, self.lang)
-    dl = ('<ul><li><a href="%sdata/workplace/workplace.json" download>workplace.json</a> (%s)</li></ul>' % (self.sp, T("method_dl_note")))
+    dl = ('<ul><li><a href="%sdata/workplace/workplace.json" download>workplace.json</a>%s%s</li></ul>' % (self.sp, "" if self.lang == "zh" else " ", self.paren(T("method_dl_note"))))
     body = "".join([
-        sec(T("method_h_what"), "<p>%s</p><p>%s</p>" % (T("personal_line"), T("method_what")), "what"),
+        sec(T("method_h_what"), "<p>%s</p><p>%s%s%s</p>" % (T("personal_line"), T("method_what"), "" if self.lang == "zh" else " ", T("agent_def")), "what"),
         sec(T("method_h_links"), "<p>%s</p>%s<p>%s</p>" % (T("method_links"), tiers, T("method_tier4")), "links"),
         sec(T("method_h_coding"), "<p>%s</p>" % T("method_coding"), "coding"),
         sec(T("method_h_period"), "<p>%s</p>" % T("method_period"), "period"),
         sec(T("method_h_limits"), "<p>%s</p>" % T("method_limits"), "limits"),
         sec(T("method_h_burden"), "<p>%s</p>%s" % (T("method_burden"), burden_t), "burden"),
         sec(T("method_h_versions"), "<p>%s</p>%s<h3>%s</h3><ul>%s</ul>" % (
-            T("method_versions", v=self.version, d=self.built), stats, T("method_h_changes"),
-            "".join("<li><b>v%s</b> (%s): %s</li>" % (v, d, T(k)) for v, d, k in reversed(CHANGES))), "versions"),
+            T("method_versions", v=self.version, d=long_date(self.built, self.lang)), stats, T("method_h_changes"),
+            "".join("<li>%s</li>" % T("method_chg_fmt", v=v, d=long_date(d, self.lang), t=T(k)) for v, d, k in reversed(CHANGES))), "versions"),
         sec(T("method_h_reviewers"), "<p>%s</p>" % T("method_reviewers"), "reviewers"),
         sec(T("method_h_terms"), "<p>%s</p>" % T("method_terms"), "terms"),
         sec(T("method_h_privacy"), "<p>%s</p>" % T("method_privacy"), "privacy"),
@@ -543,6 +594,64 @@ def unlink_missing(path, text, built):
     return A_EL.sub(one, text)
 
 
+TAGS = re.compile(r"(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", re.S | re.I)
+UNIT_G = re.compile(r"(?<![^\W\d_])(?<!/)(m|u|\u00b5|\u03bc)g/m3(?!\w)")
+UNIT_RU = re.compile(r"(?<![^\W\d_])(?<!/)(\u043c\u043a|\u043c)\u0433/\u043c3(?!\w)")
+
+
+HAN_THEN_LAT = re.compile(r"([\u4e00-\u9fff])(?=[A-Za-z0-9(])")
+HAN_PAREN = re.compile(r" ?\(([^()]*[\u4e00-\u9fff][^()]*)\)")
+LAT_THEN_HAN = re.compile(r"([A-Za-z0-9%)])(?=[\u4e00-\u9fff])")
+
+
+def zh_tidy(html):
+    """Chinese pages, text only: a space between Chinese and Latin letters or numbers, and none after a full-width colon."""
+    parts = TAGS.split(html)
+    prev = ""
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if t:
+            if prev.endswith("\uff1a") and t.startswith(" "):
+                t = t[1:]
+            t = HAN_PAREN.sub("\uff08\\1\uff09", t)
+            t = LAT_THEN_HAN.sub(r"\1 ", HAN_THEN_LAT.sub(r"\1 ", t)).replace("\uff1a ", "\uff1a")
+            if t.endswith("\uff1a "):
+                t = t[:-1]
+            parts[i] = t
+            prev = t
+    return "".join(parts)
+
+
+def units_sup(html):
+    """mg/m3 -> mg/m\u00b3 and ug/m3 -> \u00b5g/m\u00b3 wherever they are written out in the text of a page
+    (not in tags, attributes or scripts): '39.3 mg/m3', '(4.0) mg/m3', 'units ug/m3', '\u043c\u0433/\u043c3'."""
+    parts = TAGS.split(html)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if "/m3" in t or "/\u043c3" in t:
+            t = UNIT_G.sub(lambda m: ("m" if m.group(1) == "m" else "\u00b5") + "g/m\u00b3", t)
+            parts[i] = UNIT_RU.sub(lambda m: m.group(1) + "\u0433/\u043c\u00b3", t)
+    return "".join(parts)
+
+
+def curly(html):
+    """English pages: straight apostrophes and quotation marks in the text (not in tags, attributes or scripts)
+    become curly ones: each agent's page -> each agent\u2019s page, "forever chemical" -> \u201cforever chemical\u201d."""
+    parts = TAGS.split(html)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if not t or not re.search(r"['\"]|&quot;|&#0*39;|&#x27;", t):
+            continue
+        t = t.replace("&quot;", '"').replace("&#39;", "'").replace("&#x27;", "'")
+        t = re.sub(r"(?<=\w)'(?=\w)", "\u2019", t)
+        t = re.sub(r'"([^"\n]+)"', "\u201c\\1\u201d", t)
+        t = re.sub(r"(?<![\w\u2019])'(?=\S)([^'\n]{1,200}?)'(?!\w)", "\u2018\\1\u2019", t)
+        t = re.sub(r"(?<![\w\u2019)\]])'(?=\w)", "\u2018", t)    # an opening quote whose closing one is in the next piece of text
+        t = t.replace("'", "\u2019")                                # the rest close a quotation or are apostrophes: workers’, 1990s’
+        parts[i] = t
+    return "".join(parts)
+
+
 def build_pages(H, wp, wstr, main_d, lang, published, shared, templates, mem=None, units=None):
     """Every workplace page of one language, composed in the shell:
     [(relative path under the language's root, html text)] and the search index text.
@@ -602,11 +711,17 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates, mem=Non
                    "w-clin": "work-clinician.html", "w-agents": "work-agents.html", "w-patients": "work-patients.html", "w-method": "work-method.html"}[page["class"]]
             tpl_text = templates[tpl]
             main = fill(tpl_text, ctx, "%s/%s" % (lang, path))
+        main = units_sup(main)
+        if lang == "zh":
+            main = zh_tidy(main)
+        if lang == "en":
+            main = curly(main)
         ctx["WP_MAIN"] = main
         if site.native:                    # the interface strings the page's templates take, whether a file has them or not
             for key in set(re.findall(r"\{\{w_(\w+)\}\}", templates["work-shell.html"] + tpl_text)):
                 site.T(key)
-        out.append((path, fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))))
+        shell = fill(templates["work-shell.html"], ctx, "%s/%s (shell)" % (lang, path))
+        out.append((path, zh_tidy(shell) if lang == "zh" else shell))
     if site.missing:
         raise SystemExit("workplace strings missing in %s: %s" % (lang, sorted(site.missing)))
     built = {p for p, _ in out}
@@ -624,7 +739,7 @@ def det(self, ident, title, body, open_=True, count=None):
     """A collapsible section. Open in the HTML (so it reads without JavaScript and prints);
     work.js closes it on narrow screens. Sources stay closed."""
     return ('<section class="w-sec" id="%s"><details class="w-det"%s><summary><h2>%s%s</h2></summary><div class="w-det-body">%s</div></details></section>'
-            % (ident, " open" if open_ else "", title, (' <span class="n">(%d)</span>' % count) if count is not None else "", body))
+            % (ident, " open" if open_ else "", title, ('%s<span class="n">%s</span>' % ("" if self.lang == "zh" else " ", self.paren(count))) if count is not None else "", body))
 
 
 def merged(self, j, children=False):
