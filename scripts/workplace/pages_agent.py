@@ -155,6 +155,17 @@ def ag_figure(self, a):
             '<ul class="vh">%s</ul></figure>' % (svg, legend, lists))
 
 
+# Group 1 for the work itself, but this agent's own link to cancer is only limited evidence
+LIMITED = {"mother-working-as-a-painter"}
+
+
+def ag_group_text(self, a, long=False):
+    """The group as the page shows it: 'Group 1', or for an agent in LIMITED the evidence behind its link."""
+    if a["slug"] in LIMITED:
+        return self.T("ag2_grp_limited_long" if long else "ag2_grp_limited")
+    return self.H["group_code"](self.d, a["group"])
+
+
 def ag_hero(self, a, rows, path):
     T, esc = self.T, self.esc
     fig = self.ag_figure(a)
@@ -163,11 +174,11 @@ def ag_hero(self, a, rows, path):
             '<div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a> &middot; <a href="%s">%s</a></div>%s'
             '<div class="j2-grid%s"><div class="j2-say"><p class="ag-eye">%s</p><h1>%s</h1>'
             '<p class="ag-grp"><span class="mk %s"></span><span class="gc">%s</span> &middot; <span class="gc">%s</span></p>%s'
-            '<p class="j2-answer">%s</p></div>%s</div><p class="j2-note">%s</p></div></section>' % (
+            '<p class="j2-answer">%s</p><p class="j2-note">%s</p></div>%s</div></div></section>' % (
                 self.rr + "index.html", self.hub(), T("nav_work"), self.wurl("agents.html"), T("ag2_ix_list"),
                 self.printhead(self.nm(a["name"]), path), "" if fig else " nofig", T("ag2_eyebrow"), self.aname(a),
-                P.GKEY.get(g, "g3"), self.H["group_code"](self.d, g), esc(self.vol_year(a)), self.draft_box(),
-                self.sentence(self.ag_answer, a, rows), fig, T("v2_note")))
+                P.GKEY.get(g, "g3"), self.ag_group_text(a, True), esc(self.vol_year(a)), self.draft_box(),
+                self.sentence(self.ag_answer, a, rows), T("v2_note"), fig))
 
 
 # ---------- 1. where it is met at work ----------
@@ -242,9 +253,9 @@ def ag_rules(self, a):
         if jur == "us":
             notes.append(T("limit_us_note"))
         elif jur == "eu":
-            notes += [T("rec_note_eu") + " " + T("v2_rec_fr_note"), T("v2_tbl_dash")]
+            notes += [T("rec_note_eu") + " " + T("v2_rec_fr_note"), T("ag2_tbl_dash")]
         else:
-            notes += [T("rec_note_cn"), T("v2_tbl_dash")]
+            notes += [T("rec_note_cn"), T("ag2_tbl_dash")]
         dl = '<dl class="ag-rl">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (k, v) for k, v in cells)
         secs.append('<div class="jur-sec" data-jur="%s">%s<ul class="j2-rn">%s</ul></div>' % (jur, dl, "".join("<li>%s</li>" % n for n in notes)))
     secs.append('<div class="jur-sec" data-jur="other">%s</div>' % self.jur_other())
@@ -285,7 +296,7 @@ def agents_page_v2(self):
             n = job_count(a)
             lis.append('<li><a href="agent/%s.html"><span class="ix-n">%s</span><span class="ag-r"><span class="ag-g"><span class="mk %s" aria-hidden="true"></span>'
                        '<span class="gc">%s</span></span><span class="ag-n">%s</span></span></a></li>' % (
-                           a["slug"], self.aname(a), P.GKEY.get(a["group"], "g3"), self.H["group_code"](self.d, a["group"]),
+                           a["slug"], self.aname(a), P.GKEY.get(a["group"], "g3"), self.ag_group_text(a),
                            T("ag2_ix_jobs_1") if n == 1 else T("ag2_ix_jobs_n", n=n)))
         if lis:
             secs.append('<section class="ix-sec"><h2>%s</h2><ul>%s</ul></section>' % (T(cat_key(cat)), "".join(lis)))
@@ -299,8 +310,8 @@ def agents_page_v2(self):
                   self.sp, self.lang, esc(T("ag2_ix_none")), esc(T("ag2_ix_count")), T("ag2_ix_label"), esc(T("ag2_ix_ph")), T("search_try"),
                   " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(c), esc(c)) for c in chips)))
     hero = ('<section class="tool-hero plain w-hero w-hub-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div>'
-            '<div class="hub-top"><div><h1>%s</h1>%s</div>%s</div></div></section>' % (
-                self.rr + "index.html", self.hub(), T("nav_work"), T("ag2_ix_h1"), self.draft_box(), search))
+            '<div class="hub-top"><div><h1>%s</h1><p class="def">%s</p>%s</div>%s</div></div></section>' % (
+                self.rr + "index.html", self.hub(), T("nav_work"), T("ag2_ix_h1"), T("agent_def"), self.draft_box(), search))
     body = ('<section class="ix" id="agent-ix" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p>'
             '<div class="ix-cols">%s</div><p class="sub">%s</p></section>' % (esc(T("ag2_ix_list")), key, "".join(secs), T("v2_note")))
     return {"path": "work/agents.html", "title": T("ag2_ix_title"), "desc": T("ag2_ix_desc"), "hero": hero, "body": body, "ld": None,
@@ -325,5 +336,5 @@ def check_all(site, wp, report=None):
 
 
 def attach(Site):
-    for f in (ag_short, ag_fig_title, ag_rows, ag_sites, ag_mid, ag_answer, ag_marks, ag_figure, ag_hero, ag_chips, ag_row, ag_at_work, ag_what, ag_rules, agent_page_v2, agents_page_v2):
+    for f in (ag_short, ag_fig_title, ag_rows, ag_sites, ag_mid, ag_answer, ag_marks, ag_figure, ag_group_text, ag_hero, ag_chips, ag_row, ag_at_work, ag_what, ag_rules, agent_page_v2, agents_page_v2):
         setattr(Site, f.__name__, f)

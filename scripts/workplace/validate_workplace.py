@@ -167,7 +167,7 @@ def main():
 
     # ---- sources: used and not duplicated
     src = wp["sources"]
-    keys = [(s["url"], s["citation"], s["locator"]) for s in src]
+    keys = [(s["url"], s["citation"], s["locator"], s.get("quote") or "") for s in src]
     if len(keys) != len(set(keys)):
         err("duplicate sources in workplace.json")
     used = set()

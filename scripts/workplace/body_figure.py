@@ -106,7 +106,7 @@ SITES = {
     "Rectum": ("rectum", "Rectal cancer", "直肠癌"),
     "Salivary gland": ("saliv", "Salivary-gland cancer", "唾液腺癌"),
     "Skin (melanoma)": ("skin", "Melanoma", "黑色素瘤"),
-    "Skin (non-melanoma)": ("skin", "Skin cancer", "皮肤癌"),
+    "Skin (non-melanoma)": ("skin", "Other skin cancer", "其他皮肤癌"),
     "Stomach": ("stomach", "Stomach cancer", "胃癌"),
     "Testis": ("testis", "Testicular cancer", "睾丸癌"),
     "Thyroid": ("thyroid", "Thyroid cancer", "甲状腺癌"),

@@ -133,8 +133,9 @@ def route_steps(self, r, shown):
 
 def inf_sentence(self, inf, jids):
     """'Asbestos and X are documented in A and B': names in a sentence, so it goes through Site.sentence."""
-    return self.T("rf2_k_inf", agents=self.andlist([self.alink(a, self.esc(self.short(a))) for a in inf]),
-                  jobs=self.andlist(['<a href="%s">%s</a>' % (self.job_url(j), self.jname(self.jobs[j])) for j in jids]))
+    jobs = ['<a href="%s">%s</a>' % (self.job_url(j), self.mid(self.jname(self.jobs[j]))) for j in jids]
+    return self.T("rf2_k_inf", agents=self.andlist([self.alink(a, self.esc(self.mid(self.short(a)))) for a in inf]),
+                  jobs=(self.andlist(jobs) if self.lang == "zh" else "; ".join(jobs)))
 
 
 def clinician_page2(self):
