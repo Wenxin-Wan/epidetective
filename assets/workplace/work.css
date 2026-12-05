@@ -52,7 +52,7 @@ html[lang="zh"] .wtable thead th{letter-spacing:0;font-size:.82rem}
 .t-t1{background:var(--ink);color:var(--paper)}.t-t2{background:var(--paper-deep)}
 .band-where{color:var(--ink-faint);font-size:.85em}
 .cites{white-space:nowrap}.cite-n{font-size:.78rem;vertical-align:super;margin-inline-start:2px;padding:0 2px}
-.wtable td[data-label^="Source"] .cite-n{vertical-align:baseline;font-size:inherit;margin-inline-start:0}
+.w-burden td:last-child .cite-n{vertical-align:baseline;font-size:inherit;margin-inline-start:0}   /* the source column of the method page's figures table: the number sits on the line */
 .vol{display:block;font-size:.8rem;color:var(--ink-faint)}
 .iarc-notes{margin:12px 0;padding-inline-start:1.2em}.iarc-notes li{margin:8px 0;max-width:70ch}
 .measures{padding-inline-start:1.4em}.measures li{margin:8px 0;max-width:68ch}
@@ -400,6 +400,7 @@ html[lang="zh"] .j2-rt thead th{letter-spacing:0;font-size:.82rem}
 .w-hub2 .w-hub-hero h1{margin:0;max-width:none;font-size:clamp(1.75rem,4.2vw,3.25rem);line-height:1.12;text-wrap:balance}
 html[lang="zh"] .w-hub2 .w-hub-hero h1{font-size:clamp(1.7rem,3.8vw,2.9rem);line-height:1.25}
 .w-hub2 .w-hub-hero .lede{margin-top:8px;max-width:38em}
+.w-hub2 .w-hub-hero .def{margin:10px auto 0;max-width:44em;text-wrap:pretty} /* agent definition under the agents h1: keep a readable measure */
 .w-hub2 .w-search{margin-top:0;width:100%;max-width:760px}
 .w-hub2 .ix-search>.label{display:block;margin:0 0 10px;font-family:var(--serif);font-size:1.2rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
 .w-hub2 .w-search input[type=search]{min-height:66px;padding:14px 22px;font-size:1.3rem;text-align:start;border-width:2px;box-shadow:5px 5px 0 var(--rule)}

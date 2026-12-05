@@ -71,8 +71,9 @@ def site_names(self, cids):
         n = self.site_short(c, True)
         if n not in out:
             out.append(n)
-    if self.lang == "en" and "other skin cancer" in out and "melanoma" not in out:
-        out[out.index("other skin cancer")] = "skin cancer"      # 'other' only where melanoma is named too
+    for other, plain, mel in (("other skin cancer", "skin cancer", "melanoma"), ("其他皮肤癌", "皮肤癌", "黑色素瘤")):
+        if other in out and mel not in out:
+            out[out.index(other)] = plain      # 'other' only where melanoma is named too
     return out
 
 
@@ -342,7 +343,9 @@ def in_work(self, j, own, kids):
     notes = ""
     if j["iarc_notes"]:
         notes = '<div class="j2-notes"><p class="k">%s</p><ul>%s</ul></div>' % (T("iarc_notes_h"), "".join(
-            "<li><b>%s</b> (%s). %s %s</li>" % (self.en_only(x["evaluation"]), ", ".join(([self.H["group_code"](self.d, x["group"])] if x.get("group") else []) + [self.en_only(x["volume"] or "")]), esc(self.nm(x["note"])), self.cites(x["src"]))
+            ("<li><b>%s</b>（%s）%s %s</li>" if self.lang == "zh" else "<li><b>%s</b> (%s). %s %s</li>") % (
+                self.en_only(x["evaluation"]), ("，" if self.lang == "zh" else ", ").join(([self.H["group_code"](self.d, x["group"])] if x.get("group") else []) + [self.en_only(x["volume"] or "")]),
+                esc(self.nm(x["note"])), self.cites(x["src"]))
             for x in j["iarc_notes"]))
     return ('<section class="w-sec j2-sec" id="in-this-work"><h2>%s</h2><ul class="j2-legend">%s</ul>'
             '<p class="j2-filter" hidden data-t="%s"><span></span> <button type="button" class="j2-all">%s</button></p>'

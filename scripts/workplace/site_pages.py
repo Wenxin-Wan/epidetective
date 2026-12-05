@@ -470,12 +470,12 @@ def method_page(self):
             esc(T("th_scope")), esc(self.nm(b["scope"])), esc(T("th_value")), esc(self.nm(b["value"])), esc(T("th_year")), esc(self.tm(b["year"]) if re.search(r"[A-Za-z]{3}", str(b["year"])) else b["year"]),
             esc(T("th_source_status")), self.cites([b["src"]]) if b.get("src") else "",
             ('<span class="sub">%s</span>' % esc(T("bstat_" + b["status"]))) if b.get("status") and ("bstat_" + b["status"]) in self.w else ""))
-    burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
+    burden_t = ('<div class="tbl-wrap w-tbl" role="region" tabindex="0" aria-label="%s"><table class="wtable compact w-burden"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
         esc(T("method_h_burden")), T("th_scope"), T("th_value"), T("th_year"), T("th_source_status"), "".join(burden)))
     mailto = self.H["mailto_report"](self.d, self.lang)
     dl = ('<ul><li><a href="%sdata/workplace/workplace.json" download>workplace.json</a> (%s)</li></ul>' % (self.sp, T("method_dl_note")))
     body = "".join([
-        sec(T("method_h_what"), "<p>%s</p><p>%s %s</p>" % (T("personal_line"), T("method_what"), T("agent_def")), "what"),
+        sec(T("method_h_what"), "<p>%s</p><p>%s%s%s</p>" % (T("personal_line"), T("method_what"), "" if self.lang == "zh" else " ", T("agent_def")), "what"),
         sec(T("method_h_links"), "<p>%s</p>%s<p>%s</p>" % (T("method_links"), tiers, T("method_tier4")), "links"),
         sec(T("method_h_coding"), "<p>%s</p>" % T("method_coding"), "coding"),
         sec(T("method_h_period"), "<p>%s</p>" % T("method_period"), "period"),
@@ -579,14 +579,20 @@ def unlink_missing(path, text, built):
 
 
 TAGS = re.compile(r"(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", re.S | re.I)
-UNIT_G = re.compile(r"(\d)(\s?)(m|u|\u00b5)g/m3\b")
-UNIT_RU = re.compile(r"(\d)(\s?)(\u043c|\u043c\u043a)\u0433/\u043c3(?!\w)")
+UNIT_G = re.compile(r"(?<![^\W\d_])(?<!/)(m|u|\u00b5|\u03bc)g/m3(?!\w)")
+UNIT_RU = re.compile(r"(?<![^\W\d_])(?<!/)(\u043c\u043a|\u043c)\u0433/\u043c3(?!\w)")
 
 
 def units_sup(html):
-    """mg/m3 -> mg/m\u00b3 and ug/m3 -> \u00b5g/m\u00b3 wherever they are written out in a page."""
-    html = UNIT_G.sub(lambda m: m.group(1) + m.group(2) + ("\u00b5" if m.group(3) in "u\u00b5" else "m") + "g/m\u00b3", html)
-    return UNIT_RU.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + "\u0433/\u043c\u00b3", html)
+    """mg/m3 -> mg/m\u00b3 and ug/m3 -> \u00b5g/m\u00b3 wherever they are written out in the text of a page
+    (not in tags, attributes or scripts): '39.3 mg/m3', '(4.0) mg/m3', 'units ug/m3', '\u043c\u0433/\u043c3'."""
+    parts = TAGS.split(html)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if "/m3" in t or "/\u043c3" in t:
+            t = UNIT_G.sub(lambda m: ("m" if m.group(1) == "m" else "\u00b5") + "g/m\u00b3", t)
+            parts[i] = UNIT_RU.sub(lambda m: m.group(1) + "\u0433/\u043c\u00b3", t)
+    return "".join(parts)
 
 
 def curly(html):
@@ -599,9 +605,10 @@ def curly(html):
             continue
         t = t.replace("&quot;", '"').replace("&#39;", "'").replace("&#x27;", "'")
         t = re.sub(r"(?<=\w)'(?=\w)", "\u2019", t)
-        t = re.sub(r"(?<=s)'(?=[\s.,;:)!?]|$)", "\u2019", t)
         t = re.sub(r'"([^"\n]+)"', "\u201c\\1\u201d", t)
         t = re.sub(r"(?<![\w\u2019])'(?=\S)([^'\n]{1,200}?)'(?!\w)", "\u2018\\1\u2019", t)
+        t = re.sub(r"(?<![\w\u2019)\]])'(?=\w)", "\u2018", t)    # an opening quote whose closing one is in the next piece of text
+        t = t.replace("'", "\u2019")                                # the rest close a quotation or are apostrophes: workers’, 1990s’
         parts[i] = t
     return "".join(parts)
 
