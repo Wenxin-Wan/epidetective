@@ -817,7 +817,7 @@ function buildMethods(){
 }
 
 let SIDX=[], sel=-1;
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/’/g,"'");
 function buildSearch(){
   const add=(type,label,sub,keys,act)=>SIDX.push({type,label,sub,keys:norm(label+' '+(keys||'')),act});
   const names=a=>(a||[]).map(x=>(AGENTS[x]||{}).name||'').join(' ');

@@ -252,7 +252,7 @@
   .rec h3{margin:3px 0 4px;font-size:1.1rem;font-weight:600;line-height:1.35;letter-spacing:0}
   .rec p{margin:0;color:var(--ink-soft);font-size:.97rem;line-height:1.55;max-width:66ch}
   html[lang="zh"] .rec p{max-width:36em}
-  .rec-list{margin:4px 0 0;padding-inline-start:1.1em;color:var(--ink-soft);font-size:.97rem;line-height:1.55}
+  .rec-list{margin:4px 0 0;padding-inline-start:1.1em;color:var(--ink-soft);font-size:.97rem;line-height:1.55;max-width:66ch}
   .rec-list li{margin:2px 0}
   .rec-links{margin:8px 0 0;padding:0 4px 0 67px;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;
     align-self:start;gap:2px 22px;font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
@@ -1427,15 +1427,16 @@ function i18n(key,lang){
   return t[key] != null ? t[key] : STRINGS.en[key];
 }
 function pick(o,lang){return o[lang] != null ? o[lang] : o.en;}
-/* The published wording is kept word for word. Where it is a colon followed by
-   a run of short sentences or items (recommendations 3, 11 and 14), the items are
-   set as a list; the species name is set in italics. */
-function recBody(txt){
-  var m = txt.match(/^([^:]*:) (.+)$/), items = null;
+/* The published wording is kept word for word, punctuation included. In
+   recommendations 3, 11 and 14 of the European Code a colon introduces a run of
+   short items; there the items are set as a list, each keeping its own full stop
+   or semicolon. The species name is set in italics. */
+var LIST_RECS = {"europe-3":1, "europe-11":1, "europe-14":1};
+function recBody(txt, key){
+  var m = LIST_RECS[key] ? txt.match(/^([^:]*:) (.+)$/) : null, items = null;
   if (m) {
-    var parts = m[2].indexOf("; ") > -1 ? m[2].split("; ") : m[2].split(/(?<=\.) (?=[A-ZÀ-Ý])/);
-    parts = parts.map(function(p){ return p.replace(/[\s\u00a0\u202f]+$/, ""); });
-    if (parts.length >= 3 && parts.every(function(p){ return p.length < 150 && !/\. [A-ZÀ-Ý]/.test(p); })) items = parts;
+    var parts = (m[2].indexOf("; ") > -1 ? m[2].replace(/; /g, ";\n") : m[2].replace(/\. (?=[A-ZÀ-Ý])/g, ".\n")).split("\n");
+    if (parts.length >= 3) items = parts;
   }
   function it(s){ return esc(s).replace(/Helicobacter pylori/g, "<i>Helicobacter pylori</i>"); }
   if (!items) return "<p>"+it(txt)+"</p>";
@@ -1581,7 +1582,7 @@ function build(lang){
     /* each card keeps its official markup; a separate line of links follows it, and the wrapper carries the anchor (#europe-3) */
     var cards = r.recs.map(function(rec, i){
       return '<div class="rec-item" id="'+r.id+'-'+(i+1)+'"><div class="rec"><div class="n">'+(i+1)+'</div>'+
-        '<div><h3>'+esc(pick(rec[0],lang))+'</h3>'+recBody(pick(rec[1],lang))+'</div></div>'+
+        '<div><h3>'+esc(pick(rec[0],lang))+'</h3>'+recBody(pick(rec[1],lang), r.id+'-'+(i+1))+'</div></div>'+
         recLinks(r.id, i+1, lang, base)+'</div>';
     }).join("");
 
