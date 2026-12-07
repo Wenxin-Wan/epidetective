@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="https://epidetective.com/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="https://epidetective.com/assets/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="https://cdn.jsdelivr.net/npm/echarts@6/dist/echarts.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-array@3/dist/d3-array.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-array@3.2.5/dist/d3-array.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3.1.2/dist/d3-geo.min.js"></script>
 <style>
   @font-face{font-family:"Literata";src:url(https://epidetective.com/assets/literata-latin.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
   @font-face{font-family:"Literata";src:url(https://epidetective.com/assets/literata-latin-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
@@ -110,7 +110,10 @@
   .reg .fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
   .reg .v{font-family:var(--mono);font-size:11.5px;text-align:right}
   .rank{list-style:none;margin:0;padding:0;font-size:13px;counter-reset:r}
-  .rank li{display:grid;grid-template-columns:22px 1fr auto;gap:6px;padding:4px 0;border-bottom:1px solid var(--rule-soft);cursor:pointer}
+  .rank li{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:4px 0;border-bottom:1px solid var(--rule-soft);cursor:pointer}
+  .rank .rowbtn{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:6px;width:100%}
+  .rank .rowbtn:focus-visible{outline:2px solid #3F6A86;outline-offset:2px}
+  .drawer h2:focus,#map:focus{outline:none}
   .rank li::before{counter-increment:r;content:counter(r);font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:1px}
   .rank li:hover{background:var(--paper)}
   .rank .v{font-family:var(--mono);font-size:12px;white-space:nowrap}
@@ -227,10 +230,10 @@
       <div class="card mapcard">
         <div class="mapwrap">
           <div class="zoom"><button class="icon" id="zin" aria-label="Zoom in">+</button><button class="icon" id="zout" aria-label="Zoom out">−</button><button class="icon" id="zreset" aria-label="Reset the map">⟲</button></div>
-          <div id="map" role="img" aria-label="World map of the selected exposure"></div>
+          <div id="map" tabindex="-1" role="img" aria-label="World map of the selected exposure"></div>
         </div>
         <div class="legend" id="legend"></div>
-        <p class="maphint">Hover a country for its figure, click it for its profile. Grey with dashed borders: disputed areas. Dots mark states too small to see.</p>
+        <p class="maphint" id="maphint">Hover a country for its figure, click it for its profile. Grey with dashed borders: disputed areas. Dots mark states too small to see.</p>
       </div>
       <aside class="card side" id="side" aria-label="Regions and countries"></aside>
     </div>
@@ -300,7 +303,7 @@
 </div></footer>
 
 <div class="veil" id="veil"></div>
-<aside class="drawer" id="drawer" aria-label="Country profile"><div class="in" id="drawer-in"></div></aside>
+<aside class="drawer" id="drawer" aria-label="Country profile" aria-hidden="true"><div class="in" id="drawer-in"></div></aside>
 
 <script>
 const INK='#161713', PAPER='#F5F4F0', NODATA='#ECEBE5', DISPUTED='#D6D4CC';
@@ -314,6 +317,7 @@ const VLABEL={both:'Both sexes',men:'Men',women:'Women',total:'All',urban:'Urban
 const REGNAME={AFRO:'Africa',AMRO:'Americas',SEARO:'South-East Asia',EURO:'Europe',EMRO:'Eastern Mediterranean',WPRO:'Western Pacific'};
 const SRCREG={AFR:'AFRO',AMR:'AMRO',SEA:'SEARO',SEAR:'SEARO',EUR:'EURO',EMR:'EMRO',WPR:'WPRO'};
 const TOUCH=matchMedia('(pointer:coarse)').matches;
+const NOHOVER=matchMedia('(hover: none)').matches;
 let HIGH=new Set();   // ILO sector groups where the EU survey found 55% or more of workers exposed (set when the data load)
 const SHORTG={A:'agriculture',B:'mining',C:'manufacturing',DE:'utilities and waste',F:'construction',G:'trade',HJ:'transport',I:'hotels and restaurants',K:'finance',LMN:'business services',O:'public administration',P:'education',Q:'health care',RSTU:'other services'};
 const incomeLabel=s=>String(s).replace('Lower middle','Lower-middle').replace('Upper middle','Upper-middle');
@@ -340,7 +344,7 @@ const PSEUDO={
     caveats:['Most programmes vaccinate girls aged 9 to 14; some also vaccinate boys.']},
 };
 const STATUS={
-  asbestos_ban:[['banned','Banned','#39694F'],['partial','Partial ban','#A9C4B2'],['none','No national ban (yet)','#9A4E2B']],
+  asbestos_ban:[['banned','Banned','#39694F'],['banned_unk','Banned, year not known','#6F9A83'],['partial','Partial ban','#A9C4B2'],['none','No national ban (yet)','#9A4E2B']],
   hepb_intro:[['yes','In the national schedule','#2F5E45'],['part','In part of the country or for some groups','#9CC0A8'],['no','Not yet','#D9CDBE']],
   hpv_intro:[['yes','In the national schedule','#2F5E45'],['part','In part of the country or for some groups','#9CC0A8'],['no','Not yet','#D9CDBE']],
 };
@@ -348,7 +352,10 @@ const STATUS={
 function fmt(v,d){ if(v==null||isNaN(v)) return '–'; const a=Math.abs(v);
   if(a>=1e6) return (v/1e6).toLocaleString('en-GB',{maximumFractionDigits:1})+' million';
   return v.toLocaleString('en-GB',{minimumFractionDigits:d??0,maximumFractionDigits:d??0}); }
-function unitTxt(L,v,d){ const n=fmt(v,d); return L.unit==='%'? n+'%' : n+(L.unit?' '+L.unit:''); }
+/* A layer's unit can depend on the variant (asbestos use: tonnes or kg per person). */
+function varUnit(L,x){ x=x||st.variant; return (L.id==='asbestos_use'&&x==='kg_per_person')? 'kg per person' : L.unit; }
+function dec(L,x){ x=x||st.variant; return (L.id==='asbestos_use'&&x==='kg_per_person')? 3 : L.decimals; }
+function unitTxt(L,v,d,x){ const n=fmt(v,d), u=varUnit(L,x); return u==='%'? n+'%' : n+(u?' '+u:''); }
 function projection(){ if(!PROJ && window.d3 && d3.geoEqualEarth){ const p=d3.geoEqualEarth(); PROJ={project:pt=>p(pt),unproject:pt=>p.invert(pt)}; } return PROJ; }
 function roamMode(){ return (TOUCH && view.zoom<=1.05) ? 'scale' : true; }
 /* The map keeps the shape of its projection: the box takes its height from its width (Equal Earth without
@@ -376,7 +383,8 @@ function loadLayer(id){
   return fetch('data/layers/'+id+'.json').then(r=>r.json()).then(L=>{ LAYERS[id]=L; return L; });
 }
 function yearsOf(L){
-  if(L.kind==='status') return Array.from({length:2025-1980+1},(_,i)=>1980+i);
+  if(L.kind==='status'){ const end=L.id==='asbestos_ban'? Math.max(2025,...Object.values(REG.asbestos).map(a=>a.year||0)) : 2025;   /* a ban adopted after 2025 must still be reachable on the slider */
+    return Array.from({length:end-1980+1},(_,i)=>1980+i); }
   return (L.years||[]).filter(y=>!(L.projected_from && y>=L.projected_from));
 }
 /* How far back a country's latest figure may be carried when its source has no figure for the year chosen.
@@ -401,8 +409,10 @@ function valueAt(L,iso,variant,year){
 function statusAt(id,iso,year){
   if(id==='asbestos_ban'){
     const a=REG.asbestos[iso]; if(!a) return null;
-    if(a.status==='banned' && a.year && a.year<=year) return 'banned';
-    if(a.status==='partial' && a.year && a.year<=year) return 'partial';
+    if(a.status==='banned' && !a.year) return 'banned_unk';   /* ban in force, year of adoption not recorded: shown at every year */
+    if(a.status==='partial' && !a.year) return 'partial';
+    if(a.status==='banned' && a.year<=year) return 'banned';
+    if(a.status==='partial' && a.year<=year) return 'partial';
     return 'none';
   }
   const v=REG.vaccine_intro[iso]; if(!v) return null;
@@ -453,6 +463,17 @@ function readHash(){
   if(h.get('c')) st.country=h.get('c').toUpperCase();
   const g=layerMeta(st.layer).group; st.tab=(TABS.find(t=>t[2].includes(g))||TABS[0])[0];
 }
+function applyHash(){
+  const h=new URLSearchParams(location.hash.slice(1)); if(!h.has('layer')) return;   /* in-page anchors such as #work are not state */
+  if(playT){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; }
+  st.layer='smoking'; st.variant=null; st.year=null; st.country=null; st.showAll=false;
+  readHash();
+  setTab(st.tab); buildChips();
+  const c=st.country;
+  if(!c && document.getElementById('drawer').classList.contains('on')) closeCountry();
+  return render().then(()=>{ writeHash(); if(c) openCountry(c); });
+}
+addEventListener('hashchange',()=>{ if(IDX) applyHash(); });
 function writeHash(){
   const h=new URLSearchParams({layer:st.layer}); if(st.variant) h.set('v',st.variant); if(st.year) h.set('year',st.year); if(st.country) h.set('c',st.country);
   history.replaceState(null,'','#'+h.toString());
@@ -488,7 +509,7 @@ function initMap(){
   if(map){ try{ echarts.dispose(map); }catch(e){} }
   MAPLAY=fitMapBox();
   map=echarts.init(el,null,{devicePixelRatio:Math.max(2,window.devicePixelRatio||1)});
-  map.on('click',p=>{ if(p.name && IDX.countries[p.name]) openCountry(p.name); });
+  map.on('click',p=>{ if(p.name && IDX.countries[p.name]) openCountry(p.name,document.getElementById('map')); });
   map.on('georoam',()=>{ const g=(map.getOption().geo||[])[0]; if(g){ view.zoom=g.zoom||1; view.center=g.center||null; } });
   render();
   if(st.country) openCountry(st.country);
@@ -498,20 +519,21 @@ document.getElementById('zout').onclick=()=>zoomBy(1/1.7);
 document.getElementById('zreset').onclick=()=>{ view.zoom=1; view.center=null; render(); };
 function zoomBy(f){ view.zoom=Math.max(1,Math.min(14,view.zoom*f)); if(view.zoom===1) view.center=null; try{ map.setOption({geo:[{zoom:view.zoom,roam:roamMode()}]}); }catch(e){} }
 let playT=null;
+function stopPlay(){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; writeHash(); }
 document.getElementById('play').onclick=()=>{
-  if(playT){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; return; }
+  if(playT){ stopPlay(); return; }
   const L=LAYERS[st.layer]||layerMeta(st.layer), ys=yearsOf(L); if(ys.length<2) return;
   let i=ys.indexOf(st.year); if(i<0||i>=ys.length-1) i=-1;
   document.getElementById('play').textContent='❚❚';
-  playT=setInterval(()=>{ i++; if(i>=ys.length){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; return; } st.year=ys[i]; render(); },700);
+  playT=setInterval(()=>{ i++; if(i>=ys.length){ stopPlay(); return; } st.year=ys[i]; render(); },700);
 };
 document.getElementById('year').oninput=e=>{ const L=LAYERS[st.layer]||layerMeta(st.layer); st.year=yearsOf(L)[+e.target.value]; render(); writeHash(); };
 
 function render(){
-  loadLayer(st.layer).then(L=>{
+  return loadLayer(st.layer).then(L=>{
     if(!st.variant || !L.variants.includes(st.variant)) st.variant=L.variants[0];
     const ys=yearsOf(L);
-    if(!st.year || !ys.includes(st.year)) st.year = L.kind==='status' ? 2025 : (L.default_year && ys.includes(L.default_year) ? L.default_year : ys[ys.length-1]);
+    if(!st.year || !ys.includes(st.year)) st.year = L.kind==='status' ? ys[ys.length-1] : (L.default_year && ys.includes(L.default_year) ? L.default_year : ys[ys.length-1]);
     const rows=mapRows(L);
     drawHeader(L, ys); drawMap(L, rows); drawSide(L, rows); drawAbout(L);
     if(st.country && document.getElementById('drawer').classList.contains('on')) drawTrend(L, st.country);
@@ -551,7 +573,7 @@ function legendHTML(L,cuts){
     return `<div class="lcat">`+STATUS[L.id].map(c=>`<span><i style="background:${c[2]}"></i>${c[1]}</span>`).join('')+`<span><i style="background:${HATCH}"></i>no record</span></div>`;
   const ramp=L.prevention?RAMP_P:RAMP, n=cuts.length+1, cols=[];
   for(let i=0;i<n;i++) cols.push(ramp[rampIdx(i,cuts.length,ramp.length)]);
-  const cap=L.unit==='%'?'percent':L.kind==='index'?'summary exposure value, 0 to 100':L.unit;
+  const cap=L.unit==='%'?'percent':L.kind==='index'?'summary exposure value, 0 to 100':varUnit(L);
   const ticks=cuts.map((c,i)=>`<span style="left:${100*(i+1)/n}%">${fb(c)}</span>`).join('');
   return `<div class="lbar"><div class="sw">${cols.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="tk">${ticks}</div>`+
     `<div class="cap">${esc(cap)}${L.reference?' · '+esc(L.reference.label):''}</div></div><span class="nod"><i style="background:${HATCH}"></i>no figure</span>`;
@@ -572,8 +594,8 @@ function drawMap(L, rows){
     const r=rows[iso]; let body;
     if(!r) body='no figure in this source';
     else if(L.kind==='status'){ body=(STATUS[L.id].find(x=>x[0]===r.status)||[,''])[1]; const a=L.id==='asbestos_ban'?REG.asbestos[iso]:null; if(a&&a.year&&r.status!=='none') body+=' ('+a.year+')'; }
-    else { const [y,v,lo,hi]=r.row; body=unitTxt(L,v,L.decimals); if(lo!=null&&hi!=null) body+=` <span style="color:#B9BDB2">(${fmt(lo,L.decimals)} to ${fmt(hi,L.decimals)})</span>`; if(L.single_year) body+=` · ${y}`; else if(y!==st.year) body+=` · figure for ${y}`; }
-    return `<b>${esc(c.name)}</b><br>${body}<br><span style="color:#B9BDB2">click for the country profile</span>`;
+    else { const [y,v,lo,hi]=r.row; body=unitTxt(L,v,dec(L)); if(lo!=null&&hi!=null) body+=` <span style="color:#B9BDB2">(${fmt(lo,dec(L))} to ${fmt(hi,dec(L))})</span>`; if(L.single_year) body+=` · ${y}`; else if(y!==st.year) body+=` · figure for ${y}`; }
+    return `<b>${esc(c.name)}</b><br>${body}<br><span style="color:#B9BDB2">${NOHOVER?'tap':'click'} for the country profile</span>`;
   };
   const proj=projection();
   const regions=GEO.features.map(f=>{ const iso=f.properties.iso3;
@@ -612,37 +634,37 @@ function drawSide(L, rows){
       const latestRow=v=>(v[st.variant]||[]).filter(x=>x[0]<=st.year).pop();
       regs=Object.entries(L.source_regions).map(([k,v])=>{ const code=SRCREG[(k.match(/\(([A-Z]+)\)/)||[])[1]||k]; const r=latestRow(v); return r&&code? {w:code,med:r[1],min:r[2]??r[1],max:r[3]??r[1],n:null} : null; }).filter(Boolean);
       const gk=Object.keys(L.source_regions).find(k=>/global|world/i.test(k)), g=gk&&latestRow(L.source_regions[gk]);
-      note=(g?`World: ${unitTxt(L,g[1],L.decimals)}${g[2]!=null?` (${fmt(g[2],L.decimals)} to ${fmt(g[3],L.decimals)})`:''}. `:'')+'Regional estimates published by the source, with their uncertainty range.';
+      note=(g?`World: ${unitTxt(L,g[1],dec(L))}${g[2]!=null?` (${fmt(g[2],dec(L))} to ${fmt(g[3],dec(L))})`:''}. `:'')+'Regional estimates published by the source, with their uncertainty range.';
     } else { regs=regionStats(L, rows); note='Black mark: median country. Blue line: range.'; }
     regs.sort((a,b)=>b.med-a.med);
     const mx=Math.max(...regs.map(r=>r.max),1e-9);
     h+=`<h4>WHO regions, highest first · ${st.year}</h4>`;
-    h+= regs.length? regs.map((r,i)=>`<div class="reg" title="${r.n?`median ${fmt(r.med,L.decimals)}, range ${fmt(r.min,L.decimals)} to ${fmt(r.max,L.decimals)}, ${r.n} countries`:`estimate ${fmt(r.med,L.decimals)}, uncertainty ${fmt(r.min,L.decimals)} to ${fmt(r.max,L.decimals)}`}"><span class="rk">${i+1}</span><span>${REGNAME[r.w]}</span><span class="bar"><span class="rng" style="left:${100*r.min/mx}%;width:${Math.max(.8,100*(r.max-r.min)/mx)}%"></span><span class="med" style="left:calc(${100*r.med/mx}% - 1px)"></span></span><span class="v">${unitTxt(L,r.med,L.decimals)}</span></div>`).join('')
+    h+= regs.length? regs.map((r,i)=>`<div class="reg" title="${r.n?`median ${fmt(r.med,dec(L))}, range ${fmt(r.min,dec(L))} to ${fmt(r.max,dec(L))}, ${r.n} countries`:`estimate ${fmt(r.med,dec(L))}, uncertainty ${fmt(r.min,dec(L))} to ${fmt(r.max,dec(L))}`}"><span class="rk">${i+1}</span><span>${REGNAME[r.w]}</span><span class="bar"><span class="rng" style="left:${100*r.min/mx}%;width:${Math.max(.8,100*(r.max-r.min)/mx)}%"></span><span class="med" style="left:calc(${100*r.med/mx}% - 1px)"></span></span><span class="v">${unitTxt(L,r.med,dec(L))}</span></div>`).join('')
       +`<p class="note" style="margin:6px 0 0">${note}</p>` : `<p class="note">Too few countries with a figure to compare regions.</p>`;
     const ranked=Object.entries(rows).map(([iso,o])=>[iso,o.row]).sort((a,b)=>b[1][1]-a[1][1]);
     const shown=st.showAll? ranked : ranked.slice(0,8);
     h+=`<h4>${ranked.length} countries, highest first</h4><div class="ranklist"><ol class="rank">`+
-       shown.map(([iso,r])=>`<li data-iso="${iso}"><span>${esc(cname(iso))}</span><span class="v">${unitTxt(L,r[1],L.decimals)}${r[0]!==st.year&&!L.single_year?' ('+r[0]+')':''}</span></li>`).join('')+`</ol></div>`;
+       shown.map(([iso,r])=>`<li data-iso="${iso}"><button type="button" class="rowbtn"><span>${esc(cname(iso))}</span><span class="v">${unitTxt(L,r[1],dec(L))}${r[0]!==st.year&&!L.single_year?' ('+r[0]+')':''}</span></button></li>`).join('')+`</ol></div>`;
     if(ranked.length>8) h+=`<button class="linkbtn" id="allbtn" style="margin-top:8px">${st.showAll?'Show the top 8':'Show all '+ranked.length+' countries'}</button>`;
   } else {
     const c={}; Object.values(rows).forEach(o=>c[o.status]=(c[o.status]||0)+1);
     const tot=Object.values(c).reduce((a,b)=>a+b,0)||1;
     h+=`<h4>Countries, as of ${st.year}</h4>`+STATUS[L.id].map((s,i)=>`<div class="reg"><span class="rk">${i+1}</span><span>${esc(s[1])}</span><span class="bar"><span class="fill" style="width:${100*(c[s[0]]||0)/tot}%;background:${s[2]}"></span></span><span class="v">${c[s[0]]||0}</span></div>`).join('');
     if(L.id==='asbestos_ban'){
-      const list=Object.entries(REG.asbestos).filter(([iso,a])=>a.status==='banned'&&a.year&&a.year<=st.year).sort((a,b)=>a[1].year-b[1].year);
+      const list=Object.entries(REG.asbestos).filter(([iso,a])=>a.status==='banned'&&(!a.year||a.year<=st.year)).sort((a,b)=>(a[1].year||9999)-(b[1].year||9999)||cname(a[0]).localeCompare(cname(b[0])));
       const shown=st.showAll? list : list.slice(0,8);
-      h+=`<h4>First national bans</h4><div class="ranklist"><ol class="rank">`+shown.map(([iso,a])=>`<li data-iso="${iso}"><span>${esc(cname(iso))}</span><span class="v">${a.year}</span></li>`).join('')+`</ol></div>`;
+      h+=`<h4>First national bans</h4><div class="ranklist"><ol class="rank">`+shown.map(([iso,a])=>`<li data-iso="${iso}"><button type="button" class="rowbtn"><span>${esc(cname(iso))}</span><span class="v">${a.year||'year not known'}</span></button></li>`).join('')+`</ol></div>`;
       if(list.length>8) h+=`<button class="linkbtn" id="allbtn" style="margin-top:8px">${st.showAll?'Show the first 8':'Show all '+list.length+' bans'}</button>`;
     }
   }
   el.innerHTML=h; el.classList.toggle('all',!!st.showAll);
-  el.querySelectorAll('[data-iso]').forEach(li=>li.onclick=()=>openCountry(li.dataset.iso));
+  el.querySelectorAll('[data-iso]').forEach(li=>li.querySelector('button').onclick=e=>openCountry(li.dataset.iso,e.currentTarget));
   const b=document.getElementById('allbtn'); if(b) b.onclick=()=>{ st.showAll=!st.showAll; render(); };
 }
 function drawAbout(L){
   const shown=(L.variant_agents&&L.variant_agents[st.variant])||L.agents||[];
   let world='';
-  if(L.global_values){ const g=((L.global_values[st.variant]||[]).filter(r=>r[0]<=st.year).pop()); if(g) world=`<p class="src"><b>World</b>: ${esc(unitTxt(L,g[1],L.decimals))} in ${g[0]}${g[2]!=null?` (${fmt(g[2],L.decimals)} to ${fmt(g[3],L.decimals)})`:''}, GBD estimate</p>`; }
+  if(L.global_values){ const g=((L.global_values[st.variant]||[]).filter(r=>r[0]<=st.year).pop()); if(g) world=`<p class="src"><b>World</b>: ${esc(unitTxt(L,g[1],dec(L)))} in ${g[0]}${g[2]!=null?` (${fmt(g[2],dec(L))} to ${fmt(g[3],dec(L))})`:''}, GBD estimate</p>`; }
   const s=srcOf(L);
   document.getElementById('about').innerHTML=
     `<div class="card"><h4>The agent${shown.length>1?'s':''} behind this layer</h4><div class="agents">`+shown.filter(a=>AGENTS[a]).map(a=>`<a href="${AGENTS[a].url}" target="_blank" rel="noopener" title="Open in the Cancer Evidence Explorer"><b>${esc(AGENTS[a].group)}</b>${esc(AGENTS[a].name)}</a>`).join('')+`</div>`+
@@ -656,21 +678,43 @@ function drawAbout(L){
 }
 function downloadCSV(L){
   const lines=['iso3,country,variant,year,value,low,high,unit'];
-  for(const iso in L.data) for(const v in L.data[iso]) for(const r of L.data[iso][v]) lines.push([iso,'"'+cname(iso).replace(/"/g,'""')+'"',v,r[0],r[1]??'',r[2]??'',r[3]??'',L.unit].join(','));
+  for(const iso in L.data) for(const v in L.data[iso]) for(const r of L.data[iso][v]) lines.push([iso,'"'+cname(iso).replace(/"/g,'""')+'"',v,r[0],r[1]??'',r[2]??'',r[3]??'',varUnit(L,v)].join(','));
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download='exposure-atlas-'+L.id+'.csv'; a.click();
 }
 
 document.getElementById('veil').onclick=closeCountry;
-addEventListener('keydown',e=>{ if(e.key==='Escape') closeCountry(); });
-function closeCountry(){ document.getElementById('drawer').classList.remove('on'); document.getElementById('veil').classList.remove('on'); st.country=null; writeHash(); }
-function openCountry(iso){
+addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeCountry();
+  if(e.key==='Tab'){ const d=document.getElementById('drawer'); if(!d.classList.contains('on')) return;
+    const f=[...d.querySelectorAll('button,a[href],[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!f.length){ e.preventDefault(); return; }
+    if(!d.contains(document.activeElement)){ e.preventDefault(); f[0].focus(); }
+    else if(e.shiftKey && (document.activeElement===f[0]||document.activeElement===document.getElementById('dtitle'))){ e.preventDefault(); f[f.length-1].focus(); }
+    else if(!e.shiftKey && document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
+});
+let opener=null, openerIso=null, pendingOpener=null;
+function closeCountry(){
+  const d=document.getElementById('drawer'), was=d.classList.contains('on');
+  d.classList.remove('on'); d.setAttribute('aria-hidden','true'); d.removeAttribute('role'); d.removeAttribute('aria-modal'); d.removeAttribute('aria-labelledby');
+  document.getElementById('veil').classList.remove('on'); st.country=null; writeHash();
+  if(was){ let o=opener; if(o && !o.isConnected && openerIso) o=document.querySelector('#side [data-iso="'+openerIso+'"] button'); if(o && o.isConnected) o.focus({preventScroll:true}); }
+  opener=null; openerIso=null;
+}
+function openCountry(iso,from){
   if(!IDX.countries[iso]) return;
+  const dr=document.getElementById('drawer');
+  if(!dr.classList.contains('on')){
+    const ae=document.activeElement;
+    opener= from || pendingOpener || (ae && ae!==document.body && !dr.contains(ae) ? ae : document.getElementById('map')); openerIso=iso;
+  }
   st.country=iso; writeHash();
   const c=IDX.countries[iso], g=SECT.ilo.groups_of[iso]||{}; const el=document.getElementById('drawer-in');
-  el.innerHTML=`<button class="icon close" aria-label="Close" id="dclose">✕</button><div class="eyebrow">${esc(REGNAME[c.who]||'')}${g.income?' · '+esc(incomeLabel(g.income)):''}</div><h2>${esc(c.name)}</h2>
+  el.innerHTML=`<button class="icon close" aria-label="Close" id="dclose">✕</button><div class="eyebrow">${esc(REGNAME[c.who]||'')}${g.income?' · '+esc(incomeLabel(g.income)):''}</div><h2 id="dtitle" tabindex="-1">${esc(c.name)}</h2>
     <h3 style="margin-top:14px" id="tr-title"></h3><div id="trend"></div><div id="dx"><p class="note">Loading all layers…</p></div>`;
-  document.getElementById('drawer').classList.add('on'); document.getElementById('veil').classList.add('on');
+  dr.classList.add('on'); dr.removeAttribute('aria-hidden'); dr.setAttribute('role','dialog'); dr.setAttribute('aria-modal','true'); dr.setAttribute('aria-labelledby','dtitle'); dr.removeAttribute('aria-label');
+  document.getElementById('veil').classList.add('on');
   document.getElementById('dclose').onclick=closeCountry;
+  document.getElementById('dtitle').focus({preventScroll:true}); dr.scrollTop=0;
   if(trend){ try{ echarts.dispose(trend); }catch(e){} trend=null; }
   loadLayer(st.layer).then(L=>drawTrend(L,iso));
   Promise.all(IDX.layers.map(l=>loadLayer(l.id))).then(()=>drawProfile(iso));
@@ -688,7 +732,7 @@ function drawTrend(L,iso){
   const proj=rows.filter(r=>r[0]>=lastEst&&r[0]>=pf-1).map(r=>[r[0],r[1]]);
   const reg=[]; const ys=[...new Set(Object.values(L.data).flatMap(c=>(c[st.variant]||[]).map(r=>r[0])))].sort((a,b)=>a-b);
   for(const y of ys){ const v=[]; for(const i2 in L.data){ if((IDX.countries[i2]||{}).who!==IDX.countries[iso].who) continue; const r=(L.data[i2][st.variant]||[]).find(x=>x[0]===y); if(r) v.push(r[1]); } if(v.length>=3) reg.push([y,median(v)]); }
-  trend.setOption({animation:false,grid:{left:46,right:12,top:26,bottom:28},tooltip:{trigger:'axis',valueFormatter:v=>v==null?'–':unitTxt(L,v,L.decimals)},
+  trend.setOption({animation:false,grid:{left:46,right:12,top:26,bottom:28},tooltip:{trigger:'axis',valueFormatter:v=>v==null?'–':unitTxt(L,v,dec(L))},
     xAxis:{type:'value',min:'dataMin',max:'dataMax',axisLabel:{formatter:v=>String(v),fontFamily:'IBM Plex Mono',fontSize:10}},
     yAxis:{type:'value',axisLabel:{fontFamily:'IBM Plex Mono',fontSize:10}},
     legend:{top:0,right:0,textStyle:{fontSize:11},data:[cname(iso),'Median of the region']},
@@ -699,6 +743,8 @@ function drawTrend(L,iso){
 function latest(L,iso,variant){ const rows=((L.data||{})[iso]||{})[variant||L.variants[0]]||[]; const ok=rows.filter(r=>r[1]!=null&&!(L.projected_from&&r[0]>=L.projected_from)); return ok.pop()||null; }
 function drawProfile(iso){
   const c=IDX.countries[iso]; let h='', anyIndex=false;
+  const SEVNOTE=`<p class="note" style="margin:10px 0 0">SEV: the Global Burden of Disease summary exposure value, from 0 (nobody exposed) to 100 (everyone exposed at the level of highest risk).</p>`;
+  const TL=LAYERS[st.layer], trendSev=!!(TL && TL.kind==='index' && !TL.single_year && (((TL.data||{})[iso]||{})[st.variant]||[]).length>=2);
   for(const [tab,label,groups] of TABS){
     const ls=IDX.layers.filter(l=>groups.includes(l.group)); if(!ls.length) continue;
     let part='';
@@ -708,16 +754,16 @@ function drawProfile(iso){
         const name=L.title+(L.variants.length>4?': '+vlabel(L,v):'');
         const vals=[]; for(const i2 in L.data){ if((IDX.countries[i2]||{}).who!==c.who) continue; const rr=(L.data[i2][v]||[]).find(x=>x[0]===r[0]); if(rr) vals.push(rr[1]); }
         const md=vals.length>=3? median(vals) : null;
-        const cmp= md!=null? `median in ${esc(REGNAME[c.who]||'the region')} in ${r[0]}: ${unitTxt(L,md,L.decimals)}${L.kind==='index'?' SEV':''} (${vals.length} countries)` : '';
-        const sev=L.kind==='index'?' SEV':''; if(sev) anyIndex=true;
-        part+=`<div class="xrow"><span>${esc(name)} <button class="linkbtn" data-layer="${L.id}" data-v="${v}" style="font-size:11.5px">map</button></span><span class="v">${unitTxt(L,r[1],L.decimals)}${sev} · ${r[0]}</span>${cmp?`<span class="cmp">${cmp}</span>`:''}</div>`; }
+        const cmp= md!=null? `median in ${esc(REGNAME[c.who]||'the region')} in ${r[0]}: ${unitTxt(L,md,dec(L,v),v)}${L.kind==='index'?' SEV':''} (${vals.length} countries)` : '';
+        const sev=L.kind==='index'?' SEV':''; let sevNote=''; if(sev&&!anyIndex&&!trendSev){ sevNote=SEVNOTE; } if(sev) anyIndex=true;
+        part+=sevNote+`<div class="xrow"><span>${esc(name)} <button class="linkbtn" data-layer="${L.id}" data-v="${v}" style="font-size:11.5px">map</button></span><span class="v">${unitTxt(L,r[1],dec(L,v),v)}${sev} · ${r[0]}</span>${cmp?`<span class="cmp">${cmp}</span>`:''}</div>`; }
     }
     if(part) h+=`<div class="xgroup">${label}</div>`+part;
   }
-  if(anyIndex) h=`<p class="note" style="margin:10px 0 0">SEV: the Global Burden of Disease summary exposure value, from 0 (nobody exposed) to 100 (everyone exposed at the level of highest risk).</p>`+h;
+  if(trendSev) h=SEVNOTE+h;   /* the chart under the heading already shows SEV; otherwise the note sits before the first SEV row */
   const a=REG.asbestos[iso], v=REG.vaccine_intro[iso]||{};
   h+=`<div class="xgroup">Laws and vaccines</div>`;
-  h+=`<div class="xrow"><span>Asbestos</span><span class="v">${a? (a.status==='banned'?'banned '+(a.year||''):a.status==='partial'?'partial ban '+(a.year||''):'no national ban, still used') : 'no record'}</span>${a&&a.scope?`<span class="cmp">${esc(a.scope)}</span>`:''}</div>`;
+  h+=`<div class="xrow"><span>Asbestos</span><span class="v">${a? (a.status==='banned'?(a.year?'banned '+a.year:'banned, year not known'):a.status==='partial'?'partial ban '+(a.year||''):'no national ban, still used') : 'no record'}</span>${a&&a.scope?`<span class="cmp">${esc(a.scope)}</span>`:''}</div>`;
   const sf=latest(LAYERS.smokefree,iso); if(sf) h+=`<div class="xrow"><span>Smoke-free laws</span><span class="v">${sf[1]} of 8 kinds of place · ${sf[0]}</span></div>`;
   h+=`<div class="xrow"><span>Hepatitis B vaccine in the schedule</span><span class="v">${v.hepb?'since '+v.hepb+(v.hepb_part&&v.hepb_part<v.hepb?' (in part since '+v.hepb_part+')':''):v.hepb_part?'in part since '+v.hepb_part:'no record'}</span></div>`;
   h+=`<div class="xrow"><span>HPV vaccine in the schedule</span><span class="v">${v.hpv?'since '+v.hpv+(v.hpv_part&&v.hpv_part<v.hpv?' (in part since '+v.hpv_part+')':''):v.hpv_part?'in part since '+v.hpv_part:'not yet or no record'}</span></div>`;
@@ -818,26 +864,32 @@ function buildMethods(){
 }
 
 let SIDX=[], sel=-1;
+/* Other names people type for a country, keyed by its name in the data. */
+const ALIASES={'United States':['USA','US','United States of America','America'],'United Kingdom':['UK','Britain','Great Britain'],'Türkiye':['Turkey'],'Viet Nam':['Vietnam'],
+  'Lao People’s Democratic Republic':['Laos'],'West Bank and Gaza Strip':['Palestine'],'Russia':['Russian Federation'],'Iran':['Islamic Republic of Iran'],
+  'Syrian Arab Republic':['Syria'],'Republic of Korea':['South Korea','Korea, Republic of'],'Democratic People’s Republic of Korea':['North Korea','Korea, Democratic People’s Republic of'],
+  'Bolivia':['Plurinational State of Bolivia'],'Venezuela':['Bolivarian Republic of Venezuela'],'United Republic of Tanzania':['Tanzania'],'Republic of Moldova':['Moldova'],
+  'Czechia':['Czech Republic'],'Côte d’Ivoire':['Ivory Coast'],'Cabo Verde':['Cape Verde'],'Eswatini':['Swaziland'],'North Macedonia':['Macedonia'],'Myanmar':['Burma']};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/’/g,"'");
 function buildSearch(){
-  const add=(type,label,sub,keys,act)=>SIDX.push({type,label,sub,keys:norm(label+' '+(keys||'')),act});
+  const add=(type,label,sub,keys,act,alias)=>SIDX.push({type,label,sub,keys:norm(label+' '+(keys||'')+' '+(alias||[]).join(' ')),alias:(alias||[]).map(norm),act});
   const names=a=>(a||[]).map(x=>(AGENTS[x]||{}).name||'').join(' ');
   for(const L of IDX.layers.concat(Object.values(PSEUDO))){
     if(L.variant_labels){ for(const v of L.variants) add('Map',L.title+': '+L.variant_labels[v],'map layer',(L.question||'')+' '+names((L.variant_agents||{})[v]),()=>{ selectLayer(L.id,v); document.getElementById('map-sec').scrollIntoView(); }); }
     else add('Map',L.title,'map layer',(L.question||'')+' '+names(L.agents)+' '+(L.family||''),()=>{ selectLayer(L.id); document.getElementById('map-sec').scrollIntoView(); });
   }
-  for(const iso in IDX.countries) add('Country',IDX.countries[iso].name,'country profile','',()=>openCountry(iso));
+  for(const iso in IDX.countries) add('Country',IDX.countries[iso].name,'country profile','',()=>openCountry(iso),ALIASES[IDX.countries[iso].name]);
   for(const c of CARDS.stories) add('What changed',c.title,'story',(c.subtitle||'')+' '+names(c.agents),()=>openCard(c.id));
   for(const c of CARDS.cards) add('Without a map',c.title,'card',(c.subtitle||'')+' '+names(c.agents),()=>openCard(c.id));
   add('At work','Carcinogens at work, by sector and region','section','work workers sector industry occupation job silica construction farming mining',()=>document.getElementById('work').scrollIntoView());
   const inp=document.getElementById('q-in'), box=document.getElementById('q-res');
   const close=()=>{ box.classList.remove('on'); inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); sel=-1; };
-  const choose=i=>{ const it=(box._items||[])[i]; if(!it) return; close(); inp.value=''; inp.blur(); it.act(); };
+  const choose=i=>{ const it=(box._items||[])[i]; if(!it) return; close(); inp.value=''; inp.blur(); const dr=document.getElementById('drawer'); if(it.type==='Country'&&!dr.classList.contains('on')) pendingOpener=inp; it.act(); pendingOpener=null; };
   const run=()=>{
     const q=norm(inp.value.trim()); if(q.length<2){ close(); return; }
     const scored=[];
     for(const it of SIDX){ const l=norm(it.label); let s=-1;
-      if(l.startsWith(q)) s=3; else if((' '+l).includes(' '+q)) s=2; else if(it.keys.includes(q)) s=1;
+      if(it.alias&&it.alias.includes(q)) s=5; else if(l.startsWith(q)) s=3; else if(it.alias&&it.alias.some(a=>a.startsWith(q))) s=3; else if((' '+l).includes(' '+q)) s=2; else if((' '+it.keys).includes(' '+q)) s=2; else if(it.keys.includes(q)) s=1;
       if(s>0) scored.push([s,it]); }
     const typeOrder={'Map':0,'Country':1,'What changed':2,'Without a map':3,'At work':4};
     scored.sort((a,b)=>b[0]-a[0]||typeOrder[a[1].type]-typeOrder[b[1].type]||a[1].label.localeCompare(b[1].label));
@@ -856,6 +908,11 @@ function buildSearch(){
   });
   inp.addEventListener('blur',()=>setTimeout(close,120));
 }
+{ const hint=document.getElementById('maphint');
+  if(NOHOVER) hint.textContent=hint.textContent.replace('Hover a country for its figure, click it for its profile.','Tap a country for its figure and profile.');
+  const qi=document.getElementById('q-in'), full=qi.getAttribute('placeholder');
+  const setPh=()=>{ qi.placeholder = innerWidth<600 ? full.split(':')[0] : full; };
+  setPh(); addEventListener('resize',setPh); }
 </script>
 </body>
 </html>

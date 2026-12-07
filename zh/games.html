@@ -111,14 +111,14 @@
       <div class="play"><button type="button" id="play-btn">在浏览器中开始游戏</button></div>
     </div>
     <div class="stage-cap">
-      <span id="stage-cap">游戏运行时的实际截图</span>
+      <span id="stage-cap">Sol &amp; the UV Shield Quest 运行时的实际截图</span>
       <a id="stage-open" href="../games/sun-safety/" target="_blank" rel="noopener">在新窗口打开 &nearr;</a>
     </div>
   </div>
 
   <div class="game-intros">
 
-    <div class="game-intro" data-game="sun-safety" data-url="../games/sun-safety/" data-shot="../assets/games/sun-safety-shot" data-title="Sol &amp; the UV Shield Quest" data-alt="游戏画面：Sol 站在草地平台上，顶栏显示紫外线指数，前方有金币和太阳星。" data-cap="游戏运行时的实际截图">
+    <div class="game-intro" data-game="sun-safety" data-url="../games/sun-safety/" data-shot="../assets/games/sun-safety-shot" data-title="Sol &amp; the UV Shield Quest" data-alt="游戏画面：Sol 站在草地平台上，顶栏显示紫外线指数，前方有金币和太阳星。" data-cap="Sol &amp; the UV Shield Quest 运行时的实际截图">
       <div class="label">防癌小游戏</div>
       <h2>Sol &amp; the UV Shield Quest</h2>
       <p><b>一款横版闯关小游戏，教孩子在享受阳光的同时保护皮肤。</b></p>
@@ -258,12 +258,17 @@
   function stop(){
     var f=frame.querySelector('iframe'); if(f) frame.removeChild(f);
     stage.classList.remove('is-playing');
+    var g=intros[current]; if(g) cap.textContent=g.getAttribute('data-cap');
   }
+  // the games are English; ?lang= lets their links back to the site keep this page's language
+  var LANG=document.documentElement.lang;
+  function withLang(u){ return (LANG&&LANG!=='en') ? u+(u.indexOf('?')<0?'?':'&')+'lang='+LANG : u; }
   function start(){
     var g=intros[current]; if(!g) return;
     var f=document.createElement('iframe');
-    f.src=g.getAttribute('data-url'); f.title=g.getAttribute('data-title'); f.allow='fullscreen; gamepad; autoplay';
+    f.src=withLang(g.getAttribute('data-url')); f.title=g.getAttribute('data-title'); f.allow='fullscreen; gamepad; autoplay';
     stop(); frame.appendChild(f); stage.classList.add('is-playing');
+    cap.textContent=g.getAttribute('data-title');
     // keyboard control goes to the game straight away
     f.addEventListener('load', function(){ try{ f.contentWindow.focus(); }catch(e){} });
     toStage();
@@ -276,7 +281,7 @@
       stop(); current=id;
       var shot=g.getAttribute('data-shot');
       src.setAttribute('srcset', shot+'.webp'); img.src=shot+'.jpg'; img.alt=g.getAttribute('data-alt');
-      cap.textContent=g.getAttribute('data-cap'); open.href=g.getAttribute('data-url');
+      cap.textContent=g.getAttribute('data-cap'); open.href=withLang(g.getAttribute('data-url'));
       for(var k in intros){ intros[k].hidden=(k!==id); }
       for(var c in cards){ cards[c].classList[c===id?'add':'remove']('is-on'); }
       stage.setAttribute('data-game', id);

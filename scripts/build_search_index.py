@@ -663,6 +663,24 @@ SITE = [
         fr="jeux|jeu|jouer|enfants|écoles|familles|apprendre",
         es="juegos|juego|jugar|niños|escuelas|familias|aprender",
         ru="игры|игра|играть|дети|школы|семьи|обучение"), 1),
+    ("blog", "blog.html", "", "nav_blog", None, [], dict(
+        en="blog|essay|essays|notes|articles|writing|posts|opinion|essays and notes",
+        zh="博客|随笔|札记|文章|随笔与札记",
+        fr="blog|essai|essais|notes|articles|billets|chroniques",
+        es="blog|ensayo|ensayos|notas|artículos|entradas",
+        ru="блог|эссе|заметки|статьи|записи"), 1),
+    ("explorer", "explorer.html", "", "inst_t1_name", None, [], dict(
+        en="explorer|cancer explorer|evidence explorer|cancer evidence|iarc monographs|monographs|tool|tools",
+        zh="探索器|癌症证据|癌症证据探索器|IARC 专论|致癌物专论|工具",
+        fr="explorateur|explorateur du cancer|monographies du CIRC|monographies|outil|outils",
+        es="explorador|explorador del cáncer|monografías del CIIC|monografías|herramienta|herramientas",
+        ru="обозреватель|монографии МАИР|монографии|инструмент|инструменты"), 1),
+    ("chronic", "chronic.html", "", "inst_t2_name", None, [], dict(
+        en="chronic disease explorer|chronic diseases|chronic disease|risk factors|burden of proof",
+        zh="慢性病|慢性病证据探索器|危险因素|慢性病探索器",
+        fr="maladies chroniques|maladie chronique|facteurs de risque",
+        es="enfermedades crónicas|enfermedad crónica|factores de riesgo",
+        ru="хронические болезни|хронические заболевания|факторы риска"), 1),
     ("about", "about.html", "", "nav_about", None, [], dict(
         en="about|author|developer|who made this|who are you|wenxin|wenxin wan|biography|bio|cv|credentials|epidemiologist|personal project",
         zh="关于|作者|开发者|谁做的|简介|履历|流行病学家|个人项目",

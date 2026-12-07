@@ -3,15 +3,18 @@
    alone: whenever the title card or the finish card appears, it adds a bar of links above the card, so a rebuilt
    bundle keeps them. The bar sits outside the card, which scrolls on a small phone and would hide the links.
    Bar: the way back to the games page, the evidence behind the game for adults, and the reading guide.
-   English only, like the game. */
+   The game is English only; the links follow the visitor's language when games.html passes ?lang=. */
 (function () {
   'use strict';
   var root = document.getElementById('root');
   if (!root) return;
   var framed = self !== top;                       /* inside the games page's stage */
-  var GAMES = '../../games.html';
-  var READING = '../../reading.html';
-  var EVIDENCE = 'https://tools.epidetective.com/cancer/?lang=en#exposure=Solar%20radiation';
+  /* the game is English, but the way back follows the visitor's language: games.html passes ?lang= to the frame */
+  var m = /[?&]lang=(zh|fr|es|ru)\b/.exec(location.search), L = m ? m[1] : '';
+  var SITE = '../../' + (L ? L + '/' : '');
+  var GAMES = SITE + 'games.html';
+  var READING = SITE + 'reading.html';
+  var EVIDENCE = 'https://tools.epidetective.com/cancer/?lang=' + (L || 'en') + '#exposure=Solar%20radiation';
 
   function link(href, text, cls, leave) {
     var a = document.createElement('a');

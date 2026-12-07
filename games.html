@@ -111,14 +111,14 @@
       <div class="play"><button type="button" id="play-btn">Play in the browser</button></div>
     </div>
     <div class="stage-cap">
-      <span id="stage-cap">Screenshot of the game as it runs</span>
+      <span id="stage-cap">Screenshot of Sol &amp; the UV Shield Quest as it runs</span>
       <a id="stage-open" href="games/sun-safety/" target="_blank" rel="noopener">Open in its own window &nearr;</a>
     </div>
   </div>
 
   <div class="game-intros">
 
-    <div class="game-intro" data-game="sun-safety" data-url="games/sun-safety/" data-shot="assets/games/sun-safety-shot" data-title="Sol &amp; the UV Shield Quest" data-alt="The game as it runs: Sol on a grassy platform, the UV Index in the top bar, coins and sun stars ahead." data-cap="Screenshot of the game as it runs">
+    <div class="game-intro" data-game="sun-safety" data-url="games/sun-safety/" data-shot="assets/games/sun-safety-shot" data-title="Sol &amp; the UV Shield Quest" data-alt="The game as it runs: Sol on a grassy platform, the UV Index in the top bar, coins and sun stars ahead." data-cap="Screenshot of Sol &amp; the UV Shield Quest as it runs">
       <div class="label">Cancer awareness games</div>
       <h2>Sol &amp; the UV Shield Quest</h2>
       <p><b>A side-scrolling adventure that teaches children how to enjoy the sun without harming their skin.</b></p>
@@ -258,12 +258,17 @@
   function stop(){
     var f=frame.querySelector('iframe'); if(f) frame.removeChild(f);
     stage.classList.remove('is-playing');
+    var g=intros[current]; if(g) cap.textContent=g.getAttribute('data-cap');
   }
+  // the games are English; ?lang= lets their links back to the site keep this page's language
+  var LANG=document.documentElement.lang;
+  function withLang(u){ return (LANG&&LANG!=='en') ? u+(u.indexOf('?')<0?'?':'&')+'lang='+LANG : u; }
   function start(){
     var g=intros[current]; if(!g) return;
     var f=document.createElement('iframe');
-    f.src=g.getAttribute('data-url'); f.title=g.getAttribute('data-title'); f.allow='fullscreen; gamepad; autoplay';
+    f.src=withLang(g.getAttribute('data-url')); f.title=g.getAttribute('data-title'); f.allow='fullscreen; gamepad; autoplay';
     stop(); frame.appendChild(f); stage.classList.add('is-playing');
+    cap.textContent=g.getAttribute('data-title');
     // keyboard control goes to the game straight away
     f.addEventListener('load', function(){ try{ f.contentWindow.focus(); }catch(e){} });
     toStage();
@@ -276,7 +281,7 @@
       stop(); current=id;
       var shot=g.getAttribute('data-shot');
       src.setAttribute('srcset', shot+'.webp'); img.src=shot+'.jpg'; img.alt=g.getAttribute('data-alt');
-      cap.textContent=g.getAttribute('data-cap'); open.href=g.getAttribute('data-url');
+      cap.textContent=g.getAttribute('data-cap'); open.href=withLang(g.getAttribute('data-url'));
       for(var k in intros){ intros[k].hidden=(k!==id); }
       for(var c in cards){ cards[c].classList[c===id?'add':'remove']('is-on'); }
       stage.setAttribute('data-game', id);

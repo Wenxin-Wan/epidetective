@@ -273,7 +273,7 @@
   .group-h{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding:16px 11px 6px}
   .item{width:100%;font-family:inherit;text-align:start;background:transparent;color:var(--ink);display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:4px;cursor:pointer;border:1px solid transparent}
   .item:hover{background:var(--paper)}
-  .item[aria-selected="true"]{background:var(--teal-soft);border-color:#D8D7CE}
+  .item[aria-pressed="true"]{background:var(--teal-soft);border-color:#D8D7CE}
   .item .nm{flex:1;font-size:14px}
   .item .ct{font-family:var(--sans);font-size:12.5px;color:var(--faint);background:transparent;border-radius:0;padding:0;
     font-variant-numeric:tabular-nums;min-width:52px;text-align:end;white-space:nowrap}
@@ -281,7 +281,7 @@
   /* grade mix: what the count alone cannot say */
   .item .mix{display:flex;width:46px;height:5px;border-radius:3px;overflow:hidden;flex:none;gap:1px;opacity:.85}
   .item .mix i{display:block;min-width:1px}
-  .item:hover .mix,.item[aria-selected="true"] .mix{opacity:1}
+  .item:hover .mix,.item[aria-pressed="true"] .mix{opacity:1}
   .link-item.preview{cursor:default}
   .link-item.preview:hover{background:transparent;border-color:transparent}
   .note.nomatch{font-style:normal;font-size:14px;color:var(--ink);padding:12px 11px;line-height:1.55}
@@ -3040,7 +3040,7 @@ const wordAttr = w => HAN.test(w) ? (lang === 'zh' ? '' : ' lang="zh-Hans"') : e
 function itemHtml(kind, o, word, selected){
   const isD = kind === 'disease';
   const hex = isD ? (SYS_HEX[o.system] || '#666') : (CAT_HEX[o.category] || '#666');
-  return `<button class="item" data-${isD ? 'dis' : 'risk'}="${o.id}" aria-selected="${selected}">
+  return `<button class="item" data-${isD ? 'dis' : 'risk'}="${o.id}" aria-pressed="${selected}">
            <span class="sq" style="background:${hex}"></span>
            <span class="nm">${esc(isD ? disName(o) : riskName(o))}${word ? `<span class="al"${wordAttr(word)}>${esc(word)}</span>` : ''}</span>
            ${gradeMix(isD ? linksByDis[o.id] : linksByRisk[o.id])}

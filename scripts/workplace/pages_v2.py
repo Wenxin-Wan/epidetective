@@ -24,10 +24,15 @@ KEEP_CAPS = ("Kaposi", "Hodgkin")
 BLOOD_GLOSS = re.compile(r" \(a blood cancer\)|; a blood cancer(?=\))|（一种血液肿瘤）|；一种血液肿瘤(?=）)")
 
 
+MASKY = re.compile(r"respirat|mask|RPE|breathing apparatus|air-fed|air supplied|filter", re.I)
+
+
 # ---------- small helpers ----------
 def short(self, a):
-    """An agent's name without its bracketed gloss: 'Silica dust (quartz or cristobalite)' -> 'Silica dust'."""
-    return re.split(r"\s+\(|\s*（", self.nm(a["name"]))[0].strip()   # 'Chromium(VI)' and 'Bis(chloromethyl)ether' stay whole
+    """An agent's name without its bracketed gloss: 'Silica dust (quartz or cristobalite)' -> 'Silica dust',
+    'Underground iron-ore (haematite) mining' -> 'Underground iron-ore mining'. A bracket that is part of a chemical
+    name stays: 'Chromium(VI)', 'Bis(chloromethyl)ether', '双（氯甲基）醚（BCME）' -> '双（氯甲基）醚'."""
+    return re.sub(r"\s+\([^()]*\)|\s*（[^（）]*）\s*$", "", self.nm(a["name"])).strip()
 
 
 def andlist(self, names):
@@ -455,9 +460,11 @@ def by_task(self, j, own, kids):
     if outs:
         extra += '<details class="j2-ev"><summary>%s</summary><ul class="linkouts">%s</ul></details>' % (T("v2_linkouts", n=len(outs)), "".join(
             '<li><a href="%s" rel="noopener">%s%s%s</a></li>' % ((esc(lo["url"]),) + self.linkout_text(lo)) for lo in outs))
+    # the dust-mask note only where the measures involve masks or respirators (not for night work, radiation, sun or needles)
+    mask = ('<p class="sub j2-mask">%s</p>' % T("mask_note")) if MASKY.search(json.dumps(c, ensure_ascii=False)) else ""
     return ('<section class="w-sec j2-sec" id="by-task"><h2>%s</h2><p class="j2-lede">%s</p>%s<p class="k j2-acc-h">%s</p><div class="j2-acc">%s</div>'
-            '<p class="sub j2-mask">%s</p><div class="j2-more">%s</div></section>' % (
-                T("v2_h_tasks"), T("protect_employer_first"), head, T("v2_acc_h"), "".join(rows), T("mask_note"), extra))
+            '%s<div class="j2-more">%s</div></section>' % (
+                T("v2_h_tasks"), T("protect_employer_first"), head, T("v2_acc_h"), "".join(rows), mask, extra))
 
 
 # ---------- 3. rules where you work ----------
@@ -713,7 +720,7 @@ def job_page_v2(self, j):
                     "occupationalCategory": ["ISCO-08 " + c["code"] for c in j["isco"]]},
           "author": {"@id": self.H["PERSON_ID"]}}
     return {"path": path, "title": self.nm(j["name"]) + self.H["TITLE_SEP"].get(self.lang, " · ") + T("nav_work") + " · EpiDetective",
-            "desc": T("job_desc", job=self.nm(j["name"]), n=len(own)), "hero": hero, "body": body, "ld": ld, "class": "w-job2"}
+            "desc": T("job_desc_one" if len(own) == 1 else "job_desc", job=self.nm(j["name"]), n=len(own)), "hero": hero, "body": body, "ld": ld, "class": "w-job2"}
 
 
 # ---------- the hub ----------
@@ -757,11 +764,11 @@ def hub_page_v2(self):
             secs.append('<section class="ix-sec"><h2>%s</h2><ul>%s</ul></section>' % (esc(self.nm(sec["name"])), "".join(lis)))
     key = "".join("<li>%s%s</li>" % (m, T(k)) for m, k in (
         ('<span class="mk sq g1"></span>', "v2_ixk_job"), ('<span class="mk g1"></span>', "v2_ixk_g1"), ('<span class="mk g2a"></span>', "v2_ixk_g2a"),
-        ('<span class="mk g2b"></span>', "v2_ixk_g2b")))
-    search = ('<div class="w-search ix-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-agents="%s" data-count="%s">'
+        ('<span class="mk g2b"></span>', "v2_ixk_g2b"), ('<span class="mk-more">+N</span> ', "v2_ixk_more")))
+    search = ('<div class="w-search ix-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-agents="%s" data-count="%s" data-count-one="%s">'
               '<label class="vh" for="wsearch">%s</label><input class="search-input" id="wsearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
               'aria-controls="jobs" placeholder="%s"><p class="search-try"><span class="label">%s</span> %s</p></div>' % (
-                  self.sp, self.lang, esc(T("search_none")), esc(T("search_agents")), esc(T("v2_ix_count")),
+                  self.sp, self.lang, esc(T("search_none")), esc(T("search_agents")), esc(T("v2_ix_count")), esc(T("v2_ix_count_one")),
                   T("search_label"), esc(T("search_placeholder")), T("search_try"),
                   " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(T("search_ex%d" % i)), esc(T("search_ex%d" % i))) for i in (1, 2, 3, 4))))
     # the clinician card and the patients page are not out yet: until then those two readers start from a job page

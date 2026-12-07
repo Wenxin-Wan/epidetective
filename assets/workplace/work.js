@@ -13,7 +13,7 @@
   };
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function norm(s) { return String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[-‐-―−]+/g, " "); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   /* ---------- jurisdiction switch ---------- */
@@ -80,6 +80,13 @@
   var box = $("#find.ix-search"), STEM = ["fr", "es", "ru"].indexOf(document.documentElement.lang) < 0;      // the -ing/-er stemming is English
   if (box) {
     var input = $("#wsearch", box), status = $(".ix-status"), data = null, loading = false;
+    function shortPh(input) {
+      var full = input.getAttribute("placeholder") || "", mq = window.matchMedia ? window.matchMedia("(max-width: 599px)") : null;
+      function set() { input.setAttribute("placeholder", mq && mq.matches ? full.split(/[:：]/)[0].trim() : full); }
+      set();
+      if (mq) { if (mq.addEventListener) mq.addEventListener("change", set); else if (mq.addListener) mq.addListener(set); }
+    }
+    shortPh(input);
     var irows = $$(".ix-sec li"), isecs = $$(".ix-sec"), byHref = {};
     irows.forEach(function (li) { byHref[$("a", li).getAttribute("href")] = li; });
     var load = function (cb) {
@@ -128,7 +135,7 @@
         if (li) { li.hidden = false; n++; $(".ix-hint", li).textContent = hint(e, toks); }
       });
       isecs.forEach(function (s2) { s2.hidden = !$$("li", s2).some(function (li) { return !li.hidden; }); });
-      status.appendChild(document.createTextNode(n ? box.getAttribute("data-count").replace("{n}", n) : box.getAttribute("data-none")));
+      status.appendChild(document.createTextNode(n ? (n === 1 && box.getAttribute("data-count-one") || box.getAttribute("data-count")).replace("{n}", n) : box.getAttribute("data-none")));
       if (agents.length) {
         status.appendChild(document.createTextNode(" · " + box.getAttribute("data-agents") + ":"));
         agents.slice(0, 5).forEach(function (e) { var a = el("a", null, e.n); a.href = e.u; status.appendChild(a); });
@@ -164,7 +171,7 @@
       items.forEach(function (it, i) {
         var li = el("li"), h = el("b", null, it.job); li.appendChild(h);
         var j = it.id && JOBS[it.id];
-        if (j) { li.appendChild(document.createTextNode(" ")); var a = el("a", null, "(" + STR.job_page + ")"); a.href = j.u; a.className = "pl-link"; li.appendChild(a); }
+        if (j && j.a.length) { li.appendChild(document.createTextNode(" ")); var a = el("a", null, "(" + STR.job_page + ")"); a.href = j.u; a.className = "pl-link"; li.appendChild(a); }
         line(li, STR.years_l, [it.from, it.to].filter(Boolean).join(" – "));
         line(li, STR.tasks_l, it.tasks); line(li, STR.products_l, it.products); line(li, STR.prot_l, it.prot);
         if (j && j.a.length) {
@@ -197,8 +204,15 @@
   "use strict";
   var box = document.querySelector("#find.ag-search");
   if (!box) return;
-  function norm(s) { return String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFKD").replace(/[̀-ͯ]/g, ""); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[-‐-―−]+/g, " "); }
   var input = box.querySelector("#wsearch"), status = document.querySelector(".ix-status"), data = null, loading = false;
+  function shortPh(input) {
+    var full = input.getAttribute("placeholder") || "", mq = window.matchMedia ? window.matchMedia("(max-width: 599px)") : null;
+    function set() { input.setAttribute("placeholder", mq && mq.matches ? full.split(/[:：]/)[0].trim() : full); }
+    set();
+    if (mq) { if (mq.addEventListener) mq.addEventListener("change", set); else if (mq.addListener) mq.addListener(set); }
+  }
+  shortPh(input);
   var secs = Array.prototype.slice.call(document.querySelectorAll(".ix-sec")), rows = {};
   secs.forEach(function (s) { Array.prototype.forEach.call(s.querySelectorAll("li"), function (li) { rows[li.querySelector("a").getAttribute("href")] = li; }); });
   function load(cb) {
@@ -211,16 +225,22 @@
       loading = false; cb();
     }).catch(function () { loading = false; });
   }
+  var best = null;
   function apply(q) {
-    var toks = norm(q).split(/\s+/).filter(Boolean), n = 0;
+    var toks = norm(q).split(/\s+/).filter(Boolean), n = 0, full = toks.join(" "), bestR = 9;
+    best = null;
     status.textContent = "";
     Object.keys(rows).forEach(function (h) {
       var names = data[h] || [], ok = toks.every(function (t) { return names.some(function (x) { return x.indexOf(t) >= 0; }); });
       rows[h].hidden = toks.length > 0 && !ok;
-      if (!rows[h].hidden) n++;
+      if (!rows[h].hidden) {
+        n++;
+        var nm = names[0] || "", r = !toks.length ? 3 : nm === full ? 0 : nm.indexOf(full) === 0 ? 1 : toks.every(function (t) { return nm.indexOf(t) >= 0; }) ? 2 : 3;
+        if (r < bestR) { bestR = r; best = h; }
+      }
     });
     secs.forEach(function (s) { s.hidden = !Array.prototype.some.call(s.querySelectorAll("li"), function (li) { return !li.hidden; }); });
-    if (toks.length) status.textContent = n ? box.getAttribute("data-count").replace("{n}", n) : box.getAttribute("data-none");
+    if (toks.length) status.textContent = n ? (n === 1 && box.getAttribute("data-count-one") || box.getAttribute("data-count")).replace("{n}", n) : box.getAttribute("data-none");
   }
   input.addEventListener("input", function () { load(function () { apply(input.value); }); });
   Array.prototype.forEach.call(box.querySelectorAll(".search-chip"), function (b) {
@@ -228,7 +248,7 @@
   });
   input.addEventListener("keydown", function (ev) {
     if (ev.key === "Enter") {
-      var first = Object.keys(rows).filter(function (h) { return !rows[h].hidden; })[0];
+      var first = best || Object.keys(rows).filter(function (h) { return !rows[h].hidden; })[0];
       if (first && input.value.trim()) { ev.preventDefault(); window.location.href = first; }
     } else if (ev.key === "Escape") { input.value = ""; if (data) apply(""); }
   });

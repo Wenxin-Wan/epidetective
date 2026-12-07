@@ -533,7 +533,7 @@ function ending() {
   if (window.TownArt) $('#skyline-final').innerHTML = window.TownArt.skyline(CHAPTERS.length - 1, townFlags(CHAPTERS.length - 1));
 
   const badgeHtml = Object.keys(BADGES).filter(k => badges[k]).map(k =>
-    `<span class="badge ${BADGES[k].flat ? 'flat' : ''}" title="${esc(BADGES[k].sub)}">${esc(BADGES[k].label)}<span class="visually-hidden">: ${esc(BADGES[k].sub)}</span></span>`).join('');
+    `<span class="badge ${BADGES[k].flat ? 'flat' : ''}">${esc(BADGES[k].label)}</span>`).join('');
   const choicesHtml = CHAPTERS.map((ch, ci) => `<li class="tl-chapter"><span class="tl-node" aria-hidden="true">${ci + 1}</span><div class="tl-body"><h3>${esc(ch.name)} <span class="tl-season">${window.TownArt ? esc(window.TownArt.seasons[ci]) : ''}</span></h3><ul class="tl-cards">${ch.cards.map(card => {
     const o = pickOf(card); const e = o.effect;
     return `<li class="${e.wasted ? 'wasted' : ''}"><div><span class="ch">${esc(card.title)}</span><em>${esc(o.label)}</em></div>${costHtml(o.cost)}</li>`;
@@ -634,8 +634,25 @@ function reset() {
   renderSkyline(0, {}, false);
 }
 function start() { reset(); show('play'); renderChapter(); }
-function openModal(id) { $(id).hidden = false; const f = $(id).querySelector('input, button'); if (f) f.focus(); }
-function closeModals() { $$('.modal').forEach(m => { m.hidden = true; }); }
+let lastFocus = null;
+function openModal(id) { lastFocus = document.activeElement; $(id).hidden = false; const f = $(id).querySelector('input, button'); if (f) f.focus(); }
+function closeModals() {
+  const was = $$('.modal').some(m => !m.hidden);
+  $$('.modal').forEach(m => { m.hidden = true; });
+  if (was && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  lastFocus = null;
+}
+/* An open dialog keeps keyboard focus: Tab and Shift+Tab cycle inside it. */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const m = $$('.modal').find(x => !x.hidden); if (!m) return;
+  const f = Array.from(m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')).filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (!m.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 $('#btn-start').addEventListener('click', start);
 $('#btn-again').addEventListener('click', start);
 $('#btn-how').addEventListener('click', () => openModal('#modal-how'));
@@ -649,6 +666,13 @@ $$('[data-close]').forEach(b => b.addEventListener('click', closeModals));
 $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModals(); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 ['contrast', 'large', 'font', 'motion', 'mute'].forEach(k => $('#opt-' + k).addEventListener('change', e => { state.settings[k] = e.target.checked; saveSettings(); loadSettings(); }));
+/* The game is English, but links back to the site follow the visitor's language: games.html passes ?lang= to the frame. */
+(function () {
+  const m = /[?&]lang=(zh|fr|es|ru)\b/.exec(location.search);
+  if (!m) return;
+  $$('a[href^="../../"]').forEach(a => { a.setAttribute('href', '../../' + m[1] + '/' + a.getAttribute('href').slice(6)); });
+  $$('a[href^="https://tools.epidetective.com/"]').forEach(a => { a.setAttribute('href', a.getAttribute('href').replace('lang=en', 'lang=' + m[1])); });
+})();
 /* Inside the games page's frame, links leave the frame: the games page replaces the page, the evidence opens in a new tab. */
 if (window.top !== window.self) {
   $$('.gx-nav a, a[href$="games.html"]').forEach(a => { a.target = '_top'; });

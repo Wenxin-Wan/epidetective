@@ -1624,6 +1624,15 @@ function showHash(first){
   el.scrollIntoView({ block: h.card ? "center" : "start", behavior: (first || reduce) ? "auto" : "smooth" });
 }
 
+/* A link from another page of this site carries ?lang= for every language but
+   English, so a bare address reached from the site means English; the stored
+   choice only applies to a visit from outside (a bookmark, a search result). */
+function fromSite(){
+  try {
+    var r = document.referrer ? new URL(document.referrer) : null;
+    return !!(r && r.origin === location.origin && r.pathname !== location.pathname);
+  } catch(e){ return false; }
+}
 var lang = "en";
 try {
   var fromQuery = new URLSearchParams(location.search).get("lang");
@@ -1632,7 +1641,7 @@ try {
   if (fromQuery && VALID.indexOf(fromQuery) >= 0){
     lang = fromQuery;
     try { localStorage.setItem("cac-lang", lang); } catch(e){}
-  } else if (stored && VALID.indexOf(stored) >= 0){
+  } else if (stored && VALID.indexOf(stored) >= 0 && !fromSite()){
     lang = stored;
   }
 } catch(e){}

@@ -192,9 +192,9 @@ vw = max(p["sx"] + p["R"] * k for p in P) + PAD - vx0
 vh = max(p["sy"] + p["R"] * k for p in P) + PAD - vy0
 out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="%.1f %.1f %.1f %.1f" '
        'width="%.0f" height="%.0f" '
-       'role="img" aria-label="Clustered network of %d graded links between %d risk '
-       'factors and %d chronic diseases">'
-       % (vx0, vy0, vw, vh, vw, vh, len(links),
+       'role="img" aria-label="Illustration: a clustered network linking %d risk factors '
+       'to %d chronic diseases, drawn from an earlier version of the tool’s data">'
+       % (vx0, vy0, vw, vh, vw, vh,
           sum(1 for n in nodes if n["t"] == "r"), sum(1 for n in nodes if n["t"] == "d"))]
 
 # cluster blobs

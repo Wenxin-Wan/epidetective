@@ -266,12 +266,17 @@
   function stop(){
     var f=frame.querySelector('iframe'); if(f) frame.removeChild(f);
     stage.classList.remove('is-playing');
+    var g=intros[current]; if(g) cap.textContent=g.getAttribute('data-cap');
   }
+  // the games are English; ?lang= lets their links back to the site keep this page's language
+  var LANG=document.documentElement.lang;
+  function withLang(u){ return (LANG&&LANG!=='en') ? u+(u.indexOf('?')<0?'?':'&')+'lang='+LANG : u; }
   function start(){
     var g=intros[current]; if(!g) return;
     var f=document.createElement('iframe');
-    f.src=g.getAttribute('data-url'); f.title=g.getAttribute('data-title'); f.allow='fullscreen; gamepad; autoplay';
+    f.src=withLang(g.getAttribute('data-url')); f.title=g.getAttribute('data-title'); f.allow='fullscreen; gamepad; autoplay';
     stop(); frame.appendChild(f); stage.classList.add('is-playing');
+    cap.textContent=g.getAttribute('data-title');
     // keyboard control goes to the game straight away
     f.addEventListener('load', function(){ try{ f.contentWindow.focus(); }catch(e){} });
     toStage();
@@ -284,7 +289,7 @@
       stop(); current=id;
       var shot=g.getAttribute('data-shot');
       src.setAttribute('srcset', shot+'.webp'); img.src=shot+'.jpg'; img.alt=g.getAttribute('data-alt');
-      cap.textContent=g.getAttribute('data-cap'); open.href=g.getAttribute('data-url');
+      cap.textContent=g.getAttribute('data-cap'); open.href=withLang(g.getAttribute('data-url'));
       for(var k in intros){ intros[k].hidden=(k!==id); }
       for(var c in cards){ cards[c].classList[c===id?'add':'remove']('is-on'); }
       stage.setAttribute('data-game', id);

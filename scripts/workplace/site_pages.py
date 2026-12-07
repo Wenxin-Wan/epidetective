@@ -510,7 +510,7 @@ def method_page(self):
         sec(T("method_h_terms"), "<p>%s</p>" % T("method_terms"), "terms"),
         sec(T("method_h_privacy"), "<p>%s</p>" % T("method_privacy"), "privacy"),
         sec(T("method_h_corrections"), '<p>%s <a href="%s">%s</a></p>' % (T("method_corrections"), mailto, "epidetective@gmail.com"), "corrections"),
-        sec(T("method_h_cite"), self.cite_block(T("method_title"), path) + "<p>%s</p>" % T("method_cite_note"), "cite"),
+        sec(T("method_h_cite"), self.cite_block(T("method_title"), path) + "<p>%s</p>" % T("method_cite_note"), "how-to-cite"),
         sec(T("method_h_data"), dl, "data"),
         sec(T("h_sources"), self.sources_html(), "sources")])
     hero = ('<section class="tool-hero plain w-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div><h1>%s</h1><p class="lede">%s</p>%s</div></section>' % (
@@ -520,6 +520,30 @@ def method_page(self):
 
 
 Site.method_page, Site.organ_name = method_page, organ_name
+
+
+# Search words a visitor types that the names and synonyms do not hold: feminine job names (fr, es), an inflected
+# form (ru) and everyday short names (zh). Search only; never shown.
+EXTRA_KW = {
+    "fr": {"job:night-shift-nurse": ["infirmière", "infirmière de nuit", "travailleuse de nuit"],
+           "job:oncology-pharmacy-staff": ["infirmière en oncologie"], "job:hairdresser": ["coiffeuse"],
+           "job:beautician": ["esthéticienne", "prothésiste ongulaire"], "job:cook-chef": ["cuisinière", "cheffe"],
+           "job:farmer-pesticide": ["agricultrice"], "job:lab-technician": ["technicienne de laboratoire"],
+           "job:radiology-staff": ["manipulatrice en radiologie"], "job:healthcare-bloodborne": ["soignante", "aide-soignante"],
+           "job:dry-cleaner": ["employée de pressing", "blanchisseuse"], "job:driver": ["conductrice", "chauffeuse"],
+           "job:chemical-plant-operator": ["opératrice"], "job:outdoor-worker": ["travailleuse en extérieur"],
+           "job:cleaner": ["agente de nettoyage", "femme de ménage"], "job:electrician": ["électricienne"],
+           "job:welder": ["soudeuse"], "job:car-mechanic": ["mécanicienne"], "job:textile-worker": ["couturière", "ouvrière du textile"]},
+    "es": {"job:night-shift-nurse": ["enfermera", "enfermera de noche", "trabajadora nocturna"],
+           "job:oncology-pharmacy-staff": ["enfermera de oncología"], "job:hairdresser": ["peluquera"],
+           "job:cook-chef": ["cocinera"], "job:farmer-pesticide": ["agricultora"], "job:lab-technician": ["técnica de laboratorio"],
+           "job:radiology-staff": ["técnica de radiología"], "job:healthcare-bloodborne": ["trabajadora sanitaria", "auxiliar de enfermería"],
+           "job:dry-cleaner": ["tintorera", "lavandera"], "job:driver": ["conductora"], "job:chemical-plant-operator": ["operadora"],
+           "job:outdoor-worker": ["trabajadora al aire libre"], "job:cleaner": ["limpiadora"], "job:painter": ["pintora"],
+           "job:welder": ["soldadora"], "job:car-mechanic": ["mecánica"], "job:textile-worker": ["costurera"]},
+    "ru": {"job:night-shift-nurse": ["ночная смена", "ночные смены", "медсестры", "медбрат"]},
+    "zh": {"agent:hepatitis-b-virus": ["乙肝"], "agent:hepatitis-c-virus": ["丙肝"], "job:healthcare-bloodborne": ["乙肝", "丙肝"]},
+}
 
 
 def search_index(self):
@@ -544,12 +568,14 @@ def search_index(self):
                 kw += [self.nm(a["name"])] + [self.nm(p) for p in l["products"]]
         if self.native:
             kw += self.syn(j, keep=True) + [self.nm(t) for t in j["tasks"]]
+        kw += EXTRA_KW.get(self.lang, {}).get("job:" + j["id"], [])
         kw = sorted({k.strip() for k in kw if k and k.strip()})
         out.append({"t": "job", "n": self.nm(j["name"]), "u": self.job_url(j["id"]).replace("work/", "work/", 1), "s": sec_name.get(j["id"], ""), "k": kw,
                     "c": len([l for l in j["links"] if l.get("concerns") != "children"])})
     for a in wp["agents"]:
         out.append({"t": "agent", "n": self.nm(a["name"]), "u": "work/agent/%s.html" % a["slug"], "s": self.d[self.H["GROUP_KEY"][a["group"]]],
-                    "k": sorted({a["name"]["en"], a["name"]["zh"]} | ({self.nm(a["name"])} if self.native else set()))})
+                    "k": sorted({a["name"]["en"], a["name"]["zh"]} | ({self.nm(a["name"])} if self.native else set())
+                                | set(EXTRA_KW.get(self.lang, {}).get("agent:" + a["slug"], [])))})
     return json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 
 
