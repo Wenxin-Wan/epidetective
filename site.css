@@ -65,6 +65,7 @@
   --paper:#F1F0EA;            /* the sheet */
   --paper-hi:#F7F6F1;         /* a map sheet laid on the paper */
   --paper-deep:#E8E6DD;       /* recessed band */
+  --field:#FFFFFF;            /* a field to type in: white on the paper, framed in ink */
   --ink:#22241F;              /* 13.7:1 on the paper */
   --ink-soft:#4A4C44;         /* 7.6:1 */
   --ink-faint:#5F6158;        /* 5.5:1 on the paper, 5.0:1 on the recessed band */
@@ -358,19 +359,19 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
    work.html and 404.html; records/b6-search-markup.html) ---------- */
 .search{max-width:680px}
 .search-label{display:block;margin-bottom:8px}
-.search-box{position:relative;display:flex;align-items:stretch;background:var(--paper-hi);
-  border:1px solid var(--rule);border-bottom-color:var(--ink)}
-.search-box:focus-within{border-color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+.search-box{position:relative;display:flex;align-items:stretch;background:var(--field);
+  border:2px solid var(--ink)}
+.search-box:focus-within{outline:2px solid var(--water-ink);outline-offset:3px}
 .search-input{flex:1 1 auto;min-width:0;padding:14px 14px 13px;border:0;border-radius:0;background:transparent;
   color:var(--ink);font:inherit;font-size:1rem;line-height:1.3;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}
 .search-input:focus{outline:0}
-.search-input::placeholder{color:var(--ink-faint);opacity:1}
+.search-input::placeholder{color:var(--ink-soft);opacity:1}
 @media (max-width:380px){.search-input::placeholder{font-size:.875rem}}
-.search-go{flex:none;display:grid;place-items:center;width:50px;min-height:44px;border:0;background:transparent;
-  color:var(--ink);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
-.search-go:hover{background:var(--ink);color:var(--paper)}
+.search-go{flex:none;display:grid;place-items:center;width:52px;min-height:44px;border:0;background:var(--ink);
+  color:var(--paper);cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease)}
+.search-go:hover{background:var(--brown-ink);color:var(--paper)}
 .search-go svg{display:block}
-.search-list{position:absolute;z-index:30;top:100%;left:-1px;right:-1px;max-height:min(70vh,30rem);overflow-y:auto;
+.search-list{position:absolute;z-index:30;top:100%;left:-2px;right:-2px;max-height:min(70vh,30rem);overflow-y:auto;
   overscroll-behavior:contain;background:var(--paper-hi);border:1px solid var(--ink);border-top-color:var(--rule);
   box-shadow:0 18px 36px rgba(34,36,31,.14)}
 .search-list[hidden]{display:none}
@@ -382,7 +383,7 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .search-n{font-weight:600;overflow-wrap:anywhere}
 .search-m{font-family:var(--serif);font-size:.82rem;color:var(--ink-faint)}
 .search-opt:hover .search-m,.search-opt.is-active .search-m{color:inherit}
-.search-msg{position:absolute;z-index:30;top:100%;left:-1px;right:-1px;margin:0;padding:12px 16px;background:var(--paper-hi);
+.search-msg{position:absolute;z-index:30;top:100%;left:-2px;right:-2px;margin:0;padding:12px 16px;background:var(--paper-hi);
   border:1px solid var(--rule);color:var(--ink-soft);font-size:.92rem}
 /* stays in the page so screen readers hear the text when it appears */
 .search-msg:empty{height:0;padding:0;border:0;overflow:hidden}
