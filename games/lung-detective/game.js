@@ -1004,7 +1004,10 @@ function wireFix(c, id) {
 function openTalk(id) {
   const t = TALKS[id];
   const done = state.talked[id];
-  const choices = t.choices.map((ch, i) => `<button type="button" class="choice ${done && ch.ok ? 'right' : ''}" data-i="${i}" ${done ? 'disabled' : ''}><b>${esc(ch.t)}</b></button>`).join('');
+  // Show the replies in a random order (the right one is listed first in TALKS); data-i keeps the original index.
+  const order = t.choices.map((_, i) => i);
+  for (let k = order.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [order[k], order[r]] = [order[r], order[k]]; }
+  const choices = order.map(i => { const ch = t.choices[i]; return `<button type="button" class="choice ${done && ch.ok ? 'right' : ''}" data-i="${i}" ${done ? 'disabled' : ''}><b>${esc(ch.t)}</b></button>`; }).join('');
   openPanel('A conversation', t.who, t.line, `<p class="kicker" style="margin-top:14px">What do you say?</p><div class="bins">${choices}</div>${done ? talkVerdict(t, t.choices.find(c => c.ok)) : ''}`);
   if (done) { $('#btn-back').addEventListener('click', closePanel); return; }
   $$('#panel .choice').forEach(btn => btn.addEventListener('click', () => {
@@ -1122,8 +1125,25 @@ function reset() {
 }
 
 /* ------------------------------------------------------------------ wiring */
-function openModal(id) { $(id).hidden = false; const f = $(id).querySelector('input, button'); if (f) f.focus(); }
-function closeModals() { $$('.modal').forEach(m => { m.hidden = true; }); }
+let lastFocus = null;
+function openModal(id) { lastFocus = document.activeElement; $(id).hidden = false; const f = $(id).querySelector('input, button'); if (f) f.focus(); }
+function closeModals() {
+  const was = $$('.modal').some(m => !m.hidden);
+  $$('.modal').forEach(m => { m.hidden = true; });
+  if (was && lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  lastFocus = null;
+}
+/* An open dialog keeps keyboard focus: Tab and Shift+Tab cycle inside it. */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const m = $$('.modal').find(x => !x.hidden); if (!m) return;
+  const f = Array.from(m.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')).filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (!m.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 $('#btn-start').addEventListener('click', () => { reset(); show('play'); renderScene(); sfx('open'); });
 $('#btn-again').addEventListener('click', () => { reset(); show('play'); renderScene(); window.scrollTo({ top: 0 }); });
 $('#btn-how').addEventListener('click', () => openModal('#modal-how'));
@@ -1135,6 +1155,13 @@ $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m)
 $('#panel-close').addEventListener('click', closePanel);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const open = $$('.modal').some(m => !m.hidden); closeModals(); if (!open && !$('#panel').hidden) closePanel(); } });
 ['contrast', 'large', 'font', 'motion', 'mute', 'reveal'].forEach(k => $('#opt-' + k).addEventListener('change', e => { state.settings[k] = e.target.checked; saveSettings(); loadSettings(); }));
+/* The game is English, but links back to the site follow the visitor's language: games.html passes ?lang= to the frame. */
+(function () {
+  const m = /[?&]lang=(zh|fr|es|ru)\b/.exec(location.search);
+  if (!m) return;
+  $$('a[href^="../../"]').forEach(a => { a.setAttribute('href', '../../' + m[1] + '/' + a.getAttribute('href').slice(6)); });
+  $$('a[href^="https://tools.epidetective.com/"]').forEach(a => { a.setAttribute('href', a.getAttribute('href').replace('lang=en', 'lang=' + m[1])); });
+})();
 /* Inside the games page's frame, links leave the frame: the games page replaces the page, the evidence opens in a new tab. */
 if (window.top !== window.self) {
   $$('.gx-nav a, a[href$="games.html"]').forEach(a => { a.target = '_top'; });

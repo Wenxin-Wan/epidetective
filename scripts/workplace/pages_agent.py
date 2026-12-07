@@ -308,10 +308,10 @@ def agents_page_v2(self):
                                                        ('<span class="mk g2b"></span>', "v2_ixk_g2b")))
     by_id = {a["slug"]: a for a in self.wp["agents"]}
     chips = [self.ag_short(by_id[i]) for i in ("asbestos", "benzene", "silica-dust", "diesel-engine-exhaust") if i in by_id]
-    search = ('<div class="w-search ag-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-count="%s">'
+    search = ('<div class="w-search ag-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-count="%s" data-count-one="%s">'
               '<label class="vh" for="wsearch">%s</label><input class="search-input" id="wsearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
               'aria-controls="agent-ix" placeholder="%s"><p class="search-try"><span class="label">%s</span> %s</p></div>' % (
-                  self.sp, self.lang, esc(T("ag2_ix_none")), esc(T("ag2_ix_count")), T("ag2_ix_label"), esc(T("ag2_ix_ph")), T("search_try"),
+                  self.sp, self.lang, esc(T("ag2_ix_none")), esc(T("ag2_ix_count")), esc(T("ag2_ix_count_one")), T("ag2_ix_label"), esc(T("ag2_ix_ph")), T("search_try"),
                   " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(c), esc(c)) for c in chips)))
     hero = ('<section class="tool-hero plain w-hero w-hub-hero"><div class="wrap"><div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a></div>'
             '<div class="hub-top"><div><h1>%s</h1><p class="def">%s</p>%s</div>%s</div></div></section>' % (

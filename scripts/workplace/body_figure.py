@@ -256,7 +256,7 @@ def figure(marks, lang="en", title=""):
         k = SHAPE.get(m["anchor"])
         if k and (k not in lit or RANK[m["level"]] < RANK[lit[k]]):
             lit[k] = m["level"]
-    out = ['<svg class="bf" viewBox="0 0 %d %s" role="img" aria-label="%s" focusable="false">' % (W, _n(height), esc(title))]
+    out = ['<svg class="bf" viewBox="0 0 %d %s" role="group" aria-label="%s" focusable="false">' % (W, _n(height), esc(title))]
     out.append('<g transform="translate(%d %d) scale(%s)">' % (CX, TOP, S))
     out.append(_skin())
     out.append('<path class="bf-tube" stroke-width="5" d="%s"/>' % _TRACHEA)
