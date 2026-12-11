@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carcinogen Exposure Atlas — EpiDetective</title>
-<meta name="description" content="How common exposure to known and probable causes of cancer, as classified by IARC, is country by country, at work and over time. A personal project by Wenxin Wan; every figure is traced to its source.">
+<meta name="description" content="What the known and probable causes of cancer are, which cancers each is linked to, and how common exposure is country by country. A personal project by Wenxin Wan; every figure is traced to its source.">
 <!-- REVISION GATE: remove this meta at public launch -->
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="https://epidetective.com/favicon.svg" type="image/svg+xml">
@@ -188,8 +188,86 @@
   table.srcs td,table.srcs th{border-bottom:1px solid var(--rule-soft);padding:6px;vertical-align:top;text-align:left}
   footer{border-top:1px solid var(--rule);margin-top:40px;padding:24px 0 44px;font-size:12.5px;color:var(--faint)}
   footer p{max-width:900px;margin:0 0 8px}
-  @media (max-width:1020px){.explore{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}#map{height:400px}}
-  @media (max-width:560px){#map{height:290px}.reg{grid-template-columns:18px 92px 1fr 52px}.empbar{grid-template-columns:130px 1fr 40px}.sbar{grid-template-columns:minmax(0,1fr) 80px 44px}.yearbox input[type=range]{width:140px}.secnav{display:none}h2{font-size:24px}}
+  /* Home: start chips, catalogue of exposures, country picker */
+  .start{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:14px 0 0;font-size:13px;color:var(--faint)}
+  .start a,.more-x a{display:inline-block;text-decoration:none;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink)}
+  .start a:hover,.more-x a:hover{border-color:var(--ink)}
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+  .cat-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 10px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+  .cat-h h3{font-size:20px;margin:0}
+  .cat-h span{font-size:13px;color:var(--faint)}
+  .cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .xc{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;color:var(--ink);min-width:0}
+  .xc:hover{border-color:var(--ink)}
+  .xc:focus-visible,.start a:focus-visible,.more-x a:focus-visible,.back:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:2px solid #3F6A86;outline-offset:2px}
+  .xc .meta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+  .xc b{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.25}
+  .xc p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+  .xc .go{margin-top:auto;padding-top:6px;font-size:12.5px;color:var(--ink-soft)}
+  .gb{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;padding:1px 6px;border:1px solid var(--rust);color:var(--rust);background:#FBF5F1;white-space:nowrap}
+  .gb.g2a{border-color:var(--ochre);color:#6E5A17;background:#FBF8EE}
+  .gb.g2b,.gb.g3{border-color:var(--rule);color:var(--ink-soft);background:var(--paper)}
+  .pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .pick select{font-size:15px;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;min-width:260px}
+  /* Exposure profile */
+  .xbar{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:14px 0 0}
+  .back{font-size:14px;color:var(--ink-soft);text-decoration:none} .back:hover{text-decoration:underline}
+  .xbar .search{flex:1 1 320px;max-width:460px}
+  .xbar .search input{font-size:15px;padding:9px 14px 9px 38px;border-width:1.5px}
+  .xbar .search .mag{left:13px}
+  .xhero{padding:16px 0 20px;border-bottom:1px solid var(--rule)}
+  .xhero h1{margin:6px 0 10px;font-size:clamp(28px,3.6vw,42px)}
+  .xhero h1:focus{outline:none}
+  .xhero .lede{max-width:820px;margin:0 0 14px}
+  .xhero .tagrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:var(--ink-soft)}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .steps a{text-decoration:none;font-size:13.5px;border:1px solid var(--rule);border-radius:999px;padding:6px 13px;background:var(--card);color:var(--ink)}
+  .steps a b{font-family:var(--mono);font-weight:600;margin-right:6px;color:var(--faint)}
+  .steps a:hover{border-color:var(--ink)}
+  .atabs{margin:0 0 14px}
+  .atabs p{margin:0 0 6px;font-size:13px;color:var(--ink-soft)}
+  .ugrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+  .ugrid>div{display:grid;gap:16px;min-width:0}
+  .ub h3{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 6px;font-weight:600}
+  .ub p{margin:0;font-size:15.5px;line-height:1.6;max-width:68ch}
+  .ub p+p{margin-top:8px}
+  .ub .route{font-size:13.5px;color:var(--ink-soft);margin-top:10px}
+  .verdict{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.3;margin:0 0 6px}
+  .clist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;padding:0;list-style:none}
+  .clist li{font-size:13px;border-radius:4px;padding:3px 9px;border:1px solid var(--rule);background:var(--paper)}
+  .clist.est li{border-color:rgba(154,78,43,.4);background:#FBF5F1}
+  .ub h4{font-size:13.5px;font-weight:600;margin:10px 0 0}
+  .ub h4 small{font-weight:400;color:var(--faint)}
+  .ub .links{font-size:13px;color:var(--ink-soft);margin-top:8px}
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+  .tile{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+  .tile .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .tile .n{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.15;margin-top:4px;overflow-wrap:anywhere}
+  .tile .s{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+  .mgroup{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;margin-bottom:8px}
+  .mgroup .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+  .about2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
+  .about2>*{min-width:0}
+  .about2 h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 8px;font-weight:600}
+  .nomapbox .sum{font-size:15.5px;margin:0 0 10px;max-width:72ch}
+  .nomapbox ul{margin:0;padding-left:18px;font-size:14.5px;max-width:80ch} .nomapbox li{margin:8px 0}
+  .nomapbox li .s{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+  .srclist{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)} .srclist li{margin:5px 0}
+  .more-x{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .svy{margin:0;padding-left:18px;font-size:14px} .svy li{margin:6px 0}
+  [hidden]{display:none!important}
+  .tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile .n small{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.04em}
+  .tile .s .linkbtn{color:var(--ink)}
+  .srch{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:14px 0 6px;font-weight:600}
+  .nomapbox h3{margin-bottom:8px}
+  .nomapbox dl{margin:0 0 10px} .nomapbox dt{font-size:12.5px;color:var(--faint);margin-top:8px} .nomapbox dd{margin:2px 0 0;font-family:var(--mono);font-size:12.5px}
+  .nomapbox dd .s{display:block;font-family:var(--sans);font-size:11.5px;color:var(--faint)}
+  .tolink{margin:10px 0 0;font-size:13px;color:var(--ink-soft)}
+  .results .none a{color:var(--ink)}
+  .atabs .chips{margin-bottom:0}
+  @media (max-width:1020px){.explore{grid-template-columns:minmax(0,1fr)}.about,.about2{grid-template-columns:minmax(0,1fr)}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}#map{height:400px}.ugrid{grid-template-columns:minmax(0,1fr)}.tiles,.tiles.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){#map{height:290px}.reg{grid-template-columns:18px 92px 1fr 52px}.empbar{grid-template-columns:130px 1fr 40px}.sbar{grid-template-columns:minmax(0,1fr) 80px 44px}.yearbox input[type=range]{width:140px}.secnav{display:none}h2{font-size:24px}.pick select{min-width:0;width:100%}.tile .n{font-size:20px}}
 </style>
 </head>
 <body>
@@ -197,51 +275,38 @@
 <div class="wrap">
   <nav class="top" aria-label="Site">
     <a class="brand" href="https://epidetective.com/">EpiDetective</a>
-    <span class="secnav"><a href="#map-sec">Map</a><a href="#work">At work</a><a href="#change">What changed</a><a href="#nomap">Without a map</a><a href="#how">How it was made</a></span>
+    <span class="secnav"><a href="#browse">Exposures</a><a href="#countries">Countries</a><a href="#work">At work</a><a href="#change">What changed</a><a href="#how">How it was made</a></span>
   </nav>
+
+<div id="view-home">
   <header class="hero">
     <div class="eyebrow">Carcinogen Exposure Atlas</div>
-    <h1>Where people meet the causes of cancer, <em>country by country</em></h1>
-    <p class="lede">See how common exposure to known and probable causes of cancer is around the world, at work and over time. The agents are those classified by the International Agency for Research on Cancer (IARC).</p>
+    <h1>The causes of cancer: what they are, and how common they are <em>country by country</em></h1>
+    <p class="lede">Look up an exposure to read what it is, which cancers it is linked to and where people meet it. Then see how many people are exposed in each country. The exposures are agents that the International Agency for Research on Cancer (IARC) classifies as known or probable causes of cancer.</p>
     <div class="search" role="search">
       <svg class="mag" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="#161713" stroke-width="1.6"/><path d="M11 11l3.6 3.6" stroke="#161713" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <label class="vh" for="q-in">Search the atlas</label>
-      <input id="q-in" type="search" autocomplete="off" placeholder="Search an exposure, an agent or a country: asbestos, radon, India…" role="combobox" aria-expanded="false" aria-controls="q-res" aria-autocomplete="list">
+      <label class="vh" for="q-in">Search an exposure or a country</label>
+      <input id="q-in" type="search" autocomplete="off" placeholder="Search an exposure or a country: radon, alcohol, asbestos, India…" role="combobox" aria-expanded="false" aria-controls="q-res" aria-autocomplete="list">
       <div class="results" id="q-res" role="listbox" aria-label="Search results"></div>
     </div>
+    <p class="start" id="start"></p>
   </header>
 
-  <section class="sec" id="map-sec" aria-labelledby="map-h">
-    <div class="sec-head"><span class="num">01</span><div><h2 id="map-h">Exposure around the world</h2>
-      <p class="sec-lede">Choose an exposure to see how common it is in each country. Click a country for everything the atlas knows about it.</p></div></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="chips" id="chips"></div>
-    <div class="layerbar">
-      <div><p class="q" id="q">Loading…</p><p class="sub" id="sub"></p></div>
-      <div class="ctrls">
-        <div class="seg" id="variants" role="group" aria-label="Group shown"></div>
-        <div class="yearbox" id="yearbox">
-          <button class="icon" id="play" aria-label="Play through the years" title="Play through the years">▶</button>
-          <input type="range" id="year" aria-label="Year"><span class="yr" id="yr"></span>
-        </div>
-      </div>
-    </div>
-    <div class="explore">
-      <div class="card mapcard">
-        <div class="mapwrap">
-          <div class="zoom"><button class="icon" id="zin" aria-label="Zoom in">+</button><button class="icon" id="zout" aria-label="Zoom out">−</button><button class="icon" id="zreset" aria-label="Reset the map">⟲</button></div>
-          <div id="map" tabindex="-1" role="img" aria-label="World map of the selected exposure"></div>
-        </div>
-        <div class="legend" id="legend"></div>
-        <p class="maphint" id="maphint">Hover a country for its figure, click it for its profile. Grey with dashed borders: disputed areas. Dots mark states too small to see.</p>
-      </div>
-      <aside class="card side" id="side" aria-label="Regions and countries"></aside>
-    </div>
-    <div class="about" id="about"></div>
+  <section class="sec" id="browse" aria-labelledby="browse-h">
+    <div class="sec-head"><span class="num">01</span><div><h2 id="browse-h">Browse the exposures</h2>
+      <p class="sec-lede" id="browse-lede">Loading…</p></div></div>
+    <div class="filters" id="filters" role="group" aria-label="Show"></div>
+    <div id="catalogue"></div>
+  </section>
+
+  <section class="sec" id="countries" aria-labelledby="countries-h">
+    <div class="sec-head"><span class="num">02</span><div><h2 id="countries-h">Start from a country</h2>
+      <p class="sec-lede">Choose a country to see every figure the atlas holds for it, each next to the median of its region.</p></div></div>
+    <div class="pick"><label class="vh" for="csel">Country</label><select id="csel"><option value="">Choose a country…</option></select></div>
   </section>
 
   <section class="sec" id="work" aria-labelledby="work-h">
-    <div class="sec-head"><span class="num">02</span><div><h2 id="work-h">Carcinogens at work, by sector and region</h2>
+    <div class="sec-head"><span class="num">03</span><div><h2 id="work-h">Carcinogens at work, by sector and region</h2>
       <p class="sec-lede">Silica, asbestos, diesel exhaust and wood dust are met mostly at work, and outdoor workers spend long hours in the sun. Global models estimate exposure for most countries; surveys measure it sector by sector in only a few. How many people work in each sector, known for most countries, hints at where these exposures could matter most.</p></div></div>
     <div class="kicker">Key figures</div>
     <div class="grid3" id="workfacts"></div>
@@ -260,16 +325,77 @@
   </section>
 
   <section class="sec" id="change" aria-labelledby="change-h">
-    <div class="sec-head"><span class="num">03</span><div><h2 id="change-h">Where exposure fell, and where it persists</h2>
+    <div class="sec-head"><span class="num">04</span><div><h2 id="change-h">Where exposure fell, and where it persists</h2>
       <p class="sec-lede">Bans, laws, vaccines and new fuels have cut some exposures sharply in some countries, while other exposures persist. Open a card for the figures and their sources.</p></div></div>
     <div class="cards" id="stories"></div>
   </section>
+</div>
 
-  <section class="sec" id="nomap" aria-labelledby="nomap-h">
-    <div class="sec-head"><span class="num">04</span><div><h2 id="nomap-h">Known exposures without a country map</h2>
-      <p class="sec-lede">For these agents no source counts exposure country by country. What is known comes from regional studies, outbreaks or surveys of one place. Group 1 means IARC classifies the agent as a cause of cancer in humans; Group 2A, as a probable cause.</p></div></div>
-    <div class="cards" id="cardgrid"></div>
+<div id="view-x" hidden>
+  <div class="xbar">
+    <a class="back" href="#browse">← All exposures</a>
+    <div class="search" role="search">
+      <svg class="mag" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="#161713" stroke-width="1.6"/><path d="M11 11l3.6 3.6" stroke="#161713" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <label class="vh" for="q-in2">Search another exposure or a country</label>
+      <input id="q-in2" type="search" autocomplete="off" placeholder="Search another exposure or a country" role="combobox" aria-expanded="false" aria-controls="q-res2" aria-autocomplete="list">
+      <div class="results" id="q-res2" role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+  <header class="xhero">
+    <div class="eyebrow" id="x-eyebrow"></div>
+    <h1 id="x-title" tabindex="-1"></h1>
+    <p class="lede" id="x-lede"></p>
+    <div class="tagrow" id="x-tags"></div>
+    <nav class="steps" aria-label="On this page"><a href="#x-understand" data-jump="x-understand"><b>1</b>Understand it</a><a href="#x-common" data-jump="x-common"><b>2</b>How common it is</a><a href="#x-sources" data-jump="x-sources"><b>3</b>Sources</a></nav>
+  </header>
+
+  <section class="sec" id="x-understand" aria-labelledby="xu-h">
+    <div class="sec-head"><span class="num">1</span><div><h2 id="xu-h">Understand it</h2>
+      <p class="sec-lede" id="xu-lede"></p></div></div>
+    <div class="atabs" id="x-agents"></div>
+    <div class="ugrid" id="x-body"></div>
   </section>
+
+  <section class="sec" id="x-common" aria-labelledby="xc-h">
+    <div class="sec-head"><span class="num">2</span><div><h2 id="xc-h">How common it is</h2>
+      <p class="sec-lede" id="xc-lede"></p></div></div>
+    <div id="x-nomap"></div>
+    <div id="map-sec">
+      <div id="chips"></div>
+      <div class="layerbar">
+        <div><p class="q" id="q">Loading…</p><p class="sub" id="sub"></p></div>
+        <div class="ctrls">
+          <div class="seg" id="variants" role="group" aria-label="Group shown"></div>
+          <div class="yearbox" id="yearbox">
+            <button class="icon" id="play" aria-label="Play through the years" title="Play through the years">▶</button>
+            <input type="range" id="year" aria-label="Year"><span class="yr" id="yr"></span>
+          </div>
+        </div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="explore">
+        <div class="card mapcard">
+          <div class="mapwrap">
+            <div class="zoom"><button class="icon" id="zin" aria-label="Zoom in">+</button><button class="icon" id="zout" aria-label="Zoom out">−</button><button class="icon" id="zreset" aria-label="Reset the map">⟲</button></div>
+            <div id="map" tabindex="-1" role="img" aria-label="World map of the selected measure"></div>
+          </div>
+          <div class="legend" id="legend"></div>
+          <p class="maphint" id="maphint">Hover a country for its figure, click it for its profile. Grey with dashed borders: disputed areas. Dots mark states too small to see.</p>
+        </div>
+        <aside class="card side" id="side" aria-label="Regions and countries"></aside>
+      </div>
+      <div class="about2" id="about"></div>
+    </div>
+    <div id="x-extra"></div>
+  </section>
+
+  <section class="sec" id="x-sources" aria-labelledby="xs-h">
+    <div class="sec-head"><span class="num">3</span><div><h2 id="xs-h">Sources</h2>
+      <p class="sec-lede" id="xs-lede"></p></div></div>
+    <div class="card" id="x-srcs"></div>
+    <div id="x-more"></div>
+  </section>
+</div>
 
   <section class="sec" id="how" aria-label="How this atlas was made">
     <button class="methods-toggle" id="how-btn" aria-expanded="false" aria-controls="methods"><span>How this atlas was made</span><span class="pm" aria-hidden="true">+</span></button>
@@ -280,8 +406,9 @@
         <button class="tab" role="tab" aria-selected="false" data-m="m3">Sources</button>
       </div>
       <div data-mp="m1">
-        <p>Each map layer comes from one published source, named on the layer with its year and terms of use. Figures taken from papers and reports were saved with their source files, and a script checked that every figure and its quotation appear in those files; figures read from images were checked by a second reader.</p>
+        <p>Each map comes from one published source, named under the map with its year and terms of use. Figures taken from papers and reports were saved with their source files, and a script checked that every figure and its quotation appear in those files; figures read from images were checked by a second reader.</p>
         <p>The atlas estimates nothing for a country its source leaves blank. Where a country has no figure for the year chosen, its latest earlier figure is shown, marked with its own year, if it is recent enough (within 1 to 10 years, depending on the layer). Regional panels show the median and range of the countries in each region. The only step the atlas models itself is the illustration in the work section, which applies the six EU countries’ sector rates to each region’s workforce and says so.</p>
+        <p>The explanations in each profile (what the exposure is, where people meet it, who is most exposed, how much and how risky, what lowers exposure) start from the texts of the Cancer Evidence Explorer (<span id="m-explorer"></span>). Before a sentence was shown here it was compared with the documents it cites, mostly chapters of the IARC Monographs: each fact had to be found in the text of a source. Sentences that said more than their source were reworded or taken out, and every reworded sentence was checked again by a reader who had not seen it before, until none stayed open. Sentences whose only source could not be opened were left out. The lists of cancers were compared with IARC’s list of classifications by cancer site, and the advice on lowering exposure with the same sources and the European Code Against Cancer. These checks were made with AI models and are not a peer review, which is one reason the atlas is still marked as a preview.</p>
         <p>How common an exposure is says little on its own about how many cancers it causes. A country where many people are exposed to a weak cause can have fewer cancers than a country where fewer people are exposed to a strong one, and the amount and duration of exposure matter too. The Cancer Evidence Explorer gives the evidence that each agent causes cancer.</p>
       </div>
       <div data-mp="m2" hidden>
@@ -310,6 +437,7 @@ const INK='#161713', PAPER='#F5F4F0', NODATA='#ECEBE5', DISPUTED='#D6D4CC';
 const RAMP=['#DCE2EB','#B9C6D8','#94A8C3','#6E87A9','#4A6389','#2A4068'];
 const RAMP_P=['#E3EDE6','#C2D8C9','#9CC0A8','#72A286','#4C8466','#2F5E45'];
 const HATCH='repeating-linear-gradient(135deg,#ECEBE5 0 3px,#C9C7BE 3px 4px)';
+/* Groups of map layers, used to order the figures in a country's profile. */
 const TABS=[['habits','Habits',['habits']],['home','Home and environment',['home','environment']],['infection','Infections',['infection']],
             ['work','Work',['work']],['medical','Medicines',['medical']],['regulation','Rules and use',['regulation']]];
 const NATURE={modelled:'modelled',survey:'reported','study-based':'study-based',policy:'policy'};
@@ -320,12 +448,20 @@ const TOUCH=matchMedia('(pointer:coarse)').matches;
 const NOHOVER=matchMedia('(hover: none)').matches;
 let HIGH=new Set();   // ILO sector groups where the EU survey found 55% or more of workers exposed (set when the data load)
 const SHORTG={A:'agriculture',B:'mining',C:'manufacturing',DE:'utilities and waste',F:'construction',G:'trade',HJ:'transport',I:'hotels and restaurants',K:'finance',LMN:'business services',O:'public administration',P:'education',Q:'health care',RSTU:'other services'};
+const START=['tobacco-smoking','alcoholic-drinks','outdoor-air-pollution','radon-gas','asbestos','high-risk-hpv'];
+const CODE_URL='https://epidetective.com/code-against-cancer/';
+const TITLE0=document.title;
 const incomeLabel=s=>String(s).replace('Lower middle','Lower-middle').replace('Upper middle','Upper-middle');
-const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const lowerFirst=s=>{ s=String(s||''); return /^[A-Z][a-z]/.test(s)? s[0].toLowerCase()+s.slice(1) : s; };
+const listAnd=a=> a.length>2? a.slice(0,-1).join(', ')+' and '+a[a.length-1] : a.join(' and ');
+const jump=(el,smooth)=>{ if(el) el.scrollIntoView({behavior:smooth?'smooth':'instant',block:'start'}); };
 
-const st={layer:'smoking',variant:null,year:null,country:null,tab:'habits',showAll:false};
-let IDX=null, GEO=null, REG=null, SECT=null, CARDS=null, AGENTS=null, MARKERS=[], BORDERS=[], map=null, trend=null, PROJ=null;
-const LAYERS={}, view={zoom:1,center:null};
+/* What the reader is looking at. view: 'home' or 'x' (one exposure). x: profile id. agent: which agent of the profile.
+   mi: which measure of the profile. layer, variant, year: the map shown. country: the country profile open, if any. */
+const st={view:'home',x:null,agent:0,mi:0,layer:null,variant:null,year:null,country:null,showAll:false,filter:'all'};
+let IDX=null, GEO=null, REG=null, SECT=null, CARDS=null, AGENTS=null, XP=null, MARKERS=[], BORDERS=[], map=null, trend=null, PROJ=null;
+const LAYERS={}, PROF={}, view={zoom:1,center:null};
 let MAP_ASPECT=2.27, MAPLAY={left:4,right:4,top:'middle'};
 
 const PSEUDO={
@@ -380,13 +516,22 @@ function vlabel(L,x){ return (L.variant_labels||{})[x]||VLABEL[x]||x; }
 function loadLayer(id){
   if(PSEUDO[id]) return Promise.resolve(PSEUDO[id]);
   if(LAYERS[id]) return Promise.resolve(LAYERS[id]);
-  return fetch('data/layers/'+id+'.json').then(r=>r.json()).then(L=>{ LAYERS[id]=L; return L; });
+  return fetch('data/layers/'+id+'.json').then(r=>r.json()).then(L=>{ if(L.kind==='consumption') blankNetExport(L); LAYERS[id]=L; return L; });
+}
+/* Asbestos use is worked out as production plus imports minus exports. In a year when a country exported more
+   than that, the result is below zero and says nothing about use. Such a year is kept as a blank (the source's
+   figure moves to the fifth place of the row, for the download), so that no older figure is carried over it. */
+function blankNetExport(L){
+  for(const iso in L.data) for(const v in L.data[iso]) L.data[iso][v]=L.data[iso][v].map(r=>(r[1]!=null&&r[1]<0)? [r[0],null,null,null,r[1]] : r);
 }
 function yearsOf(L){
   if(L.kind==='status'){ const end=L.id==='asbestos_ban'? Math.max(2025,...Object.values(REG.asbestos).map(a=>a.year||0)) : 2025;   /* a ban adopted after 2025 must still be reachable on the slider */
     return Array.from({length:end-1980+1},(_,i)=>1980+i); }
   return (L.years||[]).filter(y=>!(L.projected_from && y>=L.projected_from));
 }
+/* The year a layer opens on: its stated default, otherwise its latest year. */
+function defYear(L){ const ys=yearsOf(L); if(!ys.length) return null;
+  return (L.kind!=='status' && L.default_year && ys.includes(L.default_year)) ? L.default_year : ys[ys.length-1]; }
 /* How far back a country's latest figure may be carried when its source has no figure for the year chosen.
    Survey rounds of the pill come every five to ten years; WHO's hepatitis estimates have different reference
    years by country; vaccine coverage is reported with gaps; other series are annual or share the same years. */
@@ -402,7 +547,8 @@ function valueAt(L,iso,variant,year){
   const rows=((L.data||{})[iso]||{})[variant]; if(!rows||!rows.length) return null;
   if(L.single_year) return rows[rows.length-1];
   let best=null;
-  for(const r of rows){ if(r[0]<=year && r[1]!=null && (!L.projected_from||r[0]<L.projected_from)) best=r; }
+  for(const r of rows){ if(r[0]>year || (L.projected_from&&r[0]>=L.projected_from)) continue;
+    if(r[1]!=null) best=r; else if(r[4]!=null) best=null; }
   if(best && year-best[0] > maxAge(L)) return null;
   return best;
 }
@@ -441,124 +587,318 @@ function colorFor(L,v,cuts){
 function median(a){ const v=a.filter(x=>x!=null).sort((x,y)=>x-y); const n=v.length; return n? (n%2? v[(n-1)/2] : (v[n/2-1]+v[n/2])/2) : null; }
 function fb(x){ return fmt(x, Number.isInteger(x)?0:(Math.abs(x)<0.1?2:1)); }
 
-Promise.all(['data/index.json','geo/world.geojson','data/regulation.json','data/sectors.json','data/cards.json','data/agents.json']
-  .map(u=>fetch(u).then(r=>r.json()))).then(([idx,geo,reg,sect,cards,ag])=>{
+Promise.all(['data/index.json','geo/world.geojson','data/regulation.json','data/sectors.json','data/cards.json','data/agents.json','data/exposures.json']
+  .map(u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(u+': '+r.status); return r.json(); }))).then(([idx,geo,reg,sect,cards,ag,xp])=>{
   IDX=idx; GEO=geo; REG=reg; SECT=sect; CARDS=cards; AGENTS=ag; MARKERS=geo.markers||[]; BORDERS=geo.borders||[];
+  xp.profiles.forEach(p=>{ p.measures=p.measures||[]; PROF[p.id]=p; }); XP=xp;
   HIGH=new Set(Object.entries(sect.ilo.eu_rates).filter(([,v])=>v>=55).map(([g])=>g));
-  document.getElementById('built').textContent=new Date(idx.built+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const built=[idx.built,xp.built].filter(Boolean).sort().pop();
+  document.getElementById('built').textContent=new Date(built+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   echarts.registerMap('who-world',{type:'FeatureCollection',features:GEO.features});
   MAP_ASPECT=mapAspect();
-  readHash(); buildTabs(); initMap(); buildWork(); buildStories(); buildCards(); buildMethods(); buildSearch();
+  buildHome(); buildWork(); buildStories(); buildMethods(); buildSearch(); route(true);
   let t; addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(()=>{
-    try{ if(map && map.getDom().clientWidth){ MAPLAY=fitMapBox(); map.resize(); render(); } }catch(e){}
+    try{ if(map && st.view==='x' && map.getDom().clientWidth){ MAPLAY=fitMapBox(); map.resize(); render(); } }catch(e){}
     try{ if(trend && trend.getDom().clientWidth) trend.resize(); }catch(e){}
   },90); });
-}).catch(e=>{ console.error(e); document.getElementById('q').textContent='The map could not be loaded. Check your internet connection and reload the page.'; });
+}).catch(e=>{ console.error(e); const m='The atlas could not be loaded. Check your internet connection and reload the page.';
+  document.getElementById('browse-lede').textContent=m; document.getElementById('q').textContent=m; });
 
-function readHash(){
-  const h=new URLSearchParams(location.hash.slice(1));
-  if(h.get('layer') && layerMeta(h.get('layer'))) st.layer=h.get('layer');
-  if(h.get('v')) st.variant=h.get('v');
-  if(h.get('year')) st.year=+h.get('year');
-  if(h.get('c')) st.country=h.get('c').toUpperCase();
-  const g=layerMeta(st.layer).group; st.tab=(TABS.find(t=>t[2].includes(g))||TABS[0])[0];
+/* ---------- Addresses ----------
+   #x=<exposure>            the profile of one exposure
+   &a=<agent>               which agent of a profile that covers several
+   &layer=<id>&v=<variant>&year=<y>   the map shown, where it differs from the profile's first map and its default year
+   &c=<ISO3>                the country profile open on top
+   #browse, #countries, #work, #change, #how   places on the front page
+   Addresses of the earlier version (#layer=smoking&year=2020) open the profile that holds that map. */
+function parseHash(){
+  const raw=location.hash.slice(1), o={};
+  if(!raw) return o;
+  if(!raw.includes('=')){ o.anchor=raw; return o; }
+  const h=new URLSearchParams(raw);
+  for(const k of ['x','a','layer','v','year','c']){ const v=h.get(k); if(v) o[k]=v; }
+  return o;
 }
-function applyHash(){
-  const h=new URLSearchParams(location.hash.slice(1)); if(!h.has('layer')) return;   /* in-page anchors such as #work are not state */
-  if(playT){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; }
-  st.layer='smoking'; st.variant=null; st.year=null; st.country=null; st.showAll=false;
-  readHash();
-  setTab(st.tab); buildChips();
-  const c=st.country;
-  if(!c && document.getElementById('drawer').classList.contains('on')) closeCountry();
-  return render().then(()=>{ writeHash(); if(c) openCountry(c); });
+function profileOfMeasure(layer,variant){
+  let loose=null, any=null;
+  for(const p of XP.profiles) for(let i=0;i<p.measures.length;i++){ const m=p.measures[i]; if(m.layer!==layer) continue;
+    if(!any) any={p,i};
+    if(m.variant){ if(variant && m.variant===variant) return {p,i}; }
+    else if(!loose) loose={p,i};
+  }
+  return loose||any;
 }
-addEventListener('hashchange',()=>{ if(IDX) applyHash(); });
+let lastRouted=null, homeY=null;
+function route(first){
+  if(!first && location.hash===lastRouted) return;
+  lastRouted=location.hash;
+  const h=parseHash();
+  if(h.anchor==='nomap') h.anchor='browse';
+  let p=h.x? PROF[h.x] : null;
+  if(!p && h.x){ p=XP.profiles.find(q=>q.agents.includes(h.x))||null; if(p) h.a=h.x; }
+  if(!p && h.layer && layerMeta(h.layer)){ const hit=profileOfMeasure(h.layer,h.v); if(hit) p=hit.p; }
+  if(p) showProfile(p,h,first); else showHome(h,first);
+}
+addEventListener('hashchange',()=>{ if(XP) route(false); });
 function writeHash(){
-  const h=new URLSearchParams({layer:st.layer}); if(st.variant) h.set('v',st.variant); if(st.year) h.set('year',st.year); if(st.country) h.set('c',st.country);
-  history.replaceState(null,'','#'+h.toString());
+  let s='';
+  if(st.view==='x' && PROF[st.x]){
+    const p=PROF[st.x], h=new URLSearchParams({x:st.x}), m=p.measures[st.mi];
+    if(st.agent>0) h.set('a',p.agents[st.agent]);
+    if(m){
+      const L=LAYERS[m.layer]||layerMeta(m.layer), dy=L?defYear(L):null;
+      const v=(!m.variant && st.variant && L && L.variants && st.variant!==L.variants[0])? st.variant : null;
+      const y=(st.year && st.year!==dy)? st.year : null;
+      if(st.mi>0||v||y) h.set('layer',m.layer);
+      if(v) h.set('v',v);
+      if(y) h.set('year',y);
+    }
+    if(st.country) h.set('c',st.country);
+    s='#'+h.toString();
+  } else if(st.country) s='#c='+st.country;
+  else { const raw=location.hash.slice(1); s=(raw && !raw.includes('='))? '#'+raw : ''; }
+  if(s!==location.hash) history.replaceState(null,'',s||(location.pathname+location.search));
+  lastRouted=location.hash;
+}
+function go(hash){ if(location.hash===hash){ lastRouted=null; route(false); } else location.hash=hash; }
+function openMeasure(layer,variant){
+  const hit=profileOfMeasure(layer,variant); if(!hit) return;
+  const h=new URLSearchParams({x:hit.p.id,layer}); if(variant) h.set('v',variant);
+  go('#'+h.toString());
 }
 
-function layersInTab(tab){
-  const groups=TABS.find(t=>t[0]===tab)[2];
-  const list=IDX.layers.filter(l=>groups.includes(l.group));
-  if(tab==='regulation') return [PSEUDO.asbestos_ban, ...list, PSEUDO.hepb_intro, PSEUDO.hpv_intro];
-  return list;
+function showHome(h,first){
+  const was=st.view;
+  if(playT) stopPlay(true);
+  st.view='home'; st.x=null; st.layer=null; st.variant=null; st.year=null; st.agent=0; st.mi=0;
+  document.getElementById('view-x').hidden=true; document.getElementById('view-home').hidden=false;
+  document.title=TITLE0;
+  const iso=h.c&&h.c.toUpperCase(), open=document.getElementById('drawer').classList.contains('on');
+  if(iso&&IDX.countries[iso]){ if(!open||st.country!==iso) openCountry(iso); }
+  else if(open) closeCountry();
+  if(h.anchor==='how') openMethods(true);
+  const el=h.anchor? document.getElementById(h.anchor) : null;
+  const usable=el && (h.anchor==='how' || document.getElementById('view-home').contains(el));
+  if(was==='x' && homeY!=null && (!h.anchor||h.anchor==='browse')) scrollTo({top:homeY,behavior:'instant'});
+  else if(usable) jump(el);
+  else if(was==='x') scrollTo({top:0,behavior:'instant'});
+  homeY=null;
 }
-function buildTabs(){
-  const el=document.getElementById('tabs');
-  el.innerHTML=TABS.map(([id,label])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${id===st.tab}">${label}</button>`).join('');
-  el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ setTab(b.dataset.tab); selectLayer(layersInTab(st.tab)[0].id); });
-  buildChips();
+function showProfile(p,h,first){
+  const same=st.view==='x' && st.x===p.id;
+  if(playT) stopPlay(true);
+  st.view='x'; st.x=p.id; st.showAll=false;
+  st.agent=Math.max(0,p.agents.indexOf(h.a||''));
+  let mi=0;
+  if(h.layer){ const i=p.measures.findIndex(m=>m.layer===h.layer && (!m.variant||!h.v||m.variant===h.v)); if(i>=0) mi=i; }
+  const m=p.measures[mi]||null;
+  st.mi=mi; st.layer=m?m.layer:null; st.variant=m?(m.variant||h.v||null):null; st.year=(m&&h.year)?+h.year:null;
+  const iso=h.c?h.c.toUpperCase():null; st.country=(iso&&IDX.countries[iso])?iso:null;
+  document.getElementById('view-home').hidden=true; document.getElementById('view-x').hidden=false;
+  document.title=p.title+' — Carcinogen Exposure Atlas';
+  drawProfileHead(p); drawUnderstand(p); drawCommon(p); drawSources(p);
+  const toMap=!!(m && (h.layer||h.v||h.year));
+  if(!toMap && !same) scrollTo({top:0,behavior:'instant'});
+  if(!first && !same) document.getElementById('x-title').focus({preventScroll:true});
+  const open=document.getElementById('drawer').classList.contains('on');
+  const country=()=>{ if(st.country) openCountry(st.country); else if(open) closeCountry(); };
+  if(m){
+    ensureMap().then(ok=>ok?render():null).then(()=>{ writeHash(); country(); if(toMap) jump(document.getElementById('map-sec')); });
+  } else { writeHash(); country(); }
 }
-function setTab(tab){ st.tab=tab; document.querySelectorAll('#tabs .tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===tab)); }
-function buildChips(){
-  const el=document.getElementById('chips');
-  el.innerHTML=layersInTab(st.tab).map(l=>`<button class="chip" data-id="${l.id}" aria-pressed="${l.id===st.layer}">${esc(l.title)}</button>`).join('');
-  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>selectLayer(b.dataset.id));
-}
-function selectLayer(id,variant){
-  const g=layerMeta(id).group, tab=(TABS.find(t=>t[2].includes(g))||TABS[0])[0];
-  if(tab!==st.tab) setTab(tab);
-  st.layer=id; st.variant=variant||null; st.year=null; st.showAll=false; buildChips(); render(); writeHash();
+function curProfile(){ return PROF[st.x]||null; }
+function curMeasure(){ const p=curProfile(); return p? (p.measures[st.mi]||null) : null; }
+function curAgent(){ const p=curProfile(); return XP.agents[p.agents[st.agent]]; }
+function selectMeasure(i){
+  const p=curProfile(), m=p.measures[i]; if(!m) return;
+  if(playT) stopPlay(true);
+  st.mi=i; st.layer=m.layer; st.variant=m.variant||null; st.year=null; st.showAll=false;
+  buildMeasures(p); render().then(writeHash);
 }
 
-function initMap(){
-  const el=document.getElementById('map');
-  if(!el.clientWidth||!el.clientHeight){ setTimeout(initMap,120); return; }
-  if(map){ try{ echarts.dispose(map); }catch(e){} }
-  MAPLAY=fitMapBox();
-  map=echarts.init(el,null,{devicePixelRatio:Math.max(2,window.devicePixelRatio||1)});
-  map.on('click',p=>{ if(p.name && IDX.countries[p.name]) openCountry(p.name,document.getElementById('map')); });
-  map.on('georoam',()=>{ const g=(map.getOption().geo||[])[0]; if(g){ view.zoom=g.zoom||1; view.center=g.center||null; } });
-  render();
-  if(st.country) openCountry(st.country);
+/* ---------- The profile of one exposure ---------- */
+function groupBadge(a){ return `<span class="gb g${esc(String(a.group).toLowerCase())}">IARC Group ${esc(a.group)}</span>`; }
+function drawProfileHead(p){
+  const sec=XP.sections.find(s=>s.id===p.section)||{title:''}, a=curAgent();
+  document.getElementById('x-eyebrow').textContent='Exposure profile · '+sec.title;
+  document.getElementById('x-title').textContent=p.title;
+  document.getElementById('x-lede').textContent=a.summary;
+  document.getElementById('x-tags').innerHTML= p.agents.length>1
+    ? p.agents.map(s=>`<span>${groupBadge(XP.agents[s])} ${esc(XP.agents[s].name)}</span>`).join('')
+    : `${groupBadge(a)}<span>${esc((XP.groups[a.group]||{}).desc||'')}, in the classification of the International Agency for Research on Cancer (IARC)</span>`;
+}
+function drawUnderstand(p){
+  const a=curAgent(), multi=p.agents.length>1;
+  document.getElementById('xu-lede').textContent='What it is, where people meet it, which cancers it is linked to and what lowers exposure.';
+  const at=document.getElementById('x-agents');
+  at.hidden=!multi;
+  at.innerHTML= multi? `<p>This profile covers ${p.agents.length} agents that IARC evaluated separately. The text below is about:</p><div class="chips" role="group" aria-label="Agent described">`+
+    p.agents.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===st.agent}">${esc(XP.agents[s].name)}</button>`).join('')+`</div>` : '';
+  at.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ st.agent=+b.dataset.i; drawProfileHead(p); drawUnderstand(p); drawSources(p); writeHash();
+    const nb=document.querySelector('#x-agents .chip[aria-pressed="true"]'); if(nb) nb.focus({preventScroll:true}); });
+  const blk=(h,t,extra)=> (t||extra)? `<div class="card ub"><h3>${h}</h3>${t?`<p>${esc(t)}</p>`:''}${extra||''}</div>` : '';
+  const routes=(a.routes||[]).filter(r=>r!=='behaviour').map(r=>XP.routes[r]).filter(Boolean);
+  const routeLine=routes.length? `<p class="route">How it reaches the body: ${esc(listAnd(routes))}.</p>` : '';
+  const ev=XP.evidence, est=a.causes||[], sus=a.may_cause||[];
+  const clist=(k,list,cls)=> list.length? `<h4>${esc(ev[k].label)} <small>· ${esc(lowerFirst(ev[k].desc))}</small></h4><ul class="clist${cls}">${list.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>` : '';
+  const cancer=`<div class="card ub"><h3>Which cancers</h3><p class="verdict">${esc((XP.groups[a.group]||{}).desc||'')}</p>`+
+    (a.basis?`<p>${esc(a.basis)}</p>`:'')+clist('Sufficient',est,' est')+clist('Limited',sus,'')+
+    `<p class="links"><a href="${esc(a.url)}" target="_blank" rel="noopener">The evidence, cancer by cancer, in the Cancer Evidence Explorer</a>`+
+    ((a.eval&&a.eval.url)?` · <a href="${esc(a.eval.url)}" target="_blank" rel="noopener">IARC Monographs, Volume ${esc(a.eval.volume)}</a>`:'')+`</p></div>`;
+  const recs=(a.code||[]).filter(n=>XP.code&&XP.code[n]).map(n=>`<li><a href="${CODE_URL}#europe-${n}">Recommendation ${n}: ${esc(XP.code[n].title)}</a></li>`).join('');
+  const code=recs? `<p class="route">Related recommendations of the European Code Against Cancer (5th edition):</p><ul class="svy">${recs}</ul>` : '';
+  document.getElementById('x-body').innerHTML=
+    `<div>`+blk('What it is',a.what)+blk('Where people meet it',a.found_in,routeLine)+blk('Who is most exposed',a.who)+blk('Over time',a.changed)+`</div>`+
+    `<div>`+cancer+blk('How much, and how risky',a.dose)+blk('What lowers exposure',a.reduce,code)+`</div>`;
+}
+function storyBlock(c){
+  const stats=(c.stats||[]).length? `<dl class="sdl">`+c.stats.map(s=>`<dt>${esc(s.label)}</dt><dd>${esc(s.value)}<span class="s">${esc(s.source||'')}</span></dd>`).join('')+`</dl>` : '';
+  return `<div class="kicker">What changed</div><div class="card nomapbox"><h3>${esc(c.subtitle||c.title)}</h3><p class="sum">${esc(c.summary||'')}</p>${stats}${factList(c)}</div>`;
+}
+function surveyBlock(p){
+  const wes=SECT.surveys.find(s=>s.id==='wes'), aw=SECT.surveys.find(s=>s.id==='awes'); let out='';
+  const src=s=>`<span class="s">${esc((s.source.citation||'').split('. ').slice(0,2).join('. '))}${s.source.url?` · <a href="${esc(s.source.url)}" target="_blank" rel="noopener">source</a>`:''}</span>`;
+  for(const slug of p.agents){
+    const li=[];
+    if(wes){
+      const any=(wes.overall||[]).find(r=>r.agent===slug&&r.measure==='wes_share'), hi=(wes.overall||[]).find(r=>r.agent===slug&&r.measure==='wes_share_high');
+      const sec=(wes.sector_agent||[]).filter(r=>r.agent===slug).sort((x,y)=>y.value-x.value);
+      if(any||sec.length){
+        let t='<b>Six EU countries, 2022–2023</b> (Germany, Ireland, Spain, France, Hungary and Finland). ';
+        if(any) t+=`${fmt(any.value,1)}% of workers were probably exposed in their last working week`+(hi?`, ${fmt(hi.value,1)}% at a high level${/OEL/.test(hi.factor)?' (at or around the EU exposure limit)':''}`:'')+'. ';
+        if(sec.length) t+='Sectors the survey reports for this agent: '+sec.map(r=>`${esc(lowerFirst(r.label))} ${fmt(r.value,1)}%`).join('; ')+'. ';
+        li.push(t+src(wes));
+      }
+    }
+    if(aw){
+      const sec=(aw.sector_agent||[]).filter(r=>r.agent===slug).sort((x,y)=>y.value-x.value);
+      const nat=(aw.national||[]).filter(r=>r.agent===slug), pct=nat.find(r=>r.unit==='%'), num=nat.find(r=>r.unit==='number');
+      if(sec.length||pct||num){
+        let t='<b>Australia, 2011–2012</b>. ';
+        if(sec.length) t+='Share of the workers surveyed in each industry who were probably exposed in their current job: '+sec.map(r=>`${esc(lowerFirst(r.label.replace(/ industry$/i,'')))} ${fmt(r.value,0)}%`).join('; ')+'. ';
+        if(pct||num) t+='The study put the number of workers probably exposed at '+(num?'about '+fmt(num.value,0):'')+(pct&&num?', ':'')+(pct?fmt(pct.value,1)+'% of the workforce':'')+'. ';
+        li.push(t+src(aw));
+      }
+    }
+    if(li.length) out+=`<div class="card nomapbox">`+(p.agents.length>1?`<h3>${esc(XP.agents[slug].name)}</h3>`:'')+`<ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>`+
+      `<p class="note" style="margin:10px 0 0">Both were telephone surveys that judged exposure from the tasks each worker described. <a href="#work">More on carcinogens at work</a></p></div>`;
+  }
+  return out? `<div class="kicker">Measured in surveys of workers</div>`+out : '';
+}
+function drawCommon(p){
+  const has=p.measures.length>0, card=p.card? CARDS.cards.find(c=>c.id===p.card) : null, story=p.story? CARDS.stories.find(c=>c.id===p.story) : null;
+  const nExp=p.measures.filter(m=>m.role==='exposure').length;
+  document.getElementById('xc-lede').textContent=
+    (has&&nExp)? 'How many people are exposed, country by country. Each figure comes from one published source, named under the map.'
+    : has? 'The atlas has no country-by-country figure for this exposure itself. The maps show how far protection against it reaches.'
+    : card? 'The atlas has no source that covers enough countries for a world map. These are the figures it holds, each with its source.'
+    : 'The atlas has no source that covers enough countries for a world map. The figures below show how use changed.';
+  document.getElementById('x-nomap').innerHTML= card? `<div class="card nomapbox">${factList(card)}</div>` : '';
+  document.getElementById('map-sec').hidden=!has;
+  if(has) buildMeasures(p);
+  else for(const id of ['chips','q','sub','tiles','legend','side','about']) document.getElementById(id).innerHTML='';
+  document.getElementById('x-extra').innerHTML=surveyBlock(p)+(story?storyBlock(story):'');
+}
+function buildMeasures(p){
+  const el=document.getElementById('chips'), ms=p.measures;
+  if(ms.length<2){ el.innerHTML=''; el.hidden=true; return; }
+  el.hidden=false;
+  const grp=(role,label)=>{ const list=ms.map((m,i)=>[m,i]).filter(x=>x[0].role===role);
+    return list.length? `<div class="mgroup" role="group" aria-label="${label}"><span class="lab">${label}</span>`+list.map(([m,i])=>`<button class="chip" data-i="${i}" aria-pressed="${i===st.mi}">${esc(m.label)}</button>`).join('')+`</div>` : ''; };
+  el.innerHTML=grp('exposure','Exposure')+grp('protection','Protection');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ selectMeasure(+b.dataset.i); const nb=el.querySelector('.chip[aria-pressed="true"]'); if(nb) nb.focus({preventScroll:true}); });
+}
+function drawSources(p){
+  document.getElementById('xs-lede').textContent='Where the text and the figures on this page come from.';
+  let h=`<p class="src">The explanations are those of the <a href="${esc(XP.explorer.url)}" target="_blank" rel="noopener">Cancer Evidence Explorer</a>, shortened where a statement could not be found in a source that could be read. The cancers linked follow the IARC Monographs list of classifications by cancer site.</p>`;
+  for(const slug of p.agents){ const a=XP.agents[slug]; if(!(a.sources||[]).length) continue;
+    h+=`<h4 class="srch">${p.agents.length>1?esc(a.name)+': sources':'Sources of the explanations'}</h4><ul class="srclist">`+a.sources.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)}</li>`).join('')+`</ul>`; }
+  const seen=new Set(), ms=[];
+  for(const m of p.measures){ const L=layerMeta(m.layer), s=L?(L.source||REG.sources[L.id==='asbestos_ban'?'asbestos':'vaccine_intro']||{}):{}; if(!s.citation||seen.has(s.citation)) continue; seen.add(s.citation);
+    ms.push(`<li><b>${esc(m.label)}</b>: ${esc(s.citation)}${s.url?` <a href="${esc(s.url)}" target="_blank" rel="noopener">Link</a>`:''}</li>`); }
+  if(ms.length) h+=`<h4 class="srch">Sources of the maps</h4><ul class="srclist">${ms.join('')}</ul>`;
+  h+=`<p class="note" style="margin:12px 0 0"><a href="#how" data-how>How this atlas was made</a></p>`;
+  document.getElementById('x-srcs').innerHTML=h;
+  const sec=XP.sections.find(s=>s.id===p.section), sib=XP.profiles.filter(q=>q.section===p.section&&q.id!==p.id);
+  document.getElementById('x-more').innerHTML= sib.length? `<div class="kicker">More in “${esc(sec.title)}”</div><div class="more-x">`+sib.map(q=>`<a href="#x=${q.id}">${esc(q.title)}</a>`).join('')+`</div>` : '';
+}
+
+/* ---------- The map of one measure ---------- */
+function ensureMap(){
+  return new Promise(res=>{ let tries=0;
+    const tick=()=>{
+      if(st.view!=='x'||!st.layer) return res(false);
+      const el=document.getElementById('map');
+      if(!el.clientWidth){ if(++tries>50) return res(false); return setTimeout(tick,60); }
+      MAPLAY=fitMapBox();
+      if(!map){
+        map=echarts.init(el,null,{devicePixelRatio:Math.max(2,window.devicePixelRatio||1)});
+        map.on('click',q=>{ if(q.name && IDX.countries[q.name]) openCountry(q.name,document.getElementById('map')); });
+        map.on('georoam',()=>{ const g=(map.getOption().geo||[])[0]; if(g){ view.zoom=g.zoom||1; view.center=g.center||null; } });
+      } else { try{ map.resize(); }catch(e){} }
+      res(true);
+    };
+    tick(); });
 }
 document.getElementById('zin').onclick=()=>zoomBy(1.7);
 document.getElementById('zout').onclick=()=>zoomBy(1/1.7);
 document.getElementById('zreset').onclick=()=>{ view.zoom=1; view.center=null; render(); };
 function zoomBy(f){ view.zoom=Math.max(1,Math.min(14,view.zoom*f)); if(view.zoom===1) view.center=null; try{ map.setOption({geo:[{zoom:view.zoom,roam:roamMode()}]}); }catch(e){} }
 let playT=null;
-function stopPlay(){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; writeHash(); }
+function stopPlay(quiet){ clearInterval(playT); playT=null; document.getElementById('play').textContent='▶'; if(!quiet) writeHash(); }
 document.getElementById('play').onclick=()=>{
   if(playT){ stopPlay(); return; }
-  const L=LAYERS[st.layer]||layerMeta(st.layer), ys=yearsOf(L); if(ys.length<2) return;
+  const L=LAYERS[st.layer]||layerMeta(st.layer); if(!L) return; const ys=yearsOf(L); if(ys.length<2) return;
   let i=ys.indexOf(st.year); if(i<0||i>=ys.length-1) i=-1;
   document.getElementById('play').textContent='❚❚';
   playT=setInterval(()=>{ i++; if(i>=ys.length){ stopPlay(); return; } st.year=ys[i]; render(); },700);
 };
-document.getElementById('year').oninput=e=>{ const L=LAYERS[st.layer]||layerMeta(st.layer); st.year=yearsOf(L)[+e.target.value]; render(); writeHash(); };
+document.getElementById('year').oninput=e=>{ const L=LAYERS[st.layer]||layerMeta(st.layer); if(!L) return; st.year=yearsOf(L)[+e.target.value]; render(); writeHash(); };
 
+let renderSeq=0, mapRetry=0;
 function render(){
-  return loadLayer(st.layer).then(L=>{
+  if(st.view!=='x'||!st.layer) return Promise.resolve();
+  const id=st.layer, seq=++renderSeq;
+  return loadLayer(id).then(L=>{
+    if(seq!==renderSeq||st.view!=='x'||st.layer!==id) return;
+    const m=curMeasure();
+    if(m&&m.variant) st.variant=m.variant;
     if(!st.variant || !L.variants.includes(st.variant)) st.variant=L.variants[0];
     const ys=yearsOf(L);
-    if(!st.year || !ys.includes(st.year)) st.year = L.kind==='status' ? ys[ys.length-1] : (L.default_year && ys.includes(L.default_year) ? L.default_year : ys[ys.length-1]);
+    if(!st.year || !ys.includes(st.year)) st.year=defYear(L);
     const rows=mapRows(L);
-    drawHeader(L, ys); drawMap(L, rows); drawSide(L, rows); drawAbout(L);
+    drawHeader(L, ys, m); drawTiles(L, rows); if(map) drawMap(L, rows); drawSide(L, rows); drawAbout(L);
     if(st.country && document.getElementById('drawer').classList.contains('on')) drawTrend(L, st.country);
   });
 }
-function shortSource(s){ const c=(s.citation||'').split(/\.\s/)[0]; return c.length>80? c.slice(0,78)+'…' : c; }
+function shortSource(s){
+  const t=s.citation||''; let end=t.length;   /* first sentence; the full stop of an initial, as in U.S., does not end it */
+  for(let i=1;i<t.length-1;i++) if(t[i]==='.'&&/\s/.test(t[i+1])&&!(/[A-Z]/.test(t[i-1])&&(i<2||/[^A-Za-z]/.test(t[i-2])))){ end=i; break; }
+  let c=t.slice(0,end);
+  const au=c.match(/^([A-Z][\w’'-]+ [A-Z]{1,3}), [A-Z][\w’'-]+ [A-Z]{1,3},/); if(au) return au[1]+' et al.';   /* a list of authors: the first is enough here */
+  if(c.length>80){ const par=c.indexOf(' ('); c= (par>=20&&par<=80)? c.slice(0,par) : c.slice(0,c.lastIndexOf(' ',78))+'…'; }
+  return c;
+}
 function srcOf(L){ return L.source||REG.sources[L.id==='asbestos_ban'?'asbestos':'vaccine_intro']||{}; }
-function drawHeader(L, ys){
-  document.getElementById('q').textContent=L.question;
+function drawHeader(L, ys, m){
+  const fixed=!!(m&&m.variant);
+  document.getElementById('q').textContent=(L.id==='gbd_occ'&&fixed)? 'How widespread is exposure to '+lowerFirst(vlabel(L,st.variant))+' at work?' : L.question;
   const badge=`<span class="badge ${L.nature==='study-based'?'study':L.nature==='policy'?'policy':''}">${NATURE[L.nature]||L.nature}</span>`;
   const yrTxt = L.single_year ? 'latest survey per country' : (L.kind==='status' ? 'as of '+st.year : String(st.year));
-  document.getElementById('sub').innerHTML=badge+esc(L.metric)+' · <b>'+esc(yrTxt)+'</b> · '+esc(shortSource(srcOf(L)));
-  const v=document.getElementById('variants');
-  if(L.variants.length>4){
-    v.innerHTML=`<select aria-label="Agent">${L.variants.map(x=>`<option value="${x}"${x===st.variant?' selected':''}>${esc(vlabel(L,x))}</option>`).join('')}</select>`;
+  document.getElementById('sub').innerHTML=badge+esc(L.metric)+' · <b>'+esc(yrTxt)+'</b> · '+esc(shortSource(srcOf(L)))+((m&&m.note)?'<br>'+esc(m.note):'');
+  const v=document.getElementById('variants'), show=!fixed && L.variants.length>1;
+  if(show && L.variants.length>4){
+    v.innerHTML=`<select aria-label="Group shown">${L.variants.map(x=>`<option value="${x}"${x===st.variant?' selected':''}>${esc(vlabel(L,x))}</option>`).join('')}</select>`;
     v.style.border='0'; v.style.background='none'; v.querySelector('select').onchange=e=>{ st.variant=e.target.value; render(); writeHash(); };
   } else {
     v.style.border=''; v.style.background='';
-    v.innerHTML = L.variants.length>1 ? L.variants.map(x=>`<button data-v="${x}" aria-pressed="${x===st.variant}">${esc(vlabel(L,x))}</button>`).join('') : '';
+    v.innerHTML = show ? L.variants.map(x=>`<button data-v="${x}" aria-pressed="${x===st.variant}">${esc(vlabel(L,x))}</button>`).join('') : '';
     v.querySelectorAll('button').forEach(b=>b.onclick=()=>{ st.variant=b.dataset.v; render(); writeHash(); });
   }
-  v.style.display = L.variants.length>1 ? '' : 'none';
+  v.hidden=!show;
   const yb=document.getElementById('yearbox'), sl=document.getElementById('year');
-  if(L.single_year || ys.length<2){ yb.style.display='none'; }
-  else { yb.style.display=''; sl.min=0; sl.max=ys.length-1; sl.step=1; sl.value=Math.max(0,ys.indexOf(st.year)); document.getElementById('yr').textContent=st.year; }
+  if(L.single_year || ys.length<2){ yb.hidden=true; }
+  else { yb.hidden=false; sl.min=0; sl.max=ys.length-1; sl.step=1; sl.value=Math.max(0,ys.indexOf(st.year)); document.getElementById('yr').textContent=st.year; }
 }
 function mapRows(L){
   const out={};
@@ -567,6 +907,31 @@ function mapRows(L){
     const r=valueAt(L,iso,st.variant,st.year); if(r) out[iso]={row:r};
   }
   return out;
+}
+/* The figure the source itself gives for the world, if it gives one. */
+function worldRow(L){
+  if(L.global_values){ const g=(L.global_values[st.variant]||[]).filter(r=>r[0]<=st.year).pop(); if(g) return g; }
+  if(L.source_regions){ const gk=Object.keys(L.source_regions).find(k=>/global|world/i.test(k)); if(gk){ const g=(L.source_regions[gk][st.variant]||[]).filter(r=>r[0]<=st.year).pop(); if(g) return g; } }
+  return null;
+}
+/* Headline figures above the map: the world (where the source gives it), the median country, the highest and the lowest. */
+function drawTiles(L, rows){
+  const el=document.getElementById('tiles');
+  if(L.kind==='status'){ el.hidden=true; el.innerHTML=''; return; }
+  const list=Object.entries(rows).map(([iso,o])=>[iso,o.row[1],o.row[0]]).filter(r=>r[1]!=null);
+  if(!list.length){ el.hidden=true; el.innerHTML=''; return; }
+  const d=dec(L), sev=L.kind==='index', val=v=>esc(unitTxt(L,v,d))+(sev?' <small>SEV</small>':''), yr=y=>(!L.single_year&&y!==st.year)?' ('+y+')':'';
+  const tile=(k,n,s)=>`<div class="tile"><div class="k">${k}</div><div class="n">${n}</div><div class="s">${s}</div></div>`;
+  const who=(v)=>{ const same=list.filter(r=>r[1]===v).sort((a,b)=>cname(a[0]).localeCompare(cname(b[0])));
+    return `<button class="linkbtn" data-iso="${same[0][0]}">${esc(cname(same[0][0]))}</button>${yr(same[0][2])}`+(same.length>1?` and ${same.length-1} more`:''); };
+  const vals=list.map(r=>r[1]), mx=Math.max(...vals), mn=Math.min(...vals), w=worldRow(L);
+  let h='';
+  if(w) h+=tile('World',val(w[1]),(w[0]!==st.year?'in '+w[0]+', ':'')+'estimate of the source'+(w[2]!=null&&w[3]!=null?` (${fmt(w[2],d)} to ${fmt(w[3],d)})`:''));
+  h+=tile('Median country',val(median(vals)),`half of the ${list.length} countries with a figure lie above, half below`);
+  h+=tile('Highest',val(mx),who(mx));
+  h+=tile('Lowest',val(mn),who(mn));
+  el.innerHTML=h; el.hidden=false; el.classList.toggle('three',!w);
+  el.querySelectorAll('[data-iso]').forEach(b=>b.onclick=e=>openCountry(b.dataset.iso,e.currentTarget));
 }
 function legendHTML(L,cuts){
   if(L.kind==='status')
@@ -588,6 +953,7 @@ function drawMap(L, rows){
     colorOf=iso=>rows[iso]? colorFor(L,rows[iso].row[1],cuts) : null;
   }
   document.getElementById('legend').innerHTML=legendHTML(L,cuts);
+  document.getElementById('map').setAttribute('aria-label','Map: '+document.getElementById('q').textContent+' The same figures are listed beside the map.');
   const tip=p=>{
     const iso=p.name, c=IDX.countries[iso];
     if(!c){ const f=GEO.features.find(x=>x.properties.iso3===iso); return f&&f.properties.disputed? esc(f.properties.name)+'<br><span style="color:#B9BDB2">disputed area</span>' : ''; }
@@ -618,7 +984,10 @@ function drawMap(L, rows){
        data:MARKERS.filter(m=>rows[m.iso3]).map(m=>({name:m.iso3,value:[m.lon,m.lat],itemStyle:{color:colorOf(m.iso3)}}))},
     ],
   };
-  try{ map.setOption(opt,true); }catch(e){ console.warn('map render failed; rebuilding',e); setTimeout(initMap,150); }
+  try{ map.setOption(opt,true); mapRetry=0; }
+  catch(e){ console.warn('map render failed; rebuilding',e);
+    try{ echarts.dispose(map); }catch(e2){} map=null;
+    if(mapRetry++<2) setTimeout(()=>ensureMap().then(ok=>{ if(ok) render(); }),150); }
 }
 
 function regionStats(L, rows){
@@ -633,12 +1002,11 @@ function drawSide(L, rows){
     if(L.source_regions){
       const latestRow=v=>(v[st.variant]||[]).filter(x=>x[0]<=st.year).pop();
       regs=Object.entries(L.source_regions).map(([k,v])=>{ const code=SRCREG[(k.match(/\(([A-Z]+)\)/)||[])[1]||k]; const r=latestRow(v); return r&&code? {w:code,med:r[1],min:r[2]??r[1],max:r[3]??r[1],n:null} : null; }).filter(Boolean);
-      const gk=Object.keys(L.source_regions).find(k=>/global|world/i.test(k)), g=gk&&latestRow(L.source_regions[gk]);
-      note=(g?`World: ${unitTxt(L,g[1],dec(L))}${g[2]!=null?` (${fmt(g[2],dec(L))} to ${fmt(g[3],dec(L))})`:''}. `:'')+'Regional estimates published by the source, with their uncertainty range.';
+      note='Regional estimates published by the source, with their uncertainty range.';
     } else { regs=regionStats(L, rows); note='Black mark: median country. Blue line: range.'; }
     regs.sort((a,b)=>b.med-a.med);
     const mx=Math.max(...regs.map(r=>r.max),1e-9);
-    h+=`<h4>WHO regions, highest first · ${st.year}</h4>`;
+    h+=`<h4>WHO regions, highest first · ${L.single_year?'latest survey':st.year}</h4>`;
     h+= regs.length? regs.map((r,i)=>`<div class="reg" title="${r.n?`median ${fmt(r.med,dec(L))}, range ${fmt(r.min,dec(L))} to ${fmt(r.max,dec(L))}, ${r.n} countries`:`estimate ${fmt(r.med,dec(L))}, uncertainty ${fmt(r.min,dec(L))} to ${fmt(r.max,dec(L))}`}"><span class="rk">${i+1}</span><span>${REGNAME[r.w]}</span><span class="bar"><span class="rng" style="left:${100*r.min/mx}%;width:${Math.max(.8,100*(r.max-r.min)/mx)}%"></span><span class="med" style="left:calc(${100*r.med/mx}% - 1px)"></span></span><span class="v">${unitTxt(L,r.med,dec(L))}</span></div>`).join('')
       +`<p class="note" style="margin:6px 0 0">${note}</p>` : `<p class="note">Too few countries with a figure to compare regions.</p>`;
     const ranked=Object.entries(rows).map(([iso,o])=>[iso,o.row]).sort((a,b)=>b[1][1]-a[1][1]);
@@ -662,26 +1030,23 @@ function drawSide(L, rows){
   const b=document.getElementById('allbtn'); if(b) b.onclick=()=>{ st.showAll=!st.showAll; render(); };
 }
 function drawAbout(L){
-  const shown=(L.variant_agents&&L.variant_agents[st.variant])||L.agents||[];
-  let world='';
-  if(L.global_values){ const g=((L.global_values[st.variant]||[]).filter(r=>r[0]<=st.year).pop()); if(g) world=`<p class="src"><b>World</b>: ${esc(unitTxt(L,g[1],dec(L)))} in ${g[0]}${g[2]!=null?` (${fmt(g[2],dec(L))} to ${fmt(g[3],dec(L))})`:''}, GBD estimate</p>`; }
-  const s=srcOf(L);
+  const s=srcOf(L), w=L.kind!=='status'?worldRow(L):null;
+  const sevNote=L.kind==='index'? `<p class="src">SEV: the summary exposure value of the Global Burden of Disease study, from 0 (nobody exposed at a level that adds risk) to 100 (everyone exposed at the level of highest risk).</p>` : '';
   document.getElementById('about').innerHTML=
-    `<div class="card"><h4>The agent${shown.length>1?'s':''} behind this layer</h4><div class="agents">`+shown.filter(a=>AGENTS[a]).map(a=>`<a href="${AGENTS[a].url}" target="_blank" rel="noopener" title="Open in the Cancer Evidence Explorer"><b>${esc(AGENTS[a].group)}</b>${esc(AGENTS[a].name)}</a>`).join('')+`</div>`+
-    `<p class="note" style="margin:4px 0 0">IARC Group 1: causes cancer in humans. Group 2A: probably causes cancer in humans. Each link opens the Cancer Evidence Explorer.</p></div>`+
     `<div class="card"><h4>Read with care</h4><ul class="cav">`+(L.caveats||[]).map(c=>`<li>${esc(c)}</li>`).join('')+`</ul></div>`+
-    `<div class="card"><h4>Source</h4>${world}<p class="src">${esc(s.citation||'')}${s.url?` <a href="${esc(s.url)}" target="_blank" rel="noopener">Link</a>`:''}</p>`+
+    `<div class="card"><h4>Source</h4>`+(w?`<p class="src"><b>World</b>: ${esc(unitTxt(L,w[1],dec(L)))}${L.kind==='index'?' SEV':''} in ${w[0]}${w[2]!=null&&w[3]!=null?` (${fmt(w[2],dec(L))} to ${fmt(w[3],dec(L))})`:''}, estimate of the source</p>`:'')+sevNote+
+    `<p class="src">${esc(s.citation||'')}${s.url?` <a href="${esc(s.url)}" target="_blank" rel="noopener">Link</a>`:''}</p>`+
     (L.method?`<p class="src">Method: ${esc(L.method.citation)} <a href="${esc(L.method.url)}" target="_blank" rel="noopener">Link</a></p>`:'')+
     `<p class="note" style="margin:0 0 8px">${s.licence?'Terms: '+esc(s.licence)+'. ':''}${s.retrieved?'Retrieved '+esc(s.retrieved)+'.':''}</p>`+
-    (L.kind!=='status'?`<button class="linkbtn" id="dl">Download this layer (CSV)</button>`:'')+`</div>`;
+    (L.kind!=='status'?`<button class="linkbtn" id="dl">Download these figures (CSV)</button>`:'')+`</div>`;
   const dl=document.getElementById('dl'); if(dl) dl.onclick=()=>downloadCSV(L);
 }
 function downloadCSV(L){
   const lines=['iso3,country,variant,year,value,low,high,unit'];
-  for(const iso in L.data) for(const v in L.data[iso]) for(const r of L.data[iso][v]) lines.push([iso,'"'+cname(iso).replace(/"/g,'""')+'"',v,r[0],r[1]??'',r[2]??'',r[3]??'',varUnit(L,v)].join(','));
+  for(const iso in L.data) for(const v in L.data[iso]) for(const r of L.data[iso][v]) lines.push([iso,'"'+cname(iso).replace(/"/g,'""')+'"',v,r[0],r[1]??r[4]??'',r[2]??'',r[3]??'',varUnit(L,v)].join(','));
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download='exposure-atlas-'+L.id+'.csv'; a.click();
 }
-
+/* ---------- The profile of one country (opens on top of either view) ---------- */
 document.getElementById('veil').onclick=closeCountry;
 addEventListener('keydown',e=>{
   if(e.key==='Escape') closeCountry();
@@ -696,8 +1061,8 @@ let opener=null, openerIso=null, pendingOpener=null;
 function closeCountry(){
   const d=document.getElementById('drawer'), was=d.classList.contains('on');
   d.classList.remove('on'); d.setAttribute('aria-hidden','true'); d.removeAttribute('role'); d.removeAttribute('aria-modal'); d.removeAttribute('aria-labelledby');
-  document.getElementById('veil').classList.remove('on'); st.country=null; writeHash();
-  if(was){ let o=opener; if(o && !o.isConnected && openerIso) o=document.querySelector('#side [data-iso="'+openerIso+'"] button'); if(o && o.isConnected) o.focus({preventScroll:true}); }
+  document.getElementById('veil').classList.remove('on'); st.country=null; if(XP) writeHash();
+  if(was){ let o=opener; if(o && !o.isConnected && openerIso) o=document.querySelector('#side [data-iso="'+openerIso+'"] button'); if(o && o.isConnected && o.offsetParent!==null) o.focus({preventScroll:true}); }
   opener=null; openerIso=null;
 }
 function openCountry(iso,from){
@@ -705,25 +1070,26 @@ function openCountry(iso,from){
   const dr=document.getElementById('drawer');
   if(!dr.classList.contains('on')){
     const ae=document.activeElement;
-    opener= from || pendingOpener || (ae && ae!==document.body && !dr.contains(ae) ? ae : document.getElementById('map')); openerIso=iso;
+    opener= from || pendingOpener || (ae && ae!==document.body && !dr.contains(ae) ? ae : null); openerIso=iso;
   }
   st.country=iso; writeHash();
   const c=IDX.countries[iso], g=SECT.ilo.groups_of[iso]||{}; const el=document.getElementById('drawer-in');
   el.innerHTML=`<button class="icon close" aria-label="Close" id="dclose">✕</button><div class="eyebrow">${esc(REGNAME[c.who]||'')}${g.income?' · '+esc(incomeLabel(g.income)):''}</div><h2 id="dtitle" tabindex="-1">${esc(c.name)}</h2>
-    <h3 style="margin-top:14px" id="tr-title"></h3><div id="trend"></div><div id="dx"><p class="note">Loading all layers…</p></div>`;
+    <h3 style="margin-top:14px" id="tr-title"></h3><div id="trend"></div><div id="dx"><p class="note">Loading the figures…</p></div>`;
   dr.classList.add('on'); dr.removeAttribute('aria-hidden'); dr.setAttribute('role','dialog'); dr.setAttribute('aria-modal','true'); dr.setAttribute('aria-labelledby','dtitle'); dr.removeAttribute('aria-label');
   document.getElementById('veil').classList.add('on');
   document.getElementById('dclose').onclick=closeCountry;
   document.getElementById('dtitle').focus({preventScroll:true}); dr.scrollTop=0;
   if(trend){ try{ echarts.dispose(trend); }catch(e){} trend=null; }
-  loadLayer(st.layer).then(L=>drawTrend(L,iso));
-  Promise.all(IDX.layers.map(l=>loadLayer(l.id))).then(()=>drawProfile(iso));
+  if(st.view==='x' && st.layer) loadLayer(st.layer).then(L=>{ if(st.country===iso) drawTrend(L,iso); });
+  else drawTrend(null,iso);
+  Promise.all(IDX.layers.map(l=>loadLayer(l.id))).then(()=>{ if(st.country===iso) drawCountry(iso); });
 }
 function drawTrend(L,iso){
   const t=document.getElementById('tr-title'); if(!t) return;
   const el=document.getElementById('trend');
-  const rows=((L.data||{})[iso]||{})[st.variant]||[];
-  if(L.kind==='status' || L.single_year || rows.length<2){ t.textContent=''; el.style.display='none'; return; }
+  const rows=L? (((L.data||{})[iso]||{})[st.variant]||[]) : [];
+  if(!L || L.kind==='status' || L.single_year || rows.length<2){ t.textContent=''; el.style.display='none'; return; }
   el.style.display=''; t.textContent=L.title+(L.variants.length>4?': '+vlabel(L,st.variant):'')+' over time';
   if(!trend) trend=echarts.init(el,null,{devicePixelRatio:Math.max(2,window.devicePixelRatio||1)});
   const pf=L.projected_from||9999;
@@ -740,11 +1106,11 @@ function drawTrend(L,iso){
             {name:'Projection',type:'line',data:proj.length>1?proj:[],lineStyle:{type:'dashed',color:INK},itemStyle:{color:INK},symbolSize:3},
             {name:'Median of the region',type:'line',data:reg,symbol:'none',lineStyle:{color:'#94A8C3',width:2}}]},true);
 }
-function latest(L,iso,variant){ const rows=((L.data||{})[iso]||{})[variant||L.variants[0]]||[]; const ok=rows.filter(r=>r[1]!=null&&!(L.projected_from&&r[0]>=L.projected_from)); return ok.pop()||null; }
-function drawProfile(iso){
+function latest(L,iso,variant){ const rows=((L.data||{})[iso]||{})[variant||L.variants[0]]||[]; const ok=rows.filter(r=>(r[1]!=null||r[4]!=null)&&!(L.projected_from&&r[0]>=L.projected_from)); const last=ok.pop(); return (last&&last[1]!=null)? last : null; }
+function drawCountry(iso){
   const c=IDX.countries[iso]; let h='', anyIndex=false;
   const SEVNOTE=`<p class="note" style="margin:10px 0 0">SEV: the Global Burden of Disease summary exposure value, from 0 (nobody exposed) to 100 (everyone exposed at the level of highest risk).</p>`;
-  const TL=LAYERS[st.layer], trendSev=!!(TL && TL.kind==='index' && !TL.single_year && (((TL.data||{})[iso]||{})[st.variant]||[]).length>=2);
+  const TL=(st.view==='x'&&st.layer)?LAYERS[st.layer]:null, trendSev=!!(TL && TL.kind==='index' && !TL.single_year && (((TL.data||{})[iso]||{})[st.variant]||[]).length>=2);
   for(const [tab,label,groups] of TABS){
     const ls=IDX.layers.filter(l=>groups.includes(l.group)); if(!ls.length) continue;
     let part='';
@@ -756,7 +1122,7 @@ function drawProfile(iso){
         const md=vals.length>=3? median(vals) : null;
         const cmp= md!=null? `median in ${esc(REGNAME[c.who]||'the region')} in ${r[0]}: ${unitTxt(L,md,dec(L,v),v)}${L.kind==='index'?' SEV':''} (${vals.length} countries)` : '';
         const sev=L.kind==='index'?' SEV':''; let sevNote=''; if(sev&&!anyIndex&&!trendSev){ sevNote=SEVNOTE; } if(sev) anyIndex=true;
-        part+=sevNote+`<div class="xrow"><span>${esc(name)} <button class="linkbtn" data-layer="${L.id}" data-v="${v}" style="font-size:11.5px">map</button></span><span class="v">${unitTxt(L,r[1],dec(L,v),v)}${sev} · ${r[0]}</span>${cmp?`<span class="cmp">${cmp}</span>`:''}</div>`; }
+        part+=sevNote+`<div class="xrow"><span>${esc(name)} <button class="linkbtn" data-layer="${L.id}" data-v="${v}" style="font-size:11.5px" aria-label="Map and explanation: ${esc(name)}">map</button></span><span class="v">${unitTxt(L,r[1],dec(L,v),v)}${sev} · ${r[0]}</span>${cmp?`<span class="cmp">${cmp}</span>`:''}</div>`; }
     }
     if(part) h+=`<div class="xgroup">${label}</div>`+part;
   }
@@ -771,8 +1137,7 @@ function drawProfile(iso){
   if(e){ h+=`<div class="xgroup">Work · employment by sector, ${SECT.ilo.year}</div>`+empBars(e)+`<p class="note">Dark bars: sectors where the six-country EU survey found 55% or more of workers exposed to at least one carcinogen. <a href="#work" id="towork">More on work</a></p>`; }
   const el=document.getElementById('dx'); if(!el) return;
   el.innerHTML=h;
-  el.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{ closeCountry(); selectLayer(b.dataset.layer,b.dataset.v); document.getElementById('map-sec').scrollIntoView(); });
-  const tw=document.getElementById('towork'); if(tw) tw.onclick=()=>closeCountry();
+  el.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{ const l=b.dataset.layer, x=b.dataset.v; closeCountry(); openMeasure(l,x); });
 }
 function empBars(e){
   const rows=SECT.ilo.groups.map(g=>[g,e.share[g]]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]);
@@ -780,18 +1145,19 @@ function empBars(e){
   return rows.map(([g,v])=>`<div class="empbar${HIGH.has(g)?' hi':''}"><span>${esc(SECT.ilo.labels[g])}</span><span class="b"><span style="width:${100*v/mx}%"></span></span><span class="v">${fmt(v,1)}%</span></div>`).join('');
 }
 
+/* ---------- Front page: work ---------- */
 function buildWork(){
   const wes=SECT.surveys.find(s=>s.id==='wes'), aw=SECT.surveys.find(s=>s.id==='awes');
   Promise.all([loadLayer('uv_work'),loadLayer('gbd_occ')]).then(([uv,occ])=>{
     const g=(uv.source_regions||{}); const gk=Object.keys(g).find(k=>/global|world/i.test(k));
     const uvw=gk? (g[gk].both||[]).filter(r=>r[0]===2019).pop() : null;
     const ord=occ.variants.map(k=>[k,((occ.global_values||{})[k]||[]).filter(r=>r[0]<=2023).pop()]).filter(x=>x[1]).sort((a,b)=>b[1][1]-a[1][1]).slice(0,4);
+    const link=k=>{ const hit=profileOfMeasure('gbd_occ',k); return hit? `#x=${hit.p.id}&layer=gbd_occ&v=${k}` : '#browse'; };
     document.getElementById('workfacts').innerHTML=
-      `<div class="card"><div class="fact">1.6 billion<small>people worked in the sun in 2019, ${uvw?fmt(uvw[1],1)+'%':'28.4%'} of the population aged 15 and over: WHO/ILO estimate. <a href="#map-sec" data-goto="uv_work">See the map</a></small></div></div>`+
+      `<div class="card"><div class="fact">1.6 billion<small>people worked in the sun in 2019, ${uvw?fmt(uvw[1],1)+'%':'28.4%'} of the population aged 15 and over: WHO/ILO estimate. <a href="#x=sunlight&layer=uv_work">Sunlight: profile and map</a></small></div></div>`+
       `<div class="card"><div class="fact">${wes&&wes.headline?fmt(wes.headline,1)+'%':'–'}<small>of workers in six EU countries were probably exposed to at least one of 24 cancer risk factors in their last working week (survey by the European Agency for Safety and Health at Work, EU-OSHA, 2022–2023).</small></div></div>`+
       `<div class="card"><div class="fact" style="font-size:22px">Ever exposed at work, worldwide</div><small class="note" style="display:block;margin-top:6px;font-size:13px;color:var(--ink-soft)">GBD 2023 summary exposure values, 0 to 100, for the four agents with the highest values: `+
-        ord.map(([k,r])=>`${esc(vlabel(occ,k))} ${fmt(r[1],1)}`).join(' · ')+`. <a href="#map-sec" data-goto="gbd_occ">See the map</a></small></div>`;
-    document.querySelectorAll('[data-goto]').forEach(a=>a.onclick=e=>{ e.preventDefault(); selectLayer(a.dataset.goto); document.getElementById('map-sec').scrollIntoView(); });
+        ord.map(([k,r])=>`<a href="${link(k)}">${esc(vlabel(occ,k))}</a> ${fmt(r[1],1)}`).join(' · ')+`. Each name opens the profile and its map.</small></div>`;
   });
   if(wes){
     document.getElementById('wes-where').innerHTML=`<span class="where">Measured in six EU countries only: Germany, Ireland, Spain, France, Hungary, Finland · 2022–2023</span>`;
@@ -810,8 +1176,9 @@ function buildWork(){
     const keys=[...new Set(aw.sector_agent.map(keyOf))];
     const summary=keys.filter(k=>/at least one/i.test(nameOf[k]));
     const order=summary.concat(keys.filter(k=>!summary.includes(k)).map(k=>[k,Math.max(...inds.map(i=>cell(i,k)||0))]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,12));
+    const prof=k=>XP.profiles.find(p=>p.agents.includes(k));
     document.getElementById('awesmx').innerHTML=`<div style="overflow-x:auto"><table class="mx"><thead><tr><th>Carcinogen</th>${inds.map(i=>`<th>${esc(i.replace(/ industry$/i,''))}</th>`).join('')}</tr></thead><tbody>`+
-      order.map(f=>`<tr${summary.includes(f)?' style="font-weight:600"':''}><td>${esc(nameOf[f])}</td>${inds.map(i=>{ const v=cell(i,f); return `<td class="c" style="background:${v==null?'transparent':colorFor({prevention:false},v,[5,10,20,35,50])};${v!=null&&v>=35?'color:#fff':''}">${v==null?'–':v+'%'}</td>`; }).join('')}</tr>`).join('')+`</tbody></table></div>`;
+      order.map(f=>`<tr${summary.includes(f)?' style="font-weight:600"':''}><td>${prof(f)?`<a href="#x=${prof(f).id}">${esc(nameOf[f])}</a>`:esc(nameOf[f])}</td>${inds.map(i=>{ const v=cell(i,f); return `<td class="c" style="background:${v==null?'transparent':colorFor({prevention:false},v,[5,10,20,35,50])};${v!=null&&v>=35?'color:#fff':''}">${v==null?'–':v+'%'}</td>`; }).join('')}</tr>`).join('')+`</tbody></table></div>`;
   }
   const I=SECT.ilo, ag=I.aggregates;
   const row=a=>`<div class="ill"><span>${esc(a.label)}${a.kind==='region'?` <span class="note">${a.n_countries} countries</span>`:''}</span><span class="b"><span style="width:${a.illustration.value}%"></span></span><span class="v">${fmt(a.illustration.value,0)}%</span></div>`;
@@ -836,75 +1203,178 @@ function buildWork(){
   sel.onchange=drawE; drawE();
 }
 
+/* ---------- Front page: catalogue, country picker, stories ---------- */
+function kindOf(p){
+  if(p.maplabel) return p.maplabel;
+  if(p.measures.length) return 'World map';
+  if(p.card) return 'Figures from studies';
+  return 'What changed';
+}
+function firstSentence(t){ const m=String(t||'').match(/^.*?[.!?](?=\s|$)/); return m? m[0] : String(t||''); }
+function buildHome(){
+  const P=XP.profiles, withMap=P.filter(p=>p.measures.length).length;
+  document.getElementById('start').innerHTML='Start with '+START.filter(id=>PROF[id]).map(id=>`<a href="#x=${id}">${esc(PROF[id].title)}</a>`).join('');
+  document.getElementById('browse-lede').textContent=`${P.length} exposures in ${XP.sections.length} groups. Each has a profile: what it is, which cancers it is linked to, where people meet it and what lowers exposure. ${withMap} also have a map of how common the exposure, or the protection against it, is country by country. For the other ${P.length-withMap}, the profile gives the figures found in studies.`;
+  const F=[['all','All '+P.length],['map','With a country map · '+withMap],['nomap','Without a country map · '+(P.length-withMap)]];
+  const fl=document.getElementById('filters');
+  const draw=()=>{
+    fl.innerHTML=F.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${st.filter===k}">${l}</button>`).join('');
+    fl.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ st.filter=b.dataset.f; draw(); const nb=fl.querySelector('[aria-pressed="true"]'); if(nb) nb.focus({preventScroll:true}); });
+    let h='';
+    for(const s of XP.sections){
+      const list=P.filter(p=>p.section===s.id && (st.filter==='all' || (st.filter==='map')===(p.measures.length>0)));
+      if(!list.length) continue;
+      h+=`<div class="cat-h"><h3>${esc(s.title)}</h3><span>${esc(s.lede)}</span></div><div class="cat">`+list.map(p=>{ const a=XP.agents[p.agents[0]], g=XP.groups[a.group]||{};
+        return `<a class="xc" href="#x=${p.id}"><span class="meta"><span class="gb g${esc(String(a.group).toLowerCase())}" title="IARC Group ${esc(a.group)}">${esc(g.label||('Group '+a.group))}</span><span>${esc(kindOf(p))}</span></span><b>${esc(p.title)}</b><p>${esc(firstSentence(a.summary))}</p><span class="go">Read the profile →</span></a>`; }).join('')+`</div>`;
+    }
+    document.getElementById('catalogue').innerHTML=h+`<p class="note" style="margin:18px 0 0">“Known cause” is IARC Group 1 and “probable cause” is Group 2A. IARC classifies many more agents than have a profile here; the search also finds those and opens them in the <a href="${esc(XP.explorer.url)}" target="_blank" rel="noopener">Cancer Evidence Explorer</a>.</p>`;
+  };
+  draw();
+  document.getElementById('catalogue').addEventListener('click',e=>{ if(e.target.closest('a.xc')) homeY=scrollY; });
+  const sel=document.getElementById('csel');
+  let opts='<option value="">Choose a country…</option>';
+  for(const [w,name] of Object.entries(REGNAME)){
+    const cs=Object.keys(IDX.countries).filter(i=>IDX.countries[i].who===w).sort((a,b)=>cname(a).localeCompare(cname(b)));
+    if(cs.length) opts+=`<optgroup label="${esc(name)}">`+cs.map(i=>`<option value="${i}">${esc(cname(i))}</option>`).join('')+`</optgroup>`;
+  }
+  const rest=Object.keys(IDX.countries).filter(i=>!REGNAME[IDX.countries[i].who]).sort((a,b)=>cname(a).localeCompare(cname(b)));
+  if(rest.length) opts+=`<optgroup label="Other">`+rest.map(i=>`<option value="${i}">${esc(cname(i))}</option>`).join('')+`</optgroup>`;
+  sel.innerHTML=opts;
+  sel.onchange=()=>{ const v=sel.value; if(v){ openCountry(v,sel); sel.value=''; } };
+}
 function factList(c){
   return (c.facts||[]).length? `<ul>`+c.facts.map(f=>`<li>${esc(f.text)}<span class="s">${esc((f.source||'').split('. ').slice(0,2).join('. '))}${f.url?` · <a href="${esc(f.url)}" target="_blank" rel="noopener">source</a>`:''}</span></li>`).join('')+`</ul>` : '';
 }
-function agentTags(c){ return `<div class="tags agents">`+(c.agents||[]).filter(a=>AGENTS[a]).map(a=>`<a href="${AGENTS[a].url}" target="_blank" rel="noopener"><b>${esc(AGENTS[a].group)}</b>${esc(AGENTS[a].name)}</a>`).join('')+`</div>`; }
-function cardHTML(c, story){
+function cardHTML(c){
   const stats=(c.stats||[]).length? `<dl>`+c.stats.map(s=>`<dt>${esc(s.label)}</dt><dd>${esc(s.value)}<span class="s">${esc(s.source||'')}</span></dd>`).join('')+`</dl>` : '';
-  return `<article class="card xcard" id="card-${c.id}"><h3>${esc(c.title)}</h3>`+
-    (story? `<p class="lead">${esc(c.subtitle||'')}</p>` : `<p class="sub2">${esc(c.subtitle||'')}</p>`)+
-    `<p class="sum">${esc(c.summary||'')}</p>`+
+  const profs=XP.profiles.filter(p=>p.story===c.id);
+  return `<article class="card xcard" id="card-${c.id}"><h3>${esc(c.title)}</h3><p class="lead">${esc(c.subtitle||'')}</p><p class="sum">${esc(c.summary||'')}</p>`+
     `<button class="more" aria-expanded="false" aria-controls="det-${c.id}" aria-label="More on ${esc(c.title)}">+</button>`+
-    `<div class="detail" id="det-${c.id}">${stats}${factList(c)}${agentTags(c)}</div></article>`;
+    `<div class="detail" id="det-${c.id}">${stats}${factList(c)}</div>`+
+    (profs.length?`<p class="tolink">Profile: ${profs.map(p=>`<a href="#x=${p.id}">${esc(p.title)}</a>`).join(' · ')}</p>`:'')+`</article>`;
 }
-function wireCards(root){ root.querySelectorAll('.xcard .more').forEach(b=>b.onclick=()=>{ const card=b.closest('.xcard'); const on=!card.classList.contains('open'); card.classList.toggle('open',on); b.setAttribute('aria-expanded',on); b.textContent=on?'−':'+'; }); }
-function buildStories(){ const el=document.getElementById('stories'); el.innerHTML=CARDS.stories.map(c=>cardHTML(c,true)).join(''); wireCards(el); }
-function buildCards(){ const el=document.getElementById('cardgrid'); el.innerHTML=CARDS.cards.map(c=>cardHTML(c,false)).join(''); wireCards(el); }
-function openCard(id){ const card=document.getElementById('card-'+id); if(!card) return; if(!card.classList.contains('open')) card.querySelector('.more').click(); card.scrollIntoView({block:'center'}); }
+function buildStories(){ const el=document.getElementById('stories'); el.innerHTML=CARDS.stories.map(c=>cardHTML(c)).join('');
+  el.querySelectorAll('.xcard .more').forEach(b=>b.onclick=()=>{ const card=b.closest('.xcard'); const on=!card.classList.contains('open'); card.classList.toggle('open',on); b.setAttribute('aria-expanded',on); b.textContent=on?'−':'+'; }); }
+function openCard(id){ const card=document.getElementById('card-'+id); if(!card) return; if(!card.classList.contains('open')) card.querySelector('.more').click(); card.scrollIntoView({block:'center',behavior:'instant'}); }
 
+function openMethods(on){
+  const btn=document.getElementById('how-btn'), box=document.getElementById('methods');
+  box.classList.toggle('on',on); btn.setAttribute('aria-expanded',on); btn.querySelector('.pm').textContent=on?'−':'+';
+}
 function buildMethods(){
   const btn=document.getElementById('how-btn'), box=document.getElementById('methods');
-  btn.onclick=()=>{ const on=!box.classList.contains('on'); box.classList.toggle('on',on); btn.setAttribute('aria-expanded',on); btn.querySelector('.pm').textContent=on?'−':'+'; };
+  btn.onclick=()=>openMethods(!box.classList.contains('on'));
   document.querySelectorAll('#mtabs .tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('#mtabs .tab').forEach(x=>x.setAttribute('aria-selected',x===t)); document.querySelectorAll('[data-mp]').forEach(p=>p.hidden=p.dataset.mp!==t.dataset.m); });
   const rows=IDX.layers.map(l=>`<tr><td>${esc(l.title)}</td><td><span class="badge">${NATURE[l.nature]||''}</span></td><td>${esc((l.source||{}).citation||'')}${(l.source||{}).url?` <a href="${esc(l.source.url)}" target="_blank" rel="noopener">link</a>`:''}</td><td>${esc((l.source||{}).licence||'')}</td></tr>`);
   const extra=[['Asbestos bans',REG.sources.asbestos],['Vaccine introduction',REG.sources.vaccine_intro],['Employment by sector',SECT.ilo.source],['Regions and income groups',SECT.ilo.groups_source]].concat(SECT.surveys.map(s=>[s.title,s.source]))
     .map(([t,s])=>`<tr><td>${esc(t)}</td><td></td><td>${esc((s||{}).citation||'')}${(s||{}).url?` <a href="${esc(s.url)}" target="_blank" rel="noopener">link</a>`:''}</td><td>${esc((s||{}).licence||'')}</td></tr>`);
-  document.getElementById('srcs').innerHTML='<thead><tr><th>Layer</th><th>Kind</th><th>Source</th><th>Terms</th></tr></thead><tbody>'+rows.concat(extra).join('')+'</tbody>';
+  document.getElementById('srcs').innerHTML='<thead><tr><th>Map or figure</th><th>Kind</th><th>Source</th><th>Terms</th></tr></thead><tbody>'+rows.concat(extra).join('')+'</tbody>';
+  const ex=document.getElementById('m-explorer'); if(ex) ex.textContent=`version ${XP.explorer.version}, built ${new Date(XP.explorer.built+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`;
 }
+/* Links inside the page that must not leave the profile being read. */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a'); if(!a) return;
+  if(a.dataset.jump){ e.preventDefault(); jump(document.getElementById(a.dataset.jump),true); return; }
+  if(a.getAttribute('href')==='#how' && st.view==='x'){ e.preventDefault(); openMethods(true); jump(document.getElementById('how'),true); document.getElementById('how-btn').focus({preventScroll:true}); return; }
+  if(a.id==='towork'){ closeCountry(); }
+});
 
-let SIDX=[], sel=-1;
+/* ---------- Search ---------- */
+let SIDX=[];
 /* Other names people type for a country, keyed by its name in the data. */
 const ALIASES={'United States':['USA','US','United States of America','America'],'United Kingdom':['UK','Britain','Great Britain'],'Türkiye':['Turkey'],'Viet Nam':['Vietnam'],
   'Lao People’s Democratic Republic':['Laos'],'West Bank and Gaza Strip':['Palestine'],'Russia':['Russian Federation'],'Iran':['Islamic Republic of Iran'],
   'Syrian Arab Republic':['Syria'],'Republic of Korea':['South Korea','Korea, Republic of'],'Democratic People’s Republic of Korea':['North Korea','Korea, Democratic People’s Republic of'],
   'Bolivia':['Plurinational State of Bolivia'],'Venezuela':['Bolivarian Republic of Venezuela'],'United Republic of Tanzania':['Tanzania'],'Republic of Moldova':['Moldova'],
   'Czechia':['Czech Republic'],'Côte d’Ivoire':['Ivory Coast'],'Cabo Verde':['Cape Verde'],'Eswatini':['Swaziland'],'North Macedonia':['Macedonia'],'Myanmar':['Burma']};
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/’/g,"'");
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘]/g,"'").replace(/[–—‐-]/g,' ').replace(/[()",.:;]/g,' ').replace(/\s+/g,' ').trim();
+const GROUPS=['Exposures','Maps','Countries','What changed','At work','Other agents'];
+const CAP={'Exposures':7,'Maps':4,'Countries':5,'What changed':2,'At work':1,'Other agents':5};
 function buildSearch(){
-  const add=(type,label,sub,keys,act,alias)=>SIDX.push({type,label,sub,keys:norm(label+' '+(keys||'')+' '+(alias||[]).join(' ')),alias:(alias||[]).map(norm),act});
+  const add=(type,label,sub,act,o)=>{ o=o||{}; const alias=(o.alias||[]).map(norm).filter(Boolean);
+    const it={type,label,sub,act,l:norm(label),alias,keys:norm([label].concat(o.alias||[],[o.keys||'']).join(' ')),cancers:(o.cancers||[]).map(c=>[c,norm(c)])};
+    SIDX.push(it); return it; };
+  for(const p of XP.profiles){
+    const cancers=[...new Set(p.agents.flatMap(s=>(XP.agents[s].causes||[]).concat(XP.agents[s].may_cause||[])))];
+    add('Exposures',p.title,kindOf(p),()=>go('#x='+p.id),{alias:p.alias,keys:p.keys,cancers});
+    if(p.agents.length>1) for(const s of p.agents){ const a=XP.agents[s]; if(norm(a.name)===norm(p.title)) continue;
+      add('Exposures',a.name,'in: '+p.title,()=>go('#x='+p.id+(p.agents.indexOf(s)>0?'&a='+s:'')),{alias:[a.iarc_name]}); }
+  }
   const names=a=>(a||[]).map(x=>(AGENTS[x]||{}).name||'').join(' ');
   for(const L of IDX.layers.concat(Object.values(PSEUDO))){
-    if(L.variant_labels){ for(const v of L.variants) add('Map',L.title+': '+L.variant_labels[v],'map layer',(L.question||'')+' '+names((L.variant_agents||{})[v]),()=>{ selectLayer(L.id,v); document.getElementById('map-sec').scrollIntoView(); }); }
-    else add('Map',L.title,'map layer',(L.question||'')+' '+names(L.agents)+' '+(L.family||''),()=>{ selectLayer(L.id); document.getElementById('map-sec').scrollIntoView(); });
+    if(L.variant_labels){ for(const v of L.variants) add('Maps',L.title+': '+L.variant_labels[v],'map',()=>openMeasure(L.id,v),{keys:(L.question||'')+' '+names((L.variant_agents||{})[v])}); }
+    else add('Maps',L.title,'map',()=>openMeasure(L.id),{keys:(L.question||'')+' '+names(L.agents)+' '+(L.family||'')});
   }
-  for(const iso in IDX.countries) add('Country',IDX.countries[iso].name,'country profile','',()=>openCountry(iso),ALIASES[IDX.countries[iso].name]);
-  for(const c of CARDS.stories) add('What changed',c.title,'story',(c.subtitle||'')+' '+names(c.agents),()=>openCard(c.id));
-  for(const c of CARDS.cards) add('Without a map',c.title,'card',(c.subtitle||'')+' '+names(c.agents),()=>openCard(c.id));
-  add('At work','Carcinogens at work, by sector and region','section','work workers sector industry occupation job silica construction farming mining',()=>document.getElementById('work').scrollIntoView());
-  const inp=document.getElementById('q-in'), box=document.getElementById('q-res');
+  for(const iso in IDX.countries) add('Countries',IDX.countries[iso].name,'all figures for this country',null,{alias:ALIASES[IDX.countries[iso].name]}).iso=iso;
+  for(const c of CARDS.stories) add('What changed',c.title+': '+lowerFirst(c.subtitle||''),'story',()=>{ go('#change'); setTimeout(()=>openCard(c.id),80); },{keys:names(c.agents)});
+  add('At work','Carcinogens at work, by sector and region','section of the front page',()=>go('#work'),{keys:'work workers sector industry occupation occupational job jobs construction farming mining employment'});
+  for(const o of XP.others) add('Other agents',o.name,'IARC Group '+o.group+' · opens the Cancer Evidence Explorer',()=>{ const a=document.createElement('a'); a.href=o.url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); },{keys:o.keys});
+  mountSearch(document.getElementById('q-in'),document.getElementById('q-res'));
+  mountSearch(document.getElementById('q-in2'),document.getElementById('q-res2'));
+}
+/* Words for an organ that the names of the cancers do not start with. */
+const ORGAN={cervix:'cervical',ovary:'ovarian',ovaries:'ovarian',pancreas:'pancreatic',rectum:'rectal',bowel:'colon',intestine:'colon',colorectal:'colon',
+  anus:'anal',penis:'penile',nose:'nasal',oesophagus:'oesophageal',esophagus:'oesophageal',esophageal:'oesophageal',gullet:'oesophageal',
+  leukemia:'leukaemia',uterus:'womb',endometrium:'womb',voice:'larynx',gallbladder:'bile',lymph:'lymphoma',kidneys:'kidney',lungs:'lung'};
+function wordStarts(text,tokens){ const t=' '+text; return tokens.every(k=>t.includes(' '+k)); }
+function editClose(a,b){   /* one typing slip in a word of five letters or more, two in a word of nine or more */
+  const max=a.length>=9?2:1; if(a.length<5||Math.abs(a.length-b.length)>max) return false;
+  let prev=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){ const cur=[i]; let best=i;
+    for(let j=1;j<=b.length;j++){ cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); if(cur[j]<best) best=cur[j]; }
+    if(best>max) return false; prev=cur; }
+  return prev[b.length]<=max;
+}
+function searchItems(raw){
+  const q=norm(raw); if(q.length<2) return null;
+  const tokens=q.split(' ').filter(Boolean), scored=[];
+  for(const it of SIDX){ let s=0, sub=it.sub;
+    if(it.l===q||it.alias.includes(q)) s=100;
+    else if(it.l.startsWith(q)) s=80;
+    else if(wordStarts(it.l,tokens)) s=75;   /* a word of the name the reader sees comes before a hidden other name */
+    else if(it.alias.some(a=>a.startsWith(q))) s=70;
+    else if(wordStarts(it.keys,tokens)) s=40;
+    else if(q.length>=4 && it.keys.includes(q)) s=20;   /* inside a word: only from four letters, or 'hot' finds 'lymphotropic' */
+    else if(q.length>=4){ const ct=tokens.map(t=>ORGAN[t]||t), c=it.cancers.find(c=>wordStarts(c[1],ct)); if(c){ s=10; sub='linked to '+lowerFirst(c[0]); } }
+    if(s) scored.push({s,it,sub}); }
+  let fuzzy=false;
+  if(!scored.length && tokens.length===1){
+    for(const it of SIDX){ if(it.type==='Maps'||it.type==='What changed'||it.type==='At work') continue;
+      if(it.keys.split(' ').some(w=>editClose(q,w))) scored.push({s:5,it,sub:it.sub}); }
+    fuzzy=scored.length>0;
+  }
+  scored.sort((a,b)=>b.s-a.s||a.it.label.length-b.it.label.length||a.it.label.localeCompare(b.it.label));
+  const by={}; for(const r of scored){ const g=by[r.it.type]=by[r.it.type]||[]; if(g.length<CAP[r.it.type]) g.push(r); }
+  /* Exposures lead whenever one matches by name or keyword; the other groups follow by how well they match. */
+  const tier=g=>{ const b=by[g][0].s; return (g==='Exposures'&&b>=40)? 0 : b>=80? 1 : b>=40? 2 : 3; };
+  const order=Object.keys(by).sort((a,b)=>tier(a)-tier(b)||GROUPS.indexOf(a)-GROUPS.indexOf(b));
+  return {groups:order.map(g=>[g,by[g]]),flat:order.flatMap(g=>by[g]),fuzzy,q:raw.trim()};
+}
+function mountSearch(inp,box){
+  let sel=-1, items=[];
   const close=()=>{ box.classList.remove('on'); inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); sel=-1; };
-  const choose=i=>{ const it=(box._items||[])[i]; if(!it) return; close(); inp.value=''; inp.blur(); const dr=document.getElementById('drawer'); if(it.type==='Country'&&!dr.classList.contains('on')) pendingOpener=inp; it.act(); pendingOpener=null; };
+  const choose=i=>{ const r=items[i]; if(!r) return; close(); inp.value=''; inp.blur();
+    if(r.it.type==='Countries'){ if(!document.getElementById('drawer').classList.contains('on')) pendingOpener=inp; openCountry(r.it.iso); pendingOpener=null; }
+    else r.it.act(); };
   const run=()=>{
-    const q=norm(inp.value.trim()); if(q.length<2){ close(); return; }
-    const scored=[];
-    for(const it of SIDX){ const l=norm(it.label); let s=-1;
-      if(it.alias&&it.alias.includes(q)) s=5; else if(l.startsWith(q)) s=3; else if(it.alias&&it.alias.some(a=>a.startsWith(q))) s=3; else if((' '+l).includes(' '+q)) s=2; else if((' '+it.keys).includes(' '+q)) s=2; else if(it.keys.includes(q)) s=1;
-      if(s>0) scored.push([s,it]); }
-    const typeOrder={'Map':0,'Country':1,'What changed':2,'Without a map':3,'At work':4};
-    scored.sort((a,b)=>b[0]-a[0]||typeOrder[a[1].type]-typeOrder[b[1].type]||a[1].label.localeCompare(b[1].label));
-    const top=scored.slice(0,12).map(x=>x[1]).sort((a,b)=>typeOrder[a.type]-typeOrder[b.type]);
-    if(!top.length) box.innerHTML=`<div class="none">Nothing found. Try an agent (asbestos, radon), an exposure (alcohol, smoke) or a country.</div>`;
-    else { let h='', last=''; top.forEach((it,i)=>{ if(it.type!==last){ h+=`<div class="grp">${esc(it.type)}</div>`; last=it.type; } h+=`<div role="option" id="opt-${i}" data-i="${i}" aria-selected="false"><span>${esc(it.label)}</span><small>${esc(it.sub)}</small></div>`; }); box.innerHTML=h; }
-    box._items=top; box.classList.add('on'); inp.setAttribute('aria-expanded','true'); sel=-1;
+    const res=searchItems(inp.value); if(!res){ close(); return; }
+    items=res.flat;
+    if(!items.length) box.innerHTML=`<div class="none">Nothing found for “${esc(res.q)}”. Try a plainer word, such as smoke, sun, dust, virus or meat, or the name of a country. <a href="#browse">Browse all exposures</a></div>`;
+    else { let h=res.fuzzy?`<div class="none">Nothing matches “${esc(res.q)}” exactly. Did you mean:</div>`:'', i=0;
+      for(const [g,list] of res.groups){ h+=`<div class="grp" role="presentation">${esc(g)}</div>`; for(const r of list){ h+=`<div role="option" id="${box.id}-o${i}" data-i="${i}" aria-selected="false"><span>${esc(r.it.label)}</span><small>${esc(r.sub)}</small></div>`; i++; } }
+      box.innerHTML=h; }
+    box.classList.add('on'); inp.setAttribute('aria-expanded','true'); inp.removeAttribute('aria-activedescendant'); sel=-1;
     box.querySelectorAll('[role=option]').forEach(o=>o.onmousedown=e=>{ e.preventDefault(); choose(+o.dataset.i); });
+    box.querySelectorAll('a').forEach(a=>a.onmousedown=e=>{ e.preventDefault(); close(); inp.value=''; inp.blur(); go(a.getAttribute('href')); });
   };
   inp.addEventListener('input',run);
+  inp.addEventListener('focus',()=>{ if(inp.value.trim().length>=2) run(); });
   inp.addEventListener('keydown',e=>{
     const opts=[...box.querySelectorAll('[role=option]')];
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!opts.length) return; sel=(sel+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length; opts.forEach((o,j)=>o.setAttribute('aria-selected',j===sel)); inp.setAttribute('aria-activedescendant',opts[sel].id); opts[sel].scrollIntoView({block:'nearest'}); }
-    else if(e.key==='Enter'){ e.preventDefault(); choose(sel>=0?sel:0); }
-    else if(e.key==='Escape'){ close(); }
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!opts.length) return; if(!box.classList.contains('on')) run();
+      sel=(sel+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length; opts.forEach((o,j)=>o.setAttribute('aria-selected',j===sel)); inp.setAttribute('aria-activedescendant',opts[sel].id); opts[sel].scrollIntoView({block:'nearest'}); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(opts.length) choose(sel>=0?sel:0); }
+    else if(e.key==='Escape'){ if(box.classList.contains('on')){ e.stopPropagation(); close(); } }
   });
   inp.addEventListener('blur',()=>setTimeout(close,120));
 }

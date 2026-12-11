@@ -129,7 +129,8 @@
    },
    "caveats": [
     "Includes alcohol that escapes official statistics (home-made, smuggled, or drunk by tourists) as estimated by WHO.",
-    "An average over drinkers and non-drinkers: where few people drink, those who do may drink heavily."
+    "An average over drinkers and non-drinkers: where few people drink, those who do may drink heavily.",
+    "In this file the figures for 2024 repeat those for 2023 in every country, so the map opens on 2023."
    ],
    "variants": [
     "all"
@@ -161,7 +162,8 @@
     2023,
     2024
    ],
-   "n_countries": 204
+   "n_countries": 204,
+   "default_year": 2023
   },
   {
    "id": "alcohol_drinkers",
@@ -760,7 +762,8 @@
    },
    "caveats": [
     "WHO/UNICEF estimates of national immunization coverage.",
-    "A protective measure: higher is better."
+    "A protective measure: higher is better.",
+    "A figure of 0% appears for the years before a country started to vaccinate infants nationwide. In 2025 it still appears for Denmark, Finland, Hungary and Iceland, where WHO records a partial introduction only."
    ],
    "variants": [
     "all"
@@ -828,7 +831,8 @@
    },
    "caveats": [
     "WHO/ILO modelled estimates based on 763 labour force surveys and the occupations in which people work outdoors.",
-    "Exposure means working outdoors; it says nothing about hours in the sun or protection."
+    "Exposure means working outdoors; it says nothing about hours in the sun or protection.",
+    "Some national estimates change very steeply between the three years of the series (Nigeria: 89.3% in 2000, 46.8% in 2010, 0.0% in 2019; Togo: 0.0%, 0.4%, 39.0%). These are modelled figures: read single countries with care."
    ],
    "decimals": 1,
    "years": [
@@ -867,11 +871,12 @@
     "citation": "Eurostat. Employed persons working at nights by professional status (lfsa_ewpnig), EU Labour Force Survey.",
     "url": "https://ec.europa.eu/eurostat/databrowser/view/lfsa_ewpnig/default/table",
     "licence": "CC BY 4.0 (Eurostat reuse policy)",
-    "retrieved": "2026-11-20"
+    "retrieved": "2026-12-11"
    },
    "caveats": [
     "Europe only: EU countries, Iceland, Norway, Switzerland and EU candidate countries.",
-    "Night work in general: IARC classifies night shift work that disrupts the body clock as a probable cause of cancer (Group 2A)."
+    "Night work in general: IARC classifies night shift work that disrupts the body clock as a probable cause of cancer (Group 2A).",
+    "Eurostat marks a break in the series for every country in 2021, and gives no figures for 2022 and 2024: compare the years before and after 2021 with care."
    ],
    "decimals": 1,
    "years": [
@@ -1054,6 +1059,7 @@
    },
    "caveats": [
     "USGS calls these estimates better suited to trends than to exact amounts.",
+    "The figure is production plus imports minus exports. In a year when a country exported more than that, the result is below zero and says nothing about use: such years are left blank here, and the download keeps them.",
     "Years 2004 to 2014 are missing from the USGS archive available to us.",
     "Countries that only export, or use too little to be listed, are blank."
    ],
@@ -1087,7 +1093,7 @@
     2022,
     2023
    ],
-   "n_countries": 144
+   "n_countries": 141
   },
   {
    "id": "smokefree",
