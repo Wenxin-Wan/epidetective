@@ -1,0 +1,756 @@
+{
+ "note": "Editorial structure of the Carcinogen Exposure Atlas: which exposures have a profile, how they are grouped, and which map layers, cards and stories belong to each. Read by build_exposures.py.",
+ "sections": [
+  {
+   "id": "habits",
+   "title": "Tobacco, alcohol and other habits",
+   "lede": "What people smoke, drink or chew."
+  },
+  {
+   "id": "food",
+   "title": "Food and drink",
+   "lede": "What people eat, and how it is stored or served."
+  },
+  {
+   "id": "surroundings",
+   "title": "Air, home and sun",
+   "lede": "What people breathe and meet where they live."
+  },
+  {
+   "id": "infections",
+   "title": "Infections",
+   "lede": "Viruses and parasites that can lead to cancer after long infection."
+  },
+  {
+   "id": "work",
+   "title": "At work",
+   "lede": "Dusts, fumes, chemicals and working hours met mostly on the job."
+  },
+  {
+   "id": "medicines",
+   "title": "Medicines and remedies",
+   "lede": "Hormone medicines and one group of herbal remedies."
+  }
+ ],
+ "profiles": [
+  {
+   "id": "tobacco-smoking",
+   "title": "Tobacco smoking",
+   "section": "habits",
+   "agents": [
+    "tobacco-smoking"
+   ],
+   "measures": [
+    {
+     "layer": "smoking",
+     "label": "Adults who smoke",
+     "role": "exposure"
+    },
+    {
+     "layer": "smokefree",
+     "label": "Smoke-free laws",
+     "role": "protection"
+    }
+   ],
+   "story": "story_tobacco",
+   "keys": "tobacco cigarette cigarettes smoking smoke smoker cigar pipe nicotine"
+  },
+  {
+   "id": "secondhand-smoke",
+   "title": "Second-hand smoke",
+   "section": "habits",
+   "agents": [
+    "secondhand-smoke"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_shs",
+     "label": "Non-smokers exposed",
+     "role": "exposure"
+    },
+    {
+     "layer": "smokefree",
+     "label": "Smoke-free laws",
+     "role": "protection"
+    }
+   ],
+   "story": "story_tobacco",
+   "keys": "secondhand second-hand second hand passive smoking smoke environmental tobacco smoke"
+  },
+  {
+   "id": "smokeless-tobacco",
+   "title": "Smokeless tobacco",
+   "section": "habits",
+   "agents": [
+    "smokeless-tobacco"
+   ],
+   "measures": [
+    {
+     "layer": "smokeless",
+     "label": "Adults who use it (surveys)",
+     "role": "exposure"
+    },
+    {
+     "layer": "gbd_chewing",
+     "label": "Chewing tobacco (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "chewing tobacco snuff snus gutka gutkha khaini naswar dip"
+  },
+  {
+   "id": "alcoholic-drinks",
+   "title": "Alcoholic drinks",
+   "section": "habits",
+   "agents": [
+    "alcoholic-drinks",
+    "acetaldehyde"
+   ],
+   "measures": [
+    {
+     "layer": "alcohol_litres",
+     "label": "Litres per person",
+     "role": "exposure"
+    },
+    {
+     "layer": "alcohol_drinkers",
+     "label": "Adults who drink",
+     "role": "exposure"
+    },
+    {
+     "layer": "heavy_drinking",
+     "label": "Heavy drinking on one occasion",
+     "role": "exposure"
+    }
+   ],
+   "keys": "alcohol beer wine spirits liquor drinking drink booze ethanol"
+  },
+  {
+   "id": "betel-quid",
+   "title": "Betel quid and areca nut",
+   "section": "habits",
+   "agents": [
+    "betel-quid-with-tobacco",
+    "betel-quid"
+   ],
+   "card": "betel_areca",
+   "keys": "betel nut areca paan chewing"
+  },
+  {
+   "id": "opium-use",
+   "title": "Opium",
+   "section": "habits",
+   "agents": [
+    "opium-use"
+   ],
+   "card": "opium",
+   "keys": "opium opiate poppy"
+  },
+  {
+   "id": "processed-meat",
+   "title": "Processed meat",
+   "section": "food",
+   "agents": [
+    "processed-meat"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_processed_meat",
+     "label": "Diet high in processed meat (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "bacon ham sausage sausages salami hot dog cured meat deli cold cuts"
+  },
+  {
+   "id": "red-meat",
+   "title": "Red meat",
+   "section": "food",
+   "agents": [
+    "red-meat"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_red_meat",
+     "label": "Diet high in red meat (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "beef pork lamb steak mutton burger veal meat"
+  },
+  {
+   "id": "very-hot-drinks",
+   "title": "Very hot drinks",
+   "section": "food",
+   "agents": [
+    "very-hot-drinks"
+   ],
+   "card": "very_hot_drinks",
+   "keys": "hot tea coffee mate maté yerba hot drinks beverages"
+  },
+  {
+   "id": "chinese-style-salted-fish",
+   "title": "Chinese-style salted fish",
+   "section": "food",
+   "agents": [
+    "chinese-style-salted-fish"
+   ],
+   "card": "salted_fish",
+   "keys": "salted fish salt fish cantonese"
+  },
+  {
+   "id": "aflatoxins",
+   "title": "Aflatoxins (mould toxins in food)",
+   "section": "food",
+   "agents": [
+    "aflatoxins"
+   ],
+   "card": "aflatoxins",
+   "keys": "aflatoxin mould mold mouldy moldy peanuts groundnuts maize corn nuts toxin"
+  },
+  {
+   "id": "outdoor-air-pollution",
+   "title": "Outdoor air pollution",
+   "section": "surroundings",
+   "agents": [
+    "outdoor-air-pollution",
+    "outdoor-air-pollution-particulate-matter"
+   ],
+   "measures": [
+    {
+     "layer": "pm25",
+     "label": "Fine particles in the air (PM2.5)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "air pollution smog traffic fumes pm2.5 pm 2.5 pm10 particles particulate air quality"
+  },
+  {
+   "id": "household-smoke",
+   "title": "Smoke from coal and wood fires at home",
+   "section": "surroundings",
+   "agents": [
+    "indoor-coal-smoke",
+    "indoor-wood-smoke"
+   ],
+   "measures": [
+    {
+     "layer": "polluting_fuels",
+     "label": "People cooking with polluting fuels",
+     "role": "exposure"
+    }
+   ],
+   "story": "story_fuels",
+   "keys": "indoor smoke coal wood stove fire cooking fuel biomass firewood household air pollution charcoal dung"
+  },
+  {
+   "id": "radon-gas",
+   "title": "Radon gas",
+   "section": "surroundings",
+   "agents": [
+    "radon-gas"
+   ],
+   "measures": [
+    {
+     "layer": "radon",
+     "label": "Measured in homes",
+     "role": "exposure"
+    },
+    {
+     "layer": "gbd_radon",
+     "label": "GBD model",
+     "role": "exposure"
+    }
+   ],
+   "keys": "radon indoor radon gas radioactive basement"
+  },
+  {
+   "id": "sunlight",
+   "title": "Sunlight (UV radiation)",
+   "section": "surroundings",
+   "agents": [
+    "sunlight"
+   ],
+   "measures": [
+    {
+     "layer": "uv_work",
+     "label": "People who work in the sun",
+     "role": "exposure"
+    }
+   ],
+   "keys": "sun sunlight sunburn sunbathing tanning uv ultraviolet solar outdoor work skin"
+  },
+  {
+   "id": "natural-mineral-fibres",
+   "title": "Erionite and fluoro-edenite (natural mineral fibres)",
+   "section": "surroundings",
+   "agents": [
+    "erionite",
+    "fluoro-edenite"
+   ],
+   "card": "natural_fibres",
+   "keys": "erionite fluoro-edenite fluoroedenite fibre fiber zeolite cappadocia biancavilla"
+  },
+  {
+   "id": "hepatitis-b-virus",
+   "title": "Hepatitis B virus",
+   "section": "infections",
+   "agents": [
+    "hepatitis-b-virus"
+   ],
+   "measures": [
+    {
+     "layer": "hbv",
+     "label": "People with chronic infection",
+     "role": "exposure"
+    },
+    {
+     "layer": "hbv_children",
+     "label": "Children under five infected",
+     "role": "exposure"
+    },
+    {
+     "layer": "hepb_vaccine",
+     "label": "Infants vaccinated",
+     "role": "protection"
+    },
+    {
+     "layer": "hepb_intro",
+     "label": "Vaccine in the national schedule",
+     "role": "protection"
+    }
+   ],
+   "story": "story_hepb",
+   "keys": "hepatitis b hbv hep b liver virus"
+  },
+  {
+   "id": "hepatitis-c-virus",
+   "title": "Hepatitis C virus",
+   "section": "infections",
+   "agents": [
+    "hepatitis-c-virus"
+   ],
+   "measures": [
+    {
+     "layer": "hcv",
+     "label": "People with chronic infection",
+     "role": "exposure"
+    }
+   ],
+   "keys": "hepatitis c hcv hep c liver virus"
+  },
+  {
+   "id": "hiv-1",
+   "title": "HIV",
+   "section": "infections",
+   "agents": [
+    "hiv-1"
+   ],
+   "measures": [
+    {
+     "layer": "hiv",
+     "label": "Adults living with HIV",
+     "role": "exposure"
+    }
+   ],
+   "keys": "hiv aids human immunodeficiency virus"
+  },
+  {
+   "id": "high-risk-hpv",
+   "title": "Human papillomavirus (HPV)",
+   "section": "infections",
+   "agents": [
+    "high-risk-hpv"
+   ],
+   "measures": [
+    {
+     "layer": "hpv_vaccine",
+     "label": "Girls vaccinated",
+     "role": "protection"
+    },
+    {
+     "layer": "hpv_intro",
+     "label": "Vaccine in the national schedule",
+     "role": "protection"
+    }
+   ],
+   "story": "story_hpv",
+   "keys": "hpv papillomavirus papilloma cervical cancer virus vaccine",
+   "maplabel": "Vaccine maps"
+  },
+  {
+   "id": "htlv-1-virus",
+   "title": "HTLV-1 virus",
+   "section": "infections",
+   "agents": [
+    "htlv-1-virus"
+   ],
+   "card": "htlv1",
+   "keys": "htlv htlv-1 htlv1 t-cell leukaemia virus"
+  },
+  {
+   "id": "kaposi-sarcoma-herpesvirus",
+   "title": "Kaposi sarcoma herpesvirus",
+   "section": "infections",
+   "agents": [
+    "kaposi-sarcoma-herpesvirus"
+   ],
+   "card": "kshv",
+   "keys": "kshv hhv8 hhv-8 kaposi sarcoma herpes virus"
+  },
+  {
+   "id": "epstein-barr-virus",
+   "title": "Epstein–Barr virus",
+   "section": "infections",
+   "agents": [
+    "epstein-barr-virus"
+   ],
+   "card": "ebv",
+   "keys": "ebv epstein barr epstein-barr glandular fever mononucleosis mono"
+  },
+  {
+   "id": "liver-flukes",
+   "title": "Liver flukes",
+   "section": "infections",
+   "agents": [
+    "opisthorchis-viverrini",
+    "clonorchis-sinensis"
+   ],
+   "card": "liver_flukes",
+   "keys": "liver fluke flukes opisthorchis clonorchis raw fish undercooked fish parasite worm"
+  },
+  {
+   "id": "schistosoma-haematobium",
+   "title": "Blood fluke (Schistosoma haematobium)",
+   "section": "infections",
+   "agents": [
+    "schistosoma-haematobium"
+   ],
+   "card": "schistosoma",
+   "keys": "schistosoma schistosomiasis bilharzia blood fluke parasite worm"
+  },
+  {
+   "id": "asbestos",
+   "title": "Asbestos",
+   "section": "work",
+   "agents": [
+    "asbestos"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "asbestos",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    },
+    {
+     "layer": "asbestos_use",
+     "label": "Asbestos still used",
+     "role": "exposure"
+    },
+    {
+     "layer": "asbestos_ban",
+     "label": "National bans",
+     "role": "protection"
+    }
+   ],
+   "story": "story_asbestos",
+   "keys": "asbestos chrysotile crocidolite amosite mesothelioma insulation"
+  },
+  {
+   "id": "silica-dust",
+   "title": "Silica dust",
+   "section": "work",
+   "agents": [
+    "silica-dust"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "silica",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "silica quartz cristobalite sand stone dust sandblasting engineered stone countertop silicosis"
+  },
+  {
+   "id": "diesel-engine-exhaust",
+   "title": "Diesel engine exhaust",
+   "section": "work",
+   "agents": [
+    "diesel-engine-exhaust"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "diesel",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "diesel exhaust fumes engine truck lorry"
+  },
+  {
+   "id": "coal-tar-pitch",
+   "title": "Coal-tar pitch",
+   "section": "work",
+   "agents": [
+    "coal-tar-pitch"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "pah",
+     "label": "Exposed at work to PAHs (GBD model)",
+     "role": "exposure",
+     "note": "The GBD study gives one figure for polycyclic aromatic hydrocarbons (PAHs) at work. The atlas shows it for coal-tar pitch, coke production and soot, the three agents it links to that figure."
+    }
+   ],
+   "keys": "coal tar pitch roofing paving pah polycyclic aromatic hydrocarbons"
+  },
+  {
+   "id": "coke-production",
+   "title": "Coke production",
+   "section": "work",
+   "agents": [
+    "coke-production"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "pah",
+     "label": "Exposed at work to PAHs (GBD model)",
+     "role": "exposure",
+     "note": "The GBD study gives one figure for polycyclic aromatic hydrocarbons (PAHs) at work. The atlas shows it for coal-tar pitch, coke production and soot, the three agents it links to that figure."
+    }
+   ],
+   "keys": "coke oven steel coal pah polycyclic aromatic hydrocarbons"
+  },
+  {
+   "id": "soot",
+   "title": "Soot",
+   "section": "work",
+   "agents": [
+    "soot"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "pah",
+     "label": "Exposed at work to PAHs (GBD model)",
+     "role": "exposure",
+     "note": "The GBD study gives one figure for polycyclic aromatic hydrocarbons (PAHs) at work. The atlas shows it for coal-tar pitch, coke production and soot, the three agents it links to that figure."
+    }
+   ],
+   "keys": "soot chimney sweep sweeps pah polycyclic aromatic hydrocarbons"
+  },
+  {
+   "id": "formaldehyde",
+   "title": "Formaldehyde",
+   "section": "work",
+   "agents": [
+    "formaldehyde"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "formaldehyde",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "formaldehyde formalin embalming"
+  },
+  {
+   "id": "benzene",
+   "title": "Benzene",
+   "section": "work",
+   "agents": [
+    "benzene"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "benzene",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "benzene petrol gasoline solvent"
+  },
+  {
+   "id": "arsenic",
+   "title": "Arsenic",
+   "section": "work",
+   "agents": [
+    "arsenic"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "arsenic",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "arsenic drinking water groundwater"
+  },
+  {
+   "id": "cadmium",
+   "title": "Cadmium",
+   "section": "work",
+   "agents": [
+    "cadmium"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "cadmium",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "cadmium batteries pigments"
+  },
+  {
+   "id": "chromium-6",
+   "title": "Chromium-6",
+   "section": "work",
+   "agents": [
+    "chromium-6"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "chromium",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "chromium hexavalent chromium vi chromium 6 cr6 chrome plating welding"
+  },
+  {
+   "id": "nickel-compounds",
+   "title": "Nickel compounds",
+   "section": "work",
+   "agents": [
+    "nickel-compounds"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "nickel",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "nickel refining plating stainless steel"
+  },
+  {
+   "id": "beryllium",
+   "title": "Beryllium",
+   "section": "work",
+   "agents": [
+    "beryllium"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "beryllium",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "beryllium metal alloy"
+  },
+  {
+   "id": "strong-acid-mists",
+   "title": "Strong acid mists",
+   "section": "work",
+   "agents": [
+    "strong-acid-mists"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "sulfuric",
+     "label": "Exposed at work to sulfuric acid mists (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "acid mist mists sulfuric sulphuric pickling battery"
+  },
+  {
+   "id": "trichloroethylene",
+   "title": "Trichloroethylene",
+   "section": "work",
+   "agents": [
+    "trichloroethylene"
+   ],
+   "measures": [
+    {
+     "layer": "gbd_occ",
+     "variant": "tce",
+     "label": "Ever exposed at work (GBD model)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "trichloroethylene trichloroethene tce degreaser degreasing solvent"
+  },
+  {
+   "id": "night-shift-work",
+   "title": "Night-shift work",
+   "section": "work",
+   "agents": [
+    "night-shift-work"
+   ],
+   "measures": [
+    {
+     "layer": "night_work",
+     "label": "Workers who work at night (Europe)",
+     "role": "exposure"
+    }
+   ],
+   "keys": "night shift shifts shift work nightshift night work",
+   "maplabel": "Map of Europe"
+  },
+  {
+   "id": "the-combined-pill",
+   "title": "The combined contraceptive pill",
+   "section": "medicines",
+   "agents": [
+    "the-combined-pill"
+   ],
+   "measures": [
+    {
+     "layer": "pill",
+     "label": "Women who use the pill",
+     "role": "exposure"
+    }
+   ],
+   "keys": "pill contraceptive contraception birth control oral contraceptives"
+  },
+  {
+   "id": "combined-hrt",
+   "title": "Menopausal hormone therapy (combined)",
+   "section": "medicines",
+   "agents": [
+    "combined-hrt"
+   ],
+   "story": "story_hrt",
+   "keys": "hrt hormone replacement therapy menopause menopausal mht oestrogen estrogen progestogen"
+  },
+  {
+   "id": "aristolochic-acid",
+   "title": "Aristolochic acid (in some herbal remedies)",
+   "section": "medicines",
+   "agents": [
+    "plants-containing-aristolochic-acid",
+    "aristolochic-acid"
+   ],
+   "card": "aristolochic_acid",
+   "keys": "aristolochic acid aristolochia birthwort herbal remedy herbal medicine"
+  }
+ ]
+}
