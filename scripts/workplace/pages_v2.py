@@ -765,12 +765,18 @@ def hub_page_v2(self):
     key = "".join("<li>%s%s</li>" % (m, T(k)) for m, k in (
         ('<span class="mk sq g1"></span>', "v2_ixk_job"), ('<span class="mk g1"></span>', "v2_ixk_g1"), ('<span class="mk g2a"></span>', "v2_ixk_g2a"),
         ('<span class="mk g2b"></span>', "v2_ixk_g2b"), ('<span class="mk-more">+N</span> ', "v2_ixk_more")))
-    search = ('<div class="w-search ix-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-agents="%s" data-count="%s" data-count-one="%s">'
+    # the words of the answer to a cancer typed in the box (work.js draws it into #cx)
+    cx = {"est": self.d["lbl_est"] + " · " + T("cx_sufficient"), "sus": self.d["lbl_sus"] + " · " + T("v2_limited"),
+          "jobs": T("cx_jobs"), "jobs_one": T("cx_jobs_one"), "tasks": T("pl_tasks_l"), "products": T("products"), "note": T("cx_note"),
+          "table": T("cx_table"), "more": T("cx_more"), "all": T("hub_more_cancers"), "cancers": T("cx_cancers"),
+          "sep": {"zh": "\uff1b", "fr": "\u00a0; "}.get(self.lang, "; ")}     # between tasks, which carry commas of their own
+    search = ('<div class="w-search ix-search" id="find" data-index="%sassets/workplace/search-%s.json" data-none="%s" data-agents="%s" data-count="%s" data-count-one="%s" data-cx="%s">'
               '<label class="vh" for="wsearch">%s</label><input class="search-input" id="wsearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
               'aria-controls="jobs" placeholder="%s"><p class="search-try"><span class="label">%s</span> %s</p></div>' % (
                   self.sp, self.lang, esc(T("search_none")), esc(T("search_agents")), esc(T("v2_ix_count")), esc(T("v2_ix_count_one")),
+                  esc(json.dumps(cx, ensure_ascii=False, separators=(",", ":"))),
                   T("search_label"), esc(T("search_placeholder")), T("search_try"),
-                  " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(T("search_ex%d" % i)), esc(T("search_ex%d" % i))) for i in (1, 2, 3, 4))))
+                  " ".join('<button type="button" class="search-chip" data-q="%s">%s</button>' % (esc(T("search_ex%d" % i)), esc(T("search_ex%d" % i))) for i in (1, 2, 3, 4, 5))))
     # the clinician card and the patients page are not out yet: until then those two readers start from a job page
     doors = "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (h if ok else "#find", T("v2_r%d_t" % i), T("v2_h%d_d%s" % (i, "" if ok else "_jobs")))
                     for i, h, ok in ((1, "#find", True), (2, "#find", True), (3, "work/clinician.html", self.live("clinician")),
@@ -782,12 +788,12 @@ def hub_page_v2(self):
             frame.append('%s <a href="%s" rel="noopener" aria-label="%s">%s</a>' % (T("v2_" + tkey, n=self.num(f["deaths"]), year=f.get("year", "")), esc(s_["url"]), esc(T("framing_src") + (" : " if self.lang == "fr" else ": ") + s_["citation"]), esc(T("framing_src"))))
     r9 = self.H["rec9"]
     code_url = self.sp + self.H["PREVENTION_PATH"] + ("" if self.lang == "en" else "?lang=" + self.lang)
-    body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="ix-cols">%s</div>'
+    body = ('<section class="ix" id="jobs" aria-label="%s"><ul class="ix-key">%s</ul><p class="ix-status" role="status" aria-live="polite"></p><div class="cx" id="cx" aria-label="%s" hidden></div><div class="ix-cols">%s</div>'
             '<p class="sub">%s</p></section>'
             '<nav class="j2-strip hub-strip" aria-labelledby="hub-strip-h"><p class="label" id="hub-strip-h">%s</p><ul>%s</ul></nav>'
             '%s<details class="hub-about"><summary>%s</summary><div>%s<p><b>%s</b>%s%s <a href="%s">%s</a></p>'
             '<p><a href="work/method.html">%s</a></p><p><a href="%s">%s</a></p><p>%s</p></div></details>' % (
-                esc(T("hub_h_jobs")), key, "".join(secs), T("v2_note"), T("v2_strip_h"), doors,
+                esc(T("hub_h_jobs")), key, esc(T("cx_label")), "".join(secs), T("v2_note"), T("v2_strip_h"), doors,
                 ('<p class="hub-more"><a href="work/agents.html">%s</a> &middot; <a href="work/cancers.html">%s</a></p>' % (
                     T("hub_more_agents"), T("hub_more_cancers"))) if self.live("agent") and self.live("cancers") else "",
                 T("v2_hub_about"),

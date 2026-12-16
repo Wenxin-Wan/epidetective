@@ -645,3 +645,39 @@ html:not(.js) .pl-live{display:none}
   .w-pat2 .pl-blank{width:100%}.w-pat2 .pl-blank .rf-row>td{height:30pt;border:.4pt solid #000}.w-pat2 .pl-blank thead th{font-size:7pt}
 }
 /* === reference pages: end === */
+
+/* ---------- hub: a cancer typed in the search box. Its jobs, the agents behind each link with the evidence for
+   this cancer (solid frame: established; dashed: suspected), and the tasks or products where each agent is met.
+   Square, framed in ink, like the search box; drawn by work.js into #cx. ---------- */
+.cx{display:grid;gap:10px;margin:14px 0 0}
+.cx[hidden]{display:none}
+.cx-c{border:1.5px solid var(--ink);background:var(--paper-hi)}
+.cx-c>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;min-height:52px;padding:13px 46px 13px 16px;position:relative}
+.cx-c>summary::-webkit-details-marker{display:none}
+.cx-c>summary::after{content:"+";position:absolute;inset-inline-end:16px;top:50%;transform:translateY(-50%);font-size:1.4rem;line-height:1;color:var(--ink-soft)}
+.cx-c[open]>summary::after{content:"\2212"}
+.cx-c[open]>summary{border-bottom:1px solid var(--ink)}
+.cx-c>summary:focus-visible{outline:2px solid var(--water-ink);outline-offset:2px}
+.cx-n{font-size:1.08rem;font-weight:700}
+.cx-m{font-size:.9rem;color:var(--ink-soft)}
+.wp .cx-note{margin:12px 16px 0;max-width:72ch}
+.cx-jobs{list-style:none;margin:0;padding:4px 16px 14px;columns:2 400px;column-gap:clamp(28px,4vw,56px)}
+.cx-jobs>li{break-inside:avoid;padding:12px 0 11px;border-bottom:1px solid var(--rule)}
+.cx-job{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--brown);text-decoration-thickness:1px;text-underline-offset:3px}
+.cx-job:hover{text-decoration-color:var(--ink)}
+.cx-ags{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:8px}
+.cx-ags li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;font-size:.92rem;line-height:1.4}
+.cx-ags .mk{align-self:center;margin-inline-end:0}
+.cx-a{font-weight:600}
+.cx-ags .sus .cx-a{font-weight:400}
+.cx-ev{padding:0 7px;border:1px solid var(--ink);font-size:.78rem;line-height:1.6}
+.cx-ags .sus .cx-ev{border-style:dashed;border-color:var(--ink-soft);color:var(--ink-soft)}
+.cx-w{flex:1 0 100%;padding-inline-start:21px;font-size:.86rem;color:var(--ink-soft)}
+.cx-w .k{color:var(--ink-faint)}
+.wp .cx-more{margin:2px 0 0}
+@media (max-width:599px){
+  .cx-jobs{columns:1;padding:2px 12px 10px}
+  .cx-c>summary{padding-inline-start:12px}
+  .wp .cx-note{margin-inline:12px}
+}
+@media print{.cx{display:none!important}}

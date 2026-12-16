@@ -546,13 +546,77 @@ EXTRA_KW = {
 }
 
 
+# Search by cancer (hub): everyday names, spellings and abbreviations of each cancer, five languages. Search only.
+CANCER_TERMS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cancer_terms.json"), encoding="utf-8"))
+
+
+def job_rows(self, j):
+    """The rows of one job as its page lists them (one per agent, the worker's then the children's), for the hub's
+    search by cancer: {"row": what the index stores, "cancers": {cancer id: "e" | "s"}}.
+    row = [name as the job page names the row, mark classes (IARC group, "past" where the exposure is mostly in the
+    past), tasks, products, how (only where the link names neither a task nor a product)]."""
+    narrow = pages_v2.narrow(j)
+    tmap = {t["id"]: t for t in j["tasks"]}
+    out = []
+    for kids in (False, True):
+        for m in self.merged(j, kids):
+            a = self.agents[m["agent"]]
+            tasks = [self.nm(tmap[t]) for t in m["tasks"] if t in tmap]
+            prods = []
+            for p in m["products"]:
+                if self.nm(p) not in prods:
+                    prods.append(self.nm(p))
+            name = self.T("v2_job_whole") if pages_v2.is_job_row(m) and not narrow else self.short(a)
+            if kids:
+                name = self.T("cx_kids", name=name)
+            mark = pages_v2.GKEY.get(a["group"], "g3") + (" past" if m["period"] == "mainly_past" else "")
+            cancers = dict([(c, "s") for c in m["cancers"]["sus"]] + [(c, "e") for c in m["cancers"]["est"]])
+            out.append({"row": [name, mark, tasks, prods, "" if tasks or prods else self.nm(m["how"])], "cancers": cancers, "kids": kids})
+    return out
+
+
+def cancer_words(self, cid):
+    """A cancer's search words: its names, then the words of cancer_terms.json, in English, Chinese and the page's language."""
+    t = CANCER_TERMS["cancers"].get(cid, {})
+    langs = list(DLANGS) + ([self.lang] if self.lang not in DLANGS else [])
+    kw = [self.wp["cancer_names"][cid]["en"], self.wp["cancer_names"][cid]["zh"], self.cname(cid), cid]
+    for lang in langs:
+        for g in t.get("groups", []):
+            kw += CANCER_TERMS["groups"][g].get(lang, [])
+        kw += t.get(lang, [])
+    return sorted({k.strip() for k in kw if k and k.strip()})
+
+
+def cancer_entries(self, job_cancers):
+    """One search entry per cancer that a job on the site is linked to: its name, its search words, the page of the
+    reference table, and its jobs, each with the rows behind the link and the evidence for this cancer
+    ("e" established: sufficient evidence in people; "s" suspected: limited evidence)."""
+    out = []
+    for c in self.wp["cancers"]:
+        jobs, in_table = [], False
+        for url, rows in job_cancers.items():
+            hit = [[i, r["cancers"][c["id"]]] for i, r in enumerate(rows) if c["id"] in r["cancers"]]
+            if hit:
+                jobs.append([url, hit])
+                in_table = in_table or any(not rows[i]["kids"] for i, _ev in hit)
+        if not jobs:
+            continue
+        # the reference table (pages_ref.cancers_page) lists the workers' own rows; a cancer met only through a link
+        # that concerns the worker's children has no row there, so its answer carries no link to the table
+        out.append({"t": "cancer", "n": self.cname(c["id"]),
+                    "u": ("work/cancers.html#c-%s" % pages_ref.slug(c["id"])) if in_table and self.live("cancers") else "",
+                    "k": cancer_words(self, c["id"]), "j": jobs})
+    return out
+
+
 def search_index(self):
     """assets/workplace/search-<lang>.json: names, synonyms, tasks, products and agents, in English and Chinese
-    and, on fr, es and ru pages, in the page's language."""
+    and, on fr, es and ru pages, in the page's language. Each job also carries its rows ("l") and each cancer its
+    jobs ("j"), so that the hub can answer a cancer with the jobs, agents and tasks linked to it."""
     wp = self.wp
     self.depth, self.cur = 0, "assets/workplace/search-%s.json" % self.lang
     sec_name = {j: self.nm(s["name"]) for s in wp["sectors"] for j in s["jobs"]}
-    out = []
+    out, job_cancers = [], {}
     for j in wp["jobs"]:
         kw = []
         for lang in DLANGS:
@@ -570,8 +634,14 @@ def search_index(self):
             kw += self.syn(j, keep=True) + [self.nm(t) for t in j["tasks"]]
         kw += EXTRA_KW.get(self.lang, {}).get("job:" + j["id"], [])
         kw = sorted({k.strip() for k in kw if k and k.strip()})
-        out.append({"t": "job", "n": self.nm(j["name"]), "u": self.job_url(j["id"]).replace("work/", "work/", 1), "s": sec_name.get(j["id"], ""), "k": kw,
-                    "c": len([l for l in j["links"] if l.get("concerns") != "children"])})
+        e = {"t": "job", "n": self.nm(j["name"]), "u": self.job_url(j["id"]).replace("work/", "work/", 1), "s": sec_name.get(j["id"], ""), "k": kw,
+             "c": len([l for l in j["links"] if l.get("concerns") != "children"])}
+        rows = job_rows(self, j)
+        if rows:
+            e["l"] = [r["row"] for r in rows]
+            job_cancers[e["u"]] = rows
+        out.append(e)
+    out += cancer_entries(self, job_cancers)
     for a in wp["agents"]:
         out.append({"t": "agent", "n": self.nm(a["name"]), "u": "work/agent/%s.html" % a["slug"], "s": self.d[self.H["GROUP_KEY"][a["group"]]],
                     "k": sorted({a["name"]["en"], a["name"]["zh"]} | ({self.nm(a["name"])} if self.native else set())

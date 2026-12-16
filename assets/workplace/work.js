@@ -114,31 +114,91 @@
       }
       return total;
     };
+    /* a cancer typed in the box: its jobs, the agents behind each link with the evidence for this cancer, and the
+       tasks or products where each agent is met. The words come from data-cx, the rows from the index ("l", "j"). */
+    var cx = $("#cx"), CX = {}, CX_MAX = 8, jobByUrl = null;
+    try { CX = JSON.parse(box.getAttribute("data-cx") || "{}"); } catch (e0) { cx = null; }
+    // TODO(human): choose the order of the jobs under a cancer. a and b are {job, rows}: job.n is the job's name,
+    // rows is [[row number, "e" | "s"], ...] ("e" = established link, "s" = suspected). Return a negative number
+    // to put a first. As it stands: jobs with an established link first, then the jobs with more agents, then by name.
+    var cxOrder = function (a, b) {
+      var est = function (x) { return x.rows.some(function (r) { return r[1] === "e"; }) ? 0 : 1; };
+      return est(a) - est(b) || b.rows.length - a.rows.length || a.job.n.localeCompare(b.job.n, document.documentElement.lang);
+    };
+    var cxDraw = function (list) {
+      if (!cx) return;
+      cx.textContent = "";
+      cx.hidden = !list.length;
+      if (!list.length) return;
+      if (!jobByUrl) { jobByUrl = {}; data.forEach(function (e) { if (e.t === "job") jobByUrl[e.u] = e; }); }
+      list.slice(0, CX_MAX).forEach(function (c) {
+        var jobs = c.j.map(function (p) { return { job: jobByUrl[p[0]], rows: p[1] }; }).filter(function (x) { return x.job && x.job.l; }).sort(cxOrder);
+        var d = el("details", "cx-c"), sm = el("summary"), note = el("p", "sub cx-note", CX.note + " "), more = c.u ? el("a", null, CX.table) : null, ul = el("ul", "cx-jobs");
+        d.open = list.length === 1;
+        sm.appendChild(el("span", "cx-n", c.n));
+        sm.appendChild(el("span", "cx-m", (jobs.length === 1 && CX.jobs_one || CX.jobs).replace("{n}", jobs.length)));
+        if (more) { more.href = c.u; note.appendChild(more); }
+        jobs.forEach(function (x) {
+          var li = el("li"), ja = el("a", "cx-job", x.job.n), ags = el("ul", "cx-ags");
+          ja.href = x.job.u; li.appendChild(ja);
+          x.rows.slice().sort(function (r1, r2) { return (r1[1] === "e" ? 0 : 1) - (r2[1] === "e" ? 0 : 1); }).forEach(function (r) {
+            var row = x.job.l[r[0]], ali = el("li", r[1] === "e" ? "est" : "sus"), where = [];
+            ali.appendChild(el("span", "mk " + row[1]));
+            ali.appendChild(el("span", "cx-a", row[0]));
+            ali.appendChild(el("span", "cx-ev", r[1] === "e" ? CX.est : CX.sus));
+            if (row[2].length) where.push([CX.tasks, row[2].join(CX.sep || "; ")]);
+            if (row[3].length) where.push([CX.products, row[3].join(CX.sep || "; ")]);
+            if (!where.length && row[4]) where.push(["", row[4]]);
+            where.forEach(function (w2) {
+              var sp = el("span", "cx-w");
+              if (w2[0]) sp.appendChild(el("span", "k", w2[0] + " "));
+              sp.appendChild(document.createTextNode(w2[1])); ali.appendChild(sp);
+            });
+            ags.appendChild(ali);
+          });
+          li.appendChild(ags); ul.appendChild(li);
+        });
+        d.appendChild(sm); d.appendChild(note); d.appendChild(ul); cx.appendChild(d);
+      });
+      if (list.length > CX_MAX) {
+        var pm = el("p", "sub cx-more", CX.more.replace("{n}", list.length - CX_MAX) + " "), all = el("a", null, CX.all);
+        all.href = "work/cancers.html"; pm.appendChild(all); cx.appendChild(pm);
+      }
+    };
     var hint = function (e, toks) {
       for (var j = 0; j < e.k.length; j++) { var k = norm(e.k[j]); if (toks.every(function (t) { return k.indexOf(t) >= 0; }) && norm(e.n).indexOf(toks[0]) < 0) return e.k[j]; }
       return "";
     };
     var apply = function (q) {
-      var toks = norm(q).split(/\s+/).filter(Boolean), n = 0, agents = [];
+      var toks = norm(q).split(/\s+/).filter(Boolean), n = 0, agents = [], cancers = [];
       status.textContent = "";
       if (!toks.length) {
         irows.forEach(function (li) { li.hidden = false; $(".ix-hint", li).textContent = ""; });
         isecs.forEach(function (s2) { s2.hidden = false; });
+        cxDraw([]);
         return;
       }
-      irows.forEach(function (li) { li.hidden = true; });
+      irows.forEach(function (li) { li.hidden = true; $(".ix-hint", li).textContent = ""; });
       data.forEach(function (e) {
         var sc = score(e, toks);
         if (sc < 0) return;
         if (e.t === "agent") { agents.push(e); return; }
+        if (e.t === "cancer") { e._s = sc; cancers.push(e); return; }
         var li = byHref[e.u];
         if (li) { li.hidden = false; n++; $(".ix-hint", li).textContent = hint(e, toks); }
       });
+      // the best match first, then the cancer with more jobs; the jobs of every matching cancer stay in the index
+      cancers.sort(function (a, b) { return a._s - b._s || b.j.length - a.j.length; });
+      cancers.forEach(function (c) { c.j.forEach(function (p) { var li = byHref[p[0]]; if (li && li.hidden) { li.hidden = false; n++; } }); });
+      cxDraw(cx ? cancers : []);
       isecs.forEach(function (s2) { s2.hidden = !$$("li", s2).some(function (li) { return !li.hidden; }); });
       status.appendChild(document.createTextNode(n ? (n === 1 && box.getAttribute("data-count-one") || box.getAttribute("data-count")).replace("{n}", n) : box.getAttribute("data-none")));
       if (agents.length) {
         status.appendChild(document.createTextNode(" · " + box.getAttribute("data-agents") + ":"));
         agents.slice(0, 5).forEach(function (e) { var a = el("a", null, e.n); a.href = e.u; status.appendChild(a); });
+      }
+      if (cx && cancers.length) {
+        status.appendChild(document.createTextNode(" · " + CX.cancers + " " + cancers.slice(0, 3).map(function (c) { return c.n; }).join(CX.sep || "; ") + (cancers.length > 3 ? " …" : "")));
       }
     };
     input.addEventListener("input", function () { load(function () { apply(input.value); }); });
@@ -147,8 +207,9 @@
     });
     input.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter") {
-        var first = irows.filter(function (li) { return !li.hidden; })[0];
-        if (first && input.value.trim()) { ev.preventDefault(); window.location.href = $("a", first).href; }
+        var first = irows.filter(function (li) { return !li.hidden; })[0], ans = cx && !cx.hidden && $("summary", cx);
+        if (ans && input.value.trim()) { ev.preventDefault(); ans.focus(); ans.scrollIntoView({ block: "nearest" }); }
+        else if (first && input.value.trim()) { ev.preventDefault(); window.location.href = $("a", first).href; }
       } else if (ev.key === "Escape") { input.value = ""; if (data) apply(""); }
     });
     if (input.value) load(function () { apply(input.value); });
