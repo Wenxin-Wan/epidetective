@@ -118,9 +118,9 @@
        tasks or products where each agent is met. The words come from data-cx, the rows from the index ("l", "j"). */
     var cx = $("#cx"), CX = {}, CX_MAX = 8, jobByUrl = null;
     try { CX = JSON.parse(box.getAttribute("data-cx") || "{}"); } catch (e0) { cx = null; }
-    // TODO(human): choose the order of the jobs under a cancer. a and b are {job, rows}: job.n is the job's name,
-    // rows is [[row number, "e" | "s"], ...] ("e" = established link, "s" = suspected). Return a negative number
-    // to put a first. As it stands: jobs with an established link first, then the jobs with more agents, then by name.
+    // The order of the jobs under a cancer: jobs with an established link first, then the jobs with more agents,
+    // then by name. a and b are {job, rows}: job.n is the job's name, rows is [[row number, "e" | "s"], ...]
+    // ("e" = established link, "s" = suspected). An editorial choice; change it here.
     var cxOrder = function (a, b) {
       var est = function (x) { return x.rows.some(function (r) { return r[1] === "e"; }) ? 0 : 1; };
       return est(a) - est(b) || b.rows.length - a.rows.length || a.job.n.localeCompare(b.job.n, document.documentElement.lang);
