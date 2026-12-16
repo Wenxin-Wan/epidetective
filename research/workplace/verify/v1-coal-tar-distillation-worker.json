@@ -1,0 +1,64 @@
+{
+ "_about": "V1 source check, 16 December 2026, job coal-tar-distillation-worker. Checked d3.json and d2.json against the text of IARC Monographs Vol. 100F (2012), Coal-tar distillation (mono100F-16_new.txt, 9 pages, read whole). No network. No instruction-like text found in the source.",
+ "job": "coal-tar-distillation-worker",
+ "items": [
+  {
+   "job": "coal-tar-distillation-worker",
+   "agent": "Coal-tar distillation",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures during coal-tar distillation are carcinogenic to humans (Group 1).",
+     "locator": "Section 5, printed page 158"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Operator pitch unit",
+     "locator": "Table 1.1, printed page 154 (rows: Operator pitch unit, Operator batch distillery, Operator pump station, Cleaner)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Concentrations of PAHs in the ambient air and in urine of workers in coal-tar distillation have been measured in several studies.",
+     "locator": "Section 1.2, printed page 155"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational health surveillance in a German coal-tar distillation plant identified 606 individuals with skin lesions during 1946–96",
+     "locator": "Section 2, printed page 155 (period evidence)"
+    }
+   ],
+   "issues": [
+    "period 'unknown' is correct, keep it. The text dates only the studies, not the exposure: measurements are 'United Kingdom 1998' and 'Germany 1999–2001' (Table 1.1; the Dutch study years are 'NR'); cancer records are 'during 1911–38' (England, skin cancers among distillers) and '1946–96' (German plant); 'No indication of an increased risk for skin cancer was found in more recent cohort-mortality studies' is about cohorts. Nothing says the exposure is current, mainly past, or both. Suggested addition to d3 notes (en): 'The source dates only its studies: air and urine measurements 1998 and 1999-2001, skin-cancer records 1911-38 and 1946-96; it does not say whether the exposure is current or past, so period stays unknown.' zh: '资料只标注了各项研究的年份：空气和尿液测量为1998年及1999-2001年，皮肤癌记录为1911-38年及1946-96年；没有说明接触是现在还是过去，因此接触时期保持“未知”。'",
+    "how sentence is supported but imprecise in two small points. (1) Only the Dutch study (Jongeneelen 1986) is split by job (operators of pitch unit, batch distillery, pump station; cleaner); the UK and German rows say 'Tar distillation' workers. (2) The source says PAHs 'in urine' in the text, and the Table gives urinary 1-hydroxypyrene. Current en: 'PAHs (chemicals found in coal tar) were measured in the air and in the urine of operators and cleaners at coal-tar distillation plants.' Acceptable as is; if tightened: en 'PAHs (chemicals found in coal tar) were measured in the air of coal-tar distillation plants and in workers' urine (as 1-hydroxypyrene), including operators and cleaners in the Netherlands.' zh '在煤焦油蒸馏厂，对空气中的多环芳烃（煤焦油中的化学物质）和工人尿中的1-羟基芘进行了测量，其中荷兰的研究涉及操作工和清洁工。'",
+    "POINT 2, a plain sentence on how the exposure happens (better supported than a measurement sentence). The source supports: workers are exposed to coal tar and its PAHs; PAHs are in the air of the plants ('measured at high concentrations in air samples taken from certain areas in coal-tar distillation plants'); skin cancers 'attributed to exposure to coal tar among coal-tar distillers' (Section 2, 3). It does not state the route (skin or breathing) for these workers, so the sentence stays neutral. Proposed en: 'Workers in coal-tar distillation plants come into contact with coal tar and its PAHs, which are found in the plant air; skin cancer, including cancer of the scrotum, was recorded among distillers.' Proposed zh: '煤焦油蒸馏厂的工人接触煤焦油及其中的多环芳烃，厂内空气中检出这些物质；蒸馏工人中记录到皮肤癌，包括阴囊癌。' Keep the measurement sentence as a second sentence or in notes.",
+    "POINT 3, zh for 'pitch unit': 沥青 alone usually means petroleum asphalt/bitumen in mainland Chinese; the source's pitch is coal-tar pitch ('Coal-tar pitch is the residue from the distillation of coal tar'). Change the wording to 煤沥青: tasks zh '操作煤沥青装置' (was '操作沥青装置'); products zh '煤焦油、馏出物和煤沥青（蒸馏残渣）' (was '…和沥青（蒸馏残渣）'). Same change in d2: task and synonym '煤沥青装置操作工' (was '沥青装置操作工').",
+    "d3 notes: 'mean air PAH levels and urinary 1-hydroxypyrene for operators and cleaners (Netherlands, UK 1998, Germany 1999-2001)'. Only the Netherlands rows are by operator/cleaner, and the German row gives median and 90th percentile, not mean. Correction en: 'Table 1.1 gives air PAH levels and urinary 1-hydroxypyrene: by job (operators, cleaner) in the Netherlands, for tar-distillation workers in the UK (1998) and Germany (1999-2001; median and 90th percentile).' zh: '表1.1给出空气中多环芳烃和尿中1-羟基芘水平：荷兰按岗位（操作工、清洁工）列出，英国（1998年）和德国（1999-2001年；中位数和第90百分位）为蒸馏工人总体。'",
+    "Optional task not listed: Table 1.1 first row (van de Ven & Nossent 1984) names 'Operators, cleaners, maintenance'. If wanted: en 'maintenance work at the distillation plant', zh '蒸馏车间维修作业'. Task 'cleaning at the distillation plant': source says only 'Cleaner' in a coal-tar distillation study; acceptable."
+   ]
+  }
+ ],
+ "d2_issues": [
+  "name 'Coal-tar distillation worker' / 煤焦油蒸馏工: fine ('coal-tar distillers' is used in Section 2). iarc_occupation agent 'Coal-tar distillation', group '1': agrees with explorer_agents.txt ('Coal-tar distillation | 1 | Occupational | Skin (non-melanoma) (Sufficient)') and Section 5 ('Group 1'; cancer of the skin, including but not limited to the scrotum). The source does not use the word 'non-melanoma' in the evaluation; the note's wording 'cancer of the skin, including but not limited to the scrotum' is correct as written.",
+  "synonyms en: 'coal-tar distiller', 'tar distillation plant operator', 'pitch unit operator', 'tar distillery operator', 'tar plant cleaner' match the source (distillers, distillation plant, Operator pitch unit, Operator batch distillery, Cleaner). 'tar refinery worker' occurs only in a reference title (Letzel & Drexler 1998, 'tar refinery workers'), not in the evaluated text; weak, suggest dropping it (en) and 焦油精制工 is not present either. Keep only if the writer accepts a reference title as a name for this work.",
+  "synonyms zh: '沥青装置操作工' should become '煤沥青装置操作工' (see point 3). '煤焦油加工工' follows 'coal-tar processing plant' in the van de Ven reference title only; acceptable but weak. '焦油车间操作工' and '焦油车间清洁工' are fine plain renderings of operator and cleaner.",
+  "notes.main_tasks: all four are in Table 1.1 (Operator pitch unit, Operator batch distillery, Operator pump station, Cleaner). zh task 1 '操作沥青装置' -> '操作煤沥青装置'. notes.text is correct. Note that the tasks come from the Dutch study of 1986 (study year NR) only.",
+  "sources: both d2 quotes occur exactly (Section 5 on printed page 158; Section 1.1 on printed page 153). 'verified': true is right. Pitch (煤沥青) as a separate agent: explorer_agents.txt lists 'Coal-tar pitch | 1 | Occupational | Lung (Sufficient); Urinary bladder (Limited)', but this source gives no pitch measurement for these workers, so leaving it in considered_not_included is correct."
+ ]
+}

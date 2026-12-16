@@ -1,0 +1,113 @@
+{
+ "_about": "V1 source check for job 'coal-gasification-worker', one source read whole: IARC Monographs Vol. 100F (2012), Coal gasification (mono100F-15_new.txt, 9 pages, printed pp. 145-152). Checked d3.json and d2.json against it and against explorer_agents.txt (line: 'Coal gasification | 1 | Occupational | Lung (Sufficient)'). No network. The source text contains no instruction-like text.",
+ "job": "coal-gasification-worker",
+ "items": [
+  {
+   "job": "coal-gasification-worker",
+   "agent": "Coal gasification",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "no",
+    "how": "no",
+    "zh_matches_en": "no"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal gasification. Coal gasification causes cancer of the lung.",
+     "locator": "Section 5, Evaluation, printed p. 150 (Group 1 stated in the same section)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In all studies an excess of lung cancer in association with coal gasification was found",
+     "locator": "Section 2.1, printed p. 146 (cohorts: UK gasworkers, German gas workers, French gas and electricity workers)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "In addition to PAHs, workers in coal gasification may be exposed to many compounds",
+     "locator": "Section 1, printed p. 146 (basis of the how sentence)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Atmospheric fixed-bed gasifiers of various designs are still occasionally found in small-scale industries.",
+     "locator": "Section 1, printed p. 145, right column (dating: current use)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "several Lurgi fixed-bed pressurized gasification plants are currently operating commercially, e.g. in the Republic of South Africa and in the USA",
+     "locator": "Section 1, printed p. 145, right column"
+    }
+   ],
+   "period_check": {
+    "d3_value": "unknown",
+    "supported_value": "past_and_current",
+    "reasoning": "The text does not date the worker cohorts (it gives only publication years: Doll 1972, Berger & Manz 1992, and calls the Kennaway & Kennaway 1947 study 'historical'). It does state that gasification is in use today and that older designs were the earliest processes. So the exposure is dated as past (the earliest gasifiers, gas works cohorts) and current (plants operating now). 'unknown' under-reports what the source says. If the author wants 'current' only, that also has a quote; 'past_and_current' is the better fit because the evaluated cohorts are of gas works workers from earlier decades and the text calls the earliest processes fixed-bed designs.",
+    "quotes": [
+     "The earliest gasification processes were developed by use of a counter-current, fixed-bed gasifier",
+     "several Lurgi fixed-bed pressurized gasification plants are currently operating commercially",
+     "a historical record-linkage study from the United Kingdom (Kennaway & Kennaway, 1947)"
+    ]
+   },
+   "task_check": [
+    {
+     "id": "gasify",
+     "in_source": "yes, as a process",
+     "quote": "During coal gasification, coal is reacted with oxygen, steam and carbon dioxide to form a gas containing hydrogen and carbon monoxide.",
+     "note": "The source describes the process. It names no worker task anywhere, so 'working at plants where...' is a description of a place and process, not a task."
+    },
+    {
+     "id": "fuel-gas",
+     "in_source": "yes, as a use of the gas",
+     "quote": "low heating-value fuel gas for use as industrial fuel and for power production",
+     "note": "Source: gasification 'can be used to produce' this gas. Process-level statement."
+    },
+    {
+     "id": "syngas",
+     "in_source": "partly",
+     "quote": "medium heating-value fuel gas for use as a synthesis gas in the production of chemicals such as ammonia and methanol",
+     "note": "Hydrogen is mentioned separately ('Koppers-Totzek design ... used industrially in many countries to produce hydrogen or synthesis gas'). The source does not say the hydrogen is for ammonia or methanol; the wording joins them."
+    },
+    {
+     "id": "gas-clean",
+     "in_source": "partly",
+     "quote": "The moving-bed gasifiers produce tars, oils, phenols and heavy hydrocarbons, and the concentrations in the gas product are controlled by quenching and water scrubbing.",
+     "note": "The source ties quenching and water scrubbing to controlling tars, oils, phenols and heavy hydrocarbons in moving-bed gasifiers. 'Treating the product gas' is broader than that and does not say who does it."
+    }
+   ],
+   "issues": [
+    "period: 'unknown' is not what the text supports. Change to 'past_and_current'. Quotes: 'still occasionally found in small-scale industries' and 'currently operating commercially' (p. 145); the cohorts are not dated beyond publication years. Suggested period note (en): 'Gasification is in use today (some small fixed-bed units, large Lurgi plants). The gas works cohorts studied are earlier; the source gives no exposure dates for them.' (zh): '煤气化目前仍在使用（一些小型固定床装置和大型鲁奇气化厂）。研究的煤气厂工人队列年代较早，原文未给出他们的接触年份。'",
+    "main_tasks / tasks (all four): the source names no worker tasks; each is a description of the process or the gas uses. Strictly they are process statements. Proposed task wording. gasify (en): 'operating gasifiers in which coal reacts with oxygen, steam and carbon dioxide to form a gas' / (zh): '操作气化炉，使煤与氧气、蒸汽和二氧化碳反应生成煤气'. fuel-gas (en): 'producing low heating-value fuel gas for industrial fuel and power production' / (zh): '生产低热值燃气，供工业燃料和发电使用'. syngas (en): 'producing synthesis gas for chemicals such as ammonia and methanol, and producing hydrogen' / (zh): '生产用于氨、甲醇等化学品的合成气，并生产氢气'. gas-clean (en): 'controlling tar, oil and phenol levels in the gas from moving-bed gasifiers by quenching and water scrubbing' / (zh): '用急冷和水洗控制移动床气化炉煤气中的焦油、油类和酚类含量'. Add to the record notes that these come from the process description because the Monograph lists no worker tasks.",
+    "syngas task: 'hydrogen for chemicals such as ammonia and methanol' joins two statements the source keeps apart. The corrected wording above separates them.",
+    "gas-clean task: quenching and water scrubbing are stated only for moving-bed gasifiers and only for controlling tars, oils, phenols and heavy hydrocarbons. Corrected wording above.",
+    "products: 'coal' is the input the source names, not a product. Drop it from products (or move it to an inputs field). The other two product lines are in the source ('fuel gas, synthesis gas and hydrogen'; 'tars, oils, phenols and heavy hydrocarbons' from moving-bed gasifiers). Suggested third product wording: en 'tars, oils, phenols and heavy hydrocarbons from moving-bed gasifiers' / zh '移动床气化炉产生的焦油、油类、酚类和重烃'.",
+    "how (en): 'may breathe or touch emissions' names routes (breathing, touching) that the source never states. The source says 'workers in coal gasification may be exposed' and that PAHs in 'the ambient air in gas works have been analysed' and that the carcinogenic effect is 'predominantly due to the presence of mutagenic PAHs' in 'coal-gasification emissions'. The parenthetical 'a group of chemicals made when coal is burned or heated' is a general gloss that the source does not give. Proposed en: 'Workers in coal gasification are exposed to PAHs (polycyclic aromatic hydrocarbons, chemicals formed when coal is heated or burned); PAHs in the air of gas works have been analysed, and the Monograph names the PAHs in the emissions as the likely cause of the cancer.' Proposed zh: '煤气化工人接触多环芳烃（煤受热或燃烧时产生的一类化学物质）；专著分析了煤气厂空气中的多环芳烃，并认为排放物中的多环芳烃是致癌的主要原因。' Keep a hedge if the author prefers: source wording is 'may be exposed' for the other compounds, and 'highly likely' for the mechanism.",
+    "zh_matches_en (how): the Chinese leaves out 'breathe or touch', so the two differ. The corrected pair above removes the route words in both. No use of '暴露' or '农民工' was found in d3 or d2.",
+    "notes (d3): 'The text names PAHs as the likely cause' is supported (Section 5). The note that studies are 'from 1972 and 1992' are publication years of the cohort papers, not exposure years; word it as 'cohort papers published 1972 and 1992'. The sentence 'Period of exposure is not stated for current workers' should be replaced by the period note given in the first issue.",
+    "notes (d3): cancer sites. Group 1 and lung (sufficient) agree with explorer_agents.txt and Section 5. The source also reports excesses of bladder cancer (UK cohort) and stomach and colon-rectum cancer (German cohort) in Section 2.1 but does not evaluate them; the note is right to say only lung. No change needed."
+   ]
+  }
+ ],
+ "d2_issues": [
+  "name: 'Coal gasification worker (gasworks)' / '煤气化工人（煤气厂）' matches the source ('workers in coal gasification', 'gas works', 'gasworkers' in the Doll 1972 reference). No change.",
+  "synonyms 'gas plant operator' (en): the source does not use it, and it can also mean a natural-gas processing plant worker, which is a different work. Drop it. Related zh '煤气站工人' is acceptable as a gas-plant term but is also absent from the source; keep only if another source of the author supports it.",
+  "synonyms 'manufactured gas plant worker' (en): the source uses 'manufactured gas plant residues' (MGP, animal studies) and never names workers by this title. Mark it as unsupported by this source or drop it; keep 'gasworks worker' / 'gas works worker' (source: 'gas works', 'gas workers' in the Hansen reference, 'gasworkers' in the Doll reference).",
+  "synonyms 'gasifier operator', 'coal gas plant worker', 'coal gasification plant worker' (en) and the zh titles: these are plausible job titles but none appears in the source; the source says 'workers in coal gasification', 'coal-gasification workers' and 'gas workers'. Acceptable as search terms; the record should say the source does not list job titles.",
+  "notes.main_tasks: the four entries are process descriptions from Section 1 (p. 145 and p. 146), not worker tasks, and two of them are over-stated (see the syngas and gas-clean issues in v1 item). Replace by the corrected wording given in the item issues (en and zh).",
+  "notes.isco_note: fine. The source gives no ISCO code and the note says so.",
+  "iarc_occupation: agent 'Coal gasification', group '1' agree with explorer_agents.txt ('Coal gasification | 1 | Occupational | Lung (Sufficient)') and Section 5 ('Coal gasification is carcinogenic to humans (Group 1)'). No change.",
+  "sources: both d2 quotes were found verbatim (Section 5, p. 150; Section 1, p. 145). No change."
+ ]
+}

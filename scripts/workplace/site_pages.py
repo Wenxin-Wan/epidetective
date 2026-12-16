@@ -46,7 +46,7 @@ LIVE_KINDS = {"hub", "job", "method", "agent", "agents", "cancers", "clinician",
 # the change log on the method page: (version, date, string key), oldest first
 CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2"), ("1.2", "2026-12-03", "method_change_3"),
            ("1.3", "2026-12-03", "method_change_4"), ("1.4", "2026-12-03", "method_change_5"), ("1.5", "2026-12-03", "method_change_6"),
-           ("1.6", "2026-12-05", "method_change_7")]
+           ("1.6", "2026-12-05", "method_change_7"), ("1.7", "2026-12-16", "method_change_8")]
 UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
 STATIC = ("agents", "cancers", "clinician", "patients", "method")
 GROUPS = ["1", "2A", "2B"]

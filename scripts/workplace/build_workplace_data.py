@@ -33,7 +33,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VERSION = "1.6"
+VERSION = "1.7"
 
 # English names as the work pages show them (the explorer's own wording differs in a few places)
 EN_NAME_FIX = {

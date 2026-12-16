@@ -288,11 +288,14 @@ def hero2(self, j, own, path):
                 self.draft_box(j), self.sentence(self.answer, j, own), fig, top, T("v2_note")))
 
 
-def strip(self):
+def strip(self, tasks=True):
+    """The four doors under the answer. A job whose page has no task section (no task carries an agent of its own
+    and no protection dossier exists yet) sends its first door to the table of what is in the work."""
     T = self.T
     items = (("#by-task", "v2_r1"), ("#rules", "v2_r2"), ("#for-clinicians", "v2_r3"), ("#after-cancer", "v2_r4"))
+    door = lambda h, k: (h, T(k + "_t"), T(k + "_d")) if tasks or h != "#by-task" else ("#in-this-work", T(k + "_t"), T("v2_h_in"))
     return ('<nav class="j2-strip" aria-labelledby="j2-strip-h"><p class="label" id="j2-strip-h">%s</p><ul>%s</ul></nav>' % (
-        T("v2_strip_h"), "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % (h, T(k + "_t"), T(k + "_d")) for h, k in items)))
+        T("v2_strip_h"), "".join('<li><a href="%s"><b>%s</b><span>%s</span></a></li>' % door(h, k) for h, k in items)))
 
 
 # ---------- 1. what is in this work ----------
@@ -705,7 +708,10 @@ def job_page_v2(self, j):
     rank = lambda m: GROUPS.index(self.agents[m["agent"]]["group"]) if self.agents[m["agent"]]["group"] in GROUPS else 9
     own = sorted([m for m in own if is_job_row(m)], key=rank) + [m for m in own if not is_job_row(m)]
     hero = self.hero2(j, own, path)
-    out = [self.strip(), self.in_work(j, own, kids), self.by_task(j, own, kids),
+    # the sections are written in page order (each numbers its sources as it cites them); the doors come last
+    # because the first one depends on whether the page has a task section
+    in_work, by_task = self.in_work(j, own, kids), self.by_task(j, own, kids)
+    out = [self.strip(bool(by_task)), in_work, by_task,
            self.rules(j, own), self.two_blocks(j, own), self.how_to_read(j),
            '<p class="print-src">%s %s</p>' % (T("print_full_sources"), self.esc(self.H["abs_url"](self.lang, path))),
            self.det("sources", T("h_sources"), "{{SRC}}", open_=False, count=0)]

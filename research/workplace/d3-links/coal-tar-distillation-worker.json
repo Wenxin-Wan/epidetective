@@ -1,0 +1,108 @@
+{
+ "_about": "D3 job x agent links for 'Coal-tar distillation worker'. Author pass, 16 December 2026, from IARC Monographs Vol. 100F (2012), Coal-tar distillation (mono100F-16_new.pdf) only. Agent id copied from explorer_agents.txt. Reconciled 16 December 2026 with V1 and V2 (verify/reconcile-coal-tar-distillation-worker.json).",
+ "job": "coal-tar-distillation-worker",
+ "tasks": [
+  {
+   "en": "operating the pitch unit",
+   "zh": "操作煤沥青装置"
+  },
+  {
+   "en": "operating the batch distillery",
+   "zh": "操作间歇蒸馏装置"
+  },
+  {
+   "en": "operating the pump station",
+   "zh": "操作泵站"
+  },
+  {
+   "en": "cleaning at the distillation plant",
+   "zh": "蒸馏车间清洁作业"
+  }
+ ],
+ "items": [
+  {
+   "job": "coal-tar-distillation-worker",
+   "agent": "Coal-tar distillation",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the source read.",
+    "source": null
+   },
+   "period": "unknown",
+   "tasks": [
+    {
+     "en": "operating the pitch unit",
+     "zh": "操作煤沥青装置"
+    },
+    {
+     "en": "operating the batch distillery",
+     "zh": "操作间歇蒸馏装置"
+    },
+    {
+     "en": "operating the pump station",
+     "zh": "操作泵站"
+    },
+    {
+     "en": "cleaning at the distillation plant",
+     "zh": "蒸馏车间清洁作业"
+    }
+   ],
+   "products": [
+    {
+     "en": "coal tar, its distillate and pitch (the residue)",
+     "zh": "煤焦油、馏出物和煤沥青（蒸馏残渣）"
+    }
+   ],
+   "how": {
+    "en": "Workers in coal-tar distillation plants come into contact with coal tar and its PAHs, which are found in the plant air; skin cancer, including cancer of the scrotum, was recorded among distillers.",
+    "zh": "煤焦油蒸馏厂的工人接触煤焦油及其中的多环芳烃，厂内空气中检出这些物质；蒸馏工人中记录到皮肤癌，包括阴囊癌。"
+   },
+   "confidence": "high",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Section 5, Evaluation, printed page 158",
+     "quote": "Occupational exposures during coal-tar distillation are carcinogenic to humans (Group 1).",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Section 1.2, printed page 155",
+     "quote": "Concentrations of PAHs in the ambient air and in urine of workers in coal-tar distillation have been measured in several studies.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Table 1.1, printed page 154",
+     "quote": "Operator batch distillery",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Group 1; cancer of the skin, including but not limited to the scrotum (Section 5). Table 1.1 gives air PAH levels and urinary 1-hydroxypyrene: by job (operators, cleaner) in the Netherlands, for tar-distillation workers in the UK (1998) and Germany (1999-2001; median and 90th percentile). The source dates only its studies (measurements 1998 and 1999-2001; skin-cancer records 1911-38 and 1946-96); it does not say whether the exposure is current or past, so period stays unknown."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Coal-tar pitch",
+   "reason": "Pitch is the distillation residue and one job is 'Operator pitch unit', but the text gives no pitch exposure measurement; it measures PAHs only.",
+   "quote": "Coal-tar pitch is the residue from the distillation of coal tar"
+  },
+  {
+   "agent": "Benzene",
+   "reason": "Named as a constituent of the distillate and of coal tars; no worker exposure to benzene is stated.",
+   "quote": null
+  },
+  {
+   "agent": "Creosotes",
+   "reason": "Creosote is listed as a product once made from coal tar (Section 1.1); no exposure of these workers is stated.",
+   "quote": null
+  }
+ ]
+}

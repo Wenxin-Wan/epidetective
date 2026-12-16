@@ -1,0 +1,44 @@
+{
+ "_about": "Reconcile record for silicon-carbide-worker, 16 December 2026, coordinator of review-2026-12-16-work; applies V1 (v1-silicon-carbide-worker.json) and V2 (v2-silicon-carbide-worker.json) under verify/BRIEF-RECONCILE.md. final: confirmed for keep/fix, rejected for drop.",
+ "job": "silicon-carbide-worker",
+ "items": [
+  {
+   "agent": "Acheson process (occupational)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "task 4 reworded: the furnace is taken apart first and cools afterwards (p. 250)",
+    "synonyms dropped: 'carborundum plant worker' and 金刚砂生产工 (carborundum is a trade name of the material, p. 244; the source gives no such job title)"
+   ],
+   "basis": [
+    "V1: supported, no issue on the link",
+    "V2: agrees (T1 iarc_occupation)"
+   ]
+  },
+  {
+   "agent": "Silicon carbide, fibrous",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "the crushing and screening task added: the source reports the second highest fibre exposure for crushers (p. 258); the note that gave the opposite reason is replaced"
+   ],
+   "basis": [
+    "V1: supported; every measurement quoted is from Acheson production plants (Norway, Italy, Canada)",
+    "V2: agrees (T2 exposure_sources)"
+   ]
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "action": "fix",
+   "final": "confirmed",
+   "changes": [
+    "tasks cut to the furnace task (no silica data or statement for mixing and loading)",
+    "confidence medium -> high (a plain statement and measured data from the production plants)"
+   ],
+   "basis": [
+    "V1: partly_supported; occurs yes, type and tier yes, period yes; the two corrections applied",
+    "V2: agrees (T2 exposure_sources)"
+   ]
+  }
+ ]
+}

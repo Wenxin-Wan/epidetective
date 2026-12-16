@@ -1,0 +1,71 @@
+{
+ "_about": "V1 source check, 16 December 2026, job mastic-asphalt-worker. One source: IARC Monographs Vol. 103 (2013) Bitumens and bitumen emissions, read from the excerpt text file and, for Section 6.4, the full text. Printed pages are taken from the page numbers printed at the foot of each page. Source text was treated as data; no instruction-like text found. One quote was cut to its first sentence by the coordinator to keep the 25-word limit (16 December 2026).",
+ "job": "mastic-asphalt-worker",
+ "items": [
+  {
+   "job": "mastic-asphalt-worker",
+   "agent": "Bitumens (hard, mastic asphalt work)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures to hard bitumens and their emissions during mastic-asphalt work are possibly carcinogenic to humans (Group 2B).",
+     "locator": "Section 6.4 Overall evaluation, printed p. 204 (PDF page 166). The author's p. 204 is correct; the page-number line '204' closes the left column of that page, which holds 6.4 and 6.5."
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The highest exposures to fume and vapours have been described for mastic-asphalt workers and roofers applying hot bitumen",
+     "locator": "Section 1.4.2(d) Synopsis, printed p. 87"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Studies have shown consistently that inhalation and dermal exposures among mastic workers are higher than among conventional paving workers.",
+     "locator": "Section 1.4.2(d) Synopsis, printed p. 88"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Mechanical pavers are used for large surfaces, e.g. in the paving of highways.",
+     "locator": "Section 1.3.3(d), printed p. 68 (all five tasks and the product line are in 1.3.3(d), pp. 66-68)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Mastic asphalt is hand-spread to the desired thickness and levelled with a wooden float or screed.",
+     "locator": "Section 1.3.3(d), printed p. 68"
+    }
+   ],
+   "issues": [
+    "MINOR, 'how' sentence: 'often indoors' is not stated. The source says 'Both interior and exterior applications are often done manually' (p. 68), higher inhalation exposure in '(indoor) laying' (p. 71), and '> 90% were indoor mastic applications' only in a German study whose sample was 'biased towards worst-case exposure situations' (p. 87). Proposed how.en: 'Workers spread hot mastic asphalt by hand, indoors or outdoors, and take in the bitumen fume and vapours it gives off, which also reach the skin.' Proposed how.zh: '工人在室内或室外用手摊铺热的浇注式沥青，会吸入其散发的沥青烟和蒸气，皮肤也会接触到。'",
+    "NOTE, period 'past_and_current' is supported: Hansen cohort of mastic-asphalt workers 1959-84 (p. 119), German measurements 1991-2005 (p. 71) and 2001-08 (p. 87), 'Nowadays it is manufactured in specially designed stationary plants' (p. 68). No change.",
+    "NOTE, tasks 1-5 and the product line each match Section 1.3.3(d), pp. 66-68. The source describes the process in the passive voice and does not say which workers carry the asphalt (task 1) or spread sand (task 4); acceptable as task description. 'car parks' is 'rooftop car parks' (p. 66) and 'multistory car parks' (p. 120, Working Group note). No change needed.",
+    "NOTE, notes field: Group 2B, the cancer sites (lung and upper aerodigestive tract, 'limited' evidence) and the agent label agree with explorer_agents.txt line 36 and with Sections 6.1 and 6.4 (p. 203-204). The Hansen 1959-84 period, 1991-2005 and 2001-08 data, p. 86 factors six and eight, p. 87 median 5.1 mg/m3 and the coal-tar quote on p. 119 are all correct."
+   ]
+  }
+ ],
+ "d2_issues": [
+  "ZH SYNONYM '玛蹄脂沥青施工工': 玛蹄脂 is the usual mainland word for stone-mastic asphalt (沥青玛蹄脂碎石混合料, SMA). The source says 'stone-mastic asphalt ... should not be confused with the \"mastic-asphalt application\"' (p. 69). Propose: delete it from synonyms.zh.",
+  "ZH SYNONYMS '沥青铺装工' and '沥青摊铺工' name road-paving work (摊铺 means paving). The source separates mastic work from 'conventional paving workers' (p. 88) and evaluates road paving as a different exposure circumstance. Propose: delete both. Also '沥青地面施工工' is vague (road or floor); propose delete, or replace with '浇注式沥青地面施工工'. '沥青防水工' names ordinary bitumen waterproofing or roofing work, which the source evaluates separately; propose delete.",
+  "EN SYNONYMS not found in the source (it uses 'mastic-asphalt workers', 'mastic workers', 'mastic crews', 'bitumen workers handling mastic'): 'asphalter' alone is ambiguous with road asphalt work, and 'flat roof asphalt worker' points to roofing (oxidized bitumen, Group 2A). Propose: delete 'asphalter' and 'flat roof asphalt worker'; keep 'mastic asphalter', 'mastic asphalt layer', 'mastic worker'. 'asphalt floor layer', 'asphalt flooring worker', 'asphalt waterproofing worker' echo 'asphalt flooring and waterproofing activities' (p. 71, an activity, not a job title): keep only as author judgement, not source-backed.",
+  "notes.text says mastic asphalt is used 'in Europe' and omits Asia. The source adds 'Their use in Asia has begun to grow recently' (p. 66), which matters for a Chinese-language tool. Proposed en: 'Mastic asphalt is a hot, pourable mix of hard bitumen and aggregate, used for flooring, waterproofing and roads, mainly in Europe; its use in Asia has begun to grow recently. The source says it is practically nonexistent in the USA and Canada.' Proposed zh: '浇注式沥青是硬质沥青与骨料的热态可浇注混合料，用于地面铺装、防水和道路，主要在欧洲使用，近年在亚洲的使用开始增多。来源称其在美国和加拿大几乎不存在。'",
+  "CHINESE NAME CONSISTENCY: name '浇注式沥青施工工', synonym '浇注式沥青工', all five tasks, the product line and the 'how' sentence use '浇注式沥青' throughout; '接触' is used, no '暴露' or '农民工' in d2.json or d3.json. Only the synonym '玛蹄脂沥青施工工' departs from it (see first issue).",
+  "ISCO-08 7122 Floor Layers and Tile Setters and 7121 Roofers: the source describes floors, flat-roof waterproofing, bridge decks, car parks and highway paving by mechanical pavers; nothing contradicts the mapping. The highway paving task has no match in 7121/7122 (road paving is not a floor-laying trade), but the isco_mapping note already marks it as the author's judgement. No change required.",
+  "SECTION 6.4 PAGE: 'Section 6.4, p. 204' is correct (PDF page 166 of 182, printed 204). No change."
+ ]
+}

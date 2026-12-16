@@ -1,0 +1,158 @@
+{
+ "_about": "V1 source check of d3.json and d2.json for job silicon-carbide-worker, against the one cited source: IARC Monographs Vol. 111 (2017), Silicon carbide, excerpt file excerpt-silicon-carbide.txt (Sections 1, 2, 5, 6; whole excerpt read). Checked 16 December 2026. No network used. Printed page numbers below are the ones in the source. No instruction-like text was found in the source.",
+ "job": "silicon-carbide-worker",
+ "items": [
+  {
+   "job": "silicon-carbide-worker",
+   "agent": "Acheson process (occupational)",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures associated with the Acheson process are carcinogenic to humans (Group 1).",
+     "locator": "Section 6.3, p. 305"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Occupational exposures associated with the Acheson process cause cancer of the lung.",
+     "locator": "Section 6.1, p. 305"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "The Acheson process remains the dominant method of producing silicon carbide",
+     "locator": "Section 2.1, p. 262"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "estimated exposures to silicon carbide fibres for different occupations from 1912 to 1996 for plant A",
+     "locator": "Section 1.5.2(b)(i), p. 258"
+    }
+   ],
+   "issues": []
+  },
+  {
+   "job": "silicon-carbide-worker",
+   "agent": "Silicon carbide, fibrous",
+   "verdict": "supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "0.1–4.9 fibres/mL during the mixing of raw material, 0–3.6 fibres/mL during furnace oper-ations",
+     "locator": "Section 1.5.2(b)(i), p. 256 (Bye et al. 1985, three Norwegian silicon carbide production plants)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "high levels of silicon carbide fibres have been measured in the Acheson process during the mixing of materials",
+     "locator": "Section 5.1, p. 303"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "Crushers, who also screen all grades of the silicon carbide produced into several sizes, had the second highest exposure",
+     "locator": "Section 1.5.2(b)(i), p. 258 (Dion et al. 2005, Canadian factory; 8-hour TWA 0.42-0.77 fibres/mL)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "There is limited evidence in humans for the carcinogenicity of fibrous silicon carbide.",
+     "locator": "Section 6.1, p. 305 (Group 2B in 6.3)"
+    }
+   ],
+   "issues": [
+    "Question 2 answer: yes, every measurement quoted is from Acheson production workers (Bye 1985: three Norwegian plants; Scansetti 1992: Italian plant with 24 Acheson furnaces; Dion 2005: Canadian silicon carbide abrasive factory; Foreland 2008: three Norwegian plants, furnace/processing/maintenance departments). Nothing is taken from whisker or machining studies (Beaumont, Cheng, Revell).",
+    "Question 3 answer: past_and_current is supported. Past: estimated fibre exposures 1912-1996, hygiene measurements 1982-88 (p. 258). Current: 720 measurements in 2002-03, 53% of furnace samples above the Norwegian limit, 78% of furnace workers using respirators (p. 260); the Acheson process 'remains the dominant method' (p. 262). The newest dated measurement is 2002-03, so 'current' rests on that and on the dominance statement.",
+    "WRONG REASON in d3 notes (fibrous item): 'the crushing task is left out because the source reports lower fibre levels there'. The source reports the opposite for crushers in the Canadian plant: 'Crushers, who also screen all grades of the silicon carbide produced into several sizes, had the second highest exposure (8-hour TWA of between 0.42 and 0.77 fibres/mL)' (p. 258). Lower fibre levels apply to the Norwegian processing department as a whole (p. 260, p. 303). Proposed fix: add the crushing task to this item's tasks (en: 'crushing, grinding and screening silicon carbide into sizes'; zh: '把碳化硅破碎、研磨并筛分成所需粒度') and replace the sentence in notes with: en 'Task assignment (tasks 1-3, 5, 6) follows the measurement list; in the Canadian plant crushers, who also screen, had the second highest 8-hour TWA (0.42-0.77 fibres/mL, Dion 2005, p. 258); the Norwegian processing department as a whole had lower fibre levels but more cleavage fragments (p. 303).' zh '任务1-3、5、6依据测量结果列出；加拿大工厂中兼做筛分的破碎工8小时加权平均浓度居第二（0.42-0.77根/mL，Dion 2005，第258页）；挪威加工区整体纤维水平较低，但解理碎片较多（第303页）。'",
+    "Minor: the 'how' sentence says fibres become airborne 'when the product is separated and sorted'. The source's wording is 'separation of raw products' (p. 256) and sorting (p. 258); this is acceptable, no change needed."
+   ]
+  },
+  {
+   "job": "silicon-carbide-worker",
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "verdict": "partly_supported",
+   "checks": {
+    "occurs": "yes",
+    "type_tier": "yes",
+    "prevalence": "n/a",
+    "period": "yes",
+    "how": "yes",
+    "zh_matches_en": "yes"
+   },
+   "sources_checked": [
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "In silicon carbide industries, workers are also co-exposed to quartz and cristobalite.",
+     "locator": "Section 5.1, p. 303"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "respirable quartz (GM range, < 0.44–20 µg/m3), and respirable cristobalite (GM range, < 0.33– 35 µg/m3)",
+     "locator": "Section 1.5.2(b)(iii) Co-exposures, p. 261 (Norwegian silicon carbide industry; unit printed as ug/m3)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "yes",
+     "quote": "believed to have the highest exposures to fibrous silicon carbide and crystalline silica dust",
+     "locator": "Section 5.2, p. 303 (furnace department)"
+    },
+    {
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "opened": true,
+     "supports": "partly",
+     "quote": "carbothermal reaction of a mixture of petroleum coke (carbon) and high purity crystalline silica (quartz)",
+     "locator": "Section 1.3.3(a), p. 250 (quartz is a raw material; no task-level dust data)"
+    }
+   ],
+   "issues": [
+    "Question 1 answer: yes, the source states plainly, with data, that Acheson production workers are exposed to quartz and cristobalite: a direct statement (p. 303, Section 5.1), measured geometric-mean ranges for respirable quartz and cristobalite in the Norwegian industry (p. 261; the d3 note says this page was unusable, but the text is readable in the excerpt), a job-exposure matrix with crystalline silica (p. 263), and a statement that the furnace department has the highest crystalline silica dust exposure (p. 303). T2 is right (IARC evaluated the Acheson process, not silica, in this Monograph).",
+    "Confidence: 'medium' is too cautious. The link has a plain statement plus measured data from the production plants. Proposed: confidence 'high'. Optionally add to notes: en 'Norwegian plants: respirable quartz GM range <0.44-20 and respirable cristobalite GM range <0.33-35 (unit printed as ug/m3, p. 261); furnace department believed to have the highest crystalline silica dust exposure (p. 303).' zh '挪威工厂：可吸入石英几何均数范围<0.44-20，可吸入方石英<0.33-35（原文单位印作ug/m3，第261页）；炉区被认为接触结晶二氧化硅粉尘最多（第303页）。'",
+    "Question 3 answer: past_and_current is supported but thin. Past: the job-exposure matrix covers 1913-1996 (p. 263). Current: the p. 261 measurements and 5.1 statement are in the present tense, but the text does not give the sampling years on that page (the 2002-03 measurements are described on p. 260 for fibres). Keep past_and_current.",
+    "TASKS NOT SUPPORTED for silica: 'mixing the raw materials' and 'loading the mix into the open electric furnace' are listed, but the source gives no silica dust data or statement for these tasks. It says quartz is in the raw mix (p. 250) and that the furnace department has the highest crystalline silica dust exposure (p. 303); the d3 notes already admit the task assignment is the author's judgement. Proposed fix: keep only the furnace task and delete the other two from this item's tasks. Keep en 'working in the furnace hall while the furnace is fired', zh '炉子通电加热期间在炉厅内作业'. Alternatively keep all three and add to notes: en 'Mixing and loading are listed because quartz sand is a component of the mix (p. 250); the source gives no task-level silica data.' zh '列入混合和装料是因为石英砂是混合料成分（第250页）；原文没有按任务给出的二氧化硅数据。'",
+    "Product wording 'quartz and cristobalite in plant dust' is supported: 'the production of silicon carbide generates many airborne contaminants including quartz, cristobalite, graphite, and non-fibrous silicon carbide dust' (p. 252-253). 'quartz sand (high purity crystalline silica)' is supported (p. 250)."
+   ]
+  }
+ ],
+ "d2_issues": [
+  "Name 'Silicon carbide production worker (Acheson process)' / zh '碳化硅生产工（艾奇逊法）': fine; the process and the plant departments are in the source.",
+  "main_tasks 1 (mixing raw materials), 2 (loading the mix; Dion: 'Acheson furnace attendants (loading mix into the furnace)', p. 258), 3 (furnace hall, p. 258; furnace fired 40-48 hours, p. 250), 5 (carboselectors 'breaking up and sorting silicon carbide lumps', p. 258) and 6 (processing department: 'crushing, grounding ... and screening into the size required', p. 252) are all described in the source.",
+  "main_tasks 4 'taking the cooled furnace apart and removing the unreacted outer layer': the order is wrong. Source (p. 250): 'After the heating cycle, the furnace is disassembled and the side walls are removed to allow cooling (up to 2 weeks)' and then 'The outer layer of non-reacted mixture is removed from the crude'. The furnace is taken apart first and cools afterwards. Proposed: en 'taking the furnace apart after firing, letting it cool, and removing the unreacted outer layer'; zh '炉子加热结束后拆开炉体并冷却，再清除未反应的外层物料'. Apply the same text in d3 item 1 task 4.",
+  "Synonym en 'carborundum plant worker' and zh '金刚砂生产工': the source says carborundum is a commercial name for the silicon carbide abrasive and sometimes for the dust (p. 244), not a name for this job or a plant. Proposed: drop 'carborundum plant worker'; keep zh '金刚砂生产工' only if the owner accepts it as a common Chinese trade name (the source does not support it; 金刚砂 can also mean other abrasives). The other synonyms are supported: 'Acheson furnace attendant', 'carboselector' and 'sorter' (p. 258-259, Table 1.7 job groups), 'crusher operator' ('crusher and backhoe operators', p. 258).",
+  "IARC group and cancer sites in notes: d2 group '1' matches explorer_agents.txt ('Acheson process (occupational) | 1 | Occupational | Lung (Sufficient)') and Section 6.1/6.3. d3 fibrous note 'Group 2B, limited evidence for lung cancer' matches ('Silicon carbide, fibrous | 2B | Occupational | Lung (Limited)'). The silica item states no group; explorer line is 'Silica dust, crystalline (quartz/cristobalite) | 1 | Occupational | Lung (Sufficient)', so nothing to correct. No site other than lung is claimed.",
+  "d3 item 1 note says the Norwegian furnace department had the highest lung cancer incidence (p. 266): correct (SIR 2.3, 95% CI 1.5-3.5).",
+  "Chinese: no use of '暴露' or '农民工' found in tasks, how sentences or notes; '吸入' and '进入空气中' match the English."
+ ]
+}

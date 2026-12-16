@@ -1,0 +1,67 @@
+{
+ "_about": "V2 blind re-derivation for coal-tar-distillation-worker, written without seeing the author's links. 2026-12-16, claude-haiku-5-5.",
+ "job": "coal-tar-distillation-worker",
+ "derived": [
+  {
+   "agent": "Coal-tar distillation",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "mainly_past",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Section 5 Evaluation, printed page 158",
+     "quote": "Occupational exposures during coal-tar distillation are carcinogenic to humans (Group 1).",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Section 2 Cancer in Humans, printed page 155",
+     "quote": "Two large surveillance programmes provided evidence of an increased risk for skin cancer among coal-tar distillers.",
+     "opened": true
+    }
+   ],
+   "why": "IARC evaluated occupational exposure during coal-tar distillation directly, with Group 1 and skin-cancer evidence from plant surveillance; the cited data date from 1911 to 2001 and the text does not say whether the work continues, so the period is set as mainly past."
+  }
+ ],
+ "considered": [
+  {
+   "agent": "Coal-tar pitch",
+   "why_not": "Pitch is defined as the distillation residue; the worker measurements concern PAHs, and the text does not name pitch as the agent workers were exposed to.",
+   "quote": "Coal-tar pitch is the residue from the distillation of coal tar",
+   "locator": "Section 1.1 Manufacturing process, printed page 153"
+  },
+  {
+   "agent": "Benzene",
+   "why_not": "Benzene is named only as a constituent of coal tars, with no measurements in distillation workers.",
+   "quote": "Both naphthalene and benzene are constituents of coal tars produced by various processes",
+   "locator": "Section 4.1.1 Experimental systems, printed page 157"
+  },
+  {
+   "agent": "Creosotes",
+   "why_not": "Creosote appears only in a historical list of coal-tar products, with no exposure data for distillation workers.",
+   "quote": "naphthalene, anthracene, creosote, tar paints, road tars and pitch binders",
+   "locator": "Section 1.1 Manufacturing process, printed page 153"
+  },
+  {
+   "agent": "Coke production",
+   "why_not": "Coke-oven tar and pitch are described as material composition, with no exposure data for coke-production workers.",
+   "quote": "Studies of coke-oven pitch indicate that it",
+   "locator": "Section 1.1 Manufacturing process, printed page 153"
+  },
+  {
+   "agent": "Painter (occupational)",
+   "why_not": "The Korean painter study is a biomarker study in the mechanistic section, on a different occupation (painters using coal-tar paint) from this job.",
+   "quote": "the levels of aromatic DNA adducts measured by 32P-postlabelling analysis were slightly higher compared with 17 on-site control workers",
+   "locator": "Section 4.1.2 Humans, printed page 158"
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [],
+  "_note": "computed by scripts/integrate_new_jobs.py (review-2026-12-16-work): the V2 reader did not see the links"
+ }
+}

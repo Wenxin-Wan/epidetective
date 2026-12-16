@@ -1,0 +1,61 @@
+{
+ "_about": "V2 blind re-derivation for silicon-carbide-worker, written without seeing the author's links. 2026-12-16, claude-haiku-5-5.",
+ "job": "silicon-carbide-worker",
+ "derived": [
+  {
+   "agent": "Acheson process (occupational)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 111 (2017), Silicon carbide",
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "locator": "Section 6.1 Cancer in humans, printed page 305",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of occupational exposures associated with the Acheson process.",
+     "opened": true
+    }
+   ],
+   "why": "The Working Group evaluated occupational exposures associated with the Acheson process itself, which is the furnace-based method the job works in, as Group 1 (sufficient evidence for lung cancer)."
+  },
+  {
+   "agent": "Silicon carbide, fibrous",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 111 (2017), Silicon carbide",
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "locator": "Section 1.5.2 Occupational exposure, printed page 258",
+     "quote": "0.89 fibres/mL (for carboselectors breaking up and sorting silicon carbide lumps)",
+     "opened": true
+    }
+   ],
+   "why": "The exposure section gives 8-hour TWA measurements of silicon carbide fibres for carboselectors (sorting and breaking up crude silicon carbide), a job matching this worker's sorting and breaking-up tasks."
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "type": "exposure_sources",
+   "tier": "T2",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 111 (2017), Silicon carbide",
+     "url": "https://publications.iarc.who.int/download/mono111-03.pdf",
+     "locator": "Section 1.5.2 Occupational exposure, co-exposures, printed page 261",
+     "quote": "workers are also co-exposed to total dust (GM range, < 0.29–21 µg/m3), respirable dust (GM range, < 0.12–1.3 µg/m3), respirable quartz",
+     "opened": true
+    }
+   ],
+   "why": "The exposure section reports measured co-exposure of silicon carbide workers to respirable quartz (and cristobalite), so this worker is documented as exposed to crystalline silica with measurements."
+  }
+ ],
+ "considered": [],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [],
+  "_note": "computed by scripts/integrate_new_jobs.py (review-2026-12-16-work): the V2 reader did not see the links"
+ }
+}

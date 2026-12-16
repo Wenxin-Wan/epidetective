@@ -1,0 +1,49 @@
+{
+ "_about": "V2 blind re-derivation for mastic-asphalt-worker, written without seeing the author's links. 2026-12-16, claude-haiku-5-5.",
+ "job": "mastic-asphalt-worker",
+ "derived": [
+  {
+   "agent": "Bitumens (hard, mastic asphalt work)",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "period": "current",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and bitumen emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 6.4 Overall evaluation, printed page not given (excerpt page 166 of 182)",
+     "quote": "Occupational exposures to hard bitumens and their emissions during mastic-asphalt work are possibly carcinogenic to humans (Group 2B).",
+     "opened": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 103 (2013), Bitumens and bitumen emissions",
+     "url": "https://publications.iarc.who.int/download/mono103-006-Bitumens.pdf",
+     "locator": "Section 1.4.1(b) Occupational exposure to bitumen and its emissions, printed page 71",
+     "quote": "Higher inhalation exposures to bitumen emissions were observed for workers engaged in (indoor) laying of mastic asphalt.",
+     "opened": true
+    }
+   ],
+   "why": "IARC's overall evaluation names occupational exposure to hard bitumens during mastic-asphalt work, and the exposure section reports higher inhalation exposure for workers laying mastic asphalt."
+  }
+ ],
+ "considered": [
+  {
+   "agent": "Coal-tar pitch",
+   "why_not": "Coal tar appears only as likely or possible wartime exposure in one Danish mastic-asphalt cohort, without measurements, and IARC evaluates coal-tar pitch as a separate agent.",
+   "quote": "subcohort I (born 1893–1919) with likely exposure to coal tar;",
+   "locator": "Section 2.2 Cohort studies (Hansen 1989b), printed page 120"
+  },
+  {
+   "agent": "Bitumens (oxidized, roofing)",
+   "why_not": "The evaluation covers roofing work, which IARC treats as a separate job from mastic asphalt work.",
+   "quote": "Occupational exposures to oxidized bitumens and their emissions during roofing are probably carcinogenic to humans (Group 2A).",
+   "locator": "Section 6.4 Overall evaluation, printed page not given (excerpt page 166 of 182)"
+  }
+ ],
+ "diff": {
+  "missing_in_d3": [],
+  "extra_in_d3": [],
+  "type_or_tier": [],
+  "_note": "computed by scripts/integrate_new_jobs.py (review-2026-12-16-work): the V2 reader did not see the links"
+ }
+}

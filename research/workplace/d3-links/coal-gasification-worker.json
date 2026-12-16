@@ -1,0 +1,112 @@
+{
+ "_about": "D3 job x agent links for 'Coal gasification worker (gasworks)'. Author pass 16 December 2026, from one source: IARC Monographs Vol. 100F (2012), Coal gasification (text file mono100F-15_new.txt). Agent id copied from explorer_agents.txt. Unverified by a second reader. Reconciled 16 December 2026 with V1 and V2 (verify/reconcile-coal-gasification-worker.json).",
+ "job": "coal-gasification-worker",
+ "tasks": [
+  {
+   "en": "operating gasifiers in which coal reacts with oxygen, steam and carbon dioxide to form a gas",
+   "zh": "操作气化炉，使煤与氧气、蒸汽和二氧化碳反应生成煤气"
+  },
+  {
+   "en": "producing low heating-value fuel gas for industrial fuel and power production",
+   "zh": "生产低热值燃气，供工业燃料和发电使用"
+  },
+  {
+   "en": "producing synthesis gas for chemicals such as ammonia and methanol, and producing hydrogen",
+   "zh": "生产用于氨、甲醇等化学品的合成气，并生产氢气"
+  },
+  {
+   "en": "controlling tar, oil and phenol levels in the gas from moving-bed gasifiers by quenching and water scrubbing",
+   "zh": "用急冷和水洗控制移动床气化炉煤气中的焦油、油类和酚类含量"
+  }
+ ],
+ "items": [
+  {
+   "job": "coal-gasification-worker",
+   "agent": "Coal gasification",
+   "type": "iarc_occupation",
+   "tier": "T1",
+   "prevalence": {
+    "band": "not_quantified",
+    "level": null,
+    "basis": "No figure for this job or sector was found in the source read.",
+    "source": null
+   },
+   "period": "past_and_current",
+   "tasks": [
+    {
+     "en": "operating gasifiers in which coal reacts with oxygen, steam and carbon dioxide to form a gas",
+     "zh": "操作气化炉，使煤与氧气、蒸汽和二氧化碳反应生成煤气"
+    },
+    {
+     "en": "producing low heating-value fuel gas for industrial fuel and power production",
+     "zh": "生产低热值燃气，供工业燃料和发电使用"
+    },
+    {
+     "en": "producing synthesis gas for chemicals such as ammonia and methanol, and producing hydrogen",
+     "zh": "生产用于氨、甲醇等化学品的合成气，并生产氢气"
+    },
+    {
+     "en": "controlling tar, oil and phenol levels in the gas from moving-bed gasifiers by quenching and water scrubbing",
+     "zh": "用急冷和水洗控制移动床气化炉煤气中的焦油、油类和酚类含量"
+    }
+   ],
+   "products": [
+    {
+     "en": "fuel gas, synthesis gas and hydrogen",
+     "zh": "燃气、合成气和氢气"
+    },
+    {
+     "en": "tars, oils, phenols and heavy hydrocarbons from moving-bed gasifiers",
+     "zh": "移动床气化炉产生的焦油、油类、酚类和重烃"
+    }
+   ],
+   "how": {
+    "en": "Workers in coal gasification are exposed to the emissions of the process, which contain PAHs (polycyclic aromatic hydrocarbons); PAHs have been analysed in the air of gas works.",
+    "zh": "煤气化工人接触生产过程中的排放物，其中含有多环芳烃；煤气厂空气中的多环芳烃已有分析测定。"
+   },
+   "confidence": "medium",
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal gasification",
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "locator": "Section 2.1, p. 146",
+     "quote": "In all studies an excess of lung cancer in association with coal gasification was found",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal gasification",
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "locator": "Section 5, Evaluation, p. 150",
+     "quote": "There is sufficient evidence in humans for the carcinogenicity of coal gasification. Coal gasification causes cancer of the lung.",
+     "verified": true
+    },
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal gasification",
+     "url": "https://publications.iarc.who.int/download/mono100F-15_new.pdf",
+     "locator": "Section 1, Exposure Data, p. 146",
+     "quote": "The moving-bed gasifiers produce tars, oils, phenols and heavy hydrocarbons",
+     "verified": true
+    }
+   ],
+   "notes": "IARC Group 1; lung cancer, sufficient evidence (Section 5). Gasification is in use today (some small fixed-bed units, large Lurgi plants, p. 145). The gas-works cohorts studied are earlier (cohort papers published 1972 and 1992); the source gives no exposure dates for them. The Monograph names the mutagenic PAHs in the emissions as the main likely reason for the carcinogenic effect (Section 4/5) and gives no exposure measurements for workers."
+  }
+ ],
+ "iarc_notes": [],
+ "considered_not_included": [
+  {
+   "agent": "Asbestos (all forms)",
+   "reason": "Source only says workers 'may be exposed' (citing IARC 1984); no measurements or clear statement of exposure.",
+   "quote": "workers in coal gasification may be exposed to many compounds, including asbestos, silica, amines, arsenic, cadmium, lead, nickel, vanadium"
+  },
+  {
+   "agent": "Silica dust, crystalline (quartz/cristobalite)",
+   "reason": "Source says 'silica' without naming crystalline form; 'may be exposed' only; no measurements.",
+   "quote": "workers in coal gasification may be exposed to many compounds, including asbestos, silica, amines, arsenic, cadmium, lead, nickel, vanadium"
+  },
+  {
+   "agent": "Arsenic & inorganic arsenic compounds",
+   "reason": "Same sentence lists arsenic as a possible exposure; no measurements.",
+   "quote": "workers in coal gasification may be exposed to many compounds, including asbestos, silica, amines, arsenic, cadmium, lead, nickel, vanadium"
+  }
+ ]
+}
