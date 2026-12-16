@@ -1,0 +1,998 @@
+{
+ "_about": "D4 controls for job 'coal-tar-distillation-worker'. Written by an AI author agent (Claude) on 2026-12-17 from the D3 file d3-links/coal-tar-distillation-worker.json and the sources listed, each read and cached in this session. Summaries in own words. Draft for review; Chinese text is a draft for native review. Not committed.",
+ "job": "coal-tar-distillation-worker",
+ "last_checked": "2026-12-17",
+ "top3": [
+  {
+   "en": "Closed system first: your employer must use a closed system for coal tar and pitch where technically possible, and otherwise keep exposure as low as technically possible with extraction at source. EU law names work with PAH from coal tar or pitch in its Annex I.",
+   "zh": "首先是密闭：煤焦油和沥青在技术可行时应使用密闭系统，否则要用源头排风把接触降到技术上可行的最低。欧盟指令附件一列出了接触煤焦油或沥青中多环芳烃的作业。",
+   "level": "engineering",
+   "source": {
+    "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+    "locator": "Art. 5(2)",
+    "quote": "in so far as is technically possible, manufactured and used in a closed system",
+    "verified": true
+   }
+  },
+  {
+   "en": "Training, labels, measuring and health checks: ask for training on the hazards, find out whether the air at your post has been measured, and expect health checks before you start and at regular intervals.",
+   "zh": "培训、标识、检测和体检：要求接受危害培训，问清你的岗位空气测过没有，并应在上岗前和之后定期体检。",
+   "level": "administrative",
+   "source": {
+    "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+    "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+    "locator": "Art. 11(1)",
+    "quote": "receive sufficient and appropriate training, on the basis of all available information",
+    "verified": true
+   }
+  },
+  {
+   "en": "Keep pitch off your skin and take it off at the end of the shift: suitable gloves and clothing, wash or shower, change clothes, do not take work clothes home. Respirators come last, correctly chosen and fitted.",
+   "zh": "不要让沥青沾到皮肤，下班时清除干净：用合适的手套和工作服，洗澡，换衣服，工作服不带回家。呼吸器是最后一道防线，要选对并密合。",
+   "level": "ppe",
+   "source": {
+    "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+    "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+    "locator": "'Gloves and Clothing'",
+    "quote": "Avoid skin contact with Coal Tar Pitch. Wear personal protective equipment made from material which can not be permeated or degraded by this substance.",
+    "verified": true
+   }
+  }
+ ],
+ "items": [
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Coal-tar distillation"
+    ],
+    "task": "operating-pitch-unit",
+    "task_en": "operating the pitch unit",
+    "task_zh": "操作煤沥青装置"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Keep hot pitch in closed equipment and take fume away at the point where it escapes. One Chinese field study found that fume escaped at a pitch discharge belt that could not be enclosed, with a water spray beside it.",
+      "zh": "热沥青应放在密闭设备里，烟气要在逸出处就抽走。中国一项现场调查发现，沥青出料皮带无法密闭，烟气逸散到车间，皮带旁设有喷淋装置。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Ask whether airborne coal-tar pitch fume at your post has been measured, and where the results are posted.",
+      "zh": "问一问：你这个岗位空气中煤焦油沥青烟测过没有，结果贴在哪里。"
+     },
+     {
+      "en": "Under Chinese rules the employer must monitor hazard factors every day and show workers the test results.",
+      "zh": "按中国规定，用人单位须有专人日常监测职业病危害因素，并向劳动者公布检测结果。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Gloves and clothing must be made of a material that pitch cannot get through or break down. Skin contact should be avoided.",
+      "zh": "手套和工作服要用沥青渗不透、也腐蚀不了的材料；要避免皮肤接触。"
+     },
+     {
+      "en": "PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face and you must be trained in it; an ordinary dust mask does not stop vapours or fine fume.",
+      "zh": "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住蒸气和很细的烟尘。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Table 1.1",
+     "quote": "Operator pitch unit",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(2)",
+     "quote": "in so far as is technically possible, manufactured and used in a closed system",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(d)",
+     "quote": "evacuation of carcinogens, mutagens or reprotoxic substances at source, local extraction system or general ventilation",
+     "verified": true
+    },
+    {
+     "citation": "中国公共卫生 2016年第32卷第6期：煤焦油沥青（CTP）作业工人健康风险评估（现场调查，含1家煤焦油加工厂）",
+     "url": "https://html.rhhz.net/ZGGGWS/html/20160612.htm",
+     "locator": "讨论部分",
+     "quote": "出料工序皮带旁无法密闭，致使较高温度的CTP烟逸散到工作场所",
+     "verified": true
+    },
+    {
+     "citation": "中国公共卫生 2016年第32卷第6期：煤焦油沥青（CTP）作业工人健康风险评估（现场调查，含1家煤焦油加工厂）",
+     "url": "https://html.rhhz.net/ZGGGWS/html/20160612.htm",
+     "locator": "结果与2.1",
+     "quote": "出料位及皮带运输机旁设有喷淋装置",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十九条",
+     "quote": "应当实施由专人负责的工作场所职业病危害因素日常监测",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第二十条",
+     "quote": "检测、评价结果应当存入本单位职业卫生档案，并向卫生健康主管部门报告和劳动者公布",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Gloves and Clothing'",
+     "quote": "Avoid skin contact with Coal Tar Pitch. Wear personal protective equipment made from material which can not be permeated or degraded by this substance.",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(g)",
+     "quote": "collective protection measures and/or, where exposure cannot be avoided by other means, individual protection measures",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "basis": "EU Directive Art. 5 hierarchy (closed system, then extraction at source, PPE only where exposure cannot be avoided otherwise); a Chinese field study of a coal-tar plant for the pitch discharge point; NJ fact sheet for glove material. No coal-tar-distillation-specific engineering guidance (for example from an industry body) was readable."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Coal-tar distillation"
+    ],
+    "task": "operating-batch-distillery",
+    "task_en": "operating the batch distillery",
+    "task_zh": "操作间歇蒸馏装置"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Your employer must reduce the use of a carcinogen where it can be replaced by something less dangerous. No substitute for coal tar in distillation was found in the sources read.",
+      "zh": "用人单位应在技术可行时用危害更小的物质或工艺替代致癌物。所读资料中未找到可替代煤焦油蒸馏的做法。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Distil, charge and draw off in a closed system where technically possible. Where a closed system is not possible, exposure must be kept as low as technically possible, with local extraction or ventilation.",
+      "zh": "蒸馏、进料和出料在技术可行时用密闭系统；做不到时，接触要降到技术上可行的最低，并用局部排风或通风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Training must cover the health hazards, how to prevent exposure, hygiene, and how to use protective equipment and clothing.",
+      "zh": "培训应包括健康危害、如何防止接触、卫生要求以及防护用品和防护服的使用。"
+     },
+     {
+      "en": "Containers and plant that hold the carcinogen must be clearly labelled, with warning signs.",
+      "zh": "盛装致癌物的容器和装置要有清楚的标签和警示标志。"
+     },
+     {
+      "en": "Health checks before you start the job and at regular intervals afterwards. Skin and eyes are the points named in one US health fact sheet for pitch.",
+      "zh": "上岗前和之后定期体检。美国一份沥青健康说明列出的检查部位是皮肤和眼睛。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Protective clothing is for exposure that cannot be avoided in other ways.",
+      "zh": "防护服用于其他办法避免不了的接触。"
+     },
+     {
+      "en": "PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face and you must be trained in it; an ordinary dust mask does not stop vapours or fine fume.",
+      "zh": "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住蒸气和很细的烟尘。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Table 1.1",
+     "quote": "Operator batch distillery",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(2)",
+     "quote": "in so far as is technically possible, manufactured and used in a closed system",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(d)",
+     "quote": "evacuation of carcinogens, mutagens or reprotoxic substances at source, local extraction system or general ventilation",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 4(1)",
+     "quote": "in particular by replacing it, in so far as is technically possible",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 11(1)",
+     "quote": "receive sufficient and appropriate training, on the basis of all available information",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 11(2)",
+     "quote": "ensure that all containers, packages and installations containing carcinogens, mutagens or reprotoxic substances are labelled clearly and legibly",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 14(2)",
+     "quote": "prior to exposure,",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Medical Testing'",
+     "quote": "Exam of the skin and eyes",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10(1)(b)",
+     "quote": "workers are provided with appropriate protective clothing or other appropriate special clothing",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(g)",
+     "quote": "collective protection measures and/or, where exposure cannot be avoided by other means, individual protection measures",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十条",
+     "quote": "用人单位应当对劳动者进行上岗前的职业卫生培训和在岗期间的定期职业卫生培训",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三十条",
+     "quote": "组织上岗前、在岗期间、离岗时的职业健康检查",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "basis": "EU Directive Arts 4, 5, 10, 11, 14 applied to this task; Annex I point 2 lists work with PAH from coal tar or pitch."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Coal-tar distillation"
+    ],
+    "task": "operating-pump-station",
+    "task_en": "operating the pump station",
+    "task_zh": "操作泵站"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Pumps and pipes that carry tar and pitch should be part of the closed system; fume at the point of release is drawn away.",
+      "zh": "输送煤焦油和沥青的泵和管道应属于密闭系统；释放点的烟气要抽走。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Keep the amount of tar and pitch at the work place small, and keep the number of people who could be exposed as low as possible.",
+      "zh": "作业场所的煤焦油和沥青存量要少，可能接触的人数要尽量少。"
+     },
+     {
+      "en": "Look for ways to detect abnormal exposure early, for example after a leak.",
+      "zh": "要有办法及早发现异常接触，例如泄漏之后。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear the protective clothing your employer provides; skin contact should be avoided.",
+      "zh": "穿用人单位提供的防护服；要避免皮肤接触。"
+     },
+     {
+      "en": "PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face and you must be trained in it; an ordinary dust mask does not stop vapours or fine fume.",
+      "zh": "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住蒸气和很细的烟尘。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Table 1.1",
+     "quote": "Operator pump station",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(2)",
+     "quote": "in so far as is technically possible, manufactured and used in a closed system",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(d)",
+     "quote": "evacuation of carcinogens, mutagens or reprotoxic substances at source, local extraction system or general ventilation",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(b)",
+     "quote": "keeping as low as possible the number of workers exposed or likely to be exposed",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(e)",
+     "quote": "use of existing appropriate procedures for the measurement of carcinogens",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Gloves and Clothing'",
+     "quote": "Avoid skin contact with Coal Tar Pitch. Wear personal protective equipment made from material which can not be permeated or degraded by this substance.",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10(1)(b)",
+     "quote": "workers are provided with appropriate protective clothing or other appropriate special clothing",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(g)",
+     "quote": "collective protection measures and/or, where exposure cannot be avoided by other means, individual protection measures",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "basis": "EU Directive Art. 5(2), 5(5) applied to the pump station task. No source specific to pumps in tar distillation was read."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Coal-tar distillation"
+    ],
+    "task": "cleaning-distillation-plant",
+    "task_en": "cleaning at the distillation plant",
+    "task_zh": "蒸馏车间清洁作业"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [],
+    "administrative": [
+     {
+      "en": "Regular cleaning of floors, walls and other surfaces is a legal duty where carcinogens are used.",
+      "zh": "在使用致癌物的场所，定期清洁地面、墙壁和其他表面是用人单位的法定义务。"
+     },
+     {
+      "en": "Do not eat, drink or smoke in the work area. Wash or shower after skin contact and at the end of the shift. Change into clean clothes if yours are contaminated, and do not take work clothes home.",
+      "zh": "不要在作业区吃东西、喝水或吸烟。皮肤接触后和下班时要洗澡或清洗；衣服被污染要换干净的，工作服不要带回家。"
+     },
+     {
+      "en": "Your employer must give you changing rooms and wash rooms (China, Order 5 Art. 12), and separate storage for work and street clothes (EU).",
+      "zh": "用人单位应提供更衣间和洗浴间（中国第5号令第十二条），并让工作服和便服分开存放（欧盟）。"
+     },
+     {
+      "en": "Sunlight can make skin reactions to pitch worse.",
+      "zh": "阳光会加重皮肤对沥青的反应。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear protective clothing and gloves made of a material that pitch cannot get through. Protective equipment must be stored in a set place and cleaned after each use.",
+      "zh": "穿戴沥青渗不透材料的防护服和手套。防护用品要放在固定位置，每次用后清洁。"
+     },
+     {
+      "en": "PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face and you must be trained in it; an ordinary dust mask does not stop vapours or fine fume.",
+      "zh": "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住蒸气和很细的烟尘。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+     "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+     "locator": "Table 1.1",
+     "quote": "Cleaner",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(5)(h)",
+     "quote": "hygiene measures, in particular regular cleaning of floors, walls and other surfaces",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10(1)(a)",
+     "quote": "workers do not eat, drink or smoke in working areas where there is a risk of contamination by carcinogens, mutagens or reprotoxic substances",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Workplace Controls and Practices'",
+     "quote": "Wash or shower if skin comes in contact with a hazardous material.",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Workplace Controls and Practices'",
+     "quote": "Change into clean clothing if clothing becomes contaminated.",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Workplace Controls and Practices'",
+     "quote": "Do not take contaminated clothing home.",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Health Hazard Information'",
+     "quote": "Skin contact can cause irritation, rash and burning which is aggravated by sunlight.",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十二条",
+     "quote": "有配套的更衣间、洗浴间、孕妇休息间等卫生设施",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10(1)(c)",
+     "quote": "separate storage places are provided for working or protective clothing and for street clothes",
+     "verified": true
+    },
+    {
+     "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+     "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+     "locator": "'Gloves and Clothing'",
+     "quote": "Avoid skin contact with Coal Tar Pitch. Wear personal protective equipment made from material which can not be permeated or degraded by this substance.",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10(1)(e)",
+     "quote": "protective equipment is properly stored in a well-defined place and is checked and cleaned if possible before, and in any case after, each use",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "basis": "EU Directive Art. 5(5)(h) and Art. 10; NJ fact sheet work practices (general to coal tar pitch); Chinese Order 5 Art. 12. The task is in the IARC table as a job group with measured exposure."
+  }
+ ],
+ "substitution_examples": [],
+ "link_outs": [
+  {
+   "org": "EU-OSHA",
+   "title": "Stop carcinogens at work: understand the risks and take action (Roadmap on Carcinogens)",
+   "url": "https://osha.europa.eu/en/themes/cancer-and-work/stop-carcinogens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU-OSHA",
+   "title": "Directive 2004/37/EC on carcinogens, mutagens or reprotoxic substances at work (summary)",
+   "url": "https://osha.europa.eu/en/legislation/directive/directive-200437ec-carcinogens-or-mutagens-work",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "EU Publications Office",
+   "title": "Directive 2004/37/EC, consolidated text (April 2024)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "lang": "en",
+   "jurisdiction": "eu",
+   "url_checked": true
+  },
+  {
+   "org": "HSE (UK)",
+   "title": "COSHH essentials: control guidance sheets (general good practice; no sheet for coal tar distillation was found)",
+   "url": "https://www.hse.gov.uk/coshh/essentials/",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": true
+  },
+  {
+   "org": "New Jersey Department of Health",
+   "title": "Coal Tar Pitch: Hazardous Substance Fact Sheet",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "Cornell Legal Information Institute",
+   "title": "29 CFR 1910.1000 Air contaminants (US exposure limits, text of the federal rule)",
+   "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+   "lang": "en",
+   "jurisdiction": "us",
+   "url_checked": true
+  },
+  {
+   "org": "国家卫生健康委员会 / 中国政府网",
+   "title": "工作场所职业卫生管理规定（国家卫生健康委令第5号）",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "lang": "zh",
+   "jurisdiction": "cn",
+   "url_checked": true
+  },
+  {
+   "org": "IARC",
+   "title": "IARC Monographs Volume 100F: Chemical Agents and Related Occupations (includes Coal-tar distillation)",
+   "url": "https://publications.iarc.who.int/123",
+   "lang": "en",
+   "jurisdiction": "intl",
+   "url_checked": true
+  }
+ ],
+ "rights": {
+  "eu": {
+   "en": "In the EU, Directive 2004/37/EC requires employers to reduce use of a carcinogen by replacing it where technically possible (Art. 4), otherwise to use a closed system or keep exposure as low as technically possible (Art. 5), to provide hygiene measures and protective clothing (Art. 10), information and training (Art. 11), and arrangements for health surveillance (Art. 14). Annex I point 2 names work with exposure to PAHs present in coal soot, coal tar or coal pitch, so this job is within its scope.",
+   "zh": "在欧盟，第2004/37/EC号指令要求用人单位在技术上可行时替代致癌物（第4条），否则采用密闭系统或把接触降到技术上可行的最低水平（第5条），并提供卫生措施和防护服（第10条）、信息和培训（第11条）；健康监护由各成员国安排（第14条）。附件一第2项列出接触煤烟灰、煤焦油或煤沥青中多环芳烃的作业，因此本岗位在其适用范围内。",
+   "sources": [
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 4(1)",
+     "quote": "in particular by replacing it, in so far as is technically possible",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 5(2)",
+     "quote": "in so far as is technically possible, manufactured and used in a closed system",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 10(1)(b)",
+     "quote": "workers are provided with appropriate protective clothing or other appropriate special clothing",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 11(1)",
+     "quote": "receive sufficient and appropriate training, on the basis of all available information",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Art. 14(2)",
+     "quote": "prior to exposure,",
+     "verified": true
+    },
+    {
+     "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+     "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+     "locator": "Annex I, point 2",
+     "quote": "Work involving exposure to polycyclic aromatic hydrocarbons present in coal soot, coal tar or coal pitch.",
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  "us": {
+   "en": "In the US, OSHA's air-contaminant rule limits the 8-hour average exposure to coal tar pitch volatiles (benzene-soluble fraction) to 0.2 mg/m3 (29 CFR 1910.1000, Table Z-1), and requires administrative or engineering controls first, with protective equipment when those are not feasible. This is the general air-contaminant limit; the separate coke-oven standard does not cover distillation plants. The general duty clause was not read.",
+   "zh": "在美国，OSHA 空气污染物规定把煤焦油沥青挥发物（苯可溶部分）的8小时平均接触限值定为0.2 mg/m3（29 CFR 1910.1000，表Z-1），并要求首先采用管理或工程控制，做不到时才用防护装备。这是一般空气污染物限值；单独的焦炉标准不适用于蒸馏厂。一般义务条款本次未读。",
+   "sources": [
+    {
+     "citation": "29 CFR 1910.1000 Air contaminants (text as reproduced by Cornell LII; eCFR itself was not readable)",
+     "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+     "locator": "Table Z-1, coal tar pitch volatiles",
+     "quote": "Coal tar pitch volatiles ( benzene soluble fraction), anthracene, BaP, phenanthrene, acridine, chrysene, pyrene 65966-93-2 0.2",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1000 Air contaminants (text as reproduced by Cornell LII; eCFR itself was not readable)",
+     "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+     "locator": "(a)(2)",
+     "quote": "shall not exceed the 8-hour Time Weighted Average given for that substance in any 8-hour work shift of a 40-hour work week",
+     "verified": true
+    },
+    {
+     "citation": "29 CFR 1910.1000 Air contaminants (text as reproduced by Cornell LII; eCFR itself was not readable)",
+     "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+     "locator": "(e)",
+     "quote": "administrative or engineering controls must first be determined and implemented whenever feasible.",
+     "verified": true
+    }
+   ],
+   "verified": true
+  },
+  "cn": {
+   "en": "Under China's Provisions on Occupational Health Management in Workplaces (NHC Order No. 5, in force 1 February 2021), the employer must give pre-job and regular training (Art. 10), have effective protective facilities at the work place and change and wash rooms (Art. 12), provide protective equipment that meets national standards and not pay cash instead (Art. 16), have a person monitor hazard factors daily (Art. 19), test them at set intervals and show workers the results (Art. 20), give job-start, in-service and leaving health checks at its own cost (Art. 30), keep a health-monitoring file for you (Art. 31), and give priority to technology and materials that replace hazardous ones (Art. 27).",
+   "zh": "按《工作场所职业卫生管理规定》（国家卫生健康委令第5号，2021年2月1日施行），用人单位应当组织上岗前和在岗期间的职业卫生培训（第十条）；工作场所有有效的防护设施和更衣间、洗浴间（第十二条）；提供符合国家标准的防护用品，不得发钱代替（第十六条）；由专人日常监测危害因素（第十九条）；按周期检测并向劳动者公布结果（第二十条）；组织上岗前、在岗期间、离岗时的职业健康检查，费用由用人单位承担（第三十条）；为劳动者建立职业健康监护档案（第三十一条）；并应优先采用能替代有害技术、材料的新技术、新材料（第二十七条）。",
+   "sources": [
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十条",
+     "quote": "用人单位应当对劳动者进行上岗前的职业卫生培训和在岗期间的定期职业卫生培训",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十二条",
+     "quote": "有与职业病防治工作相适应的有效防护设施",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十六条",
+     "quote": "不得发放钱物替代发放职业病防护用品",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第十九条",
+     "quote": "应当实施由专人负责的工作场所职业病危害因素日常监测",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第二十条",
+     "quote": "检测、评价结果应当存入本单位职业卫生档案，并向卫生健康主管部门报告和劳动者公布",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三十条",
+     "quote": "组织上岗前、在岗期间、离岗时的职业健康检查",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第三十一条",
+     "quote": "为劳动者建立职业健康监护档案",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+     "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+     "locator": "第二十七条",
+     "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+     "verified": true
+    }
+   ],
+   "verified": true
+  }
+ },
+ "sources": [
+  {
+   "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+   "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+   "locator": "Table 1.1",
+   "quote": "Operator pitch unit",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(2)",
+   "quote": "in so far as is technically possible, manufactured and used in a closed system",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(5)(d)",
+   "quote": "evacuation of carcinogens, mutagens or reprotoxic substances at source, local extraction system or general ventilation",
+   "verified": true
+  },
+  {
+   "citation": "中国公共卫生 2016年第32卷第6期：煤焦油沥青（CTP）作业工人健康风险评估（现场调查，含1家煤焦油加工厂）",
+   "url": "https://html.rhhz.net/ZGGGWS/html/20160612.htm",
+   "locator": "讨论部分",
+   "quote": "出料工序皮带旁无法密闭，致使较高温度的CTP烟逸散到工作场所",
+   "verified": true
+  },
+  {
+   "citation": "中国公共卫生 2016年第32卷第6期：煤焦油沥青（CTP）作业工人健康风险评估（现场调查，含1家煤焦油加工厂）",
+   "url": "https://html.rhhz.net/ZGGGWS/html/20160612.htm",
+   "locator": "结果与2.1",
+   "quote": "出料位及皮带运输机旁设有喷淋装置",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十九条",
+   "quote": "应当实施由专人负责的工作场所职业病危害因素日常监测",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十条",
+   "quote": "检测、评价结果应当存入本单位职业卫生档案，并向卫生健康主管部门报告和劳动者公布",
+   "verified": true
+  },
+  {
+   "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "locator": "'Gloves and Clothing'",
+   "quote": "Avoid skin contact with Coal Tar Pitch. Wear personal protective equipment made from material which can not be permeated or degraded by this substance.",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(5)(g)",
+   "quote": "collective protection measures and/or, where exposure cannot be avoided by other means, individual protection measures",
+   "verified": true
+  },
+  {
+   "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+   "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+   "locator": "Table 1.1",
+   "quote": "Operator batch distillery",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 4(1)",
+   "quote": "in particular by replacing it, in so far as is technically possible",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 11(1)",
+   "quote": "receive sufficient and appropriate training, on the basis of all available information",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 11(2)",
+   "quote": "ensure that all containers, packages and installations containing carcinogens, mutagens or reprotoxic substances are labelled clearly and legibly",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 14(2)",
+   "quote": "prior to exposure,",
+   "verified": true
+  },
+  {
+   "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "locator": "'Medical Testing'",
+   "quote": "Exam of the skin and eyes",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 10(1)(b)",
+   "quote": "workers are provided with appropriate protective clothing or other appropriate special clothing",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十条",
+   "quote": "用人单位应当对劳动者进行上岗前的职业卫生培训和在岗期间的定期职业卫生培训",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三十条",
+   "quote": "组织上岗前、在岗期间、离岗时的职业健康检查",
+   "verified": true
+  },
+  {
+   "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+   "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+   "locator": "Table 1.1",
+   "quote": "Operator pump station",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(5)(b)",
+   "quote": "keeping as low as possible the number of workers exposed or likely to be exposed",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(5)(e)",
+   "quote": "use of existing appropriate procedures for the measurement of carcinogens",
+   "verified": true
+  },
+  {
+   "citation": "IARC Monographs Vol. 100F (2012), Coal-tar distillation",
+   "url": "https://publications.iarc.who.int/download/mono100F-16_new.pdf",
+   "locator": "Table 1.1",
+   "quote": "Cleaner",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 5(5)(h)",
+   "quote": "hygiene measures, in particular regular cleaning of floors, walls and other surfaces",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 10(1)(a)",
+   "quote": "workers do not eat, drink or smoke in working areas where there is a risk of contamination by carcinogens, mutagens or reprotoxic substances",
+   "verified": true
+  },
+  {
+   "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "locator": "'Workplace Controls and Practices'",
+   "quote": "Wash or shower if skin comes in contact with a hazardous material.",
+   "verified": true
+  },
+  {
+   "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "locator": "'Workplace Controls and Practices'",
+   "quote": "Change into clean clothing if clothing becomes contaminated.",
+   "verified": true
+  },
+  {
+   "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "locator": "'Workplace Controls and Practices'",
+   "quote": "Do not take contaminated clothing home.",
+   "verified": true
+  },
+  {
+   "citation": "New Jersey Department of Health, Right to Know Hazardous Substance Fact Sheet: Coal Tar Pitch (revised August 2009). A general fact sheet for coal tar pitch, not written for distillation plants",
+   "url": "https://nj.gov/health/eoh/rtkweb/documents/fs/0519.pdf",
+   "locator": "'Health Hazard Information'",
+   "quote": "Skin contact can cause irritation, rash and burning which is aggravated by sunlight.",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十二条",
+   "quote": "有配套的更衣间、洗浴间、孕妇休息间等卫生设施",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 10(1)(c)",
+   "quote": "separate storage places are provided for working or protective clothing and for street clothes",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Art. 10(1)(e)",
+   "quote": "protective equipment is properly stored in a well-defined place and is checked and cleaned if possible before, and in any case after, each use",
+   "verified": true
+  },
+  {
+   "citation": "Directive 2004/37/EC, consolidated text 02004L0037-20240408 (EU Publications Office)",
+   "url": "https://publications.europa.eu/resource/celex/02004L0037-20240408",
+   "locator": "Annex I, point 2",
+   "quote": "Work involving exposure to polycyclic aromatic hydrocarbons present in coal soot, coal tar or coal pitch.",
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1000 Air contaminants (text as reproduced by Cornell LII; eCFR itself was not readable)",
+   "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+   "locator": "Table Z-1, coal tar pitch volatiles",
+   "quote": "Coal tar pitch volatiles ( benzene soluble fraction), anthracene, BaP, phenanthrene, acridine, chrysene, pyrene 65966-93-2 0.2",
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1000 Air contaminants (text as reproduced by Cornell LII; eCFR itself was not readable)",
+   "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+   "locator": "(a)(2)",
+   "quote": "shall not exceed the 8-hour Time Weighted Average given for that substance in any 8-hour work shift of a 40-hour work week",
+   "verified": true
+  },
+  {
+   "citation": "29 CFR 1910.1000 Air contaminants (text as reproduced by Cornell LII; eCFR itself was not readable)",
+   "url": "https://www.law.cornell.edu/cfr/text/29/1910.1000",
+   "locator": "(e)",
+   "quote": "administrative or engineering controls must first be determined and implemented whenever feasible.",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十二条",
+   "quote": "有与职业病防治工作相适应的有效防护设施",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第十六条",
+   "quote": "不得发放钱物替代发放职业病防护用品",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第三十一条",
+   "quote": "为劳动者建立职业健康监护档案",
+   "verified": true
+  },
+  {
+   "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》(2020年12月31日公布，2021年2月1日施行；中国政府网公报页，已读)",
+   "url": "https://www.gov.cn/gongbao/content/2021/content_5595925.htm",
+   "locator": "第二十七条",
+   "quote": "用人单位应当优先采用有利于防治职业病危害和保护劳动者健康的新技术、新工艺、新材料、新设备",
+   "verified": true
+  }
+ ],
+ "notes": "No guidance written for coal-tar distillation plants was readable. Engineering measures follow the EU Directive Art. 5 hierarchy plus one Chinese field study of a coal-tar plant. The New Jersey fact sheet is general to coal tar pitch and dated 2009. The US limit comes from the general air-contaminant table; the coke-oven standard is not applicable. Substitution examples and OSHA/NIOSH guidance not found."
+}
