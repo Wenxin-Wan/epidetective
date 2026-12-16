@@ -44,9 +44,10 @@
   {
    "for": {
     "agent": "Bitumens (hard, mastic asphalt work)",
-    "task": "transfer-to-site",
+    "task": "moving-hot-mastic-asphalt-from-the-heated-truck-",
     "task_en": "moving hot mastic asphalt from the truck mixer to the work site in carts, buckets or wheelbarrows",
-    "task_zh": "把热的浇注式沥青从运输搅拌车转运到施工点（小车、桶或手推车）"
+    "task_zh": "把热的浇注式沥青从运输搅拌车转运到施工点（小车、桶或手推车）",
+    "task_slug": "transfer-to-site"
    },
    "hierarchy": {
     "eliminate_substitute": [
@@ -182,9 +183,10 @@
   {
    "for": {
     "agent": "Bitumens (hard, mastic asphalt work)",
-    "task": "hand-spreading-and-grit",
+    "task": "spreading-mastic-asphalt-by-hand-and-levelling-i",
     "task_en": "spreading mastic asphalt by hand, levelling it, and gritting the surface with sand or aggregate",
-    "task_zh": "手工摊铺浇注式沥青、找平，并在表面撒砂或骨料"
+    "task_zh": "手工摊铺浇注式沥青、找平，并在表面撒砂或骨料",
+    "task_slug": "hand-spreading-and-grit"
    },
    "hierarchy": {
     "eliminate_substitute": [
@@ -341,9 +343,170 @@
   {
    "for": {
     "agent": "Bitumens (hard, mastic asphalt work)",
-    "task": "machine-paving",
+    "task": "coating-the-surface-with-sand-or-aggregates-afte",
+    "task_en": "spreading mastic asphalt by hand, levelling it, and gritting the surface with sand or aggregate",
+    "task_zh": "手工摊铺浇注式沥青、找平，并在表面撒砂或骨料",
+    "task_slug": "hand-spreading-and-grit"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [
+     {
+      "en": "Lay by machine with a heated screed in place of by hand where the width allows (the German sheet names 1 m and wider). Hand laying needs a higher temperature than machine laying.",
+      "zh": "宽度允许时，用带加热刮板的机器摊铺，不要手工摊铺（德国资料提到1米及以上宽度）。手工摊铺比机器摊铺需要更高温度。"
+     },
+     {
+      "en": "Use soap solution as release agent. Never use diesel or old oil.",
+      "zh": "隔离剂用肥皂水。绝不能用柴油或废机油。"
+     }
+    ],
+    "engineering": [
+     {
+      "en": "Blow the fume away from the worker with a fan, or draw it off with an extractor. Which works better depends on the room size.",
+      "zh": "用风机把烟气吹离工人，或用抽风机抽走。哪种更好取决于房间大小。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Plan the trades on site so work can go on with little fume.",
+      "zh": "统筹现场各工种的作业安排，使作业时烟气尽量少。"
+     },
+     {
+      "en": "Shorter working time alone does not bring the exposure down far enough. The measures above come first.",
+      "zh": "只缩短作业时间不足以把接触降下来。要先做上面的措施。"
+     },
+     {
+      "en": "Get a written work instruction and training at least once a year. Take up the occupational health check offered, which includes a lung function test.",
+      "zh": "要有书面操作规程，每年至少培训一次。参加提供的职业健康检查，其中包括肺功能检查。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "Wear safety goggles when fume is dense, kneepads when kneeling, heat-resistant gloves and closed clothing.",
+      "zh": "烟气浓时戴护目镜，跪着干活戴护膝，戴耐热手套，穿封闭的工作服。"
+     },
+     {
+      "en": "A respirator is the last layer. The German building-trade sheet says a filtering mask is ruled out by the heat at the work place and must not be a permanent measure. Where fume is still high after the steps above, an air-fed helmet with filtered supply air is the named option, in limited time and with the employer's checks and upkeep.",
+      "zh": "呼吸防护用品是最后一道防线。德国建筑行业的资料说，作业点高温使普通过滤式口罩无法使用，也不能作为长期措施。采取上述措施后烟气仍高时，资料提到的办法是送风式头盔（带过滤的送风），使用时间要受限，用人单位要检查并维护。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "BG BAU (Germany, statutory accident insurance for construction), Baustein C 479 'Einbau von Gussasphalt', 07/2019",
+     "url": "https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/c_479/c_479.pdf",
+     "locator": "Schutzmaßnahmen",
+     "quote": "Gussasphalt vorrangig maschi- nell einbauen mit beheizbaren Abziehbohlen",
+     "verified": true
+    },
+    {
+     "citation": "BG BAU (Germany, statutory accident insurance for construction), Baustein C 479 'Einbau von Gussasphalt', 07/2019",
+     "url": "https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/c_479/c_479.pdf",
+     "locator": "Schutzmaßnahmen",
+     "quote": "Keinen Dieselkraftstoff oder Altöl als Trennmittel verwenden.",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 6, Wegblasen/Absaugen von Emissionen",
+     "quote": "können Dämpfe und Aerosole vom Arbeitnehmer durch Gebläse weggeblasen",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 7",
+     "quote": "Koordinierung der Arbeitsabläufe und Gewerke, so dass dampf- und aerosolarm",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 7",
+     "quote": "selbst durch eine deutliche Verringerung der Arbeitszeiten",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 9",
+     "quote": "ist eine Betriebsanweisung zu erstellen",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 8",
+     "quote": "Im Walz- und Gussasphaltbau wird insbesondere wegen der Dämpfe und Aerosole aus",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 8",
+     "quote": "Spirometrie (d. h. Lungenfunktionsprüfung)",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Annex 2, Betriebsanweisung",
+     "quote": "Bei starker Dampfentwicklung: Schutzbrille!",
+     "verified": true
+    },
+    {
+     "citation": "BG BAU (Germany, statutory accident insurance for construction), Baustein C 479 'Einbau von Gussasphalt', 07/2019",
+     "url": "https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/c_479/c_479.pdf",
+     "locator": "Schutzmaßnahmen (page 3)",
+     "quote": "Knieschutz verwenden",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Annex 2, Betriebsanweisung",
+     "quote": "Wärmeisolierende Schutzhandschuhe (möglichst mit Stulpen).",
+     "verified": true
+    },
+    {
+     "citation": "IMAA / HSE Working Group, The Mastic Asphalt Industry - A Global Perspective (final version, March 2013)",
+     "url": "https://masticasphaltcouncil.co.uk/wp-content/uploads/2018/01/IMAA_global_perspective_mastic_asphalt_13_03_06.pdf",
+     "locator": "Section 6.4, p. 20",
+     "quote": "lowering application temperature by 10 degrees results in reducing to 50 %",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Section 7",
+     "quote": "darf keine Dauerlösung sein",
+     "verified": true
+    },
+    {
+     "citation": "BG BAU (Germany, statutory accident insurance for construction), Baustein C 479 'Einbau von Gussasphalt', 07/2019",
+     "url": "https://www.bgbau.de/fileadmin/Medien-Objekte/Medien/Bausteine/c_479/c_479.pdf",
+     "locator": "Schutzmaßnahmen (page 3)",
+     "quote": "Das Tragen von Atemschutz schließt sich aufgrund der Arbeitsplatztemperatur aus",
+     "verified": true
+    },
+    {
+     "citation": "Branchenlösung Bitumen beim Heißeinbau von Walz- und Gussasphalt (German social partners incl. IG BAU, BG BAU, mastic asphalt advisory body; annex dated 2020-2021)",
+     "url": "https://www.bvmb.de/images/2021-03-10_Anlage_Branchenl%C3%B6sung_Bitumen_beim_Hei%C3%9Feinbau_von_Walz-_und_Gussasphalt.pdf",
+     "locator": "Annex 2, Betriebsanweisung",
+     "quote": "Ggf. fremdbelüfteter Schutzhelm mit Zuluftfilterung",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "basis": "German sector guidance (BG BAU C 479, Branchenlösung) and the IMAA industry paper."
+  },
+  {
+   "for": {
+    "agent": "Bitumens (hard, mastic asphalt work)",
+    "task": "laying-mastic-asphalt-with-mechanical-pavers-on-",
     "task_en": "laying mastic asphalt with a mechanical screed on large surfaces such as roads and bridge decks",
-    "task_zh": "在道路、桥面等大面积上用机械刮板摊铺浇注式沥青"
+    "task_zh": "在道路、桥面等大面积上用机械刮板摊铺浇注式沥青",
+    "task_slug": "machine-paving"
    },
    "hierarchy": {
     "eliminate_substitute": [
@@ -468,9 +631,10 @@
   {
    "for": {
     "agent": "Bitumens (hard, mastic asphalt work)",
-    "task": "indoor-and-roof-laying",
+    "task": "laying-mastic-asphalt-floors-and-waterproofing-i",
     "task_en": "laying mastic asphalt floors and waterproofing indoors and on car parks, bridge decks and flat roofs",
-    "task_zh": "在室内、停车场、桥面和平屋顶铺设浇注式沥青地面和防水层"
+    "task_zh": "在室内、停车场、桥面和平屋顶铺设浇注式沥青地面和防水层",
+    "task_slug": "indoor-and-roof-laying"
    },
    "hierarchy": {
     "eliminate_substitute": [

@@ -36913,9 +36913,10 @@
        "agents": [
         "Coal gasification"
        ],
-       "task": "operate-gasifier",
+       "task": "operating-gasifiers-in-which-coal-reacts-with-ox",
        "task_en": "operating gasifiers",
-       "task_zh": "操作气化炉"
+       "task_zh": "操作气化炉",
+       "task_slug": "operate-gasifier"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -36994,9 +36995,10 @@
        "agents": [
         "Coal gasification"
        ],
-       "task": "gas-production",
+       "task": "producing-low-heating-value-fuel-gas-for-industr",
        "task_en": "producing fuel gas, synthesis gas and hydrogen",
-       "task_zh": "生产燃气、合成气和氢气"
+       "task_zh": "生产燃气、合成气和氢气",
+       "task_slug": "gas-production"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -37047,9 +37049,64 @@
        "agents": [
         "Coal gasification"
        ],
-       "task": "tar-quench-scrubbing",
+       "task": "producing-synthesis-gas-for-chemicals-such-as-am",
+       "task_en": "producing fuel gas, synthesis gas and hydrogen",
+       "task_zh": "生产燃气、合成气和氢气",
+       "task_slug": "gas-production"
+      },
+      "hierarchy": {
+       "eliminate_substitute": [],
+       "engineering": [
+        {
+         "en": "Run the gas-making and gas-handling equipment as a sealed system, with leak detection and ventilation designed in.",
+         "zh": "让制气和输气设备按密闭系统运行，并在设计时就考虑泄漏检测和通风。"
+        },
+        {
+         "en": "Where a leak could release a harmful gas, install monitoring and alarm devices.",
+         "zh": "可能泄漏有害气体的区域，应设监测和报警装置。"
+        },
+        {
+         "en": "Use local exhaust ventilation where general ventilation cannot keep the air clean.",
+         "zh": "全面通风不足以保持空气清洁的地方，应使用局部排风。"
+        }
+       ],
+       "administrative": [
+        {
+         "en": "Use area and personal monitors so carbon monoxide stays under the occupational limit, and ask to see the results for your job.",
+         "zh": "用区域和个人监测仪，把一氧化碳控制在职业接触限值以下；并问一问你这个岗位的监测结果。"
+        },
+        {
+         "en": "Under Chinese rules the employer must have hazard factors tested at set intervals and make the results known to workers, and must pay for health checks at job start, during work and at leaving.",
+         "zh": "按中国规定，用人单位须按周期检测职业病危害因素并向劳动者公布结果，并承担上岗前、在岗期间和离岗时的职业健康检查费用。"
+        }
+       ],
+       "ppe": [
+        {
+         "en": "PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face, and you must be trained in it; an ordinary dust mask does not stop gas or vapour.",
+         "zh": "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住气体和蒸气。"
+        }
+       ]
+      },
+      "src": [
+       659,
+       757,
+       801,
+       979,
+       980,
+       981,
+       1050
+      ]
+     },
+     {
+      "for": {
+       "agent": null,
+       "agents": [
+        "Coal gasification"
+       ],
+       "task": "controlling-tar-oil-and-phenol-levels-in-the-gas",
        "task_en": "quenching and water-scrubbing the gas to control tar, oil and phenol",
-       "task_zh": "急冷和水洗煤气，控制焦油、油类和酚类"
+       "task_zh": "急冷和水洗煤气，控制焦油、油类和酚类",
+       "task_slug": "tar-quench-scrubbing"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -37471,9 +37528,10 @@
        "agents": [
         "Coal-tar distillation"
        ],
-       "task": "operating-pitch-unit",
+       "task": "operating-the-pitch-unit",
        "task_en": "operating the pitch unit",
-       "task_zh": "操作煤沥青装置"
+       "task_zh": "操作煤沥青装置",
+       "task_slug": "operating-pitch-unit"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -37522,9 +37580,10 @@
        "agents": [
         "Coal-tar distillation"
        ],
-       "task": "operating-batch-distillery",
+       "task": "operating-the-batch-distillery",
        "task_en": "operating the batch distillery",
-       "task_zh": "操作间歇蒸馏装置"
+       "task_zh": "操作间歇蒸馏装置",
+       "task_slug": "operating-batch-distillery"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -37585,9 +37644,10 @@
        "agents": [
         "Coal-tar distillation"
        ],
-       "task": "operating-pump-station",
+       "task": "operating-the-pump-station",
        "task_en": "operating the pump station",
-       "task_zh": "操作泵站"
+       "task_zh": "操作泵站",
+       "task_slug": "operating-pump-station"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -37635,9 +37695,10 @@
        "agents": [
         "Coal-tar distillation"
        ],
-       "task": "cleaning-distillation-plant",
+       "task": "cleaning-at-the-distillation-plant",
        "task_en": "cleaning at the distillation plant",
-       "task_zh": "蒸馏车间清洁作业"
+       "task_zh": "蒸馏车间清洁作业",
+       "task_slug": "cleaning-distillation-plant"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -38072,9 +38133,10 @@
      {
       "for": {
        "agent": "Bitumens (hard, mastic asphalt work)",
-       "task": "transfer-to-site",
+       "task": "moving-hot-mastic-asphalt-from-the-heated-truck-",
        "task_en": "moving hot mastic asphalt from the truck mixer to the work site in carts, buckets or wheelbarrows",
-       "task_zh": "把热的浇注式沥青从运输搅拌车转运到施工点（小车、桶或手推车）"
+       "task_zh": "把热的浇注式沥青从运输搅拌车转运到施工点（小车、桶或手推车）",
+       "task_slug": "transfer-to-site"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -38136,9 +38198,10 @@
      {
       "for": {
        "agent": "Bitumens (hard, mastic asphalt work)",
-       "task": "hand-spreading-and-grit",
+       "task": "spreading-mastic-asphalt-by-hand-and-levelling-i",
        "task_en": "spreading mastic asphalt by hand, levelling it, and gritting the surface with sand or aggregate",
-       "task_zh": "手工摊铺浇注式沥青、找平，并在表面撒砂或骨料"
+       "task_zh": "手工摊铺浇注式沥青、找平，并在表面撒砂或骨料",
+       "task_slug": "hand-spreading-and-grit"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -38203,9 +38266,78 @@
      {
       "for": {
        "agent": "Bitumens (hard, mastic asphalt work)",
-       "task": "machine-paving",
+       "task": "coating-the-surface-with-sand-or-aggregates-afte",
+       "task_en": "spreading mastic asphalt by hand, levelling it, and gritting the surface with sand or aggregate",
+       "task_zh": "手工摊铺浇注式沥青、找平，并在表面撒砂或骨料",
+       "task_slug": "hand-spreading-and-grit"
+      },
+      "hierarchy": {
+       "eliminate_substitute": [
+        {
+         "en": "Lay by machine with a heated screed in place of by hand where the width allows (the German sheet names 1 m and wider). Hand laying needs a higher temperature than machine laying.",
+         "zh": "宽度允许时，用带加热刮板的机器摊铺，不要手工摊铺（德国资料提到1米及以上宽度）。手工摊铺比机器摊铺需要更高温度。"
+        },
+        {
+         "en": "Use soap solution as release agent. Never use diesel or old oil.",
+         "zh": "隔离剂用肥皂水。绝不能用柴油或废机油。"
+        }
+       ],
+       "engineering": [
+        {
+         "en": "Blow the fume away from the worker with a fan, or draw it off with an extractor. Which works better depends on the room size.",
+         "zh": "用风机把烟气吹离工人，或用抽风机抽走。哪种更好取决于房间大小。"
+        }
+       ],
+       "administrative": [
+        {
+         "en": "Plan the trades on site so work can go on with little fume.",
+         "zh": "统筹现场各工种的作业安排，使作业时烟气尽量少。"
+        },
+        {
+         "en": "Shorter working time alone does not bring the exposure down far enough. The measures above come first.",
+         "zh": "只缩短作业时间不足以把接触降下来。要先做上面的措施。"
+        },
+        {
+         "en": "Get a written work instruction and training at least once a year. Take up the occupational health check offered, which includes a lung function test.",
+         "zh": "要有书面操作规程，每年至少培训一次。参加提供的职业健康检查，其中包括肺功能检查。"
+        }
+       ],
+       "ppe": [
+        {
+         "en": "Wear safety goggles when fume is dense, kneepads when kneeling, heat-resistant gloves and closed clothing.",
+         "zh": "烟气浓时戴护目镜，跪着干活戴护膝，戴耐热手套，穿封闭的工作服。"
+        },
+        {
+         "en": "A respirator is the last layer. The German building-trade sheet says a filtering mask is ruled out by the heat at the work place and must not be a permanent measure. Where fume is still high after the steps above, an air-fed helmet with filtered supply air is the named option, in limited time and with the employer's checks and upkeep.",
+         "zh": "呼吸防护用品是最后一道防线。德国建筑行业的资料说，作业点高温使普通过滤式口罩无法使用，也不能作为长期措施。采取上述措施后烟气仍高时，资料提到的办法是送风式头盔（带过滤的送风），使用时间要受限，用人单位要检查并维护。"
+        }
+       ]
+      },
+      "src": [
+       59,
+       663,
+       664,
+       666,
+       668,
+       672,
+       674,
+       678,
+       684,
+       685,
+       686,
+       687,
+       688,
+       689,
+       690
+      ]
+     },
+     {
+      "for": {
+       "agent": "Bitumens (hard, mastic asphalt work)",
+       "task": "laying-mastic-asphalt-with-mechanical-pavers-on-",
        "task_en": "laying mastic asphalt with a mechanical screed on large surfaces such as roads and bridge decks",
-       "task_zh": "在道路、桥面等大面积上用机械刮板摊铺浇注式沥青"
+       "task_zh": "在道路、桥面等大面积上用机械刮板摊铺浇注式沥青",
+       "task_slug": "machine-paving"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -38262,9 +38394,10 @@
      {
       "for": {
        "agent": "Bitumens (hard, mastic asphalt work)",
-       "task": "indoor-and-roof-laying",
+       "task": "laying-mastic-asphalt-floors-and-waterproofing-i",
        "task_en": "laying mastic asphalt floors and waterproofing indoors and on car parks, bridge decks and flat roofs",
-       "task_zh": "在室内、停车场、桥面和平屋顶铺设浇注式沥青地面和防水层"
+       "task_zh": "在室内、停车场、桥面和平屋顶铺设浇注式沥青地面和防水层",
+       "task_slug": "indoor-and-roof-laying"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -38810,9 +38943,10 @@
        "agents": [
         "Acheson process (occupational)"
        ],
-       "task": "mixing-and-loading",
+       "task": "mixing-the-raw-materials-petroleum-coke-and-quar",
        "task_en": "mixing the raw materials (petroleum coke and quartz sand) and loading the open furnace",
-       "task_zh": "混合原料（石油焦和石英砂）并装入敞开式电阻炉"
+       "task_zh": "混合原料（石油焦和石英砂）并装入敞开式电阻炉",
+       "task_slug": "mixing-and-loading"
       },
       "hierarchy": {
        "eliminate_substitute": [
@@ -38869,9 +39003,70 @@
        "agents": [
         "Acheson process (occupational)"
        ],
-       "task": "furnace-hall",
+       "task": "loading-the-mix-into-the-open-electric-furnace",
+       "task_en": "mixing the raw materials (petroleum coke and quartz sand) and loading the open furnace",
+       "task_zh": "混合原料（石油焦和石英砂）并装入敞开式电阻炉",
+       "task_slug": "mixing-and-loading"
+      },
+      "hierarchy": {
+       "eliminate_substitute": [
+        {
+         "en": "Where the process allows, the employer should prefer a process or material that gives off less dust. Quartz sand is part of the mix, so the dust contains crystalline silica; ask whether a lower-dust way of handling it exists.",
+         "zh": "在工艺允许时，用人单位应优先选用发尘少的工艺或材料。石英砂是混合料的一部分，粉尘中含结晶二氧化硅；可以问一问有没有发尘更少的处理方式。"
+        }
+       ],
+       "engineering": [
+        {
+         "en": "Enclose the points where the mix is poured, moved and charged, and pull the dust away with local extraction placed close to the source. Fewer transfer points and shorter drops also give off less dust.",
+         "zh": "把原料倒入、转运和装炉的点位封闭起来，并在尘源近处用局部排风把粉尘抽走。减少转运环节、降低落差，粉尘也会少。"
+        },
+        {
+         "en": "Where raw material and product are handled in bulk with vehicles, an enclosed cab or vented driver hood keeps the driver out of the dust.",
+         "zh": "原料和产品用车辆大量搬运时，封闭驾驶室或带通风罩的驾驶室能让驾驶员少接触粉尘。"
+        }
+       ],
+       "administrative": [
+        {
+         "en": "Do not blow dust off floors or equipment with compressed air. Clean with wet methods or a vacuum so settled dust does not go back into the air.",
+         "zh": "不要用压缩空气吹地面和设备上的灰。用湿法或吸尘器清洁，别让落下的粉尘再扬起来。"
+        },
+        {
+         "en": "Check often that the extraction and enclosures still work, and tell your supervisor if a hood or duct has been removed or switched off.",
+         "zh": "经常检查排风和密闭设施还在正常运转；发现罩子或风管被拆掉、停用，要告诉主管。"
+        },
+        {
+         "en": "Ask whether dust (and, in the furnace hall, carbon monoxide) has been measured for your task and where the results are posted. Chinese rules require the employer to test at set intervals and show workers the results.",
+         "zh": "问一问：你这个岗位的粉尘（炉厅内还有一氧化碳）测过没有，结果贴在哪里。中国规定用人单位须按周期检测并向劳动者公布结果。"
+        }
+       ],
+       "ppe": [
+        {
+         "en": "PPE is the last line. A respirator must be the right type for the hazard, fitted to your face, and you must be trained to use it. A dust mask stops dust and does nothing against carbon monoxide; carbon monoxide in the furnace hall calls for a supplied-air type.",
+         "zh": "个人防护是最后一道防线。呼吸器必须选对类型、做过密合测试，并经培训会用。防尘口罩只能挡粉尘，对一氧化碳没有作用；炉厅内有一氧化碳时需要供气式呼吸器。"
+        }
+       ]
+      },
+      "src": [
+       51,
+       53,
+       54,
+       55,
+       189,
+       974,
+       1041,
+       1042
+      ]
+     },
+     {
+      "for": {
+       "agent": null,
+       "agents": [
+        "Acheson process (occupational)"
+       ],
+       "task": "working-in-the-furnace-hall-while-the-furnace-is",
        "task_en": "working in the furnace hall while the furnace is fired",
-       "task_zh": "炉子通电加热期间在炉厅内作业"
+       "task_zh": "炉子通电加热期间在炉厅内作业",
+       "task_slug": "furnace-hall"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -38923,9 +39118,10 @@
        "agents": [
         "Acheson process (occupational)"
        ],
-       "task": "dismantling-and-sorting",
+       "task": "taking-the-furnace-apart-after-firing-letting-it",
        "task_en": "taking the furnace apart after firing, removing the unreacted outer layer, and breaking up and sorting crude silicon carbide",
-       "task_zh": "炉子加热结束后拆炉、清除未反应外层物料，以及破碎并分拣粗碳化硅块"
+       "task_zh": "炉子加热结束后拆炉、清除未反应外层物料，以及破碎并分拣粗碳化硅块",
+       "task_slug": "dismantling-and-sorting"
       },
       "hierarchy": {
        "eliminate_substitute": [],
@@ -38976,9 +39172,64 @@
        "agents": [
         "Acheson process (occupational)"
        ],
-       "task": "crushing-grinding-screening",
+       "task": "breaking-up-and-sorting-lumps-of-crude-silicon-c",
+       "task_en": "taking the furnace apart after firing, removing the unreacted outer layer, and breaking up and sorting crude silicon carbide",
+       "task_zh": "炉子加热结束后拆炉、清除未反应外层物料，以及破碎并分拣粗碳化硅块",
+       "task_slug": "dismantling-and-sorting"
+      },
+      "hierarchy": {
+       "eliminate_substitute": [],
+       "engineering": [
+        {
+         "en": "Handling by vehicles with enclosed or vented cabs, and enclosure or local extraction where lumps are broken and sorted, reduce the dust that reaches workers. Use covered or low-dust transport and short drops between machines.",
+         "zh": "用带封闭或通风驾驶室的车辆搬运，并在破碎、分拣处设密闭或局部排风，可减少到达劳动者的粉尘。运输要加盖或选用不扬尘的方式，设备间落差要小。"
+        },
+        {
+         "en": "Where the product can be wetted, wet methods keep dust down at the source.",
+         "zh": "产品允许加湿的地方，湿式作业可从源头压低粉尘。"
+        }
+       ],
+       "administrative": [
+        {
+         "en": "Dust settles on floors and surfaces and rises again when people or vehicles move. Clean at the end of each shift using wet cleaning or a vacuum; never compressed air.",
+         "zh": "粉尘会落在地面和物体表面，人和车辆一动又会扬起。每班结束后用湿式清洁或吸尘器清洁，不要用压缩空气吹。"
+        },
+        {
+         "en": "The employer should plan work time and the order of tasks so that exposure goes down, and give training before the job starts and at regular intervals.",
+         "zh": "用人单位应安排作业时间和工序以降低接触，并在上岗前和在岗期间定期培训。"
+        },
+        {
+         "en": "Ask whether dust (and, in the furnace hall, carbon monoxide) has been measured for your task and where the results are posted. Chinese rules require the employer to test at set intervals and show workers the results.",
+         "zh": "问一问：你这个岗位的粉尘（炉厅内还有一氧化碳）测过没有，结果贴在哪里。中国规定用人单位须按周期检测并向劳动者公布结果。"
+        }
+       ],
+       "ppe": [
+        {
+         "en": "PPE is the last line. A respirator must be the right type for the hazard, fitted to your face, and you must be trained to use it. A dust mask stops dust and does nothing against carbon monoxide; carbon monoxide in the furnace hall calls for a supplied-air type.",
+         "zh": "个人防护是最后一道防线。呼吸器必须选对类型、做过密合测试，并经培训会用。防尘口罩只能挡粉尘，对一氧化碳没有作用；炉厅内有一氧化碳时需要供气式呼吸器。"
+        }
+       ]
+      },
+      "src": [
+       49,
+       54,
+       57,
+       58,
+       190,
+       1040,
+       1047
+      ]
+     },
+     {
+      "for": {
+       "agent": null,
+       "agents": [
+        "Acheson process (occupational)"
+       ],
+       "task": "crushing-grinding-and-screening-silicon-carbide-",
        "task_en": "crushing, grinding and screening silicon carbide into sizes",
-       "task_zh": "把碳化硅破碎、研磨并筛分成所需粒度"
+       "task_zh": "把碳化硅破碎、研磨并筛分成所需粒度",
+       "task_slug": "crushing-grinding-screening"
       },
       "hierarchy": {
        "eliminate_substitute": [],

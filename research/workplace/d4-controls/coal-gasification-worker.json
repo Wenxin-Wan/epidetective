@@ -47,9 +47,10 @@
     "agents": [
      "Coal gasification"
     ],
-    "task": "operate-gasifier",
+    "task": "operating-gasifiers-in-which-coal-reacts-with-ox",
     "task_en": "operating gasifiers",
-    "task_zh": "操作气化炉"
+    "task_zh": "操作气化炉",
+    "task_slug": "operate-gasifier"
    },
    "hierarchy": {
     "eliminate_substitute": [
@@ -214,9 +215,10 @@
     "agents": [
      "Coal gasification"
     ],
-    "task": "gas-production",
+    "task": "producing-low-heating-value-fuel-gas-for-industr",
     "task_en": "producing fuel gas, synthesis gas and hydrogen",
-    "task_zh": "生产燃气、合成气和氢气"
+    "task_zh": "生产燃气、合成气和氢气",
+    "task_slug": "gas-production"
    },
    "hierarchy": {
     "eliminate_substitute": [],
@@ -311,9 +313,108 @@
     "agents": [
      "Coal gasification"
     ],
-    "task": "tar-quench-scrubbing",
+    "task": "producing-synthesis-gas-for-chemicals-such-as-am",
+    "task_en": "producing fuel gas, synthesis gas and hydrogen",
+    "task_zh": "生产燃气、合成气和氢气",
+    "task_slug": "gas-production"
+   },
+   "hierarchy": {
+    "eliminate_substitute": [],
+    "engineering": [
+     {
+      "en": "Run the gas-making and gas-handling equipment as a sealed system, with leak detection and ventilation designed in.",
+      "zh": "让制气和输气设备按密闭系统运行，并在设计时就考虑泄漏检测和通风。"
+     },
+     {
+      "en": "Where a leak could release a harmful gas, install monitoring and alarm devices.",
+      "zh": "可能泄漏有害气体的区域，应设监测和报警装置。"
+     },
+     {
+      "en": "Use local exhaust ventilation where general ventilation cannot keep the air clean.",
+      "zh": "全面通风不足以保持空气清洁的地方，应使用局部排风。"
+     }
+    ],
+    "administrative": [
+     {
+      "en": "Use area and personal monitors so carbon monoxide stays under the occupational limit, and ask to see the results for your job.",
+      "zh": "用区域和个人监测仪，把一氧化碳控制在职业接触限值以下；并问一问你这个岗位的监测结果。"
+     },
+     {
+      "en": "Under Chinese rules the employer must have hazard factors tested at set intervals and make the results known to workers, and must pay for health checks at job start, during work and at leaving.",
+      "zh": "按中国规定，用人单位须按周期检测职业病危害因素并向劳动者公布结果，并承担上岗前、在岗期间和离岗时的职业健康检查费用。"
+     }
+    ],
+    "ppe": [
+     {
+      "en": "PPE is the last line, not the first. A respirator must be the right type for the hazard, fitted to your face, and you must be trained in it; an ordinary dust mask does not stop gas or vapour.",
+      "zh": "个人防护是最后一道防线，不能代替前面的措施。呼吸器必须选对类型、做过密合测试并经培训；普通防尘口罩挡不住气体和蒸气。"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "citation": "Ministry of Manpower (Singapore), Hydrogen safety guide, October 2025 (scope: hydrogen facilities, including generation from syngas)",
+     "url": "https://www.mom.gov.sg/-/media/mom/documents/safety-health/mhi/hydrogen-safety-guide.pdf",
+     "locator": "4.3.2 Hazards specific to syngas production",
+     "quote": "Syngas typically contains significant amounts of CO, a highly toxic gas that can cause rapid asphyxiation.",
+     "verified": true
+    },
+    {
+     "citation": "Air Liquide, Product Stewardship Summary: Syngas (2018)",
+     "url": "https://usa.airliquide.com/sites/al_us/files/2023-01/product-stewardship-summary_syngas-4_18_2018.pdf",
+     "locator": "Exposure Potential and Risk Mitigation Measures, Industrial Use",
+     "quote": "Use atmospheric and personal monitors to ensure carbon monoxide levels do not exceed occupational exposure limits.",
+     "verified": true
+    },
+    {
+     "citation": "GBZ/T 231-2010 黑色金属冶炼及压延加工业职业卫生防护技术规范（国家职业卫生标准；适用范围为钢铁和焦化企业，不是煤气化装置；本页只作类比参考）",
+     "url": "https://www.chinacdc.cn/jkyj/hjwsyzdkz/bzxg/202109/W020210914806716578918.pdf",
+     "locator": "6.3.1.2.5（焦化：监测与报警）",
+     "quote": "可 能泄漏 及 滞 留有 害气体 而造 成 危 险 的区域 ,应 设 监测 与报警装 置",
+     "verified": true
+    },
+    {
+     "citation": "CCOHS (Canada), OSH Answers chemical profile: Carbon Monoxide",
+     "url": "https://www.ccohs.ca/oshanswers/chemicals/chem_profiles/carbon_monoxide.html",
+     "locator": "Engineering controls",
+     "quote": "Use local exhaust ventilation, if general ventilation is not adequate to control amount in the air.",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》（2021年2月1日施行）",
+     "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+     "locator": "第二十条",
+     "quote": "检测、评价结果应当存入本单位职业卫生档案，并向卫生健康主管部门报告和劳动者公布",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》（2021年2月1日施行）",
+     "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+     "locator": "第二十条",
+     "quote": "每年至少进行一次职业病危害因素检测",
+     "verified": true
+    },
+    {
+     "citation": "国家卫生健康委员会令第5号《工作场所职业卫生管理规定》（2021年2月1日施行）",
+     "url": "https://www.gov.cn/zhengce/2020-12/31/content_5713814.htm",
+     "locator": "第三十条",
+     "quote": "职业健康检查费用由用人单位承担",
+     "verified": true
+    }
+   ],
+   "verified": true,
+   "basis": "The MOM guide and Air Liquide summary are about syngas and hydrogen generation in general. They are not coal-specific and do not mention cancer; the carbon monoxide measures protect against acute poisoning. The Chinese duties are from NHC Order No. 5."
+  },
+  {
+   "for": {
+    "agent": null,
+    "agents": [
+     "Coal gasification"
+    ],
+    "task": "controlling-tar-oil-and-phenol-levels-in-the-gas",
     "task_en": "quenching and water-scrubbing the gas to control tar, oil and phenol",
-    "task_zh": "急冷和水洗煤气，控制焦油、油类和酚类"
+    "task_zh": "急冷和水洗煤气，控制焦油、油类和酚类",
+    "task_slug": "tar-quench-scrubbing"
    },
    "hierarchy": {
     "eliminate_substitute": [],
