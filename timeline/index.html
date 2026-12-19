@@ -413,6 +413,12 @@ var STRINGS = {
    an href may itself be {en,zh} when the page it points to exists in both */
 var GROUPS = [
   { y:{en:"2026",zh:"2026"}, cls:"now", tag:{en:"in progress",zh:"进行中"}, items:[
+    { k:"paper", sel:true, date:{en:"Dec 2026",zh:"2026年12月"}, note:"lead",
+      t:{en:"Occupational exposome and lung function decline over 20 years in a prospective cohort",
+         zh:"Occupational exposome and lung function decline over 20 years in a prospective cohort"},
+      d:{en:"The first-author paper of the ECRHS exposome work. Instead of testing one workplace exposure at a time, it asks how the many exposures of a working life, taken together, relate to the loss of lung function over 20 years, across 14 centres in 8 countries. That takes machine learning and interpretable AI built for many correlated exposures measured over time: Super Learner ensembles of prediction models, explainable-AI methods that show which exposures drive the predictions, and G-computation to estimate what changing an exposure would do. Open access. <i>Environment International</i>.",
+         zh:"ECRHS 暴露组研究的第一作者论文。它不再一次只检验一种职业暴露，而是追问：一段职业生涯中的众多暴露放在一起，与 20 年间的肺功能下降有什么关系，数据来自 8 个国家的 14 个中心。这需要专为大量相互关联、随时间测量的暴露而设计的机器学习与可解释 AI：用 Super Learner 把多个预测模型组成集成模型，用可解释 AI 方法说明哪些暴露在驱动预测，再用 G-computation 估计改变某种暴露会带来什么变化。开放获取。《Environment International》。"},
+      links:[[{en:"DOI",zh:"DOI"},"https://doi.org/10.1016/j.envint.2026.110662"]] },
     { k:"tool", sel:true, date:{en:"Dec 2026",zh:"2026年12月"},
       t:{en:"Work and cancer",zh:"工作与癌症"},
       d:{en:"Look up a job and see the cancer-causing agents documented in that work: IARC’s evidence for each, the exposure limits, whether the cancer is recognised as an occupational disease, and how workers are protected. Version 1.0 was published on 2 December 2026 with 50 jobs and 82 agents, in five languages; pages for clinicians and for patients followed in the same week.",
@@ -546,9 +552,10 @@ var GROUPS = [
     { k:"role", date:{en:"Sep 2023 – Feb 2025",zh:"2023年9月 – 2025年2月"},
       t:{en:"Lead analyst, occupational exposome and 20-year lung-function decline (ECRHS)",
          zh:"ECRHS 主要分析负责人：职业暴露组与 20 年肺功能下降"},
-      d:{en:"Across 14 centres in 8 countries of the European Community Respiratory Health Survey: harmonising two decades of data and building an exposome pipeline that combines Super Learner ensembles, explainable AI and G-computation — so the models predict well <i>and</i> say something causally useful. The first-author analysis is under journal review.",
-         zh:"在欧洲共同体呼吸健康调查横跨 8 国 14 个中心的数据上：协调二十年的随访数据，搭建融合 Super Learner 集成学习、可解释 AI 与 G-computation 的暴露组分析管线——既要预测得准，也要说得清因果。第一作者论文正在期刊审稿中。"},
-      links:[[{en:"ecrhs.org",zh:"ecrhs.org"},"https://www.ecrhs.org"]] },
+      d:{en:"Across 14 centres in 8 countries of the European Community Respiratory Health Survey: harmonising two decades of data and building an exposome pipeline that combines Super Learner ensembles, explainable AI and G-computation — so the models predict well <i>and</i> say something causally useful. The first-author paper was published in <i>Environment International</i> in December 2026.",
+         zh:"在欧洲共同体呼吸健康调查横跨 8 国 14 个中心的数据上：协调二十年的随访数据，搭建融合 Super Learner 集成学习、可解释 AI 与 G-computation 的暴露组分析管线——既要预测得准，也要说得清因果。第一作者论文已于 2026 年 12 月发表在《Environment International》。"},
+      links:[[{en:"ecrhs.org",zh:"ecrhs.org"},"https://www.ecrhs.org"],
+             [{en:"Paper · DOI",zh:"论文 · DOI"},"https://doi.org/10.1016/j.envint.2026.110662"]] },
     { k:"paper", date:{en:"Feb 2023",zh:"2023年2月"}, note:"lead",
       t:{en:"Automated coding of job descriptions: existing tools, application and comparison",
          zh:"Automated coding of job descriptions: existing tools, application and comparison"},
