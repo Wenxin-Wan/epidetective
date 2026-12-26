@@ -224,13 +224,13 @@ const X = (() => {
   let asked = [];
   try { asked = (JSON.parse(localStorage.getItem(QKEY)) || []).filter((q) => q && q.exposure); } catch (err) { asked = []; }
   function saveAsked() { try { localStorage.setItem(QKEY, JSON.stringify(asked)); } catch (err) { /* the page still works */ } }
-  /** Look a question up, remember it when it is new, and select what it points at. */
+  /** Look a question up, remember it when it is new, and select what it points at, or nothing. */
   function ask(expText, outText, { remember = true } = {}) {
     expText = expText.trim(); outText = (outText || "").trim();
     if (!expText) return null;
     const res = lookup(expText, outText);
     if (remember && !asked.some((q) => q.exposure === expText && q.outcome === outText)) { asked.unshift({ exposure: expText, outcome: outText }); saveAsked(); }
-    if (res.target) select(res.target); else emit();
+    select(res.target || {});                    // nothing found: close the previous answer
     return res;
   }
   const forget = (q) => { asked = asked.filter((x) => x !== q); saveAsked(); emit(); };

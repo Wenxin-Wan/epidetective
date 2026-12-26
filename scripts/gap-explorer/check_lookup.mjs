@@ -44,18 +44,25 @@ function page(lang) {
     document: { documentElement: { lang }, createElement: el, createElementNS: el, createTextNode: el, querySelector: el, querySelectorAll: () => [], body: el(), addEventListener() {} } };
   w.window = w;
   const files = ["data.js", "words.js", lang === "zh" && "zh.js", "lib.js", "core.js"].filter(Boolean);
-  vm.runInContext(files.map((f) => fs.readFileSync(path.join(DIR, f), "utf8")).join("\n;\n") + "\n;globalThis.lookupForTest = X.lookup;", vm.createContext(w));
-  return w.lookupForTest;
+  vm.runInContext(files.map((f) => fs.readFileSync(path.join(DIR, f), "utf8")).join("\n;\n") + "\n;globalThis.pageForTest = X;", vm.createContext(w));
+  return w.pageForTest;
 }
 
 let bad = 0, n = 0;
 for (const [lang, cases] of Object.entries(CASES)) {
-  const lookup = page(lang);
+  const X = page(lang), lookup = X.lookup;
   for (const [exposure, disease, status, ...parts] of cases) {
     const r = lookup(exposure, disease), text = r.lines.join(" ");
     n++;
     if (r.status !== status || parts.some((p) => !text.includes(p))) { bad++; console.log(`FAIL ${lang} ${exposure} + ${disease}: [${r.status}] ${text}`); }
   }
+  // A question that finds nothing must not leave the previous answer open in the side panel.
+  const found = cases[0], blind = cases.find((c) => c[2] === "blind");
+  X.ask(found[0], found[1], { remember: false });
+  const opened = Boolean(X.state.agent || X.state.pair || X.state.site);
+  X.ask(blind[0], blind[1], { remember: false });
+  n++;
+  if (!opened || X.state.agent || X.state.pair || X.state.site) { bad++; console.log(`FAIL ${lang}: the side panel keeps the answer to ${found[0]} after ${blind[0]}`); }
 }
 console.log(bad ? `${bad} of ${n} answers differ` : `ok, ${n} answers`);
 process.exit(bad ? 1 : 0);
