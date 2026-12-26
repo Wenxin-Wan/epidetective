@@ -125,6 +125,14 @@ const PAGES = [
       es: ['', 'Explorador de evidencia sobre el cáncer'],
       ru: ['', 'Атлас доказательств: рак'],
     } },
+  { id: 'beta', file: 'beta.png', page: 'beta.html', art: 'cancer', src: 'none',
+    t: {
+      en: ['Beta', 'Two tools, still being built'],
+      zh: ['测试版', '两个工具，仍在开发中'],
+      fr: ['Bêta', 'Deux outils, encore en construction'],
+      es: ['Beta', 'Dos herramientas, aún en construcción'],
+      ru: ['Бета', 'Два инструмента, ещё в разработке'],
+    } },
   { id: 'reading', file: 'reading.png', page: 'reading.html', art: 'cancer', src: 'both',
     t: {
       en: ['Seven ideas', 'How to read health evidence'],

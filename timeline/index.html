@@ -173,6 +173,8 @@
           font-size:1.0625rem;font-weight:400;color:var(--ink-soft);
           text-underline-offset:7px;text-decoration-thickness:1px;text-decoration-color:var(--brown)}
   .menu a:hover,.menu a[aria-current]{color:var(--ink);text-decoration-line:underline}
+  @media (min-width:900px) and (max-width:1599px){.top .menu{gap:0 15px}}
+  @media (min-width:900px) and (max-width:1099px){.top .menu{gap:0 12px}.top .menu a{font-size:.97rem}}
   @media (max-width:899px){.top{position:static}}
   @media (max-width:700px){
     .top .wrap{gap:0 18px;padding-block:8px 4px}
@@ -330,6 +332,7 @@
         <a href="../code-against-cancer/">Code Against Cancer</a>
         <a href="../games.html">Games</a>
         <a href="../blog.html">Blog</a>
+        <a href="../beta.html">Beta</a>
         <a href="../about.html">About</a>
         <a href="../about.html#contact">Contact</a>
       </nav>
@@ -372,7 +375,7 @@ var STRINGS = {
   en: {
     skip:"Skip to content",
     ogAlt:"EpiDetective. Cancer epidemiologist. About Wenxin Wan. A personal project by Wenxin Wan. Data: IARC Monographs, published reviews and meta-analyses.",
-    nav:["Tools","Code Against Cancer","Games","Blog","About","Contact","Work and cancer"],
+    nav:["Tools","Code Against Cancer","Games","Blog","About","Contact","Work and cancer","Beta"],
     docTitle:"Timeline — Wenxin Wan — EpiDetective",
     docDesc:"A timeline of Wenxin Wan and the work: degrees, positions, papers, consortium roles, tools, blog essays, conferences, consortium meetings and press coverage, newest first, each entry linked to its primary source.",
     eyebrow:"EpiDetective · The developer’s record",
@@ -381,7 +384,7 @@ var STRINGS = {
     cats:{all:"All",paper:"Papers",tool:"Tools",blog:"Blog",job:"Positions",role:"Consortium roles",milestone:"Degrees",talk:"Conferences &amp; meetings",press:"Press"},
     kinds:{paper:"Paper",tool:"Tool",blog:"Blog essay",job:"Position",role:"Consortium role",milestone:"Degree",talk:"Conferences &amp; meetings",press:"Press &amp; commentary"},
     lead:"lead author", coauthor:"co-author", selected:"selected", upcoming:"upcoming",
-    preview:"preview, in revision", present:"present", nextLabel:"Next",
+    preview:"preview, in revision", beta:"beta, in development", present:"present", nextLabel:"Next",
     viewLabel:"Show", viewCompact:"Overview", viewFull:"In full",
     key1:'Sources: journal articles are linked by DOI; conference items link their published abstracts; roles link the consortium sites. The full publication record lives at <a href="https://orcid.org/0000-0002-1957-4034" rel="noopener">ORCID 0000-0002-1957-4034</a> and <a href="https://scholar.google.com/citations?user=xkxHpUsAAAAJ" rel="noopener">Google Scholar</a>. Conference abstracts and works in review are listed only where a public record exists.',
     key2:'EpiDetective is a personal project by Wenxin Wan, independent of IARC and WHO. <a href="../about.html">About the developer</a> · <a href="../about.html#cite">How to cite</a> · <a href="../about.html#contact">Contact</a>',
@@ -390,7 +393,7 @@ var STRINGS = {
   zh: {
     skip:"跳到正文",
     ogAlt:"EpiDetective。癌症流行病学研究者。关于万汶鑫。万汶鑫的个人项目。数据：《IARC 致癌物专论》、已发表的综述和荟萃分析。",
-    nav:["工具","防癌守则","小游戏","博客","关于","联系","工作与癌症"],
+    nav:["工具","防癌守则","小游戏","博客","关于","联系","工作与癌症","测试版"],
     docTitle:"时间线 — 万汶鑫 — EpiDetective",
     docDesc:"万汶鑫及其工作的时间线：学位、任职、论文、国际联盟职责、工具、随笔、学术会议与联盟会议以及媒体报道，按时间倒序排列，每一条都链接到原始出处。",
     eyebrow:"EPIDETECTIVE · 开发者档案",
@@ -399,7 +402,7 @@ var STRINGS = {
     cats:{all:"全部",paper:"论文",tool:"工具",blog:"随笔",job:"任职",role:"联盟职责",milestone:"学位",talk:"会议",press:"报道"},
     kinds:{paper:"论文",tool:"工具",blog:"随笔",job:"任职",role:"联盟职责",milestone:"学位",talk:"会议",press:"媒体与评论"},
     lead:"第一作者", coauthor:"共同作者", selected:"精选", upcoming:"即将进行",
-    preview:"预览 · 审校中", present:"至今", nextLabel:"即将",
+    preview:"预览 · 审校中", beta:"测试版 · 开发中", present:"至今", nextLabel:"即将",
     viewLabel:"显示", viewCompact:"总览", viewFull:"全部展开",
     key1:'来源说明：期刊论文以 DOI 链接；会议条目链接已发表的摘要；联盟职责链接项目官网。完整发表记录见 <a href="https://orcid.org/0000-0002-1957-4034" rel="noopener">ORCID 0000-0002-1957-4034</a> 与 <a href="https://scholar.google.com/citations?user=xkxHpUsAAAAJ" rel="noopener">Google Scholar</a>。会议摘要与审稿中的工作，仅在已有公开记录时列出。',
     key2:'EpiDetective 是万汶鑫的个人项目，独立于 IARC 与 WHO。<a href="../zh/about.html">关于开发者</a> · <a href="../zh/about.html#cite">如何引用</a> · <a href="../zh/about.html#contact">联系方式</a>',
@@ -413,6 +416,11 @@ var STRINGS = {
    an href may itself be {en,zh} when the page it points to exists in both */
 var GROUPS = [
   { y:{en:"2026",zh:"2026"}, cls:"now", tag:{en:"in progress",zh:"进行中"}, items:[
+    { k:"tool", note:"beta", date:{en:"Dec 2026",zh:"2026年12月"},
+      t:{en:"Knowledge Gap Explorer",zh:"知识空白探索器"},
+      d:{en:"What do the evidence maps not hold? The explorer starts from the tables behind the two evidence explorers and lists 1,308 pairs of risk factor and disease that have no entry but do have a reason to look: their neighbours in the map are linked, or a chain through another disease joins them. It also shows the 827 agents that IARC places in Group 2B or Group 3, by the year they were last evaluated. A second page, <i>Streetlight</i>, sets public interest in 43 new exposures against the cohort research on them. Open as a beta, in English and Chinese.",
+         zh:"证据地图里缺了什么？探索器以两个证据探索器背后的数据表为起点，列出 1308 个危险因素与疾病的组合：它们没有条目，却有值得一查的理由，要么地图上的相邻条目已有关联，要么经由另一种疾病的链条能把两者连起来。它还按最近一次评估的年份，列出 IARC 归入 2B 类或 3 类的 827 种因素。另一个页面<i>路灯效应</i>，把公众对 43 种新暴露因素的关注与相关的队列研究放在一起对照。目前以测试版开放，有英文和中文版。"},
+      links:[[{en:"Open the explorer",zh:"打开探索器"},{en:"../knowledge-gap-explorer/",zh:"../knowledge-gap-explorer/?lang=zh"}],[{en:"Open Streetlight",zh:"打开路灯效应"},{en:"../knowledge-gap-explorer/streetlight.html",zh:"../knowledge-gap-explorer/streetlight.html?lang=zh"}]] },
     { k:"paper", sel:true, date:{en:"Dec 2026",zh:"2026年12月"}, note:"lead",
       t:{en:"Occupational exposome and lung function decline over 20 years in a prospective cohort",
          zh:"Occupational exposome and lung function decline over 20 years in a prospective cohort"},
@@ -642,6 +650,7 @@ function noteText(item, S){
   if (item.note === "coauthor") bits.push(S.coauthor);
   if (item.sel) bits.push(S.selected);
   if (item.note === "preview") bits.push(S.preview);
+  if (item.note === "beta") bits.push(S.beta);
   if (item.note === "upcoming") bits.push(S.upcoming);
   return bits.length ? " · " + bits.join(" · ") : "";
 }
@@ -672,6 +681,7 @@ function build(lang){
     '<a href="../code-against-cancer/' + (lang === "zh" ? '?lang=zh' : '') + '">' + S.nav[1] + '</a>' +
     '<a href="' + site + 'games.html">' + S.nav[2] + '</a>' +
     '<a href="' + site + 'blog.html">' + S.nav[3] + '</a>' +
+    '<a href="' + site + 'beta.html">' + S.nav[7] + '</a>' +
     '<a href="' + site + 'about.html">' + S.nav[4] + '</a>' +
     '<a href="' + site + 'about.html#contact">' + S.nav[5] + '</a>';
   /* each language is its own address: one canonical, the one that names this version */

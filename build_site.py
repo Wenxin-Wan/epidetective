@@ -41,6 +41,8 @@ CANCER_NET_SVG = os.path.join(HERE, "assets", "network.svg")
 CHRONIC_NET_SVG = os.path.join(HERE, "assets", "chronic-network.svg")
 ATLAS_SVG = os.path.join(HERE, "assets", "atlas-map.svg")      # scripts/make_atlas_svg.py
 ATLAS_URL = "https://epidetective.com/exposure-atlas/"
+GAP_SVG = os.path.join(HERE, "assets", "gap-map.svg")          # scripts/make_gap_svg.mjs
+GAP_PATH = "knowledge-gap-explorer/"      # hand-written page, English and Chinese (?lang=zh)
 
 # Work and cancer (the job-centred section): data assembled by
 # scripts/workplace/build_workplace_data.py, pages written by scripts/workplace/site_pages.py,
@@ -64,7 +66,8 @@ WORKPLACE_ASSETS = os.path.join(HERE, "assets", "workplace")
 LANGS = ["en", "zh", "fr", "es", "ru"]
 PAGES = {"index.html": "home", "explorer.html": "explorer", "chronic.html": "chronic",
          "about.html": "about", "games.html": "games", "reading.html": "reading",
-         "how-we-check.html": "hwc", "work.html": "work", "blog.html": "blog"}
+         "how-we-check.html": "hwc", "work.html": "work", "blog.html": "blog",
+         "beta.html": "beta"}
 SITE_URL = "https://epidetective.com"
 # Share images (og:image must be an absolute URL on a raster format; social
 # scrapers ignore SVG): 1200x630 PNG cards rendered by scripts/make_og.mjs from
@@ -127,6 +130,16 @@ OG_IMAGES = {
             "fr": "EpiDetective. Peau, poumon et sein. Jeux de sensibilisation au cancer. Un projet personnel de Wenxin Wan. Sources : CIRC, OMS, Code européen contre le cancer et études publiées.",
             "es": "EpiDetective. Piel, pulmón y mama. Juegos sobre el cáncer. Un proyecto personal de Wenxin Wan. Fuentes: CIIC, OMS, Código Europeo contra el Cáncer y estudios publicados.",
             "ru": "EpiDetective. Кожа, лёгкие и грудь. Игры о профилактике рака. Личный проект Вэньсинь Вань. Источники: МАИР, ВОЗ, Европейский кодекс против рака и опубликованные исследования.",
+        },
+    },
+    "beta.html": {
+        "file": "beta.png",
+        "alt": {
+            "en": "EpiDetective. Beta. Two tools, still being built. A personal project by Wenxin Wan.",
+            "zh": "EpiDetective。测试版。两个工具，仍在开发中。万汶鑫的个人项目。",
+            "fr": "EpiDetective. Bêta. Deux outils, encore en construction. Un projet personnel de Wenxin Wan.",
+            "es": "EpiDetective. Beta. Dos herramientas, aún en construcción. Un proyecto personal de Wenxin Wan.",
+            "ru": "EpiDetective. Бета. Два инструмента, ещё в разработке. Личный проект Вэньсинь Вань.",
         },
     },
     "reading.html": {
@@ -551,6 +564,7 @@ def svg_data_url(path):
 # count first, so the split is the leading number. The home page shows the
 # first two of each tool (FIG_T1_M1/M2, FIG_T2_M1/M2); all four are checked.
 FIG_KEYS = ["inst_t%d_m%d" % (t, m) for t in (1, 2) for m in (1, 2, 3, 4)] + ["inst_t3_m1", "inst_t3_m2"]
+BETA_FIG_KEYS = ["beta_gap_m1", "beta_gap_m2"]   # the Beta page: FIG_GAP_M1/M2
 
 
 def fig_row(text):
@@ -1138,6 +1152,7 @@ def main():
     thumb_cancer = "background-image:url(&quot;%s&quot;)" % svg_data_url(CANCER_NET_SVG)
     thumb_chronic = "background-image:url(&quot;%s&quot;)" % svg_data_url(CHRONIC_NET_SVG)
     thumb_atlas = "background-image:url(&quot;%s&quot;)" % svg_data_url(ATLAS_SVG)
+    thumb_gap = "background-image:url(&quot;%s&quot;)" % svg_data_url(GAP_SVG)
 
     written = []
     for lang in LANGS:
@@ -1166,11 +1181,14 @@ def main():
         shared["THUMB_CANCER_BG"] = thumb_cancer
         shared["THUMB_CHRONIC_BG"] = thumb_chronic
         shared["THUMB_ATLAS_BG"] = thumb_atlas
+        shared["THUMB_GAP_BG"] = thumb_gap
         # the atlas is one English page on this site; its layers open from the hash
         shared["URL_TOOL3"] = ATLAS_URL
         for key, layer in (("TL3_ASBESTOS", "asbestos_ban"), ("TL3_RADON", "radon"), ("TL3_SUN", "uv_work"), ("TL3_AIR", "pm25")):
             shared[key] = ATLAS_URL + "#layer=" + layer
         for k in FIG_KEYS:
+            shared["FIG_" + k[5:].upper()] = fig_row(d[k])
+        for k in BETA_FIG_KEYS:
             shared["FIG_" + k[5:].upper()] = fig_row(d[k])
         # Work and cancer: the counts come from the data, the words from i18n
         shared["FIG_WORK_M1"] = fig_row(d["home_work_m1"].replace("{n}", str(len(wp["jobs"]))))
@@ -1213,6 +1231,11 @@ def main():
             ctx["URL_GAMES"] = url(lang, "games.html", lang)
             ctx["URL_READING"] = url(lang, "reading.html", lang)
             ctx["URL_BLOG"] = url(lang, "blog.html", lang)
+            ctx["URL_BETA"] = url(lang, "beta.html", lang)
+            # the Knowledge Gap Explorer speaks en/zh; only zh gets the handoff
+            ctx["URL_GAP"] = ctx["PREFIX"] + GAP_PATH + ("?lang=zh" if lang == "zh" else "")
+            ctx["URL_GAP_LIGHT"] = (ctx["PREFIX"] + GAP_PATH + "streetlight.html"
+                                    + ("?lang=zh" if lang == "zh" else ""))
             ctx["URL_GAME1"] = ctx["PREFIX"] + GAME1_PATH
             ctx["URL_GAME2"] = ctx["PREFIX"] + GAME2_PATH
             ctx["URL_GAME3"] = ctx["PREFIX"] + GAME3_PATH
@@ -1283,6 +1306,7 @@ def main():
                               ("URL_CHRONIC", "chronic.html"),
                               ("URL_ABOUT", "about.html"), ("URL_GAMES", "games.html"),
                               ("URL_READING", "reading.html"), ("URL_BLOG", "blog.html"),
+                              ("URL_BETA", "beta.html"),
                               ("URL_HWC", "how-we-check.html"), ("URL_WORK", "work.html")):
                 ctx[key] = "../" + leaf
             ctx["LANG"] = lang

@@ -669,6 +669,24 @@ SITE = [
         fr="blog|essai|essais|notes|articles|billets|chroniques",
         es="blog|ensayo|ensayos|notas|artículos|entradas",
         ru="блог|эссе|заметки|статьи|записи"), 1),
+    ("beta", "beta.html", "", "nav_beta", None, [], dict(
+        en="beta|beta tools|preview|new tools|in development",
+        zh="测试版|测试|预览|新工具|开发中",
+        fr="bêta|beta|aperçu|nouveaux outils|en développement",
+        es="beta|versión preliminar|nuevas herramientas|en desarrollo",
+        ru="бета|бета-версия|новые инструменты|в разработке"), 0),
+    ("gaps", "beta.html", "gaps", "beta_gap_name", None, [], dict(
+        en="knowledge gap|knowledge gaps|gap explorer|gaps|research gaps|unknowns|what is not known|streetlight|streetlight effect|emerging risks|new exposures",
+        zh="知识空白|研究空白|空白|未知|路灯效应|新兴风险|新暴露因素",
+        fr="lacunes|lacunes de connaissances|lacunes de la recherche|inconnues|risques émergents|streetlight",
+        es="lagunas|lagunas de conocimiento|lagunas de investigación|riesgos emergentes|streetlight",
+        ru="пробелы|пробелы в знаниях|неизвестное|новые риски|streetlight"), 0),
+    ("atlas", "beta.html", "atlas", "inst_t3_name", None, [], dict(
+        en="atlas|exposure atlas|exposure map|exposure maps|maps|map|world map",
+        zh="地图集|暴露地图|暴露地图集|地图|世界地图",
+        fr="atlas|carte|cartes|cartes d’exposition|carte du monde",
+        es="atlas|mapa|mapas|mapas de exposición|mapa del mundo",
+        ru="атлас|карта|карты|карты воздействия|карта мира"), 0),
     ("explorer", "explorer.html", "", "inst_t1_name", None, [], dict(
         en="explorer|cancer explorer|evidence explorer|cancer evidence|iarc monographs|monographs|tool|tools",
         zh="探索器|癌症证据|癌症证据探索器|IARC 专论|致癌物专论|工具",

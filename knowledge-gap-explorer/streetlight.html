@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" class="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streetlight — EpiDetective</title>
+<meta name="description" content="Where public interest in new exposures runs ahead of the research. A beta by Wenxin Wan.">
+<!-- Beta: kept out of search engines, like the Exposure Atlas. Remove at the official launch. -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/sourceserif4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="streetlight.css">
+<script>if (new URLSearchParams(location.search).get("lang") === "zh") document.documentElement.lang = "zh";</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"></header>
+<div class="beta-strip"></div>
+<main class="gx" id="content" tabindex="-1"><noscript><p>This page needs JavaScript.</p></noscript></main>
+<footer class="foot"></footer>
+<script>
+// In order: the data, the Chinese texts when needed, then the page.
+["data.js", document.documentElement.lang === "zh" && "zh.js", "lib.js", "chrome.js", "streetlight.js"].filter(Boolean).forEach((src) => {
+  const el = document.createElement("script"); el.src = src; el.async = false; document.body.append(el);
+});
+</script>
+</body>
+</html>

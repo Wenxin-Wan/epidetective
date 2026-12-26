@@ -198,6 +198,10 @@ html[lang="zh"] .mark{font-family:"Source Serif 4","Source Serif 4 Fallback",Geo
         font-size:1.0625rem;font-weight:400;color:var(--ink-soft);
         text-underline-offset:7px;text-decoration-thickness:1px;text-decoration-color:var(--brown)}
 .menu a:hover,.menu a[aria-current]{color:var(--ink);text-decoration-line:underline}
+/* eight entries since the Beta page (Dec 2026): a little closer together on a
+   laptop, so the languages stay in the same row for as long as before */
+@media (min-width:900px) and (max-width:1599px){.top .menu{gap:0 15px}}
+@media (min-width:900px) and (max-width:1099px){.top .menu{gap:0 12px}.top .menu a{font-size:.97rem}}
 /* Below 900 px the menu wraps and a sticky header would cover a fifth of the
    screen, so it scrolls away with the page. */
 @media (max-width:899px){.top{position:static}}
@@ -412,10 +416,12 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .btn-ghost:hover{text-decoration-color:var(--ink)}
 .inst-actions{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;margin-top:4px}
 
-/* ---------- home: the four tools as four equal plates ---------- */
+/* ---------- home and Beta page: the tools as equal plates ---------- */
 .sheets{display:grid;gap:clamp(16px,2vw,28px)}
 @media (min-width:560px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1200px){.sheets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.sheets{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* the Beta page: two plates, no wider than two of the home page's */
+@media (min-width:560px){.sheets.sheets-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
 .tool-sheet{position:relative;display:flex;flex-direction:column;gap:18px;min-width:0;background:var(--paper-hi);
   border:1px solid var(--ink);padding:20px}
 /* side by side, the plates share their rows, so the pictures, the names, the
@@ -433,15 +439,20 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .tool-sheet .tlink{position:relative;z-index:1}
 .ts-name{min-width:0}
 /* the name: the bold cut (700), loaded for these names only */
-.ts-name h3{font-family:"Source Serif 4 Bold",var(--serif);font-size:clamp(1.6rem,2vw,1.85rem);font-weight:700;line-height:1.12;letter-spacing:-.012em;font-variation-settings:normal;overflow-wrap:anywhere}
+.ts-name :is(h2,h3){font-family:"Source Serif 4 Bold",var(--serif);font-size:clamp(1.6rem,2vw,1.85rem);font-weight:700;line-height:1.12;letter-spacing:-.012em;font-variation-settings:normal;overflow-wrap:anywhere}
 /* Chinese: the same size and weight (the general zh h3 rule is smaller), with room between the lines */
-html[lang="zh"] .ts-name h3{font-size:clamp(1.6rem,2vw,1.85rem);font-weight:700;line-height:1.3}
+html[lang="zh"] .ts-name :is(h2,h3){font-size:clamp(1.6rem,2vw,1.85rem);font-weight:700;line-height:1.3}
 .ts-q{margin:10px 0 0;color:var(--ink-soft);font-size:1rem;line-height:1.5}
 /* the tool's own picture, drawn from the same data: a framed square */
 .ts-inset{width:100%;aspect-ratio:1;border:1px solid var(--rule);background-color:transparent;background-repeat:no-repeat;
   background-position:center;background-size:90%;filter:sepia(.22) saturate(.75)}
 /* the globe fills its square; no sepia over the atlas's own colours */
 .ts-inset-atlas{background-size:94%;filter:none}
+/* the gap map keeps its red: a dashed square is a gap there too */
+.ts-inset-gap{background-size:94%;filter:none}
+.ts-ver{margin:8px 0 0;color:var(--ink-soft);font-size:.9375rem;line-height:1.4}
+.beta{padding-bottom:clamp(48px,7vw,88px)}
+.beta-report{margin:28px 0 0;color:var(--ink-soft)}
 /* Work and cancer: the owner's drawing (assets/work-thumb.webp), laid on the paper */
 .ts-inset-work{background-image:url(assets/work-thumb.webp);background-size:cover;background-blend-mode:multiply;background-color:var(--paper-hi);filter:none}
 /* the legend: the count in figures, the words under it */

@@ -774,6 +774,7 @@ def build_pages(H, wp, wstr, main_d, lang, published, shared, templates, mem=Non
         ctx.update({
             "LANG": lang, "DIR": d.get("lang_dir", "ltr"), "PREFIX": sp,
             "URL_HOME": rr + "index.html", "URL_GAMES": rr + "games.html", "URL_BLOG": rr + "blog.html",
+            "URL_BETA": rr + "beta.html",
             "URL_ABOUT": rr + "about.html", "URL_HWC": rr + "how-we-check.html", "URL_READING": rr + "reading.html",
             "URL_WORK": rr + "work.html", "URL_METHOD": site.wurl("method.html"),
             "URL_PREVENTION": sp + H["PREVENTION_PATH"] + ("" if lang == "en" else "?lang=" + lang),

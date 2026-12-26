@@ -140,6 +140,8 @@
           font-size:1.0625rem;font-weight:400;color:var(--ink-soft);
           text-underline-offset:7px;text-decoration-thickness:1px;text-decoration-color:var(--brown)}
   .menu a:hover,.menu a[aria-current]{color:var(--ink);text-decoration-line:underline}
+  @media (min-width:900px) and (max-width:1599px){.top .menu{gap:0 15px}}
+  @media (min-width:900px) and (max-width:1099px){.top .menu{gap:0 12px}.top .menu a{font-size:.97rem}}
   @media (max-width:899px){.top{position:static}}
   @media (max-width:700px){
     .top .wrap{gap:0 18px;padding-block:8px 4px}
@@ -314,6 +316,7 @@
         <a href="./" aria-current="page">Code Against Cancer</a>
         <a href="../games.html">Games</a>
         <a href="../blog.html">Blog</a>
+        <a href="../beta.html">Beta</a>
         <a href="../about.html">About</a>
         <a href="../about.html#contact">Contact</a>
       </nav>
@@ -386,14 +389,14 @@
    the list says so. Everything visible is swapped by data-i18n keys; the
    recommendations live in REGIONS and are rendered by build(). */
 var LANG_LIST = [["en","English"],["zh","中文"],["fr","Français"],["es","Español"],["ru","Русский"]];
-/* The site menu, as it reads on every other page: tools, this page, games, blog, about, contact.
+/* The site menu, as it reads on every other page: tools, this page, games, blog, beta, about, contact.
    (The reading guide left the menu on 9 Nov 2026; reading.html stays, linked from the tools' About pages.) */
 var SITE_NAV = {
-  en:["Tools","Code Against Cancer","Games","Blog","About","Contact","Work and cancer"],
-  zh:["工具","防癌守则","小游戏","博客","关于","联系","工作与癌症"],
-  fr:["Outils","Code contre le cancer","Jeux","Blog","À propos","Contact","Travail et cancer"],
-  es:["Herramientas","Código contra el cáncer","Juegos","Blog","Acerca de","Contacto","Trabajo y cáncer"],
-  ru:["Инструменты","Кодекс против рака","Игры","Блог","Об авторе","Контакты","Работа и рак"]
+  en:["Tools","Code Against Cancer","Games","Blog","About","Contact","Work and cancer","Beta"],
+  zh:["工具","防癌守则","小游戏","博客","关于","联系","工作与癌症","测试版"],
+  fr:["Outils","Code contre le cancer","Jeux","Blog","À propos","Contact","Travail et cancer","Bêta"],
+  es:["Herramientas","Código contra el cáncer","Juegos","Blog","Acerca de","Contacto","Trabajo y cáncer","Beta"],
+  ru:["Инструменты","Кодекс против рака","Игры","Блог","Об авторе","Контакты","Работа и рак","Бета"]
 };
 /* the name of the language list, for screen readers (ui_language on the site) */
 var LANG_LABEL = {en:"Language", zh:"语言", fr:"Langue", es:"Idioma", ru:"Язык"};
@@ -1520,6 +1523,7 @@ function build(lang){
     '<a href="'+selfUrl(lang)+'" aria-current="page">'+esc(labels[1])+'</a>'+
     '<a href="'+base+'games.html">'+esc(labels[2])+'</a>'+
     '<a href="'+base+'blog.html">'+esc(labels[3])+'</a>'+
+    '<a href="'+base+'beta.html">'+esc(labels[7])+'</a>'+
     '<a href="'+base+'about.html">'+esc(labels[4])+'</a>'+
     '<a href="'+base+'about.html#contact">'+esc(labels[5])+'</a>';
 

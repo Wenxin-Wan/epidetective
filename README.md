@@ -85,7 +85,8 @@ text keeps a readable measure. The blog index and every post set in one
 centred reading column of about 66 characters.
 
 The home page shows only the author's own work (November 2026). After the
-cover: the two explorers and the newest posts, then the footer. How we check
+cover: the three tools as equal plates (Work and cancer and the two explorers;
+tools still being built are on `beta.html`) and the newest posts, then the footer. How we check
 and What's new left the home page in November 2026: each tool's source panel and
 the footer link to How we check; each explorer's About page ends with its latest
 change, and How we check's Versions section carries the site's. Each explorer's sheet gives the question it answers, two key
@@ -106,14 +107,34 @@ stroke question), which the chronic tool's "About this tool" button opens.
 
 ## The menu
 
-Every page's header and footer carry the same menu: Tools, Code Against
-Cancer, Games, Blog, About, Contact. "Reading the evidence" left the menu in
+Every page's header and footer carry the same menu: Tools, Work and cancer,
+Code Against Cancer, Games, Blog, Beta (since December 2026), About, Contact. "Reading the evidence" left the menu in
 November 2026 (its labels and questions now live on the tools' About pages);
 `reading.html` itself stays, and the About pages, Work and cancer, the games
-page and the games still link to it. Besides the templates, three
-hand-written pages carry the menu and must be kept in step: `404.html`,
-`code-against-cancer/index.html` (`SITE_NAV`) and `timeline/index.html` (its
-`nav` arrays).
+page and the games still link to it. Besides the templates, four
+hand-written files carry the menu and must be kept in step: `404.html`,
+`code-against-cancer/index.html` (`SITE_NAV`), `timeline/index.html` (its
+`nav` arrays) and `knowledge-gap-explorer/chrome.js`.
+
+## The Beta page
+
+`beta.html` (`templates/beta.html`, five languages) lists the tools that work but
+are not finished: the Carcinogen Exposure Atlas, which left the home page in
+December 2026 and keeps its address, and the Knowledge Gap Explorer. They use the
+home page's plates (`.sheets-two`). A tool that leaves beta moves its `<article>`
+back to `templates/index.html`, and the headings `inst_h2` and `beta_h1` count
+again.
+
+`knowledge-gap-explorer/` is written by hand, outside the build: `index.html` and
+`streetlight.html`, in English and Chinese (`?lang=zh`), marked `noindex` while in
+beta. Its colours and type come from `site.css`; `base.css` and `streetlight.css`
+apply only inside `main.gx`. Three files are written by
+`node scripts/gap-explorer/build_data.mjs`: `data.js` (only with `--from`, the data
+file of the evidence project), `words.js` and `zh.js` (names and everyday words from
+`assets/search/`, sentences from `scripts/gap-explorer/zh.json`). After a change to
+an English sentence, change its key in `zh.json` too. After a change to the lookup or
+its words, run `node scripts/gap-explorer/check_lookup.mjs`. The picture on the Beta
+page is `assets/gap-map.svg` (`node scripts/make_gap_svg.mjs`).
 
 ## The Code Against Cancer page
 
