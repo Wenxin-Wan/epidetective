@@ -105,15 +105,15 @@
         <h1 id="cover-h">转化最佳流行病学<span class="nw">证据</span>，<b>让世界更健康</b></h1>
         <p class="cover-lede">EpiDetective 开发免费工具，让你自己查阅已发表的健康研究</p>
         <p class="cover-aud">写给关心健康的普通读者、临床医生、学生和记者</p>
-        <div class="search" data-search data-lang="zh" data-tools="https://tools.epidetective.com" data-index="/assets/search/"
+        <div class="search" data-search data-lang="zh" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="/zh/search.html"
              data-loading="加载中……" data-none="没有找到。试试更短或更简单的词。"
-             data-group-cancer="癌症证据探索器" data-group-chronic="慢性病证据探索器" data-group-site="本站内容"
+             data-group-cancer="癌症证据探索器" data-group-work="工作与癌症" data-group-chronic="慢性病证据探索器" data-group-site="本站内容"
              data-lbl-1="已知致癌（1 类）" data-lbl-2a="很可能致癌（2A 类）" data-lbl-2b="可能致癌（2B 类）" data-lbl-3="无法分类（3 类）"
-             data-lbl-eval="IARC 已评估，未指出癌症部位（{vol}，{year} 年）" data-lbl-links="{n} 条关联">
+             data-lbl-eval="IARC 已评估，未指出癌症部位（{vol}，{year} 年）" data-lbl-links="{n} 条关联" data-lbl-agents="{n} 种致癌因素">
           <form class="search-form" role="search" aria-labelledby="site-search-label" action="https://tools.epidetective.com/cancer/" method="get">
             <label class="label search-label" id="site-search-label" for="site-search-q">查一查</label>
             <div class="search-box">
-              <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="搜索癌症、疾病或危险因素">
+              <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="搜索癌症、危险因素、职业或疾病">
               <input type="hidden" name="lang" value="zh">
               <button class="search-go" type="submit"><span class="vh">查一查</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
               <div class="search-list" id="site-search-list" role="listbox" aria-labelledby="site-search-label" hidden></div>
@@ -121,9 +121,10 @@
             </div>
           </form>
           <p class="search-try"><span class="label">试试</span>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q=%E9%98%BF%E6%96%AF%E5%B7%B4%E7%94%9C&amp;lang=zh" data-q="阿斯巴甜">阿斯巴甜</a>
-            <a class="search-chip" href="https://tools.epidetective.com/chronic/?lang=zh#disease=stroke_isch" data-q="中风">中风</a>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q=%E5%92%96%E5%95%A1&amp;lang=zh" data-q="咖啡">咖啡</a>
+            <a class="search-chip" href="/zh/search.html?q=%E8%82%BA%E7%99%8C" data-q="肺癌">肺癌</a>
+            <a class="search-chip" href="/zh/search.html?q=%E9%98%BF%E6%96%AF%E5%B7%B4%E7%94%9C" data-q="阿斯巴甜">阿斯巴甜</a>
+            <a class="search-chip" href="/zh/search.html?q=%E7%94%B5%E7%84%8A%E5%B7%A5" data-q="电焊工">电焊工</a>
+            <a class="search-chip" href="/zh/search.html?q=%E4%B8%AD%E9%A3%8E" data-q="中风">中风</a>
           </p>
         </div>
       </div>

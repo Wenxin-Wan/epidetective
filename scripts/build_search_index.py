@@ -84,8 +84,50 @@ CHRONIC_TEMPLATE = os.path.join(ROOT, "app", "chronic_template.html")
 CANCER_TEMPLATE = os.path.join(ROOT, "app", "app_template.html")
 UI_STRINGS = os.path.join(ROOT, "tools", "ui_strings.mjs")
 
+WORKPLACE = os.path.join(DESIGN, "data", "workplace", "workplace.json")
+WORKPLACE_MEMORY = os.path.join(DESIGN, "research", "workplace", "translations")
+
 LANGS = ["en", "zh", "fr", "es", "ru"]
-EXPECT = {"exposures": 185, "cancers": 68, "evaluated": 874, "risks": 124, "diseases": 45}
+# v: the 376 agents IARC placed in Group 1, 2A or 2B without naming a cancer site. The 498 of Group 3
+# ("not classifiable") stay out: no evidence stream reached a conclusion, so a result would lead nowhere
+EXPECT = {"exposures": 185, "cancers": 68, "evaluated": 376, "risks": 124, "diseases": 45, "jobs": 53}
+
+# An IARC agent and the chronic tool's risk factor that measures the same exposure (named on the card, so a
+# reader sees that the two tools define it in their own way). Checked against both datasets on every run.
+CROSS = {
+    "Tobacco smoking": ["smoking", "former_smoking"],
+    "Tobacco smoke, secondhand": ["shs"],
+    "Tobacco, smokeless": ["smokeless_tobacco"],
+    "Tobacco smoking (parental)": ["maternal_smoking_preg"],
+    "Alcoholic beverages": ["alcohol_heavy", "alcohol_moderate", "binge_drinking"],
+    "Processed meat": ["processed_meat"],
+    "Red meat": ["red_meat"],
+    "Outdoor air pollution": ["pm25", "no2", "ozone"],
+    "Outdoor air pollution, particulate matter": ["pm25"],
+    "Coal, indoor emissions from household combustion": ["hap"],
+    "Biomass fuel (wood), indoor combustion emissions": ["hap"],
+    "Arsenic & inorganic arsenic compounds": ["arsenic"],
+    "Cadmium & cadmium compounds": ["cadmium"],
+    "Lead compounds, inorganic": ["lead"],
+    "Silica dust, crystalline (quartz/cristobalite)": ["silica"],
+    "Night shift work": ["night_shift"],
+    "Trichloroethylene": ["occ_solvents"],
+    "Perfluorooctanoic acid (PFOA)": ["pfas"],
+    "Epstein-Barr virus": ["ebv"],
+    "Human immunodeficiency virus type 1": ["hiv"],
+    "Estrogen-progestogen menopausal therapy": ["mht"],
+    "Estrogen therapy, postmenopausal": ["mht"],
+    "Estrogen-progestogen oral contraceptives": ["ocp"],
+    "Non-arsenical insecticides (application)": ["pesticides"],
+}
+# IARC's wording for each evidence stream, folded to the card's scale (the card prints the word, the bar its rank)
+STREAM_LEVEL = {"sufficient": "suf", "strong": "str", "limited": "lim", "moderate": "mod", "moderate to strong": "mod",
+                "mixed": "mix", "weak": "wk", "weak to moderate": "wk", "inadequate": "ina", "insufficient": "ina",
+                "not_stated": "na", "no_data": "na"}
+GRADES = ["Strong", "Moderate", "Suggestive", "Weak", "Conflicting"]
+# a cancer card lists the agents most readers meet first: what people eat, drink and breathe before work exposures
+CAT_RANK = {"Lifestyle & diet": 0, "Environmental": 1, "Infections": 2, "Radiation": 3,
+            "Medical & pharmaceutical": 4, "Occupational": 5}
 GROUPS = ("1", "2A", "2B", "3")
 
 # --------------------------------------------------------------------------
@@ -386,6 +428,10 @@ def L(zh="", fr="", es="", ru=""):
 # s by the site entry id). Names the tools already carry in a language are not
 # repeated. A word that starts with "=" is a translated name of the thing itself. Owner review: this table is the author's judgement and has no data source.
 LOCAL = {
+    # ---- the two hepatitis viruses by their everyday Chinese names (the external review of Dec 2026: 乙肝 opened
+    #      the job page of health-care workers, whose aliases carried the word and the virus's did not)
+    ("e", "Hepatitis B virus (chronic)"): L("乙肝|乙肝病毒|乙型肝炎|慢性乙肝|大三阳|小三阳"),
+    ("e", "Hepatitis C virus (chronic)"): L("丙肝|丙肝病毒|丙型肝炎|慢性丙肝"),
     # ---- cancers
     ("c", "Colon"): L("肠癌|大肠癌|结肠直肠癌|结直肠癌|大肠",
                       "intestin|cancer de l’intestin|colorectal|cancer colorectal|gros intestin",
@@ -422,7 +468,7 @@ LOCAL = {
                                     "alcool|boissons alcoolisées|vin|bière|spiritueux",
                                     "alcohol|bebidas alcohólicas|vino|cerveza|licor|licores",
                                     "алкоголь|спиртное|алкогольные напитки|пиво|вино|водка"),
-    ("e", "Processed meat"): L("加工肉|加工肉类|腊肉|火腿|香肠|培根",
+    ("e", "Processed meat"): L("加工肉|加工肉类|腊肉|火腿|香肠|培根|熏肉|腌肉|咸肉|腊肠|腌制食品|腌制品",
                                "charcuterie|viande transformée|jambon|saucisse|saucisson|bacon|lardons",
                                "embutidos|carne procesada|fiambre|jamón|salchicha|tocino|bacon",
                                "колбаса|колбасы|сосиски|ветчина|бекон|мясные изделия"),
@@ -466,9 +512,9 @@ LOCAL = {
                                                    "жарка|жарка на масле|дым от жарки"),
     ("e", "Very hot beverages (>65C)"): L("热饮|烫饮|烫茶|热茶", "boissons très chaudes|thé chaud|maté",
                                           "bebidas muy calientes|té caliente|mate", "горячие напитки|горячий чай|мате"),
-    ("e", "Pickled vegetables (traditional Asian)"): L("腌菜|咸菜|泡菜", "légumes marinés|légumes au vinaigre",
+    ("e", "Pickled vegetables (traditional Asian)"): L("腌菜|咸菜|泡菜|酸菜|腌制蔬菜|腌制食品|腌制品", "légumes marinés|légumes au vinaigre",
                                                        "encurtidos|verduras en vinagre", "маринованные овощи|солёные овощи"),
-    ("e", "Salted fish, Chinese-style"): L("咸鱼|腌鱼", "poisson salé", "pescado salado", "солёная рыба"),
+    ("e", "Salted fish, Chinese-style"): L("咸鱼|腌鱼|腌制食品|腌制品", "poisson salé", "pescado salado", "солёная рыба"),
     ("e", "Talc (perineal use)"): L("滑石粉|爽身粉", "talc|poudre de talc", "talco|polvos de talco", "тальк|тальковая пудра"),
     ("e", "Magnetic fields, extremely low-frequency"): L("电磁场|高压线", "champs magnétiques|lignes à haute tension",
                                                          "campos magnéticos|líneas de alta tensión", "магнитные поля|линии электропередачи"),
@@ -761,6 +807,9 @@ def load_context(args):
         c.links_e[l["exposure"]] += 1
         c.links_c[l["cancer"]] += 1
     c.risks, c.diseases = c.dataset["risks"], c.dataset["diseases"]
+    # Work and cancer: jobs, their agents and cancers; fr, es and ru names from the pages' translation memory
+    c.wp = load_json(WORKPLACE)
+    c.wmem = {l: load_json(os.path.join(WORKPLACE_MEMORY, "%s.json" % l)) for l in ("fr", "es", "ru")}
     # routes: path form needs a slug on every exposure and cancer (Batch 5)
     have = [bool(x.get("slug")) for x in c.exposures + c.cancers]
     if args.routes == "auto":
@@ -811,6 +860,122 @@ def pick(by_lang, lang, english):
     return (by_lang or {}).get(lang) or english
 
 
+def wp_text(c, by_lang, lang):
+    """A Work and cancer text: en and zh from the data, fr, es and ru from the translation memory
+    (the same lookup the job pages make), English when the memory has no entry."""
+    en = by_lang["en"]
+    if lang in ("en", "zh"):
+        return by_lang.get(lang) or en
+    return c.wmem[lang].get(en) or en
+
+
+def sector_name(c, sid, lang):
+    s = next(x for x in c.wp["sectors"] if x["id"] == sid)
+    return wp_text(c, s["name"], lang)
+
+
+def job_url(lang, jid):
+    return site_url(lang, "work/%s.html" % jid, "")
+
+
+def job_agents(j):
+    """The agents of a job, once each, in the order of its page: {agent id: (established, suspected cancer ids)}."""
+    out = {}
+    for l in j["links"]:
+        est, sus = out.setdefault(l["agent"], ([], []))
+        for cid in (l.get("cancers") or {}).get("est") or []:
+            if cid not in est:
+                est.append(cid)
+        for cid in (l.get("cancers") or {}).get("sus") or []:
+            if cid not in sus and cid not in est:
+                sus.append(cid)
+    return out
+
+
+def chronic_names(c, lang):
+    """Names of the chronic tool's risks and diseases (with category and system) in `lang`."""
+    nm = c.names.get(lang, {})
+    R, D = {}, {}
+    for r in c.risks:
+        R[r["id"]] = [{"en": r["name"], "zh": r.get("name_zh") or r["name"]}.get(lang) or nm["r"][r["id"]],
+                      {"en": r["category"], "zh": r.get("category_zh") or r["category"]}.get(lang) or nm["cat"][r["category"]]]
+    for d in c.diseases:
+        D[d["id"]] = [{"en": d["name"], "zh": d.get("name_zh") or d["name"]}.get(lang) or nm["d"][d["id"]],
+                      {"en": d["system"], "zh": d.get("system_zh") or d["system"]}.get(lang) or nm["sys"][d["system"]]]
+    return R, D
+
+
+def build_cards(c, lang, problems):
+    """The evidence behind the result cards of search.html (assets/search-card.js), in `lang`.
+
+      E  exposure slug -> [name, IARC group, category, scenario, [people, animals, mechanisms],
+                           volume text, year, Work and cancer agent page or "", [chronic risk ids], CAT_RANK]
+      C  cancer slug   -> [name, body system, [job ids whose page links the cancer to work]]
+      L  [exposure slug, cancer slug, 1 sufficient | 0 limited evidence in people(, 1 when the graph marks it unverified)]
+      J  job id        -> [name, sector, page, slug of the occupation IARC evaluated or "",
+                           [[exposure slug, [established cancer slugs], [suspected cancer slugs], how], ...]]
+                           how: o the occupation itself (IARC), s a usual source of exposure, t only in some tasks
+      R  risk id       -> [name, category];   D  disease id -> [name, body system]
+      K  [risk id, disease id, grade index (GRADES), 1 raises | 0 lowers the risk, RR, CI low, CI high]
+    """
+    g = c.graph
+    organ, cat_i18n = g["meta"]["organ_i18n"], g["meta"]["category_i18n"]
+    eslug = {e["id"]: e["slug"] for e in c.exposures}
+    cslug = {k["id"]: k["slug"] for k in c.cancers}
+    wslug = {a["id"]: a["slug"] for a in c.wp["agents"]}
+    risk_ids = {r["id"] for r in c.risks}
+    E = {}
+    for e in c.exposures:
+        name = e["name"] if lang == "en" else pick(e["name_i18n"], lang, e["name"])
+        cat = e["category"] if lang == "en" else cat_i18n.get(e["category"], {}).get(lang, e["category"])
+        scen = e.get("scenario") if lang == "en" else (e.get("scenario_i18n") or {}).get(lang) or ""
+        st = []
+        for s in ("human", "animal", "mechanistic"):
+            raw = ((e.get("streams") or {}).get(s) or {}).get("category") or "not_stated"
+            if raw not in STREAM_LEVEL:
+                problems.append("exposure %r: %s stream %r has no STREAM_LEVEL" % (e["id"], s, raw))
+            st.append(STREAM_LEVEL.get(raw, "na"))
+        ev = e.get("evaluation") or {}
+        vol = vol_text(c, lang, ev["volume"]) if ev.get("volume") else ""
+        work = site_url(lang, "work/agent/%s.html" % wslug[e["id"]], "") if e["id"] in wslug else ""
+        cross = CROSS.get(e["id"], [])
+        for rid in cross:
+            if rid not in risk_ids:
+                problems.append("CROSS: %r names the risk %r, which the chronic data do not have" % (e["id"], rid))
+        E[e["slug"]] = [name, e["group"], cat, scen or "", st, vol, ev.get("year") or "", work, cross,
+                        CAT_RANK.get(e["category"], len(CAT_RANK))]
+    for k in CROSS:
+        if k not in eslug:
+            problems.append("CROSS has an entry for %r, which is not an exposure of the graph" % k)
+    jobs_of = {k["id"]: k.get("jobs") or [] for k in c.wp["cancers"]}
+    C = {}
+    for k in c.cancers:
+        name = k["name"] if lang == "en" else pick(k["name_i18n"], lang, k["name"])
+        org = k["organ_plain"] if lang == "en" else organ[k["organ_plain"]].get(lang, k["organ_plain"])
+        C[k["slug"]] = [name, org, jobs_of.get(k["id"], [])]
+    L = [[eslug[l["exposure"]], cslug[l["cancer"]], 1 if l["evidence"] == "Sufficient" else 0]
+         + ([1] if l.get("unverified") else []) for l in g["links"]]
+    J = {}
+    for j in c.wp["jobs"]:
+        if not j["links"]:
+            continue
+        occ = (j.get("iarc_occupation") or {}).get("agent")
+        how = {}
+        for l in j["links"]:                       # the strongest way the agent reaches the worker
+            k = {"iarc_occupation": "o", "exposure_sources": "s"}.get(l["type"], "t")
+            how[l["agent"]] = min(how.get(l["agent"], "t"), k, key="ost".index)
+        rows = [[eslug[a], [cslug[x] for x in est], [cslug[x] for x in sus], how[a]]
+                for a, (est, sus) in job_agents(j).items()]
+        J[j["id"]] = [wp_text(c, j["name"], lang), sector_name(c, j["sector"], lang), job_url(lang, j["id"]),
+                      eslug.get(occ, "") if occ else "", rows]
+        if occ and occ not in eslug:
+            problems.append("job %r: IARC occupation %r is not an exposure of the graph" % (j["id"], occ))
+    R, D = chronic_names(c, lang)
+    K = [[l["risk"], l["disease"], GRADES.index(l["grade"]), 1 if l["direction"] == "harmful" else 0,
+          l.get("rr"), l.get("ci_low"), l.get("ci_high")] for l in c.dataset["links"]]
+    return {"v": 1, "E": E, "C": C, "L": L, "J": J, "R": R, "D": D, "K": K}
+
+
 # --------------------------------------------------------------------------
 # items
 # --------------------------------------------------------------------------
@@ -853,6 +1018,8 @@ def build_items(c, lang, problems):
 
     # ---- agents IARC evaluated without naming a cancer site (names stay English)
     for x in c.evaluated:
+        if x["group"] == "3":
+            continue
         aliases = clean_aliases(x["name"], x.get("aliases"), en_rules(x["name"]), local(("v", x["name"]), lang))
         items.append(["v", "", x["name"], aliases, x["group"], [vol_text(c, lang, x["volume"]), x["year"]]])
 
@@ -884,6 +1051,19 @@ def build_items(c, lang, problems):
                                 group_words(d["system"], system, lang))
         items.append(["d", did, name, aliases, system, d["n_links"]])
 
+    # ---- jobs of Work and cancer (their pages are on this site; a job with no agent has no page)
+    for j in c.wp["jobs"]:
+        if not j["links"]:
+            continue
+        name = wp_text(c, j["name"], lang)
+        syn = j.get("synonyms") or {}
+        titles = [x["title"] for x in (j.get("isco") or []) + (j.get("soc") or [])] + list(j.get("esco") or [])
+        zh = (syn.get("zh") or []) + [x["title"] for x in (j.get("cn_occ") or [])] + \
+            ((j.get("product_terms") or {}).get("zh") or []) if lang == "zh" else []
+        aliases = clean_aliases(name, syn.get("en"), titles, zh, alt(j["name"]["en"], lang))
+        items.append(["j", job_url(lang, j["id"]), name, aliases, sector_name(c, j["sector"], lang),
+                      len(job_agents(j))])
+
     # ---- pages on this site
     d_ = c.i18n[lang]
     read_label = plain(d_["read_label"])
@@ -896,7 +1076,7 @@ def build_items(c, lang, problems):
                                 alt(plain(c.i18n["en"][key]), lang))
         items.append(["s", site_url(lang, page, anchor), name, aliases, read_label if parent == READ else "", leads])
 
-    order = {t: i for i, t in enumerate("ecvrds")}
+    order = {t: i for i, t in enumerate("ecvjrds")}
     items.sort(key=lambda it: (order[it[0]], norm(it[2]), str(it[1])))
     return items
 
@@ -928,7 +1108,7 @@ def check_items(c, items_by_lang, problems):
             if it[0] != "d" and any(a.startswith("~") for a in it[3]):
                 problems.append("%s: %s %r has a word starting with ~ (only diseases carry group words)"
                                 % (lang, it[0], it[1]))
-            if it[0] == "s":
+            if it[0] in "sj":
                 page, _, anchor = it[1].partition("#")
                 path = page.split("?")[0].lstrip("/")
                 if path.endswith("/"):
@@ -942,7 +1122,7 @@ def check_items(c, items_by_lang, problems):
                             problems.append("%s: %s has no id=%s" % (lang, path, anchor))
     counts = Counter(it[0] for it in items_by_lang["en"])
     want = {"e": EXPECT["exposures"], "c": EXPECT["cancers"], "v": EXPECT["evaluated"],
-            "r": EXPECT["risks"], "d": EXPECT["diseases"]}
+            "r": EXPECT["risks"], "d": EXPECT["diseases"], "j": EXPECT["jobs"]}
     for t, n in want.items():
         if counts[t] != n:
             print("NOTE: %d items of type %s, the plan expected %d" % (counts[t], t, n))
@@ -968,13 +1148,30 @@ def main():
     c = load_context(args)
     problems = []
     items_by_lang = {lang: build_items(c, lang, problems) for lang in LANGS}
+    cards_by_lang = {lang: build_cards(c, lang, problems) for lang in LANGS}
     check_items(c, items_by_lang, problems)
+    for lang in LANGS:
+        for url in {x[7] for x in cards_by_lang[lang]["E"].values() if x[7]}:
+            if not os.path.exists(os.path.join(DESIGN, url.lstrip("/"))):
+                problems.append("%s: agent page %s does not exist" % (lang, url))
     if problems:
         shown = sorted(set(problems))
         raise SystemExit("PROBLEMS (%d):\n  %s" % (len(shown), "\n  ".join(shown[:40])))
 
     texts = {lang: dump(c, lang, items_by_lang[lang]) for lang in LANGS}
+    cards = {lang: json.dumps(cards_by_lang[lang], ensure_ascii=False, separators=(",", ":")) + "\n" for lang in LANGS}
     differs = []
+    for lang in LANGS:
+        path = os.path.join(args.out, "cards-%s.json" % lang)
+        old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+        if old != cards[lang]:
+            differs.append("cards-" + lang)
+        if not args.check:
+            os.makedirs(args.out, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(cards[lang])
+        print("cards-%s.json  %6.1f KB raw  %5.1f KB gzip" % (lang, len(cards[lang].encode("utf-8")) / 1024,
+              len(gzip.compress(cards[lang].encode("utf-8"), 9)) / 1024))
     for lang in LANGS:
         path = os.path.join(args.out, "%s.json" % lang)
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
@@ -989,7 +1186,7 @@ def main():
         n = Counter(it[0] for it in items_by_lang[lang])
         print("%s.json  %6.1f KB raw  %5.1f KB gzip  items %d (%s)" % (
             lang, raw / 1024, gz / 1024, len(items_by_lang[lang]),
-            " ".join("%s %d" % (t, n[t]) for t in "ecvrds")))
+            " ".join("%s %d" % (t, n[t]) for t in "ecvjrds")))
     print("routes: %s   cancer %s   chronic %s" % (c.routes, c.graph["meta"].get("version"), c.dataset["meta"].get("version")))
     for k, v in sorted(c.fallback.items()):
         print("  %s: %d (counted once per language run)" % (k, v // len(LANGS)))

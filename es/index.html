@@ -105,15 +105,15 @@
         <h1 id="cover-h">Traducir la mejor evidencia epidemiológica <b>para un mundo más sano</b></h1>
         <p class="cover-lede">EpiDetective crea herramientas gratuitas que te permiten explorar por tu cuenta la investigación en salud ya publicada.</p>
         <p class="cover-aud">Para el público curioso, los clínicos, los estudiantes y los periodistas.</p>
-        <div class="search" data-search data-lang="es" data-tools="https://tools.epidetective.com" data-index="/assets/search/"
+        <div class="search" data-search data-lang="es" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="/es/search.html"
              data-loading="Cargando…" data-none="No se ha encontrado nada. Prueba con una palabra más corta o más sencilla."
-             data-group-cancer="Explorador de evidencia sobre el cáncer" data-group-chronic="Explorador de evidencia sobre enfermedades crónicas" data-group-site="En este sitio"
+             data-group-cancer="Explorador de evidencia sobre el cáncer" data-group-work="Trabajo y cáncer" data-group-chronic="Explorador de evidencia sobre enfermedades crónicas" data-group-site="En este sitio"
              data-lbl-1="Causa conocida (Grupo 1)" data-lbl-2a="Causa probable (Grupo 2A)" data-lbl-2b="Causa posible (Grupo 2B)" data-lbl-3="No clasificable (Grupo 3)"
-             data-lbl-eval="Evaluado por el CIIC, sin localización del cáncer indicada ({vol}, {year})" data-lbl-links="Vínculos: {n}">
+             data-lbl-eval="Evaluado por el CIIC, sin localización del cáncer indicada ({vol}, {year})" data-lbl-links="Vínculos: {n}" data-lbl-agents="Agentes: {n}">
           <form class="search-form" role="search" aria-labelledby="site-search-label" action="https://tools.epidetective.com/cancer/" method="get">
             <label class="label search-label" id="site-search-label" for="site-search-q">Busca un tema</label>
             <div class="search-box">
-              <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Un cáncer, una exposición, una enfermedad…">
+              <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Un cáncer, una exposición, un oficio, una enfermedad…">
               <input type="hidden" name="lang" value="es">
               <button class="search-go" type="submit"><span class="vh">Busca un tema</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
               <div class="search-list" id="site-search-list" role="listbox" aria-labelledby="site-search-label" hidden></div>
@@ -121,9 +121,10 @@
             </div>
           </form>
           <p class="search-try"><span class="label">Prueba</span>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q=aspartamo&amp;lang=es" data-q="aspartamo">aspartamo</a>
-            <a class="search-chip" href="https://tools.epidetective.com/chronic/?lang=es#disease=stroke_isch" data-q="ictus">ictus</a>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q=caf%C3%A9&amp;lang=es" data-q="café">café</a>
+            <a class="search-chip" href="/es/search.html?q=c%C3%A1ncer%20de%20pulm%C3%B3n" data-q="cáncer de pulmón">cáncer de pulmón</a>
+            <a class="search-chip" href="/es/search.html?q=aspartamo" data-q="aspartamo">aspartamo</a>
+            <a class="search-chip" href="/es/search.html?q=soldador" data-q="soldador">soldador</a>
+            <a class="search-chip" href="/es/search.html?q=ictus" data-q="ictus">ictus</a>
           </p>
         </div>
       </div>
