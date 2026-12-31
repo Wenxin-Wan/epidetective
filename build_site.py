@@ -72,7 +72,7 @@ PAGES = {"index.html": "home", "explorer.html": "explorer", "chronic.html": "chr
 # whatever the address asks for, so it has no content of its own to index.
 NOINDEX = {"search.html"}
 # i18n keys handed to assets/search-card.js: its own (sc_) and the labels it shares with the label table
-SC_PREFIXES = ("sc_", "search_group_", "lbl_grp", "lbl_g1", "lbl_g2a", "lbl_g2b", "lbl_g3", "lbl_est", "lbl_sus", "lbl_strong",
+SC_PREFIXES = ("sc_", "search_group_", "search_ex", "lbl_grp", "lbl_g1", "lbl_g2a", "lbl_g2b", "lbl_g3", "lbl_est", "lbl_sus", "lbl_strong",
                "lbl_moderate", "lbl_suggestive", "lbl_weak", "lbl_conflicting")
 SITE_URL = "https://epidetective.com"
 # Share images (og:image must be an absolute URL on a raster format; social

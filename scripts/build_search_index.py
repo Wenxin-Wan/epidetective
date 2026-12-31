@@ -425,6 +425,10 @@ def L(zh="", fr="", es="", ru=""):
 # s by the site entry id). Names the tools already carry in a language are not
 # repeated. A word that starts with "=" is a translated name of the thing itself. Owner review: this table is the author's judgement and has no data source.
 LOCAL = {
+    # ---- the two hepatitis viruses by their everyday Chinese names (the external review of Dec 2026: 乙肝 opened
+    #      the job page of health-care workers, whose aliases carried the word and the virus's did not)
+    ("e", "Hepatitis B virus (chronic)"): L("乙肝|乙肝病毒|乙型肝炎|慢性乙肝|大三阳|小三阳"),
+    ("e", "Hepatitis C virus (chronic)"): L("丙肝|丙肝病毒|丙型肝炎|慢性丙肝"),
     # ---- cancers
     ("c", "Colon"): L("肠癌|大肠癌|结肠直肠癌|结直肠癌|大肠",
                       "intestin|cancer de l’intestin|colorectal|cancer colorectal|gros intestin",
@@ -904,9 +908,10 @@ def build_cards(c, lang, problems):
       E  exposure slug -> [name, IARC group, category, scenario, [people, animals, mechanisms],
                            volume text, year, Work and cancer agent page or "", [chronic risk ids]]
       C  cancer slug   -> [name, body system, [job ids whose page links the cancer to work]]
-      L  [exposure slug, cancer slug, 1 sufficient | 0 limited evidence in people]
+      L  [exposure slug, cancer slug, 1 sufficient | 0 limited evidence in people(, 1 when the graph marks it unverified)]
       J  job id        -> [name, sector, page, slug of the occupation IARC evaluated or "",
-                           [[exposure slug, [established cancer slugs], [suspected cancer slugs]], ...]]
+                           [[exposure slug, [established cancer slugs], [suspected cancer slugs], how], ...]]
+                           how: o the occupation itself (IARC), s a usual source of exposure, t only in some tasks
       R  risk id       -> [name, category];   D  disease id -> [name, body system]
       K  [risk id, disease id, grade index (GRADES), 1 raises | 0 lowers the risk, RR, CI low, CI high]
     """
@@ -944,13 +949,19 @@ def build_cards(c, lang, problems):
         name = k["name"] if lang == "en" else pick(k["name_i18n"], lang, k["name"])
         org = k["organ_plain"] if lang == "en" else organ[k["organ_plain"]].get(lang, k["organ_plain"])
         C[k["slug"]] = [name, org, jobs_of.get(k["id"], [])]
-    L = [[eslug[l["exposure"]], cslug[l["cancer"]], 1 if l["evidence"] == "Sufficient" else 0] for l in g["links"]]
+    L = [[eslug[l["exposure"]], cslug[l["cancer"]], 1 if l["evidence"] == "Sufficient" else 0]
+         + ([1] if l.get("unverified") else []) for l in g["links"]]
     J = {}
     for j in c.wp["jobs"]:
         if not j["links"]:
             continue
         occ = (j.get("iarc_occupation") or {}).get("agent")
-        rows = [[eslug[a], [cslug[x] for x in est], [cslug[x] for x in sus]] for a, (est, sus) in job_agents(j).items()]
+        how = {}
+        for l in j["links"]:                       # the strongest way the agent reaches the worker
+            k = {"iarc_occupation": "o", "exposure_sources": "s"}.get(l["type"], "t")
+            how[l["agent"]] = min(how.get(l["agent"], "t"), k, key="ost".index)
+        rows = [[eslug[a], [cslug[x] for x in est], [cslug[x] for x in sus], how[a]]
+                for a, (est, sus) in job_agents(j).items()]
         J[j["id"]] = [wp_text(c, j["name"], lang), sector_name(c, j["sector"], lang), job_url(lang, j["id"]),
                       eslug.get(occ, "") if occ else "", rows]
         if occ and occ not in eslug:

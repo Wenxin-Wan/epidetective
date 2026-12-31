@@ -15,6 +15,9 @@
   var NS = [0, 10, 40, 50, 60], AS = [0, 8, 25, 30, 55], GS = [0, 0, 12, 14, 18], NEAR = [4, 3, 2, 0];
   var STOP = /^(the|and|for|are|can|does|what|how|why|with|from|that|this|les|des|une|pour|que|qui|los|las|una|por|con|del|sur|dans|avec|sans|est)$/;
   var WORD = /[\p{L}\p{N}]/u, CJK = /[\u2e80-\u9fff\uf900-\ufaff]/;
+  /* words of a question that name nothing ("does my phone cause cancer"): dropped when the whole query finds nothing */
+  var GENERIC = /^(cancer|cancers|cause|causes|causing|caused|risk|risks|does|do|did|my|me|can|could|is|are|it|its|give|gives|you|your|link|linked|bad|safe|dangerous|harmful|carcinogen|carcinogens|carcinogenic|of|to|in|on|at|or|by|get|getting|from|about|cancer|cancerigene|cancerogene|est|ce|que|la|le|el|los|es|рак|ли|вызывает|опасно)$/;
+  var ZH_HEAD = /^(会不会|是不是|是否|为什么|吃|喝)/;
 
   function norm(s) {                       /* lower case, no accents, yo as ye, ligatures spelt out, one kind of apostrophe */
     return String(s).toLowerCase().replace(/\u0451/g, '\u0435').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -73,7 +76,66 @@
   }
 
   /* groups in order, at most MAX rows: quotas first, then the spare rows by group order */
+  /* edit distance with transpositions, given up past `lim` */
+  function dist(a, b, lim) {
+    if (Math.abs(a.length - b.length) > lim) return lim + 1;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var low = lim + 1;
+      for (j = 1; j <= b.length; j++) {
+        var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        if (d[i][j] < low) low = d[i][j];
+      }
+      if (low > lim) return lim + 1;
+    }
+    return d[a.length][b.length];
+  }
+  /* the word of the index nearest a mistyped one: 1 edit up to 7 letters, 2 from 8 */
+  function nearest(idx, w) {
+    var lim = w.length > 7 ? 2 : 1, best = null, bd = lim + 1;
+    if (!idx.vocab) {
+      var seen = {};
+      idx.forEach(function (o) {
+        o.N.map(function (n) { return n[1]; }).concat(o.a).forEach(function (s) {
+          s.split(/[^\p{L}\p{N}]+/u).forEach(function (x) { if (x.length > 3) seen[x] = 1; });
+        });
+      });
+      idx.vocab = Object.keys(seen);
+    }
+    idx.vocab.forEach(function (x) { var k = dist(w, x, lim); if (k < bd) { bd = k; best = x; } });
+    return best;
+  }
+  /* nothing found: the query without its question words, its longest word alone, a Chinese phrase cut
+     down, then a mistyped word put right. The result carries .via, the words that found it */
   function search(idx, q, max) {
+    var r = search1(idx, q, max);
+    if (!r || r.length) return r;
+    var cands = [], i, words = [];
+    if (CJK.test(q)) {
+      var s = q.replace(ZH_HEAD, '');
+      for (i = s.length; i >= 2; i--) cands.push(s.slice(0, i));
+      for (i = 1; i <= s.length - 2; i++) cands.push(s.slice(i));
+    } else {
+      words = q.split(' ').filter(function (w) { return w.length > 1 && !STOP.test(w) && !GENERIC.test(w); });
+      if (words.length) cands.push(words.join(' '));
+      words.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (w) { cands.push(w); });
+      words.filter(function (w) { return w.length > 3; }).forEach(function (w) {
+        var n = nearest(idx, w);
+        if (n) cands.push(words.length > 1 ? q.replace(w, n) : n, n);
+      });
+    }
+    for (i = 0; i < cands.length; i++) {
+      if (!cands[i] || cands[i] === q) continue;
+      var t = search1(idx, cands[i], max);
+      if (t && t.length) { t.via = cands[i]; return t; }
+    }
+    return r;
+  }
+  function search1(idx, q, max) {
     var cjk = CJK.test(q), toks = q.split(' ').filter(function (t) { return t.length > 2 && !STOP.test(t); }),
         by, lead, n;
     max = max || MAX;
