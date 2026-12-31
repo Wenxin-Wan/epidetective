@@ -1,13 +1,18 @@
 /* EpiDetective site search: progressive enhancement of [data-search].
    Without this script the form is a GET to the cancer tool (q, lang).
    Index: assets/search/<page language>.json, fetched on the first focus
-   (scripts/build_search_index.py). Every string comes from data-* attributes. */
+   (scripts/build_search_index.py). Every string comes from data-* attributes.
+   A cancer, exposure, job, risk factor or disease opens its card on the search
+   page (data-card, assets/search-card.js); Enter without a chosen row opens the
+   search page on the words typed. window.EpiSearch lends the index and the
+   ranking to that page. */
 (function () {
   'use strict';
-  var LANGS = ['en', 'zh', 'fr', 'es', 'ru'], MAX = 12, QUOTA = [6, 4, 2], CACHE = {};
-  var GROUP = {e: 0, c: 0, v: 0, r: 1, d: 1, s: 2}, RANK = 'cevdrs';
+  /* groups: 0 cancer tool, 1 Work and cancer, 2 chronic tool, 3 this site */
+  var LANGS = ['en', 'zh', 'fr', 'es', 'ru'], MAX = 14, QUOTA = [6, 3, 4, 2], CACHE = {}, SITE = 3;
+  var GROUP = {e: 0, c: 0, v: 0, j: 1, r: 2, d: 2, s: 3}, RANK = 'cevjdrs';
   var SEG = {e: 'exposure', c: 'cancer', r: 'risk', d: 'disease'};
-  var NS = [0, 10, 40, 50, 60], AS = [0, 8, 25, 30, 55], GS = [0, 0, 12, 14, 18], NEAR = [4, 2, 0];
+  var NS = [0, 10, 40, 50, 60], AS = [0, 8, 25, 30, 55], GS = [0, 0, 12, 14, 18], NEAR = [4, 3, 2, 0];
   var STOP = /^(the|and|for|are|can|does|what|how|why|with|from|that|this|les|des|une|pour|que|qui|los|las|una|por|con|del|sur|dans|avec|sans|est)$/;
   var WORD = /[\p{L}\p{N}]/u, CJK = /[\u2e80-\u9fff\uf900-\ufaff]/;
 
@@ -68,11 +73,12 @@
   }
 
   /* groups in order, at most MAX rows: quotas first, then the spare rows by group order */
-  function search(idx, q) {
+  function search(idx, q, max) {
     var cjk = CJK.test(q), toks = q.split(' ').filter(function (t) { return t.length > 2 && !STOP.test(t); }),
         by, lead, n;
+    max = max || MAX;
     function run(stem) {
-      by = [[], [], []];
+      by = [[], [], [], []];
       lead = n = 0;
       idx.forEach(function (o) {
         var r = score(o, q, toks, cjk, stem);
@@ -86,14 +92,41 @@
     if (q.length < (cjk ? 1 : 2)) return null;
     run('');
     if (!n && !cjk && q.length > 5) run(q.slice(0, -2));  /* no name or alias found: try the query without its ending */
-    var order, take = [0, 0, 0], left = MAX;
+    var order, take = [0, 0, 0, 0], left = max, scale = max / MAX;
     by.forEach(function (g) { g.sort(cmp); });
     function rank(g) { return (by[g].length ? by[g][0].s : 0) + NEAR[g]; }          /* best hit, nudged to the tools' order */
-    order = [0, 1, 2].sort(function (a, b) { return (lead && (b === 2) - (a === 2)) || rank(b) - rank(a) || a - b; });
-    order.forEach(function (g) { take[g] = Math.min(by[g].length, QUOTA[g]); left -= take[g]; });
+    order = [0, 1, 2, 3].sort(function (a, b) { return (lead && (b === SITE) - (a === SITE)) || rank(b) - rank(a) || a - b; });
+    order.forEach(function (g) { take[g] = Math.min(by[g].length, Math.round(QUOTA[g] * scale)); left -= take[g]; });
     order.forEach(function (g) { var k = Math.min(by[g].length - take[g], left); take[g] += k; left -= k; });
     return order.filter(function (g) { return take[g]; }).map(function (g) { return {g: g, r: by[g].slice(0, take[g])}; });
   }
+
+  /* the index of one language, fetched once and prepared for search(): {idx, paths} */
+  function getIndex(u) {
+    return (CACHE[u] = CACHE[u] || fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      return {paths: d.routes === 'path', idx: d.items.map(function (it) {
+        var a = [], gw = [], N = [];
+        function name(t) {                                /* text in brackets is an alias */
+          var f = norm(t), c = f.replace(/[(\uff08]([^)\uff09]*)[)\uff09]/g, function (m, g) { a.push(g.trim()); return ' '; });
+          N.push([f, c.replace(/\s+/g, ' ').trim() || f]);
+        }
+        name(it[2]);
+        it[3].forEach(function (x) {                      /* "=" marks another name, "~" a group word */
+          var c = x.charAt(0);
+          if (c === '=') name(x.slice(1)); else if (c === '~') gw.push(norm(x.slice(1))); else a.push(norm(x));
+        });
+        return {it: it, t: it[0], N: N, n: N[0][1], a: a, g: gw, k: typeof it[5] === 'number' ? it[5] : 0};
+      })};
+    }, function (e) { delete CACHE[u]; throw e; }));
+  }
+  /* the card of an index entry: search.html?q=<name>&k=<type>:<id> (a v entry has no id: its name stands in) */
+  function cardHref(card, it) {
+    return card + (card.indexOf('?') < 0 ? '?' : '&') + 'q=' + enc(it[2]) + '&k=' + it[0] + ':' + enc(it[0] === 'v' ? it[2] : it[1]);
+  }
+  window.EpiSearch = {
+    norm: norm, enc: enc, cardHref: cardHref, getIndex: getIndex,
+    search: function (idx, text, max) { var q = norm(text).replace(/\s+/g, ' ').trim(); return q ? search(idx, q, max) : null; }
+  };
 
   function init(root) {
     var form = root.querySelector('form'), inp = root.querySelector('input[name=q]'),
@@ -101,6 +134,7 @@
         lang = (root.getAttribute('data-lang') || document.documentElement.lang || 'en').slice(0, 2).toLowerCase(),
         tools = root.getAttribute('data-tools') || 'https://tools.epidetective.com',
         base = root.getAttribute('data-index') || '/assets/search/',
+        card = root.getAttribute('data-card') || '',
         idx, paths, busy, failed, opts = [], on = -1;
     if (!form || !inp || !list || !msg) return;
     if (LANGS.indexOf(lang) < 0) lang = 'en';
@@ -109,6 +143,8 @@
     function href(it) {
       var t = it[0], id = it[1];
       if (t === 's') return id;
+      if (card) return cardHref(card, it);
+      if (t === 'j') return id;
       if (t === 'v') return tools + '/cancer/?lang=' + lang + '&q=' + enc(it[2]);
       var tool = t === 'e' || t === 'c' ? 'cancer' : 'chronic';
       return paths ? tools + '/' + tool + '/' + t + '/' + enc(id) + '?lang=' + lang
@@ -120,6 +156,7 @@
       else if (it[4]) m.push(it[4]);
       if (t === 'v') m.push(fill(A('lbl-eval'), {vol: it[5][0], year: it[5][1]}));
       else if ((t === 'c' || t === 'r' || t === 'd') && it[5]) m.push(fill(A('lbl-links'), {n: it[5]}));
+      else if (t === 'j' && it[5] && A('lbl-agents')) m.push(fill(A('lbl-agents'), {n: it[5]}));
       return m.filter(Boolean).join(' \u00b7 ');
     }
 
@@ -147,7 +184,7 @@
       on = -1;
       inp.removeAttribute('aria-activedescendant');
       res.forEach(function (g) {
-        var box = el('div'), h = el('div', 'search-gh', A(['group-cancer', 'group-chronic', 'group-site'][g.g]));
+        var box = el('div'), h = el('div', 'search-gh', A(['group-cancer', 'group-work', 'group-chronic', 'group-site'][g.g]) || A('group-cancer'));
         h.id = list.id + '-g' + g.g;
         box.setAttribute('role', 'group');
         box.setAttribute('aria-labelledby', h.id);
@@ -183,27 +220,14 @@
     }
 
     function load() {
-      var u = base + lang + '.json';
       if (idx || busy) return;
       busy = 1;
-      (CACHE[u] = CACHE[u] || fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); })).then(function (d) {
-        paths = d.routes === 'path';
-        idx = d.items.map(function (it) {
-          var a = [], gw = [], N = [];
-          function name(t) {                              /* text in brackets is an alias */
-            var f = norm(t), c = f.replace(/[(\uff08]([^)\uff09]*)[)\uff09]/g, function (m, g) { a.push(g.trim()); return ' '; });
-            N.push([f, c.replace(/\s+/g, ' ').trim() || f]);
-          }
-          name(it[2]);
-          it[3].forEach(function (x) {                    /* "=" marks another name, "~" a group word */
-            var c = x.charAt(0);
-            if (c === '=') name(x.slice(1)); else if (c === '~') gw.push(norm(x.slice(1))); else a.push(norm(x));
-          });
-          return {it: it, t: it[0], N: N, n: N[0][1], a: a, g: gw, k: typeof it[5] === 'number' ? it[5] : 0};
-        });
+      getIndex(base + lang + '.json').then(function (d) {
+        paths = d.paths;
+        idx = d.idx;
         busy = 0;
         update();
-      }, function () { delete CACHE[u]; busy = 0; failed = 1; msg.textContent = ''; });
+      }, function () { busy = 0; failed = 1; msg.textContent = ''; });
     }
 
     inp.addEventListener('focus', function () { load(); if (opts.length) setOpen(true); });
@@ -227,7 +251,11 @@
     list.addEventListener('click', function () { setOpen(false); });
     form.addEventListener('submit', function (e) {
       if (!inp.value.trim()) return e.preventDefault();
-      if (opts.length) {                                    /* Enter or the button: the active row, else the first */
+      if (card && on < 0) {                                 /* Enter or the button, no row chosen: the search page */
+        e.preventDefault();
+        setOpen(false);
+        location.assign(card + (card.indexOf('?') < 0 ? '?' : '&') + 'q=' + enc(inp.value.trim()));
+      } else if (opts.length) {                             /* the active row, else the first */
         e.preventDefault();
         var go = opts[on < 0 ? 0 : on].href;
         setOpen(false);

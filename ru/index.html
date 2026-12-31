@@ -105,15 +105,15 @@
         <h1 id="cover-h">Объясняем наилучшие эпидемиологические данные <b>ради более здорового мира</b></h1>
         <p class="cover-lede">EpiDetective создаёт бесплатные инструменты, позволяющие самостоятельно изучать опубликованные исследования о здоровье.</p>
         <p class="cover-aud">Для любознательных читателей, врачей, студентов и журналистов.</p>
-        <div class="search" data-search data-lang="ru" data-tools="https://tools.epidetective.com" data-index="/assets/search/"
+        <div class="search" data-search data-lang="ru" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="/ru/search.html"
              data-loading="Загрузка…" data-none="Ничего не найдено. Попробуйте слово короче или проще."
-             data-group-cancer="Обозреватель доказательств о раке" data-group-chronic="Обозреватель доказательств о хронических болезнях" data-group-site="На этом сайте"
+             data-group-cancer="Обозреватель доказательств о раке" data-group-work="Работа и рак" data-group-chronic="Обозреватель доказательств о хронических болезнях" data-group-site="На этом сайте"
              data-lbl-1="Известная причина (группа 1)" data-lbl-2a="Вероятная причина (группа 2A)" data-lbl-2b="Возможная причина (группа 2B)" data-lbl-3="Не классифицируется (группа 3)"
-             data-lbl-eval="Оценено МАИР, локализация рака не названа ({vol}, {year} г.)" data-lbl-links="Связей: {n}">
+             data-lbl-eval="Оценено МАИР, локализация рака не названа ({vol}, {year} г.)" data-lbl-links="Связей: {n}" data-lbl-agents="Агентов: {n}">
           <form class="search-form" role="search" aria-labelledby="site-search-label" action="https://tools.epidetective.com/cancer/" method="get">
             <label class="label search-label" id="site-search-label" for="site-search-q">Найти по теме</label>
             <div class="search-box">
-              <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Вид рака, воздействие, болезнь…">
+              <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Вид рака, воздействие, профессия, болезнь…">
               <input type="hidden" name="lang" value="ru">
               <button class="search-go" type="submit"><span class="vh">Найти по теме</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
               <div class="search-list" id="site-search-list" role="listbox" aria-labelledby="site-search-label" hidden></div>
@@ -121,9 +121,10 @@
             </div>
           </form>
           <p class="search-try"><span class="label">Попробуйте</span>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q=%D0%B0%D1%81%D0%BF%D0%B0%D1%80%D1%82%D0%B0%D0%BC&amp;lang=ru" data-q="аспартам">аспартам</a>
-            <a class="search-chip" href="https://tools.epidetective.com/chronic/?lang=ru#disease=stroke_isch" data-q="инсульт">инсульт</a>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q=%D0%BA%D0%BE%D1%84%D0%B5&amp;lang=ru" data-q="кофе">кофе</a>
+            <a class="search-chip" href="/ru/search.html?q=%D1%80%D0%B0%D0%BA%20%D0%BB%D1%91%D0%B3%D0%BA%D0%BE%D0%B3%D0%BE" data-q="рак лёгкого">рак лёгкого</a>
+            <a class="search-chip" href="/ru/search.html?q=%D0%B0%D1%81%D0%BF%D0%B0%D1%80%D1%82%D0%B0%D0%BC" data-q="аспартам">аспартам</a>
+            <a class="search-chip" href="/ru/search.html?q=%D1%81%D0%B2%D0%B0%D1%80%D1%89%D0%B8%D0%BA" data-q="сварщик">сварщик</a>
+            <a class="search-chip" href="/ru/search.html?q=%D0%B8%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82" data-q="инсульт">инсульт</a>
           </p>
         </div>
       </div>

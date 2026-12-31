@@ -64,15 +64,15 @@
   </p>
   <!-- Site search: the markup of templates/index.html with English text
        (records/b6-search-markup.html); assets/search.js reads it. -->
-  <div class="search" data-search data-lang="en" data-tools="https://tools.epidetective.com" data-index="/assets/search/"
+  <div class="search" data-search data-lang="en" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="/search.html"
        data-loading="Loading…" data-none="Nothing found. Try a shorter or simpler word."
-       data-group-cancer="Cancer Evidence Explorer" data-group-chronic="Chronic Disease Evidence Explorer" data-group-site="On this site"
+       data-group-cancer="Cancer Evidence Explorer" data-group-work="Work and cancer" data-group-chronic="Chronic Disease Evidence Explorer" data-group-site="On this site"
        data-lbl-1="Known cause (Group 1)" data-lbl-2a="Probable cause (Group 2A)" data-lbl-2b="Possible cause (Group 2B)" data-lbl-3="Not classifiable (Group 3)"
-       data-lbl-eval="Evaluated by IARC, no cancer site named ({vol}, {year})" data-lbl-links="Links: {n}">
+       data-lbl-eval="Evaluated by IARC, no cancer site named ({vol}, {year})" data-lbl-links="Links: {n}" data-lbl-agents="Agents: {n}">
     <form class="search-form" role="search" aria-labelledby="site-search-label" action="https://tools.epidetective.com/cancer/" method="get">
       <label class="label search-label" id="site-search-label" for="site-search-q">Look something up</label>
       <div class="search-box">
-        <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Cancer, exposure or disease">
+        <input class="search-input" id="site-search-q" name="q" type="text" role="combobox" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="search" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-list" placeholder="Cancer, exposure, job or disease">
         <input type="hidden" name="lang" value="en">
         <button class="search-go" type="submit"><span class="vh">Look something up</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <div class="search-list" id="site-search-list" role="listbox" aria-labelledby="site-search-label" hidden></div>

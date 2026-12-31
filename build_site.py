@@ -67,7 +67,13 @@ LANGS = ["en", "zh", "fr", "es", "ru"]
 PAGES = {"index.html": "home", "explorer.html": "explorer", "chronic.html": "chronic",
          "about.html": "about", "games.html": "games", "reading.html": "reading",
          "how-we-check.html": "hwc", "work.html": "work", "blog.html": "blog",
-         "beta.html": "beta"}
+         "beta.html": "beta", "search.html": "search"}
+# Pages that carry noindex and stay out of the sitemap: the search page shows
+# whatever the address asks for, so it has no content of its own to index.
+NOINDEX = {"search.html"}
+# i18n keys handed to assets/search-card.js: its own (sc_) and the labels it shares with the label table
+SC_PREFIXES = ("sc_", "search_group_", "lbl_grp", "lbl_g1", "lbl_g2a", "lbl_g2b", "lbl_g3", "lbl_est", "lbl_sus", "lbl_strong",
+               "lbl_moderate", "lbl_suggestive", "lbl_weak", "lbl_conflicting")
 SITE_URL = "https://epidetective.com"
 # Share images (og:image must be an absolute URL on a raster format; social
 # scrapers ignore SVG): 1200x630 PNG cards rendered by scripts/make_og.mjs from
@@ -187,6 +193,9 @@ OG_IMAGES = {
 # its alt text is the og_alt line of the post's file in each language.
 POST_OG_FILE = "blog-{slug}.png"
 # og:locale wants a full locale, not the bare language code
+# the search page shares the home page's cards: its content is the reader's own query
+OG_IMAGES["search.html"] = {"file": OG_IMAGES["index.html"]["file"], "alt": OG_IMAGES["index.html"]["alt"]}
+
 OG_LOCALE = {"en": "en_GB", "zh": "zh_CN", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU"}
 TOOL_URL = "https://tools.epidetective.com/cancer/"
 # The second tool lives on tools.epidetective.com as well, so it is an absolute
@@ -982,7 +991,7 @@ def write_sitemap(posts=(), workplace_pages=()):
                        % html.escape(alternates["en"]))
         out.append("  </url>")
 
-    for page in list(PAGES) + [post_page(p["slug"]) for p in posts]:
+    for page in [p for p in PAGES if p not in NOINDEX] + [post_page(p["slug"]) for p in posts]:
         alternates = {l: abs_url(l, page) for l in LANGS}
         for lang in LANGS:
             path = page if lang == "en" else "%s/%s" % (lang, page)
@@ -1170,8 +1179,13 @@ def main():
             shared[key] = esc(tool_link(tool, kind, id_, lang))
         # the three example chips of the search box are links for readers
         # without JavaScript: their word goes into a URL, percent-encoded
-        for i in (1, 2, 3):
+        for i in (1, 2, 3, 4):
             shared["Q_EX%d" % i] = quote(plain(d["search_ex%d" % i]), safe="")
+        # the search page: its root-relative address (the search box links cards to it) and the
+        # strings of assets/search-card.js, as JSON in a script element
+        shared["URL_SEARCH"] = ("/" if lang == "en" else "/%s/" % lang) + "search.html"
+        shared["SC_STRINGS"] = json.dumps({k: plain(v) for k, v in d.items() if k.startswith(SC_PREFIXES)},
+                                          ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
         shared["JSONLD_HOME"] = jsonld_home(d, lang)
         shared["BLOG_LATEST"] = render_blog_latest(posts, d, lang)
         shared["TERRAIN_DATA"] = terrain_json(terrain_links, d, lang)

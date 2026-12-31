@@ -404,6 +404,100 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .page-404{padding-top:10vh;padding-bottom:12vh}
 .page-404 .search{margin-top:26px}
 
+/* ---------- search page: one evidence card (assets/search-card.js; templates/search.html).
+   Established links in madder, suspected in amber, the chronic grades in their swatch colours. ---------- */
+.sc-hero .lede{margin-top:18px;max-width:62ch}
+.sc-hero .search{margin-top:28px}
+.sc-wrap .wrap{padding-block:clamp(28px,4vw,48px) clamp(48px,6vw,80px)}
+.sc-msg{margin:0 0 16px;color:var(--ink-soft)}
+.sc-msg:empty{display:none}
+.sc-card{max-width:880px;padding:clamp(20px,3vw,36px);background:var(--paper-hi);border:1px solid var(--rule)}
+.sc-kind{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 10px;color:var(--ink-faint)}
+.sc-kind-m{display:inline-flex;align-items:center;text-transform:none;letter-spacing:0;font-weight:500;font-size:.85rem}
+.sc-h{margin:0;font-size:var(--f-h2);line-height:1.15;font-variation-settings:var(--display);letter-spacing:var(--display-track);overflow-wrap:anywhere}
+.sc-h:focus{outline:0}
+.sc-lede{margin:14px 0 0;max-width:68ch;color:var(--ink-soft)}
+.sc-sum{margin:16px 0 0;font-size:1.06rem;max-width:68ch}
+.sc-callout{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin:16px 0 0;padding:10px 14px;background:var(--paper-deep)}
+.sc-sec{margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
+.sc-h3{margin:0;font-size:var(--f-h3);line-height:1.25}
+.sc-note{margin:6px 0 0;max-width:70ch;font-size:.92rem;color:var(--ink-faint)}
+.sc-sub{margin:14px 0 0;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink-faint)}
+.sc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sc-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-height:36px;padding:5px 12px;color:var(--ink);
+  text-decoration:none;background:var(--field);border:1px solid var(--ink);font-size:.95rem;line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+.sc-chip.is-sus{border-style:dashed;border-color:var(--ink-faint)}
+.sc-chip:hover{background:var(--ink);color:var(--paper)}
+.sc-chip-m{font-size:.8rem;color:var(--ink-faint)}
+.sc-chip:hover .sc-chip-m{color:inherit}
+.sc-more{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.sc-more summary{cursor:pointer;min-height:36px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:underline;
+  text-underline-offset:3px;font-size:.95rem}
+.sc-more[open]{display:flex}
+.sc-more[open] summary{flex-basis:100%}
+/* bars: established + suspected per row */
+.sc-bars{margin:24px 0 0}
+.sc-cap{font-size:.88rem;color:var(--ink-faint);margin-bottom:10px}
+.sc-bar{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr 2.5rem;gap:12px;align-items:center;min-height:30px}
+.sc-bar-l{font-size:.92rem;line-height:1.25}
+.sc-bar-t{display:flex;height:14px;background:var(--paper-deep)}
+.sc-bar-s.is-est,.sc-key-s.is-est{background:var(--madder)}
+.sc-bar-s.is-sus,.sc-key-s.is-sus{background:var(--sage)}
+.sc-bar-n{font-variant-numeric:tabular-nums;text-align:end;font-size:.92rem}
+.sc-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:.85rem;color:var(--ink-faint)}
+.sc-key span{display:inline-flex;align-items:center}
+.sc-key-s{display:inline-block;width:12px;height:12px;margin-inline-end:7px}
+/* the three evidence streams: a three-step meter and IARC's word */
+.sc-streams{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.sc-st{display:grid;grid-template-columns:minmax(9rem,16rem) auto 1fr;gap:14px;align-items:center}
+.sc-st-m{display:inline-flex;gap:3px}
+.sc-st-m i{display:block;width:26px;height:12px;background:var(--paper-deep);border:1px solid var(--rule)}
+.sc-st-m i.on.l3{background:var(--madder);border-color:var(--madder)}
+.sc-st-m i.on.l2{background:var(--sage);border-color:var(--sage)}
+.sc-st-m i.on.l1{background:var(--ev-ncl);border-color:var(--ev-ncl)}
+.sc-st-v{font-size:.95rem}
+/* job: agent rows with their cancers */
+.sc-rows{list-style:none;margin:12px 0 0;padding:0}
+.sc-row{padding:12px 0;border-bottom:1px solid var(--rule)}
+.sc-row:last-child{border-bottom:0}
+.sc-row-n{display:inline-flex;align-items:center;font-weight:600;color:var(--ink)}
+.sc-row .sc-chips{margin-top:6px}
+/* forest plot: name | log track | value */
+.sc-forest{margin:24px 0 0}
+.sc-fp{display:grid;grid-template-columns:minmax(8rem,15rem) 1fr minmax(9rem,13rem);gap:12px;align-items:center;min-height:30px}
+.sc-fp-axis{min-height:22px;font-size:.78rem;color:var(--ink-faint)}
+.sc-fp-l{font-size:.92rem;line-height:1.25;overflow-wrap:anywhere}
+.sc-fp-l a{color:var(--ink)}
+.sc-fp-t{position:relative;height:18px}
+.sc-fp-rows .sc-fp-t{border-bottom:1px dotted var(--rule)}
+.sc-fp-tick{position:absolute;top:0;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.sc-fp-one{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1px solid var(--ink-faint)}
+.sc-fp-ci{position:absolute;top:8px;height:2px}
+.sc-fp-dot{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%}
+.sc-fp-v{display:inline-flex;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.sc-fp-ci.strong,.sc-fp-dot.strong{background:var(--madder)}
+.sc-fp-ci.moderate,.sc-fp-dot.moderate{background:var(--sage)}
+.sc-fp-ci.suggestive,.sc-fp-dot.suggestive{background:var(--ev-possible)}
+.sc-fp-ci.weak,.sc-fp-dot.weak{background:var(--ev-ncl)}
+.sc-fp-ci.conflicting,.sc-fp-dot.conflicting{background:var(--ev-conflict)}
+.sc-src{margin:24px 0 0;font-size:.88rem;color:var(--ink-faint)}
+.sc-acts{margin-top:28px}
+.sc-others{max-width:880px;margin-top:36px}
+.sc-olist{list-style:none;margin:6px 0 0;padding:0;columns:2 18rem;column-gap:32px}
+.sc-olist li{break-inside:avoid;padding:5px 0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.sc-foot{margin:36px 0 0;max-width:880px;font-size:.88rem;color:var(--ink-faint)}
+@media (max-width:640px){
+  .sc-bar{grid-template-columns:1fr 2.5rem;gap:4px 10px}
+  .sc-bar-l{grid-column:1 / -1}
+  .sc-st{grid-template-columns:1fr auto;gap:4px 12px}
+  .sc-st-l{grid-column:1 / -1}
+  .sc-fp{grid-template-columns:1fr;gap:2px;padding:6px 0}
+  .sc-fp-axis .sc-fp-l,.sc-fp-axis .sc-fp-v{display:none}
+}
+@media (forced-colors:active){
+  .sc-bar-s,.sc-key-s,.sc-st-m i.on,.sc-fp-dot,.sc-fp-ci{forced-color-adjust:none}
+}
+
 /* ---------- buttons: one filled style; the secondary action is a link ---------- */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;padding:12px 22px 12px 21px;
      font-family:var(--serif);font-weight:500;font-size:1rem;letter-spacing:.01em;border:1px solid var(--ink);

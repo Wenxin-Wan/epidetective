@@ -84,11 +84,11 @@
         <!-- Site search: markup from records/b6-search-markup.html, read by
              assets/search.js (ids, classes and data-* attributes are its contract).
              The values go into attributes: no straight double quote or ampersand. -->
-        <div class="search" data-search data-lang="{{LANG}}" data-tools="https://tools.epidetective.com" data-index="/assets/search/"
+        <div class="search" data-search data-lang="{{LANG}}" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="{{URL_SEARCH}}"
              data-loading="{{search_loading}}" data-none="{{search_none}}"
-             data-group-cancer="{{search_group_cancer}}" data-group-chronic="{{search_group_chronic}}" data-group-site="{{search_group_site}}"
+             data-group-cancer="{{search_group_cancer}}" data-group-work="{{search_group_work}}" data-group-chronic="{{search_group_chronic}}" data-group-site="{{search_group_site}}"
              data-lbl-1="{{search_lbl_group_1}}" data-lbl-2a="{{search_lbl_group_2A}}" data-lbl-2b="{{search_lbl_group_2B}}" data-lbl-3="{{search_lbl_group_3}}"
-             data-lbl-eval="{{search_lbl_eval}}" data-lbl-links="{{search_lbl_links}}">
+             data-lbl-eval="{{search_lbl_eval}}" data-lbl-links="{{search_lbl_links}}" data-lbl-agents="{{search_lbl_agents}}">
           <form class="search-form" role="search" aria-labelledby="site-search-label" action="https://tools.epidetective.com/cancer/" method="get">
             <label class="label search-label" id="site-search-label" for="site-search-q">{{search_label}}</label>
             <div class="search-box">
@@ -100,9 +100,10 @@
             </div>
           </form>
           <p class="search-try"><span class="label">{{search_try}}</span>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q={{Q_EX1}}&amp;lang={{LANG}}" data-q="{{search_ex1}}">{{search_ex1}}</a>
-            <a class="search-chip" href="https://tools.epidetective.com/chronic/?lang={{LANG}}#disease=stroke_isch" data-q="{{search_ex2}}">{{search_ex2}}</a>
-            <a class="search-chip" href="https://tools.epidetective.com/cancer/?q={{Q_EX3}}&amp;lang={{LANG}}" data-q="{{search_ex3}}">{{search_ex3}}</a>
+            <a class="search-chip" href="{{URL_SEARCH}}?q={{Q_EX4}}" data-q="{{search_ex4}}">{{search_ex4}}</a>
+            <a class="search-chip" href="{{URL_SEARCH}}?q={{Q_EX1}}" data-q="{{search_ex1}}">{{search_ex1}}</a>
+            <a class="search-chip" href="{{URL_SEARCH}}?q={{Q_EX3}}" data-q="{{search_ex3}}">{{search_ex3}}</a>
+            <a class="search-chip" href="{{URL_SEARCH}}?q={{Q_EX2}}" data-q="{{search_ex2}}">{{search_ex2}}</a>
           </p>
         </div>
       </div>
