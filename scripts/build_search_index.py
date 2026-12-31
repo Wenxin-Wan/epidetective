@@ -125,6 +125,9 @@ STREAM_LEVEL = {"sufficient": "suf", "strong": "str", "limited": "lim", "moderat
                 "mixed": "mix", "weak": "wk", "weak to moderate": "wk", "inadequate": "ina", "insufficient": "ina",
                 "not_stated": "na", "no_data": "na"}
 GRADES = ["Strong", "Moderate", "Suggestive", "Weak", "Conflicting"]
+# a cancer card lists the agents most readers meet first: what people eat, drink and breathe before work exposures
+CAT_RANK = {"Lifestyle & diet": 0, "Environmental": 1, "Infections": 2, "Radiation": 3,
+            "Medical & pharmaceutical": 4, "Occupational": 5}
 GROUPS = ("1", "2A", "2B", "3")
 
 # --------------------------------------------------------------------------
@@ -465,7 +468,7 @@ LOCAL = {
                                     "alcool|boissons alcoolisées|vin|bière|spiritueux",
                                     "alcohol|bebidas alcohólicas|vino|cerveza|licor|licores",
                                     "алкоголь|спиртное|алкогольные напитки|пиво|вино|водка"),
-    ("e", "Processed meat"): L("加工肉|加工肉类|腊肉|火腿|香肠|培根",
+    ("e", "Processed meat"): L("加工肉|加工肉类|腊肉|火腿|香肠|培根|熏肉|腌肉|咸肉|腊肠|腌制食品|腌制品",
                                "charcuterie|viande transformée|jambon|saucisse|saucisson|bacon|lardons",
                                "embutidos|carne procesada|fiambre|jamón|salchicha|tocino|bacon",
                                "колбаса|колбасы|сосиски|ветчина|бекон|мясные изделия"),
@@ -509,9 +512,9 @@ LOCAL = {
                                                    "жарка|жарка на масле|дым от жарки"),
     ("e", "Very hot beverages (>65C)"): L("热饮|烫饮|烫茶|热茶", "boissons très chaudes|thé chaud|maté",
                                           "bebidas muy calientes|té caliente|mate", "горячие напитки|горячий чай|мате"),
-    ("e", "Pickled vegetables (traditional Asian)"): L("腌菜|咸菜|泡菜", "légumes marinés|légumes au vinaigre",
+    ("e", "Pickled vegetables (traditional Asian)"): L("腌菜|咸菜|泡菜|酸菜|腌制蔬菜|腌制食品|腌制品", "légumes marinés|légumes au vinaigre",
                                                        "encurtidos|verduras en vinagre", "маринованные овощи|солёные овощи"),
-    ("e", "Salted fish, Chinese-style"): L("咸鱼|腌鱼", "poisson salé", "pescado salado", "солёная рыба"),
+    ("e", "Salted fish, Chinese-style"): L("咸鱼|腌鱼|腌制食品|腌制品", "poisson salé", "pescado salado", "солёная рыба"),
     ("e", "Talc (perineal use)"): L("滑石粉|爽身粉", "talc|poudre de talc", "talco|polvos de talco", "тальк|тальковая пудра"),
     ("e", "Magnetic fields, extremely low-frequency"): L("电磁场|高压线", "champs magnétiques|lignes à haute tension",
                                                          "campos magnéticos|líneas de alta tensión", "магнитные поля|линии электропередачи"),
@@ -906,7 +909,7 @@ def build_cards(c, lang, problems):
     """The evidence behind the result cards of search.html (assets/search-card.js), in `lang`.
 
       E  exposure slug -> [name, IARC group, category, scenario, [people, animals, mechanisms],
-                           volume text, year, Work and cancer agent page or "", [chronic risk ids]]
+                           volume text, year, Work and cancer agent page or "", [chronic risk ids], CAT_RANK]
       C  cancer slug   -> [name, body system, [job ids whose page links the cancer to work]]
       L  [exposure slug, cancer slug, 1 sufficient | 0 limited evidence in people(, 1 when the graph marks it unverified)]
       J  job id        -> [name, sector, page, slug of the occupation IARC evaluated or "",
@@ -939,7 +942,8 @@ def build_cards(c, lang, problems):
         for rid in cross:
             if rid not in risk_ids:
                 problems.append("CROSS: %r names the risk %r, which the chronic data do not have" % (e["id"], rid))
-        E[e["slug"]] = [name, e["group"], cat, scen or "", st, vol, ev.get("year") or "", work, cross]
+        E[e["slug"]] = [name, e["group"], cat, scen or "", st, vol, ev.get("year") or "", work, cross,
+                        CAT_RANK.get(e["category"], len(CAT_RANK))]
     for k in CROSS:
         if k not in eslug:
             problems.append("CROSS has an entry for %r, which is not an exposure of the graph" % k)

@@ -16,8 +16,10 @@
   var STOP = /^(the|and|for|are|can|does|what|how|why|with|from|that|this|les|des|une|pour|que|qui|los|las|una|por|con|del|sur|dans|avec|sans|est)$/;
   var WORD = /[\p{L}\p{N}]/u, CJK = /[\u2e80-\u9fff\uf900-\ufaff]/;
   /* words of a question that name nothing ("does my phone cause cancer"): dropped when the whole query finds nothing */
-  var GENERIC = /^(cancer|cancers|cause|causes|causing|caused|risk|risks|does|do|did|my|me|can|could|is|are|it|its|give|gives|you|your|link|linked|bad|safe|dangerous|harmful|carcinogen|carcinogens|carcinogenic|of|to|in|on|at|or|by|get|getting|from|about|cancer|cancerigene|cancerogene|est|ce|que|la|le|el|los|es|рак|ли|вызывает|опасно)$/;
+  var GENERIC = /^(cancer|cancers|cause|causes|causing|caused|risk|risks|does|do|did|my|me|can|could|is|are|it|its|give|gives|you|your|link|linked|bad|safe|dangerous|harmful|carcinogen|carcinogens|carcinogenic|of|to|in|on|at|or|by|get|getting|from|about|food|foods|eat|eating|eaten|drink|drinking|will|mum|mom|mother|father|dad|had|have|has|family|people|thing|things|stuff|use|using|much|many|every|day|daily|too|cancer|cancerigene|cancerogene|est|ce|que|la|le|el|los|es|рак|ли|вызывает|опасно)$/;
   var ZH_HEAD = /^(会不会|是不是|是否|为什么|吃|喝)/;
+  /* the question a Chinese query ends with: 喝酒会得癌吗 -> 喝酒 */
+  var ZH_TAIL = /(会不会|会|能|可能|容易)?(得癌症?|致癌|患癌|引起癌症|导致癌症|有害|伤身|有毒)?(吗|么|嘛|呢|？|\?)?$/;
 
   function norm(s) {                       /* lower case, no accents, yo as ye, ligatures spelt out, one kind of apostrophe */
     return String(s).toLowerCase().replace(/\u0451/g, '\u0435').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -76,6 +78,7 @@
   }
 
   /* groups in order, at most MAX rows: quotas first, then the spare rows by group order */
+  function whole(h, w) { return (' ' + h.replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ').indexOf(' ' + w + ' ') >= 0; }
   /* edit distance with transpositions, given up past `lim` */
   function dist(a, b, lim) {
     if (Math.abs(a.length - b.length) > lim) return lim + 1;
@@ -116,9 +119,12 @@
     if (!r || r.length) return r;
     var cands = [], i, words = [];
     if (CJK.test(q)) {
-      var s = q.replace(ZH_HEAD, '');
-      for (i = s.length; i >= 2; i--) cands.push(s.slice(0, i));
-      for (i = 1; i <= s.length - 2; i++) cands.push(s.slice(i));
+      /* the head of the phrase only, at least half of it: 装修工人 -> 装修, never 腌制食品 -> 食品 */
+      var s = q.replace(ZH_TAIL, '') || q, s2 = s.replace(ZH_HEAD, '');
+      if (s !== q) cands.push(s);
+      if (s2 && s2 !== s) cands.push(s2);
+      s = s2 || s;
+      for (i = s.length; i >= Math.max(2, Math.ceil(s.length / 2)); i--) cands.push(s.slice(0, i));
     } else {
       words = q.split(' ').filter(function (w) { return w.length > 1 && !STOP.test(w) && !GENERIC.test(w); });
       if (words.length) cands.push(words.join(' '));
@@ -128,10 +134,18 @@
         if (n) cands.push(words.length > 1 ? q.replace(w, n) : n, n);
       });
     }
+    /* a shortened query counts only when it stands whole in a name or alias (cabin crew must not find cabinet makers) */
+    function strong(t, c) {
+      return t.some(function (g) {
+        return g.r.some(function (r) {
+          return r.d && (CJK.test(c) || r.o.N.some(function (n) { return whole(n[1], c); }) || r.o.a.some(function (a) { return whole(a, c); }));
+        });
+      });
+    }
     for (i = 0; i < cands.length; i++) {
       if (!cands[i] || cands[i] === q) continue;
       var t = search1(idx, cands[i], max);
-      if (t && t.length) { t.via = cands[i]; return t; }
+      if (t && t.length && strong(t, cands[i])) { t.via = cands[i]; return t; }
     }
     return r;
   }
