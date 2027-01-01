@@ -190,41 +190,84 @@ def answer(self, j, own):
     hand = (j.get("answer") or {}).get(self.lang)
     if hand:
         return hand.replace("{n}", str(n))
-    names = [self.mid(self.short(self.agents[m["agent"]])) for m in rest]
+    name = lambda m: self.mid(self.short(self.agents[m["agent"]]))
+    names = [name(m) for m in rest]
     shown = self.andlist(names) if n <= 4 else T("v2_ans_names_more", names=self.sep().join(names[:3]), n=n - 3)
     if job:
         m = job[0]
         g = self.agents[m["agent"]]["group"]
-        est = self.andlist(self.site_names(m["cancers"]["est"]))
+        sites = self.site_names(m["cancers"]["est"])
+        est = self.andlist(sites)
         sus = self.andlist(self.site_names(m["cancers"]["sus"]))
-        out = T("v2_ans_job_" + GKEY.get(g, "g2b"))
-        if g == "1":
-            out += " " + (T("v2_ans_job_est", est=est) if est else T("v2_ans_job_noest"))
-            if sus:
-                out += " " + T("v2_ans_job_alsosus", sus=sus)
+        if g == "1" and 0 < len(sites) <= 3:      # the headline names the cancers
+            out = T("v2_ans_job_g1_c", est=est) + " " + T("v2_ans_job_est_c")
         else:
-            out += " " + (T("v2_ans_job_sus", sus=sus) if sus else T("v2_ans_job_nosus"))
+            out = T("v2_ans_job_" + GKEY.get(g, "g2b"))
+            if g == "1":
+                out += " " + (T("v2_ans_job_est", est=est) if est else T("v2_ans_job_noest"))
+            else:
+                out += " " + (T("v2_ans_job_sus", sus=sus) if sus else T("v2_ans_job_nosus"))
+        if g == "1" and sus:
+            out += " " + T("v2_ans_job_alsosus", sus=sus)
         if n == 1:
             out += " " + T("v2_ans_plus_1", names=shown)
         elif n > 1:
             out += " " + T("v2_ans_plus_n", n=n, names=shown)
-        return out
+        return re.sub(r"(。(?:</b>)?) ", r"\1", out)      # no space between Chinese sentences
     if n:
-        gs = sorted({self.agents[m["agent"]]["group"] for m in rest}, key=lambda g: GROUPS.index(g) if g in GROUPS else 9)
-        words = [T("v2_w_" + GKEY.get(g, "g2b")) for g in gs]
-        kinds = words[0] if len(words) == 1 else (T("v2_w_join").join(words[:-1]) + T("v2_w_or") + words[-1])
-        return T("v2_ans_agents_1" if n == 1 else "v2_ans_agents_n", n=n, names=shown, kinds=kinds)
+        return self.answer_agents(rest, name)
     return T("v2_ans_none")
 
 
+def answer_agents(self, rest, name):
+    """The answer for a job IARC has not rated itself. The headline says what the work can involve (the agents of the
+    strongest group, the most telling first); then the cancers, the weaker agents, and last whose rating this is."""
+    T = self.T
+    grp = lambda m: self.agents[m["agent"]]["group"]
+    kind = lambda g: T("v2_w_" + GKEY.get(g, "g2b"))
+    top = [m for m in rest if grp(m) == grp(rest[0])]
+    low = [m for m in rest if grp(m) != grp(rest[0])]
+    hits = {}
+    for m in rest:
+        for c in self.site_names(m["cancers"]["est"]):
+            hits[c] = hits.get(c, 0) + 1
+    sites = sorted(hits, key=lambda c: -hits[c])      # the cancer most agents share first; ties keep the order of the agents
+    k, said = len(top), False
+    if k == 1:
+        said = grp(top[0]) == "1" and 0 < len(sites) <= 2
+        head = (T("v2_ans_top_1_c", names=name(top[0]), sites=self.andlist(sites)) if said
+                else T("v2_ans_top_1", names=name(top[0]), kind=kind(grp(top[0]))))
+    elif k <= 3:
+        head = T("v2_ans_top_%d" % k, names=self.andlist([name(m) for m in top]), kind=kind(grp(top[0])))
+    else:
+        head = T("v2_ans_top_n", names=self.sep().join(name(m) for m in top[:2]) if self.lang == "zh" else self.andlist([name(m) for m in top[:2]]), n=k, kind=kind(grp(top[0])))
+    out = [head]
+    if sites and not said:
+        out.append(T("v2_ans_site_1" if len(sites) == 1 else "v2_ans_sites", sites=self.andlist(sites) if len(sites) <= 4
+                     else T("v2_ans_names_more", names=self.sep().join(sites[:3]), n=len(sites) - 3)))
+    for g in GROUPS:
+        ms = [m for m in low if grp(m) == g]
+        if ms:
+            out.append(T("v2_ans_low_1" if len(ms) == 1 else "v2_ans_low_n", names=self.andlist([name(m) for m in ms]), kind=kind(g)))
+    out.append(T("v2_ans_tail_1" if len(rest) == 1 else "v2_ans_tail_n"))
+    return ("" if self.lang == "zh" else " ").join(out)
+
+
 # ---------- the body figure ----------
-def job_marks(self, own):
+def lead(j, m):
+    """Is this the agent the hand-written answer is about ("lead" in answers.json)? Its suspected cancers are shown too."""
+    return m["agent"] == (j.get("answer") or {}).get("lead")
+
+
+def job_marks(self, j, own):
+    """One mark per place on the body, with the strongest thing known about it: established for the job itself, then
+    established for an agent, then suspected. Only what supports that level is named, so a label never mixes the two."""
     by = {}
     for m in own:
         isjob = is_job_row(m)
         label = self.T("v2_fig_job") if isjob and not self.narrow_job else self.short(self.agents[m["agent"]])
         for ev in ("est", "sus"):
-            if ev == "sus" and not isjob:
+            if ev == "sus" and not isjob and not lead(j, m):
                 continue                      # suspected sites that come only through an agent are in the table
             cids = m["cancers"][ev]
             if "Upper aerodigestive tract (combined)" in cids:      # it already covers mouth and throat
@@ -233,47 +276,45 @@ def job_marks(self, own):
                 site = BF.SITES.get(cid)
                 if not site:
                     continue
-                level = ("job_est" if ev == "est" else "job_sus") if isjob else "agent"
-                e = by.setdefault(site[0], {"anchor": site[0], "names": [], "level": level, "from": [], "nj": [0, 0]})
-                name = self.site_label(site)
-                if name not in e["names"]:
-                    e["names"].append(name)
-                if BF.RANK[level] < BF.RANK[e["level"]]:
-                    e["level"] = level
-                if label not in e["from"]:
-                    # job-level names first, established before suspected, each in the order of the rows
-                    k = (e["nj"][0] if ev == "est" else sum(e["nj"])) if isjob else len(e["from"])
-                    e["from"].insert(k, label)
-                    if isjob:
-                        e["nj"][ev == "sus"] += 1
+                level = "job_sus" if ev == "sus" else "job_est" if isjob else "agent"
+                e = by.setdefault(site[0], {}).setdefault(level, {"names": [], "from": []})
+                for k, x in (("names", self.site_label(site)), ("from", label)):
+                    if x not in e[k]:
+                        e[k].append(x)
     room = BF.W - BF.LX - 6
     sep = self.sep()
-    for e in by.values():
-        src = e.pop("from")
-        e.pop("nj")
+    out = []
+    for anchor, levels in by.items():
+        level = min(levels, key=BF.RANK.get)
+        names = levels[level]["names"]
+        src = levels[level]["from"]
+        if level == "job_est":
+            src = src + [x for x in levels.get("agent", {}).get("from", []) if x not in src]
+        pre = self.T("v2_fig_sus") if level == "job_sus" else ""
+        lead_in = pre + self.colon() if pre else ""
+        src = [self.mid(x) for x in src] if pre else src      # "Suspected: the job itself"
         for k in range(len(src), 0, -1):
-            sub = sep.join(src[:k]) + ((" +%d" % (len(src) - k)) if k < len(src) else "")
+            sub = lead_in + sep.join(src[:k]) + ((" +%d" % (len(src) - k)) if k < len(src) else "")
             if BF.text_width(sub, BF.F2, self.lang) <= room:
                 break
         else:
-            sub = self.count_text(len(src), "v2_fig_n_1", "v2_fig_n", "v2_fig_n_few")
+            sub = pre or self.count_text(len(src), "v2_fig_n_1", "v2_fig_n", "v2_fig_n_few")
             if not BF.fits(sub, self.lang, BF.F2, room):
                 sub = self.in_english(self.T, "v2_fig_n", n=len(src))
-        e["sub"] = sub
-        e["names"] = BF.fit_names(e["anchor"], e["names"], self.lang, self.broad)
-    return list(by.values())
+        out.append({"anchor": anchor, "level": level, "sub": sub, "names": BF.fit_names(anchor, names, self.lang, self.broad)})
+    return out
 
 
 def hero2(self, j, own, path):
     T, esc = self.T, self.esc
     name = self.jname(j)
     syn = [esc(s) for s in self.syn(j, 5)]
-    marks = self.job_marks(own)
+    marks = self.job_marks(j, own)
     fig = ""
     if marks:
         svg, order = BF.figure(marks, self.lang, T("v2_fig_title", job=self.nm(j["name"])))
         levels = {m["level"] for m in marks}
-        legend = "".join('<li><span class="bfk bfk-%s"></span>%s</li>' % (k, T("v2_fig_k_" + k + ("_narrow" if self.narrow_job and k != "agent" else "")))
+        legend = "".join('<li><span class="bfk bfk-%s"></span>%s</li>' % (k, T("v2_fig_k_" + k + ("_narrow" if self.narrow_job and k == "job_est" else "")))
                          for k in ("job_est", "job_sus", "agent") if k in levels)
         fig = ('<figure class="j2-fig" aria-labelledby="j2-fig-cap">%s<figcaption id="j2-fig-cap">'
                '<ul class="bf-key">%s</ul><p>%s</p></figcaption></figure>' % (svg, legend, T("v2_fig_cap")))
@@ -299,6 +340,12 @@ def strip(self, tasks=True):
 
 
 # ---------- 1. what is in this work ----------
+def fold(title, body, n=None, cls=""):
+    """Detail that most readers do not need at once: closed on screen, opened by work.js to print."""
+    return '<details class="j2-fold%s"><summary>%s%s</summary><div class="j2-fold-b">%s</div></details>' % (
+        cls, title, "" if n is None else ' <span class="n">%d</span>' % n, body)
+
+
 def cancers_cell(self, m):
     est = [self.cname(c) for c in m["cancers"]["est"]]
     sus = [self.cname(c) for c in m["cancers"]["sus"]]
@@ -318,7 +365,7 @@ def agent_row(self, j, m):
     a = self.agents[m["agent"]]
     kid = m.get("concerns") == "children"
     sites = set()
-    for ev in ("est", "sus") if is_job_row(m) else ("est",):
+    for ev in ("est", "sus") if is_job_row(m) or lead(j, m) else ("est",):
         sites |= {BF.SITES[c][0] for c in m["cancers"][ev] if BF.SITES.get(c)}
     prods = []
     for p in m["products"]:
@@ -358,11 +405,11 @@ def in_work(self, j, own, kids):
     legend += "<li>%s</li>" % T("v2_legend_c")
     notes = ""
     if j["iarc_notes"]:
-        notes = '<div class="j2-notes"><p class="k">%s</p><ul>%s</ul></div>' % (T("iarc_notes_h"), "".join(
+        notes = fold(T("iarc_notes_h"), '<div class="j2-notes"><ul>%s</ul></div>' % "".join(
             ("<li><b>%s</b>（%s）%s %s</li>" if self.lang == "zh" else "<li><b>%s</b> (%s). %s %s</li>") % (
                 self.en_only(x["evaluation"], memory=False), ("，" if self.lang == "zh" else ", ").join(([self.H["group_code"](self.d, x["group"])] if x.get("group") else []) + [self.en_only(x["volume"] or "", memory=False)]),
                 esc(self.nm(x["note"])), self.cites(x["src"]))
-            for x in j["iarc_notes"]))
+            for x in j["iarc_notes"]), len(j["iarc_notes"]), " j2-fold-n")
     return ('<section class="w-sec j2-sec" id="in-this-work"><h2>%s</h2><ul class="j2-legend">%s</ul>'
             '<p class="j2-filter" hidden data-t="%s"><span></span> <button type="button" class="j2-all">%s</button></p>'
             '<table class="j2-tbl"><thead><tr><th scope="col">%s</th><th scope="col">%s</th><th scope="col">%s</th></tr></thead>%s</table>%s</section>' % (
@@ -605,8 +652,8 @@ def rules_table(self, agent_ids, jur):
         notes += [T("rec_note_eu") + " " + T("v2_rec_fr_note"), T("v2_tbl_dash")]
     else:
         notes += [T("rec_note_cn"), T("v2_tbl_dash")]
-    return ('<h3>%s</h3><table class="j2-rt j2-rt%d"><thead><tr>%s</tr></thead><tbody>%s</tbody></table><ul class="j2-rn">%s</ul>' % (
-        T("v2_h_table"), len(cols), head, "".join(rows), "".join("<li>%s</li>" % n for n in notes)))
+    return fold(T("v2_h_table"), '<table class="j2-rt j2-rt%d"><thead><tr>%s</tr></thead><tbody>%s</tbody></table><ul class="j2-rn">%s</ul>' % (
+        len(cols), head, "".join(rows), "".join("<li>%s</li>" % n for n in notes)), len(agent_ids))
 
 
 def rules(self, j, own):
@@ -623,7 +670,7 @@ def rules(self, j, own):
             duty += '<p class="sub">%s</p>' % T("v2_duty_note_eu")
         if r:
             duty += '<details class="j2-ev"><summary>%s</summary><p>%s</p></details>' % (T("v2_law_text"), esc(self.nm(r)))
-        raise_ = '<div class="j2-raise"><h3>%s</h3><p>%s</p></div>' % (T("v2_h_raise"), T("retaliation_" + jur) + ((" " + T("help_cn_hotline")) if jur == "cn" else ""))
+        raise_ = fold(T("v2_h_raise"), '<div class="j2-raise"><p>%s</p></div>' % (T("retaliation_" + jur) + ((" " + T("help_cn_hotline")) if jur == "cn" else "")))
         body = '<div class="j2-duty"><div><h3>%s</h3>%s%s</div>%s</div>' % (T("v2_h_duties"), duty, raise_, qs)
         if agent_ids:
             body += self.rules_table(agent_ids, jur)
@@ -674,13 +721,14 @@ def two_blocks(self, j, own):
             by.setdefault(cid, []).append(esc(self.row_name(m)))
     co = self.colon()
     clin = "".join("<li><b>%s</b>%s%s</li>" % (self.cname(cid), co, self.sep().join(ns)) for cid, ns in by.items())
-    sus_job = [cid for m in own if is_job_row(m) for cid in m["cancers"]["sus"]]
+    sus_rows = [m for m in own if is_job_row(m) or lead(j, m)]
+    sus_job = [cid for m in sus_rows for cid in m["cancers"]["sus"]]
     if sus_job:
         clin += "<li><b>%s</b>%s%s (%s)</li>" % (self.sep().join(self.cname(c) for c in sus_job), co,
-                                                 self.sep().join(esc(self.row_name(m)) for m in own if is_job_row(m) and m["cancers"]["sus"]), T("v2_limited"))
+                                                 self.sep().join(esc(self.row_name(m)) for m in sus_rows if m["cancers"]["sus"]), T("v2_limited"))
     past = [esc(self.row_name(m)) for m in own if m["period"] == "mainly_past" and not is_job_row(m)]
     a = ('<article class="j2-block" id="for-clinicians"><h2>%s</h2><p>%s</p>%s%s</article>' % (
-        T("v2_h_clin"), T("clin_latency"), ('<p class="k">%s</p><ul class="j2-sites">%s</ul>' % (T("v2_clin_sites"), clin)) if clin else "",
+        T("v2_h_clin"), T("clin_latency"), fold(T("v2_clin_sites").rstrip(" \u00a0:\uff1a"), '<ul class="j2-sites">%s</ul>' % clin, clin.count("<li>")) if clin else "",
         ('<p class="j2-go"><a href="clinician.html">%s &rarr;</a></p>' % T("clin_h1")) if self.live("clinician") else ""))
     b = ('<article class="j2-block" id="after-cancer"><h2>%s</h2><p>%s</p>%s<p>%s</p>%s</article>' % (
         T("v2_h_after"), T("v2_after_1"), ('<p><span class="k">%s</span> %s</p>' % (T("v2_past_agents"), self.sep().join(past))) if past else "",
@@ -694,7 +742,7 @@ def how_to_read(self, j):
     if j["agency_temp"]:
         lis.append(T("absence_agency"))
     lis += [T("scope_cancer_only"), T("personal_line") + " " + T("pat_not4")]
-    return '<section class="w-sec j2-sec j2-read" id="read"><h2>%s</h2><ul>%s</ul></section>' % (T("v2_h_read"), "".join("<li>%s</li>" % x for x in lis))
+    return '<div class="j2-read">%s</div>' % self.det("read", T("v2_h_read"), "<ul>%s</ul>" % "".join("<li>%s</li>" % x for x in lis), open_=False)
 
 
 # ---------- the job page ----------
@@ -768,9 +816,9 @@ def hub_page_v2(self):
                 self.job_url(jid), self.jname(j), marks, esc(words)))
         if lis:
             secs.append('<section class="ix-sec"><h2>%s</h2><ul>%s</ul></section>' % (esc(self.nm(sec["name"])), "".join(lis)))
-    key = "".join("<li>%s%s</li>" % (m, T(k)) for m, k in (
-        ('<span class="mk sq g1"></span>', "v2_ixk_job"), ('<span class="mk g1"></span>', "v2_ixk_g1"), ('<span class="mk g2a"></span>', "v2_ixk_g2a"),
-        ('<span class="mk g2b"></span>', "v2_ixk_g2b"), ('<span class="mk-more">+N</span> ', "v2_ixk_more")))
+    key = '<li class="ix-key-h">%s</li>' % T("v2_ixk_h") + "".join("<li>%s%s</li>" % (m, T(k)) for m, k in (
+        ('<span class="mk g1"></span>', "v2_ixk_g1"), ('<span class="mk g2a"></span>', "v2_ixk_g2a"), ('<span class="mk g2b"></span>', "v2_ixk_g2b"),
+        ('<span class="mk sq g1"></span><span class="mk sq g2a"></span><span class="mk sq g2b"></span>', "v2_ixk_job")))
     # the words of the answer to a cancer typed in the box (work.js draws it into #cx)
     cx = {"est": self.d["lbl_est"] + " · " + T("cx_sufficient"), "sus": self.d["lbl_sus"] + " · " + T("v2_limited"),
           "jobs": T("cx_jobs"), "jobs_one": T("cx_jobs_one"), "tasks": T("pl_tasks_l"), "products": T("products"), "note": T("cx_note"),
@@ -838,6 +886,6 @@ def alink(self, a, text):
 
 def attach(Site):
     Site.narrow_job = False
-    for f in (linkout_text, alink, mid, count_text, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
+    for f in (linkout_text, alink, mid, count_text, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, answer_agents, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
               meas_list, by_task, sentences, src_short, unit, decimal, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

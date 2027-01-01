@@ -46,7 +46,8 @@ LIVE_KINDS = {"hub", "job", "method", "agent", "agents", "cancers", "clinician",
 # the change log on the method page: (version, date, string key), oldest first
 CHANGES = [("1.0", "2026-12-02", "method_change_1"), ("1.1", "2026-12-03", "method_change_2"), ("1.2", "2026-12-03", "method_change_3"),
            ("1.3", "2026-12-03", "method_change_4"), ("1.4", "2026-12-03", "method_change_5"), ("1.5", "2026-12-03", "method_change_6"),
-           ("1.6", "2026-12-05", "method_change_7"), ("1.7", "2026-12-16", "method_change_8")]
+           ("1.6", "2026-12-05", "method_change_7"), ("1.7", "2026-12-16", "method_change_8"),
+           ("1.8", "2027-01-01", "method_change_9")]
 UNREAD_SRC = re.compile(r"search result|found by search|seen in search|via search|not reachable", re.I)
 STATIC = ("agents", "cancers", "clinician", "patients", "method")
 GROUPS = ["1", "2A", "2B"]
@@ -846,7 +847,9 @@ def det(self, ident, title, body, open_=True, count=None):
 
 
 def merged(self, j, children=False):
-    """One entry per agent: its links merged, the strongest type first."""
+    """One entry per agent: its links merged, the strongest type first. The entries run from the strongest IARC group
+    down, what is met today before what is mostly past; within that they keep the order of the research file, which
+    puts the agents that matter most in the job first (an alphabetical order put cadmium before silica in a foundry)."""
     order = {t: i for i, t in enumerate(TYPES)}
     by = {}
     for l in j["links"]:
@@ -865,7 +868,8 @@ def merged(self, j, children=False):
         m["products"] = [p for l in ls for p in l["products"]]
         m["links"] = ls
         out.append(m)
-    return sorted(out, key=self.rank)
+    grp = lambda m: GROUPS.index(self.agents[m["agent"]]["group"]) if self.agents[m["agent"]]["group"] in GROUPS else 9
+    return sorted(out, key=lambda m: (grp(m), m["period"] == "mainly_past"))
 
 
 def band_sector(self, pv):

@@ -68,7 +68,7 @@
     });
     $(".j2-all", jfl).addEventListener("click", function () { showSite(""); });
   }
-  var jts = $$("details.j2-t");
+  var jts = $$("details.j2-t, details.j2-fold");
   if (jts.length) {
     var jsaved = [];
     window.addEventListener("beforeprint", function () { jsaved = jts.map(function (d) { return d.open; }); jts.forEach(function (d) { d.open = true; }); });
