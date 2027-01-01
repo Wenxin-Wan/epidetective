@@ -3,6 +3,8 @@
    and the other matches under it.
      ?q=<words>            the best match gets the card
      ?q=<name>&k=<t>:<id>  that entry gets the card (links from the search box)
+     ?k=<t>:<id>           the same, in another language (the language switch)
+   A card opens with its facts, then the network of its links (assets/search-net.js), then the lists.
    Data: assets/search/<lang>.json (the index, through window.EpiSearch from
    assets/search.js) and assets/search/cards-<lang>.json (the evidence; see
    scripts/build_search_index.py build_cards). Strings: the JSON in
@@ -28,6 +30,8 @@
     var s = S[k] || '';
     return o ? s.replace(/\{(\w+)\}/g, function (m, x) { return o.hasOwnProperty(x) ? o[x] : m; }) : s;
   }
+  /* the string for one, where the language has one ("1 agent", "2 agents") */
+  function T1(k, n, o) { return T(n === 1 && S[k + '1'] ? k + '1' : k, o); }
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -113,9 +117,10 @@
              add(el('span'), el('i', 'sc-key-s is-sus'), document.createTextNode(T('lbl_sus'))));
     return add(fig, el('figcaption', 'sc-cap', caption), tbl, key);
   }
-  /* forest plot of the chronic tool's links: rows {t, href, rr, lo, hi, g, harm} on one log scale */
-  function forest(rows) {
-    var LO = 0.25, HI = 4, W = 100;
+  /* forest plot of the chronic tool's links: rows {t, href, rr, lo, hi, g, harm} on one log scale. `bare`: no caption and
+     no key, for the second plot of a card */
+  function forest(rows, bare) {
+    var LO = 0.25, HI = 4, W = 100, off = false;
     function x(v) { v = Math.min(HI, Math.max(LO, v)); return W * (Math.log(v) - Math.log(LO)) / (Math.log(HI) - Math.log(LO)); }
     var fig = el('figure', 'sc-forest'), list = el('div', 'sc-fp-rows');
     list.setAttribute('role', 'list');
@@ -144,9 +149,13 @@
           ci.style.width = Math.max(0.6, x(r.hi) - x(r.lo)) + '%';
           t.appendChild(ci);
         }
-        var dot = el('span', 'sc-fp-dot ' + GRADE[r.g]);
-        dot.style.left = x(r.rr) + '%';
-        t.appendChild(dot);
+        [[r.lo, r.rr, LO, 'is-lo'], [r.hi, r.rr, HI, 'is-hi']].forEach(function (e) {      /* the interval or the estimate runs off the scale */
+          var v = e[0] == null ? e[1] : e[0];
+          if (e[3] === 'is-lo' ? v >= LO : v <= HI) return;
+          t.appendChild(el('span', 'sc-fp-off ' + e[3] + ' ' + GRADE[r.g]));
+          off = true;
+        });
+        if (r.rr >= LO && r.rr <= HI) t.appendChild(el('span', 'sc-fp-dot ' + GRADE[r.g])).style.left = x(r.rr) + '%';
       }
       t.setAttribute('aria-hidden', 'true');
       row.appendChild(t);
@@ -156,9 +165,10 @@
       row.appendChild(v);
       list.appendChild(row);
     });
+    if (bare) return add(fig, off ? el('figcaption', 'sc-cap', T('sc_fp_off')) : null, axis, list);
     var key = el('p', 'sc-key');
     GRADE.forEach(function (g) { add(key, add(el('span'), sw(g), document.createTextNode(T('lbl_' + g)))); });
-    return add(fig, el('figcaption', 'sc-cap', T('sc_fp_cap') + ' ' + T('sc_fp_obs')), axis, list, key);
+    return add(fig, el('figcaption', 'sc-cap', [T('sc_fp_cap'), T('sc_fp_obs'), off ? T('sc_fp_off') : ''].filter(Boolean).join(lang === 'zh' ? '' : ' ')), axis, list, key);
   }
   function fmt(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('.', S.sc_decimal || '.'); }
   function actions(list) {
@@ -167,7 +177,28 @@
     return p;
   }
 
+  /* the opening of a card: the words on the left, one small chart on the right */
+  function intro(words, chart) {
+    var d = el('div', 'sc-intro' + (chart ? '' : ' is-plain')), l = el('div', 'sc-intro-w');
+    words.forEach(function (w) { if (w) l.appendChild(w); });
+    return add(d, l, chart);
+  }
+  /* the sample line of a kind of link, as the network draws it */
+  function swl(cls) { var s = el('span', 'swl ' + cls); s.setAttribute('aria-hidden', 'true'); return s; }
+  /* the network under the opening (assets/search-net.js) */
+  function net(t, id) {
+    return window.EpiNet ? window.EpiNet({D: D, T: T, T1: T1, el: el, sw: sw, swl: swl, grp: grp, fmt: fmt, to: to, says: says, sum: sum, lang: lang, GRADE: GRADE, GKEY: GKEY}, t, id) : null;
+  }
+  function cols() { var d = el('div', 'sc-cols'); for (var i = 0; i < arguments.length; i++) if (arguments[i]) d.appendChild(arguments[i]); return d.children.length ? d : null; }
+
   /* ---------- what the data say about one entry ---------- */
+  /* its links in one sentence: the card opens with it, the network shows it for every dot */
+  function sum(t, id) {
+    if (t === 'r') return updown('sc_r', chronicRows(0, 'D')(id));
+    if (t === 'd') return updown('sc_d', chronicRows(1, 'R')(id));
+    var ls = t === 'c' ? linksOfC(id) : linksOfE(id), s = ls.filter(function (l) { return l[2]; }).length, l = ls.length - s, k = t === 'c' ? 'sc_c_sum' : 'sc_e_sum';
+    return T1(l ? (s ? k : k + '_l') : k + '_s', ls.length, {n: ls.length, s: s, l: l});
+  }
   function linksOfE(slug) { return D.L.filter(function (l) { return l[0] === slug; }); }
   function linksOfC(slug) { return D.L.filter(function (l) { return l[1] === slug; }); }
   function jobsOfE(slug) {
@@ -196,14 +227,13 @@
     });
     function byCat(a, b) { return D.E[a][9] - D.E[b][9] || orderE(a, b); }
     est.sort(byCat); sus.sort(byCat);
-    add(art, head(T('sc_kind_c'), [{t: c[1]}], c[0]),
-        el('p', 'sc-sum', T(sus.length ? (est.length ? 'sc_c_sum' : 'sc_c_sum_l') : 'sc_c_sum_s', {n: ls.length, s: est.length, l: sus.length})));
     var rows = Object.keys(cat).map(function (k) { return cat[k]; })
       .sort(function (a, b) { return (b[1] + b[2]) - (a[1] + a[2]) || b[1] - a[1]; });
-    if (rows.length) art.appendChild(bars(rows, T('sc_c_chart')));
-    if (est.length) add(art, add(section(T('lbl_est'), T('lbl_est_says')), chips(est.map(function (e) { return eChip(e); }), 16)));
-    if (sus.length) add(art, add(section(T('lbl_sus'), T('lbl_sus_says')), chips(sus.map(function (e) { return eChip(e, 1, unver(e, slug)); }), 16)));
-    if (c[2].length) add(art, add(section(T('sc_c_jobs'), T('sc_c_jobs_note')), chips(c[2].slice().sort(byName(D.J)).map(jChip), 12)));
+    add(art, intro([head(T('sc_kind_c'), [{t: c[1]}], c[0]), el('p', 'sc-sum', sum('c', slug))], rows.length ? bars(rows, T('sc_c_chart')) : null),
+        net('c', slug),
+        cols(est.length ? add(section(T('lbl_est'), T('lbl_est_says')), chips(est.map(function (e) { return eChip(e); }), 16)) : null,
+             sus.length ? add(section(T('lbl_sus'), T('lbl_sus_says')), chips(sus.map(function (e) { return eChip(e, 1, unver(e, slug)); }), 16)) : null),
+        c[2].length ? add(section(T('sc_c_jobs'), T('sc_c_jobs_note')), chips(c[2].slice().sort(byName(D.J)).map(jChip), 12)) : null);
     art.appendChild(actions([[tool('cancer', 'c', slug), T('sc_open_cancer')],
                              c[2].length ? [site + 'work/cancers.html', T('sc_open_work_cancers'), 'btn-ghost'] : null]));
     return art;
@@ -213,11 +243,8 @@
     var e = D.E[slug], ls = linksOfE(slug), art = el('article', 'sc-card'), jobs = jobsOfE(slug);
     var est = ls.filter(function (l) { return l[2]; }).map(function (l) { return l[1]; }).sort(orderC);
     var sus = ls.filter(function (l) { return !l[2]; }).map(function (l) { return l[1]; }).sort(orderC);
-    add(art, head(T('sc_kind_e'), [{t: grp(e[1]), sw: GKEY[e[1]]}, {t: e[2]}], e[0]),
-        el('p', 'sc-sum', T('lbl_' + GKEY[e[1]] + '_says')));
-    if (e[3]) art.appendChild(el('p', 'sc-lede', e[3]));
     /* the three evidence streams IARC weighs */
-    var st = section(T('sc_e_streams'), T('sc_e_streams_note')), ul = el('ul', 'sc-streams');
+    var st = section(T('sc_e_streams')), ul = el('ul', 'sc-streams');
     [['sc_st_h', e[4][0]], ['sc_st_a', e[4][1]], ['sc_st_m', e[4][2]]].forEach(function (s) {
       var li = el('li', 'sc-st'), m = el('span', 'sc-st-m'), n = LEVEL[s[1]] || 0;
       m.setAttribute('aria-hidden', 'true');
@@ -225,21 +252,22 @@
       add(li, el('span', 'sc-st-l', T(s[0])), m, el('span', 'sc-st-v', T('sc_lv_' + s[1])));
       ul.appendChild(li);
     });
-    add(art, add(st, ul));
-    var cs = section(T('sc_e_cancers'), ls.length ? T(sus.length ? (est.length ? 'sc_e_sum' : 'sc_e_sum_l') : 'sc_e_sum_s',
-                                                      {s: est.length, l: sus.length, n: ls.length}) : '');
+    add(st, ul, el('p', 'sc-note', T('sc_e_streams_note')));
+    add(art, intro([head(T('sc_kind_e'), [{t: grp(e[1]), sw: GKEY[e[1]]}, {t: e[2]}], e[0]), el('p', 'sc-sum', T('lbl_' + GKEY[e[1]] + '_says')),
+                    e[3] ? el('p', 'sc-lede', e[3]) : null], st),
+        net('e', slug));
+    var cs = section(T('sc_e_cancers'), ls.length ? sum('e', slug) : ''), js = null, ch = null;
     if (est.length) add(cs, el('p', 'sc-sub', T('lbl_est')), chips(est.map(function (c) { return cChip(c); })));
     if (sus.length) add(cs, el('p', 'sc-sub', T('lbl_sus')), chips(sus.map(function (c) { return cChip(c, 1, unver(slug, c)); })));
-    if (ls.length) art.appendChild(cs);
-    if (jobs.length) add(art, add(section(T('sc_e_jobs'), T('sc_e_jobs_note')), chips(jobs.map(jChip), 12)));
+    if (jobs.length) js = add(section(T('sc_e_jobs'), T('sc_e_jobs_note')), chips(jobs.map(jChip), 12));
     if (e[8].length) {
-      var ch = section(T('sc_e_chronic'), T('sc_e_chronic_note'));
+      ch = section(T('sc_e_chronic'), T('sc_e_chronic_note'));
       ch.appendChild(chips(e[8].map(function (r) {
-        var n = D.K.filter(function (k) { return k[0] === r; }).length;
-        return {t: D.R[r][0], href: to('r', r, D.R[r][0]), m: T('sc_n_diseases', {n: n})};
+        var n = D.K.filter(function (k) { return k[0] === r && !k[7]; }).length;
+        return {t: D.R[r][0], href: to('r', r, D.R[r][0]), m: n ? T1('sc_n_diseases', n, {n: n}) : ''};
       })));
-      art.appendChild(ch);
     }
+    add(art, cols(ls.length ? cs : null, js, ch));
     if (e[5]) art.appendChild(el('p', 'sc-src', T('sc_src_iarc', {vol: e[5], year: e[6]})));
     art.appendChild(actions([[tool('cancer', 'e', slug), T('sc_open_cancer')],
                              e[7] ? [e[7], T('sc_open_agent_work'), 'btn-ghost'] : null]));
@@ -253,15 +281,16 @@
       r[2].forEach(function (c) { per[c] = per[c] || [D.C[c][0], 0, 0]; per[c][2]++; });
     });
     var cancers = Object.keys(per).sort(function (a, b) { return (per[b][1] + per[b][2]) - (per[a][1] + per[a][2]) || per[b][1] - per[a][1]; });
-    add(art, head(T('sc_kind_j'), [{t: j[1]}], j[0]));
+    var open = [head(T('sc_kind_j'), [{t: j[1]}], j[0])];
     if (j[3] && D.E[j[3]]) {
       var o = D.E[j[3]], p = el('p', 'sc-callout');
       p.appendChild(sw(GKEY[o[1]]));
       p.appendChild(document.createTextNode(T('sc_j_occ', {g: grp(o[1])}) + ' '));
       p.appendChild(link(to('e', j[3], o[0]), o[0]));
-      art.appendChild(p);
+      open.push(p);
     }
-    art.appendChild(el('p', 'sc-sum', T(agents.length === 1 ? 'sc_j_sum1' : 'sc_j_sum', {a: agents.length, c: cancers.length})));
+    open.push(el('p', 'sc-sum', T((agents.length === 1 ? 'sc_j_sum1' : 'sc_j_sum') + (cancers.length === 1 ? '_c1' : ''), {a: agents.length, c: cancers.length})));
+    art.appendChild(intro(open));
     if (cancers.length) art.appendChild(bars(cancers.map(function (c) { return per[c]; }), T('sc_j_chart')));
     var sec = section(T('sc_j_agents'), T('sc_j_agents_note')), ul = el('ul', 'sc-rows');
     function how(a) { return 'ost'.indexOf(j[4].filter(function (x) { return x[0] === a; })[0][3] || 's'); }
@@ -280,9 +309,10 @@
     return art;
   }
 
+  /* the links of one risk factor or disease: those the tool counts, or the related outcomes it keeps out of its counts */
   function chronicRows(key, other) {                 /* key: 0 risk, 1 disease; other: the table of the far end */
-    return function (id) {
-      return D.K.filter(function (k) { return k[key] === id; }).sort(function (a, b) {
+    return function (id, related) {
+      return D.K.filter(function (k) { return k[key] === id && !k[7] === !related; }).sort(function (a, b) {
         return a[2] - b[2] || Math.abs(Math.log(b[4] || 1)) - Math.abs(Math.log(a[4] || 1));
       }).map(function (k) {
         var far = k[1 - key], t = other === 'D' ? 'd' : 'r';
@@ -290,37 +320,52 @@
       });
     };
   }
-  /* "linked to n": then how many raise and how many lower the risk, a count of zero left out */
-  /* a link raises or lowers the risk only when its interval leaves out 1 and the grade is not Conflicting */
+  /* "linked to n": then how many raise and how many lower the risk, a count of zero left out. A link raises or lowers
+     the risk only when its interval leaves out 1 and the grade is not Conflicting */
+  function says(r) {                                 /* 1 raises the risk, -1 lowers it, 0 unclear */
+    if (r.g === 4 || r.rr == null) return 0;
+    /* TODO(human): should a link graded Weak (r.g === 3) count as raising or lowering the risk? Today it does */
+    if (r.harm) return r.lo == null || r.lo > 1 ? 1 : 0;
+    return r.hi == null || r.hi < 1 ? -1 : 0;
+  }
   function updown(k, rows) {
     var n = rows.length, up = 0, down = 0;
-    rows.forEach(function (r) {
-      if (r.g === 4 || r.rr == null) return;
-      if (r.harm && (r.lo == null || r.lo > 1)) up++;
-      else if (!r.harm && (r.hi == null || r.hi < 1)) down++;
-    });
+    if (!n) return T('sc_none_counted');
+    rows.forEach(function (r) { var s = says(r); if (s > 0) up++; else if (s < 0) down++; });
     var odd = n - up - down;
-    var tail = up === n ? [T(k + '_allup')] : down === n ? [T(k + '_alldown')] :
-      [up ? T(k + '_up', {n: up}) : '', down ? T(k + '_down', {n: down}) : '', odd ? T(k + '_unclear', {n: odd}) : ''];
-    return [T(k + '_sum', {n: n})].concat(tail.filter(Boolean)).join(lang === 'zh' ? '' : ' ');
+    var tail = up === n ? [T1(k + '_allup', n)] : down === n ? [T1(k + '_alldown', n)] : odd === n ? [T1(k + '_unclear', n, {n: n})] :
+      [up ? T1(k + '_up', up, {n: up}) : '', down ? T1(k + '_down', down, {n: down}) : '', odd ? T(k + '_unclear', {n: odd}) : ''];
+    return [T1(k + '_sum', n, {n: n})].concat(tail.filter(Boolean)).join(lang === 'zh' ? '' : ' ');
+  }
+  function grades(rows) {                            /* how many links carry each grade */
+    var n = GRADE.map(function () { return 0; }), fig = el('figure', 'sc-bars sc-grades'), max;
+    rows.forEach(function (r) { n[r.g]++; });
+    max = Math.max.apply(null, n);
+    fig.appendChild(el('figcaption', 'sc-cap', T('sc_grade_chart')));
+    n.forEach(function (x, g) {
+      var row = el('div', 'sc-bar' + (x ? '' : ' is-none')), track = el('span', 'sc-bar-t'), seg = el('span', 'sc-bar-s ' + GRADE[g]);
+      seg.style.width = (100 * x / max) + '%';
+      track.setAttribute('aria-hidden', 'true');
+      add(row, el('span', 'sc-bar-l', T('lbl_' + GRADE[g])), add(track, seg), el('span', 'sc-bar-n', String(x)));
+      fig.appendChild(row);
+    });
+    return fig;
+  }
+  function chronic(art, k, hd, t, id, rows, related) {   /* k: sc_r for a risk factor, sc_d for a disease */
+    add(art, intro([hd, el('p', 'sc-sum', updown(k, rows))], rows.length ? grades(rows) : null), net(t, id));
+    if (rows.length) add(art, add(section(T('sc_fp_h')), forest(rows)));
+    if (related.length) add(art, add(section(T('sc_rel'), T('sc_rel_note' + k.slice(2))), forest(related, !!rows.length)));
   }
   function cardR(id) {
-    var r = D.R[id], rows = chronicRows(0, 'D')(id), art = el('article', 'sc-card');
-    var up = rows.filter(function (x) { return x.harm; }).length;
-    add(art, head(T('sc_kind_r'), [{t: r[1]}], r[0]),
-        el('p', 'sc-sum', updown('sc_r', rows)));
-    if (rows.length) art.appendChild(forest(rows));
-    var iarc = crossOfR(id);
+    var r = D.R[id], rows = chronicRows(0, 'D'), art = el('article', 'sc-card'), iarc = crossOfR(id);
+    chronic(art, 'sc_r', head(T('sc_kind_r'), [{t: r[1]}], r[0]), 'r', id, rows(id), rows(id, 1));
     if (iarc.length) add(art, add(section(T('sc_r_iarc'), T('sc_r_iarc_note')), chips(iarc.sort(orderE).map(function (e) { return eChip(e); }))));
     art.appendChild(actions([[tool('chronic', 'r', id), T('sc_open_chronic')]]));
     return art;
   }
   function cardD(id) {
-    var d = D.D[id], rows = chronicRows(1, 'R')(id), art = el('article', 'sc-card');
-    var up = rows.filter(function (x) { return x.harm; }).length;
-    add(art, head(T('sc_kind_d'), [{t: d[1]}], d[0]),
-        el('p', 'sc-sum', updown('sc_d', rows)));
-    if (rows.length) art.appendChild(forest(rows));
+    var d = D.D[id], rows = chronicRows(1, 'R'), art = el('article', 'sc-card');
+    chronic(art, 'sc_d', head(T('sc_kind_d'), [{t: d[1]}], d[0]), 'd', id, rows(id), rows(id, 1));
     art.appendChild(actions([[tool('chronic', 'd', id), T('sc_open_chronic')]]));
     return art;
   }
@@ -338,17 +383,17 @@
     for (var i = 0; i < IDX.length; i++) {
       var it = IDX[i].it;
       if (it[0] !== t) continue;
-      if (t === 'v' ? it[2] === id : t === 'j' ? it[1].replace(/^.*\/work\/|\.html$/g, '') === id || it[1] === id : it[1] === id) return it;
+      if (t === 'v' ? it[2] === id : t === 'j' ? jid(it[1]) === jid(id) : it[1] === id) return it;
     }
     return null;
   }
   function render(it) {
     var node = render1(it), acts = node && node.querySelector('.sc-acts');
-    if (acts) node.insertBefore(el('p', 'sc-disc', T('sc_card_note')), acts);
+    if (acts) node.insertBefore(el('p', 'sc-disc', T(it[0] === 'r' || it[0] === 'd' ? 'sc_card_note_ch' : 'sc_card_note')), acts);
     return node;
   }
   function render1(it) {
-    var t = it[0], id = t === 'j' ? it[1].replace(/^.*\/work\/|\.html$/g, '') : it[1];
+    var t = it[0], id = t === 'j' ? jid(it[1]) : it[1];
     if (t === 'c' && D.C[id]) return cardC(id);
     if (t === 'e' && D.E[id]) return cardE(id);
     if (t === 'j' && D.J[id]) return cardJ(id);
@@ -357,9 +402,11 @@
     if (t === 'v') return cardV(it);
     return null;
   }
+  /* a job by its id in every language: /fr/work/welder.html -> welder */
+  function jid(s) { return s.replace(/^.*\/work\/|\.html$/g, ''); }
   function others(res, skip) {
     var box = el('section', 'sc-others'), n = 0, labels = ['search_group_cancer', 'search_group_work', 'search_group_chronic', 'search_group_site'];
-    box.appendChild(el('h3', 'sc-h3', T('sc_others')));
+    box.appendChild(el('h3', 'sc-h3', T(skip ? 'sc_others' : 'sc_matches')));
     res.forEach(function (g) {
       var rows = g.r.filter(function (r) { return r.o.it !== skip; });
       if (!rows.length) return;
@@ -378,72 +425,62 @@
     return n ? box : null;
   }
 
-  /* which match gets the card: the exact name or alias, then a whole word of a name, then of an alias,
-     then a name that starts with the words, then the score; a tie goes by TYPE */
-  var TYPE = 'cjedrv';
-  /* words that name every cancer at once: the page lists the matches and offers examples */
-  var BARE = /^(cancer|cancers|tumou?rs?|carcinogens?|癌|癌症|肿瘤|致癌物|cancer|cancers|cancer du|cáncer|cánceres|tumores?|рак|опухоль|канцерогены?)$/;
-  function whole(s, q) { return (' ' + s.replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ').indexOf(' ' + q + ' ') >= 0; }
-  function choice(r, q) {
-    var o = r.o;
-    if (o.t === 'v') return Math.min(choice1(r, q), 90);
-    return choice1(r, q);
-  }
-  function choice1(r, q) {
-    var o = r.o, inName = o.N.some(function (n) { return whole(n[1], q); });
-    /* exact: a name before an alias, then the words standing whole in the name; a last tie goes to the job
-       on a name, to the agent on an alias (乙肝 names the virus; firefighter names the job) */
-    if (r.x) return (r.m === 60 ? 450 : 400) + (inName ? 30 : 0) + (r.m === 60 ? o.t === 'j' : o.t === 'e');
-    if (inName) return 300;
-    if (o.a.some(function (a) { return whole(a, q); })) return 250;
-    return r.m >= 40 ? 100 + r.m : r.s;
-  }
-
   function run() {
-    var p = new URLSearchParams(location.search), q = (p.get('q') || '').trim(), k = p.get('k') || '', it = null, res;
+    var p = new URLSearchParams(location.search), q = (p.get('q') || '').trim(), k = p.get('k') || '', it = null, keyed, res;
     var inp = document.querySelector('[data-search] input[name=q]');
     if (inp && q) inp.value = q;
     out.textContent = '';
-    if (!q && !k) { msg.textContent = T('sc_empty'); return; }
+    msg.textContent = '';
+    document.title = title0;
     var c = k.indexOf(':');
     if (c > 0) it = find(k.slice(0, c), k.slice(c + 1));
+    if (!q && !it) { hero.classList.remove('has-card'); msg.textContent = T('sc_empty'); return; }
+    keyed = !!it;
+    if (it && !q) { q = it[2]; if (inp) inp.value = q; }       /* a link that names only the entry (the language switch) */
     res = q ? ES.search(IDX, q, 28) : null;
-    if (!it && res) {                                  /* the best match that has a card (a site page only links):
-                                                          a match on a name beats one on an alias, then the score */
-      var best = null, bv = -1, nq = ES.norm(res.via || q).replace(/\s+/g, ' ').trim();
-      res.forEach(function (g) {
-        g.r.forEach(function (r) {
-          if (r.o.t === 's') return;
-          var v = choice(r, nq);
-          if (v > bv || (v === bv && TYPE.indexOf(r.o.t) < TYPE.indexOf(best.o.t))) { bv = v; best = r; }
-        });
-      });
-      if (best && best.o.t === 'r') {               /* the IARC agent whose card links to this risk factor */
-        res.forEach(function (g) { g.r.forEach(function (r) {
-          if (r.o.t === 'e' && D.E[r.o.it[1]] && D.E[r.o.it[1]][8].indexOf(best.o.it[1]) >= 0 && best.o.t === 'r') best = r;
-        }); });
-      }
-      if (best && !BARE.test(nq)) it = best.o.it;
-    }
+    if (!it && res && res.best) it = res.best.o.it;      /* the ranking of the box decides: the first row is the card */
     var node = it && render(it);
+    hero.classList.toggle('has-card', !!node);
     if (node) {
-      if (res && res.via && !k) out.appendChild(el('p', 'sc-note sc-via', T('sc_fuzzy', {q: q, r: res.via})));
+      if (res && res.via && !keyed) out.appendChild(el('p', 'sc-note sc-via', T('sc_fuzzy', {q: q, r: res.via})));
       out.appendChild(node);
       document.title = it[2] + ' \u00b7 ' + T('sc_title_tail');
     } else {
-      msg.textContent = res && res.length ? '' : T('sc_none', {q: q}) + ' ' + T('sc_none_note');
-      var sg = el('div', 'sc-suggest');
-      sg.appendChild(el('p', 'sc-sub', T('sc_suggest')));
-      sg.appendChild(chips([4, 1, 3, 2].map(function (i) {
-        var w = T('search_ex' + i);
-        return {t: w, href: card + '?q=' + ES.enc(w)};
-      })));
-      out.appendChild(sg);
+      it = null;
+      if (!res || !res.length) {
+        msg.textContent = T('sc_none', {q: q}) + ' ' + T('sc_none_note');
+        var sg = el('div', 'sc-suggest');
+        sg.appendChild(el('p', 'sc-sub', T('sc_suggest')));
+        sg.appendChild(chips([4, 1, 3, 2].map(function (i) {
+          var w = T('search_ex' + i);
+          return {t: w, href: card + '?q=' + ES.enc(w)};
+        })));
+        out.appendChild(sg);
+      }
     }
     var o = res && others(res, it);
     if (o) out.appendChild(o);
-    if (node && k) { var h = document.getElementById('sc-title'); if (h) h.focus({preventScroll: true}); }
+    /* the other languages open on the same entry, or on the same words */
+    Array.prototype.forEach.call(document.querySelectorAll('.langs a'), function (a) {
+      a.href = a.getAttribute('href').replace(/[?#].*$/, '') + (node ? '?k=' + it[0] + ':' + ES.enc(it[0] === 'v' ? it[2] : jid(it[1])) : '?q=' + ES.enc(q));
+    });
+    if (node && keyed) { var h = document.getElementById('sc-title'); if (h) h.focus({preventScroll: true}); }
   }
+
+  /* links to another card are drawn in place: no page load, and Back returns to the card before. A click with a
+     modifier key keeps its usual meaning (a new tab) */
+  var title0 = document.title, hero = document.querySelector('.sc-hero');
+  if (location.search) hero.classList.add('has-card');      /* before the data are in, so that the page does not jump */
+  root.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a || !D || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if (a.origin !== location.origin || a.pathname.replace(/\.html$/, '') !== location.pathname.replace(/\.html$/, '') || !a.search) return;
+    ev.preventDefault();
+    history.pushState(null, '', a.href);
+    run();
+    root.scrollIntoView({block: 'start'});
+  });
+  window.addEventListener('popstate', function () { if (D) run(); });
 
   msg.textContent = T('sc_loading');
   Promise.all([

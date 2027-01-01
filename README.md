@@ -116,6 +116,34 @@ hand-written files carry the menu and must be kept in step: `404.html`,
 `code-against-cancer/index.html` (`SITE_NAV`), `timeline/index.html` (its
 `nav` arrays) and `knowledge-gap-explorer/chrome.js`.
 
+## The site search
+
+The box (home page, `404.html`, `search.html`) and the cards of `search.html` run on
+two scripts and two files per language:
+
+- `assets/search.js`: the box, the matching and the ranking. The best match is the
+  first row of the list and the card that Enter opens; both come from `find()`.
+- `assets/search-card.js`: draws the cards, and opens a card in place when a link leads
+  to another one (no page load; Back works).
+- `assets/search-net.js`: the network under a cancer, agent, risk factor or disease
+  card. It reads the same data as the card, so it needs no build step of its own.
+- `assets/search/<lang>.json` (names and words) and `cards-<lang>.json` (evidence),
+  written by `python3 scripts/build_search_index.py`. Run it locally and commit the
+  output; the Rebuild Action does not run it. `--check` says whether the files on disk
+  are current.
+
+A word people type that finds nothing, or the wrong card, is added to `EN_EXTRA` or
+`LOCAL` in that script (`=` marks a full name of the thing, which goes before a
+plain alias). After a change to the words or to `assets/search.js`, run
+`node scripts/check_search.mjs`: it holds the searches that once went wrong, and
+checks that every entry answers to its own name. Then run
+`node scripts/gap-explorer/build_data.mjs`, which copies these words into the
+Knowledge Gap Explorer.
+
+The chronic tool keeps "related outcomes" out of its counts. The cards list them in
+a section of their own, and the build stops when a card's count differs from the
+tool's.
+
 ## The Beta page
 
 `beta.html` (`templates/beta.html`, five languages) lists the tools that work but

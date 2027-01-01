@@ -67,7 +67,7 @@
     <h1>{{sc_h1}}</h1>
     <p class="lede">{{sc_lede}}</p>
     <div class="search" data-search data-lang="{{LANG}}" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="{{URL_SEARCH}}"
-         data-loading="{{search_loading}}" data-none="{{search_none}}"
+         data-loading="{{search_loading}}" data-none="{{search_none}}" data-fuzzy="{{sc_fuzzy}}"
          data-group-cancer="{{search_group_cancer}}" data-group-work="{{search_group_work}}" data-group-chronic="{{search_group_chronic}}" data-group-site="{{search_group_site}}"
          data-lbl-1="{{search_lbl_group_1}}" data-lbl-2a="{{search_lbl_group_2A}}" data-lbl-2b="{{search_lbl_group_2B}}" data-lbl-3="{{search_lbl_group_3}}"
          data-lbl-eval="{{search_lbl_eval}}" data-lbl-links="{{search_lbl_links}}" data-lbl-agents="{{search_lbl_agents}}">
@@ -84,7 +84,7 @@
   </div>
 </section>
 
-<section class="sc-wrap" aria-labelledby="sc-title">
+<section class="sc-wrap" aria-label="{{search_label}}">
   <div class="wrap" data-sc data-lang="{{LANG}}" data-tools="https://tools.epidetective.com" data-index="/assets/search/" data-card="{{URL_SEARCH}}">
     <p class="sc-msg" role="status" aria-live="polite"></p>
     <div class="sc-out"></div>
@@ -125,6 +125,7 @@
 
 <script type="application/json" id="sc-strings">{{SC_STRINGS}}</script>
 <script src="{{PREFIX}}assets/search.js" defer></script>
+<script src="{{PREFIX}}assets/search-net.js" defer></script>
 <script src="{{PREFIX}}assets/search-card.js" defer></script>
 </body>
 </html>
