@@ -47,6 +47,10 @@ def git_commit(path):
         return None
 
 
+def e_vol(data, aid):
+    return next((e.get("iarc_vol") for e in data["exposures"] if e["id"] == aid), None) or "?"
+
+
 def pick(d, keys):
     return {k: d[k] for k in keys if d.get(k) not in (None, "", [])}
 
@@ -69,7 +73,10 @@ def main():
 
     links = {}
     for l in data["links"]:
-        links.setdefault(l["exposure"], []).append({"cancer": l["cancer"], "evidence": l["evidence"]})
+        row = {"cancer": l["cancer"], "evidence": l["evidence"]}
+        if l.get("unverified"):          # in IARC's table by cancer site, but not named in the evaluation text of this volume
+            row["table_only"] = l.get("unverified_volume") or e_vol(data, l["exposure"])
+        links.setdefault(l["exposure"], []).append(row)
 
     agents = []
     for e in data["exposures"]:

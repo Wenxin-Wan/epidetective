@@ -33,7 +33,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VERSION = "1.8"
+VERSION = "1.9"
 
 # English names as the work pages show them (the explorer's own wording differs in a few places)
 EN_NAME_FIX = {
@@ -535,7 +535,8 @@ def main():
             "category": a.get("category"), "vol": a["iarc_vol"], "year": a["iarc_year"],
             "eval_url": a.get("evaluation_url"),
             "aka": AKA.get(aid),
-            "cancers": [{"id": c["cancer"], "ev": "est" if c["evidence"] == "Sufficient" else "sus"}
+            "cancers": [dict({"id": c["cancer"], "ev": "est" if c["evidence"] == "Sufficient" else "sus"},
+                             **({"table_only": c["table_only"]} if c.get("table_only") else {}))
                         for c in a["cancers"]],
             "context": cx,
             "limits": limits_by_agent.get(aid, {}),

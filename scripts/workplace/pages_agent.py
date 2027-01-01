@@ -113,7 +113,7 @@ def ag_answer(self, a, rows):
 def ag_marks(self, a):
     by = {}
     for ev in ("est", "sus"):
-        cids = [c["id"] for c in a["cancers"] if c["ev"] == ev]
+        cids = P.on_figure(a["id"], [c["id"] for c in a["cancers"] if c["ev"] == ev])
         if "Upper aerodigestive tract (combined)" in cids:
             cids = [c for c in cids if c not in ("Oral cavity", "Pharynx (all combined)", "Lip")]
         for cid in cids:
@@ -150,7 +150,7 @@ def ag_figure(self, a):
     said = set()
     for ev, key in (("est", "lbl_est"), ("sus", "lbl_sus")):
         # a site named as established is not named again as suspected (as in ag_answer)
-        cids = [c["id"] for c in a["cancers"] if c["ev"] == ev and not (ev == "sus" and set(self.site_names([c["id"]])) <= said)]
+        cids = [c["id"] for c in a["cancers"] if c["ev"] == ev and (a["id"], c["id"]) not in P.NOT_ON_FIGURE and not (ev == "sus" and set(self.site_names([c["id"]])) <= said)]
         if cids:
             lists += "<li>%s%s%s</li>" % (self.d[key], self.colon(), self.ag_sites(cids))
         if ev == "est":
@@ -170,6 +170,12 @@ def ag_group_text(self, a, long=False):
     return self.H["group_code"](self.d, a["group"])
 
 
+def ag_table_only(self, a):
+    """The cancers of this agent that only IARC's table by cancer site names."""
+    names = [self.cname(c["id"]) for c in a["cancers"] if c.get("table_only")]
+    return '<p class="c-note">%s</p>' % self.T("ag2_table_only", cancers=self.sep().join(names)) if names else ""
+
+
 def ag_hero(self, a, rows, path):
     T, esc = self.T, self.esc
     fig = self.ag_figure(a)
@@ -178,11 +184,11 @@ def ag_hero(self, a, rows, path):
             '<div class="crumb"><a href="%s">EpiDetective</a> &middot; <a href="%s">%s</a> &middot; <a href="%s">%s</a></div>%s'
             '<div class="j2-grid%s"><div class="j2-say"><p class="ag-eye">%s</p><h1>%s</h1>'
             '<p class="ag-grp"><span class="mk %s"></span><span class="gc">%s</span> &middot; <span class="gc">%s</span></p>%s'
-            '<p class="j2-answer">%s</p><p class="j2-note">%s</p></div>%s</div></div></section>' % (
+            '<p class="j2-answer">%s</p>%s<p class="j2-note">%s</p></div>%s</div></div></section>' % (
                 self.rr + "index.html", self.hub(), T("nav_work"), self.wurl("agents.html"), T("ag2_ix_list"),
                 self.printhead(self.nm(a["name"]), path), "" if fig else " nofig", T("ag2_eyebrow"), self.aname(a),
                 P.GKEY.get(g, "g3"), self.ag_group_text(a, True), esc(self.vol_year(a)), self.draft_box(),
-                self.sentence(self.ag_answer, a, rows), T("v2_note"), fig))
+                self.sentence(self.ag_answer, a, rows), self.ag_table_only(a), T("v2_note"), fig))
 
 
 # ---------- 1. where it is met at work ----------
@@ -340,5 +346,5 @@ def check_all(site, wp, report=None):
 
 
 def attach(Site):
-    for f in (ag_short, ag_fig_title, ag_rows, ag_sites, ag_mid, ag_answer, ag_marks, ag_figure, ag_group_text, ag_hero, ag_chips, ag_row, ag_at_work, ag_what, ag_rules, agent_page_v2, agents_page_v2):
+    for f in (ag_short, ag_fig_title, ag_rows, ag_sites, ag_mid, ag_answer, ag_marks, ag_figure, ag_group_text, ag_table_only, ag_hero, ag_chips, ag_row, ag_at_work, ag_what, ag_rules, agent_page_v2, agents_page_v2):
         setattr(Site, f.__name__, f)

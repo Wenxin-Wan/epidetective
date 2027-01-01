@@ -269,7 +269,7 @@ def job_marks(self, j, own):
         for ev in ("est", "sus"):
             if ev == "sus" and not isjob and not lead(j, m):
                 continue                      # suspected sites that come only through an agent are in the table
-            cids = m["cancers"][ev]
+            cids = on_figure(m["agent"], m["cancers"][ev])
             if "Upper aerodigestive tract (combined)" in cids:      # it already covers mouth and throat
                 cids = [c for c in cids if c not in ("Oral cavity", "Pharynx (all combined)", "Lip")]
             for cid in cids:
@@ -346,9 +346,32 @@ def fold(title, body, n=None, cls=""):
         cls, title, "" if n is None else ' <span class="n">%d</span>' % n, body)
 
 
+# A link that only IARC's table by cancer site has, and that puts no mark on a figure: the chapter itself reports no
+# association with dose (Vol. 100D, p. 126), and the owner decided on 1 January 2027 that it must not show lymphoma as established.
+NOT_ON_FIGURE = {("X- and gamma-radiation", "Adult T-cell leukaemia/lymphoma")}
+
+
+def on_figure(aid, cids):
+    return [c for c in cids if (aid, c) not in NOT_ON_FIGURE]
+
+
+def table_only(self, aid, cid):
+    """Is this link in IARC's table by cancer site but not named in the evaluation text? It then carries a dagger."""
+    return any(c["id"] == cid and c.get("table_only") for c in self.agents[aid]["cancers"])
+
+
+def dag(self, aid, cid):
+    return '<span class="c-dag">\u2020</span>' if self.table_only(aid, cid) else ""
+
+
+def dag_note(self, html):
+    """The line that explains the dagger, where the text above it has one."""
+    return '<span class="c-note">\u2020 %s</span>' % self.T("table_only") if 'class="c-dag"' in html else ""
+
+
 def cancers_cell(self, m):
-    est = [self.cname(c) for c in m["cancers"]["est"]]
-    sus = [self.cname(c) for c in m["cancers"]["sus"]]
+    est = [self.cname(c) + self.dag(m["agent"], c) for c in m["cancers"]["est"]]
+    sus = [self.cname(c) + self.dag(m["agent"], c) for c in m["cancers"]["sus"]]
     if self.lang == "zh":      # a short qualifier such as （所有类型） stays on one line
         est, sus = [re.sub("\uff08[^\uff09]{1,6}\uff09", lambda q: '<span class="nw">%s</span>' % q.group(0), n) for n in est], \
                    [re.sub("\uff08[^\uff09]{1,6}\uff09", lambda q: '<span class="nw">%s</span>' % q.group(0), n) for n in sus]
@@ -357,6 +380,7 @@ def cancers_cell(self, m):
         out.append('<span class="c-est">%s</span>' % self.sep().join(est))
     if sus:
         out.append('<span class="c-sus"><span class="k">%s</span> %s</span>' % (self.T("v2_sus"), self.sep().join(sus)))
+    out.append(self.dag_note("".join(out)))
     return "".join(out) or '<span class="sub">%s</span>' % self.T("no_cancer_site")
 
 
@@ -366,7 +390,7 @@ def agent_row(self, j, m):
     kid = m.get("concerns") == "children"
     sites = set()
     for ev in ("est", "sus") if is_job_row(m) or lead(j, m) else ("est",):
-        sites |= {BF.SITES[c][0] for c in m["cancers"][ev] if BF.SITES.get(c)}
+        sites |= {BF.SITES[c][0] for c in on_figure(m["agent"], m["cancers"][ev]) if BF.SITES.get(c)}
     prods = []
     for p in m["products"]:
         p = esc(self.nm(p))
@@ -718,7 +742,7 @@ def two_blocks(self, j, own):
     by = {}
     for m in own:
         for cid in m["cancers"]["est"]:
-            by.setdefault(cid, []).append(esc(self.row_name(m)))
+            by.setdefault(cid, []).append(esc(self.row_name(m)) + self.dag(m["agent"], cid))
     co = self.colon()
     clin = "".join("<li><b>%s</b>%s%s</li>" % (self.cname(cid), co, self.sep().join(ns)) for cid, ns in by.items())
     sus_rows = [m for m in own if is_job_row(m) or lead(j, m)]
@@ -728,7 +752,7 @@ def two_blocks(self, j, own):
                                                  self.sep().join(esc(self.row_name(m)) for m in sus_rows if m["cancers"]["sus"]), T("v2_limited"))
     past = [esc(self.row_name(m)) for m in own if m["period"] == "mainly_past" and not is_job_row(m)]
     a = ('<article class="j2-block" id="for-clinicians"><h2>%s</h2><p>%s</p>%s%s</article>' % (
-        T("v2_h_clin"), T("clin_latency"), fold(T("v2_clin_sites").rstrip(" \u00a0:\uff1a"), '<ul class="j2-sites">%s</ul>' % clin, clin.count("<li>")) if clin else "",
+        T("v2_h_clin"), T("clin_latency"), fold(T("v2_clin_sites").rstrip(" \u00a0:\uff1a"), '<ul class="j2-sites">%s</ul>%s' % (clin, self.dag_note(clin)), clin.count("<li>")) if clin else "",
         ('<p class="j2-go"><a href="clinician.html">%s &rarr;</a></p>' % T("clin_h1")) if self.live("clinician") else ""))
     b = ('<article class="j2-block" id="after-cancer"><h2>%s</h2><p>%s</p>%s<p>%s</p>%s</article>' % (
         T("v2_h_after"), T("v2_after_1"), ('<p><span class="k">%s</span> %s</p>' % (T("v2_past_agents"), self.sep().join(past))) if past else "",
@@ -886,6 +910,6 @@ def alink(self, a, text):
 
 def attach(Site):
     Site.narrow_job = False
-    for f in (linkout_text, alink, mid, count_text, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, answer_agents, job_marks, hero2, strip, cancers_cell, agent_row, in_work,
+    for f in (linkout_text, alink, mid, count_text, prev_note, short, andlist, site_short, site_label, syn, broad, task_see, site_names, row_name, dot, grp_word, answer, answer_agents, job_marks, hero2, strip, table_only, dag, dag_note, cancers_cell, agent_row, in_work,
               meas_list, by_task, sentences, src_short, unit, decimal, lim_cell, rec_cell, rules_table, jur_switch2, rules, two_blocks, how_to_read, job_page_v2, job_marks_row, hub_page_v2):
         setattr(Site, f.__name__, f)

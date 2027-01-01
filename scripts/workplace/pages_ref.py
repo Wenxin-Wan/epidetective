@@ -92,9 +92,10 @@ def cancers_page2(self):
         agents.sort(key=lambda t: (0 if t[1] == "est" else 1, agent_order(self, t[0])))
         note = ('<p class="sub rf-infnote">%s</p>' % T("rf2_infection_note")) if all(a["category"] == INFECTION for a, _e in agents) else ""
         lis = "".join(
-            '<li class="%s">%s%s<span class="vh">%s </span><span class="gc">%s</span></li>' % (
-                ev, self.dot(a), self.alink(a, esc(self.short(a))), esc(d["lbl_est" if ev == "est" else "lbl_sus"]),
+            '<li class="%s">%s%s%s<span class="vh"> %s </span><span class="gc">%s</span></li>' % (
+                ev, self.dot(a), self.alink(a, esc(self.short(a))), self.dag(a["id"], c["id"]), esc(d["lbl_est" if ev == "est" else "lbl_sus"]),
                 self.H["group_code"](d, a["group"])) for a, ev in agents)
+        note += self.dag_note(lis)
         row = ('<tr class="rf-row" id="c-%s"><th scope="row">%s</th><td data-label="%s"><ul class="rf-ag">%s</ul>%s</td>'
                '<td data-label="%s">%s</td></tr>' % (slug(c["id"]), self.cname(c["id"]), esc(T("rf2_c_th_agents")), lis, note,
                                                       esc(T("rf2_c_th_jobs")), self.jobs_html(jids, LIST_JOBS)))
@@ -158,8 +159,9 @@ def clinician_page2(self):
                 if ev == "est":
                     count[j] = count.get(j, 0) + 1
         jids = sorted(count, key=lambda j: (-count[j], self.jobs[j]["name"]["en"]))
+        names = self.sep().join(self.alink(a, esc(self.short(a))) + self.dag(a["id"], c["id"]) for a in ests)
         rows.append('<tr class="rf-row"><th scope="row">%s</th><td data-label="%s">%s</td><td data-label="%s">%s</td></tr>' % (
-            self.cname(c["id"]), esc(T("th_est_agents")), self.sep().join(self.alink(a, esc(self.short(a))) for a in ests),
+            self.cname(c["id"]), esc(T("th_est_agents")), names + self.dag_note(names),
             esc(T("th_typical_jobs")), self.jobs_html(jids, TOP_JOBS)))
     infm = {}
     for cid_agents in smap.values():
