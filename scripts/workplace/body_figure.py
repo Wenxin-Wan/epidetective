@@ -118,7 +118,7 @@ SITES = {
 }
 F1, F2 = 13.5, 12.0          # font sizes of a label's two lines (viewBox units); the second line is set at 10.6 on wide
                              # screens and at the full 12 on phones (work.css), so its room and fit are reckoned at 12
-RANK = {"job_est": 0, "job_sus": 1, "agent": 2}
+RANK = {"job_est": 0, "agent": 1, "job_sus": 2}     # an established link outranks a suspected one
 
 
 def _wide_width(ch):
@@ -279,7 +279,7 @@ def figure(marks, lang="en", title=""):
         dots.append('<circle class="bf-dot bf-%s" cx="%s" cy="%s" r="%s"/>' % (m["level"], _n(mx), _n(my), _n(r)))
         line = " · ".join(m["names"])
         small = label_size(line, lang)
-        t = '<text class="bf-t1%s" x="%d" y="%s"%s>%s</text>' % (" bf-b" if m["level"] != "agent" else "", LX, _n(top + F1),
+        t = '<text class="bf-t1%s" x="%d" y="%s"%s>%s</text>' % (" bf-b" if m["level"] == "job_est" else "", LX, _n(top + F1),
                                                               (' style="font-size:%spx"' % _n(small)) if small < F1 else "", esc(line))
         if m.get("sub"):
             t += '<text class="bf-t2" x="%d" y="%s">%s</text>' % (LX, _n(top + F1 + 3 + F2), esc(m["sub"]))
