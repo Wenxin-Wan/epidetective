@@ -384,6 +384,7 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .search-opt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px;min-height:44px;
   padding:10px 16px;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none}
 .search-opt:hover,.search-opt.is-active{background:var(--ink);color:var(--paper)}
+.search-via{padding:11px 16px;font-size:.92rem;color:var(--ink-soft);border-bottom:1px solid var(--rule)}
 .search-n{font-weight:600;overflow-wrap:anywhere}
 .search-m{font-family:var(--serif);font-size:.82rem;color:var(--ink-faint)}
 .search-opt:hover .search-m,.search-opt.is-active .search-m{color:inherit}
@@ -391,6 +392,7 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
   border:1px solid var(--rule);color:var(--ink-soft);font-size:.92rem}
 /* stays in the page so screen readers hear the text when it appears */
 .search-msg:empty{height:0;padding:0;border:0;overflow:hidden}
+.search-msg.vh{width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
 /* the three examples are plain links, not chips */
 .search-try{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:10px 0 0}
 .search-try .label{margin-inline-end:2px}
@@ -474,6 +476,15 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .sc-fp-one{position:absolute;top:-6px;bottom:-6px;width:0;border-left:1px solid var(--ink-faint)}
 .sc-fp-ci{position:absolute;top:8px;height:2px}
 .sc-fp-dot{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%}
+/* an arrow at the edge: the interval runs off the scale */
+.sc-fp-off{position:absolute;top:4px;width:0;height:0;border:5px solid transparent}
+.sc-fp-off.is-lo{left:-6px;border-left-width:0;border-right:7px solid var(--fp-off,var(--ink))}
+.sc-fp-off.is-hi{right:-6px;border-right-width:0;border-left:7px solid var(--fp-off,var(--ink))}
+.sc-fp-off.strong{--fp-off:var(--madder)}
+.sc-fp-off.moderate{--fp-off:var(--sage)}
+.sc-fp-off.suggestive{--fp-off:var(--ev-possible)}
+.sc-fp-off.weak{--fp-off:var(--ev-ncl)}
+.sc-fp-off.conflicting{--fp-off:var(--ev-conflict)}
 .sc-fp-v{display:inline-flex;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
 .sc-fp-ci.strong,.sc-fp-dot.strong{background:var(--madder)}
 .sc-fp-ci.moderate,.sc-fp-dot.moderate{background:var(--sage)}
@@ -481,7 +492,7 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .sc-fp-ci.weak,.sc-fp-dot.weak{background:var(--ev-ncl)}
 .sc-fp-ci.conflicting,.sc-fp-dot.conflicting{background:var(--ev-conflict)}
 .sc-src{margin:24px 0 0;font-size:.88rem;color:var(--ink-faint)}
-.sc-acts{margin-top:28px}
+.sc-acts.inst-actions{margin-top:28px}
 .sc-others{max-width:880px;margin-top:36px}
 .sc-olist{list-style:none;margin:6px 0 0;padding:0;columns:2 18rem;column-gap:32px}
 .sc-olist li{break-inside:avoid;padding:5px 0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
@@ -1288,7 +1299,7 @@ html[lang="zh"] .post-meta{letter-spacing:0}
   .foot .wrap{padding-block:12pt 0}
   .foot .mark,.foot .tag,.disc,.disc.affil,.foot-bot{color:#000}
   .disc{border-color:#999}
-  .tbl-wrap{overflow:visible!important;background:none!important}
+  .tbl-wrap{overflow:visible!important}
   .lbl-table tbody th[scope="row"],.work-table tbody th{position:static!important;box-shadow:none!important}
   .see a[href^="http"]::after,.more-list a[href^="http"]::after,.ecac-src a::after,.hwc-links a[href^="http"]::after{
     content:" (" attr(href) ")";font-weight:400;font-size:.85em;overflow-wrap:anywhere}

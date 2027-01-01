@@ -44,7 +44,9 @@ One file per language. Layout:
            diseases of that system, the one with most links first
   group    e, v: IARC group ("1", "2A", "2B", "3"); c: organ group; r: category; d: body
            system; s: the page the entry lives on (reading ideas), else ""
-  extra    e, c, r, d: number of links (counted links for the chronic tool);
+  extra    e, c, r, d: number of links (counted links for the chronic tool); an e entry may carry one more
+           item, the ids of the chronic risk factors that measure the same exposure (CROSS): search.js puts
+           the agent before them;
            v: [volume text, year] already formatted ("Vol. 116", "Suppl. 7");
            s: 1 when the page leads on an exact match of its words (see SITE), else 0
 
@@ -136,10 +138,10 @@ GROUPS = ("1", "2A", "2B", "3")
 
 
 def norm(s):
-    """Same folding as assets/search.js, used to drop duplicate aliases."""
-    s = unicodedata.normalize("NFD", str(s).lower().replace("ё", "е"))
+    """The folding of norm() in assets/search.js, used to drop duplicate aliases (its fold() goes further)."""
+    s = unicodedata.normalize("NFKD", str(s).replace("’", "'").replace("‘", "'").lower().replace("ё", "е"))
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    return s.replace("œ", "oe").replace("æ", "ae").replace("’", "'")
+    return s.replace("œ", "oe").replace("æ", "ae")
 
 
 def words(*lists):
@@ -405,9 +407,21 @@ SYSTEM_WORDS = {
 # English abbreviations the data lacks, by English name prefix (exposures and agents).
 # English words the data lacks, by (type, id or name); added in every language.
 EN_EXTRA = {
-    ("e", "Solar radiation"): A("uv|ultraviolet|sunburn|sun exposure|sunshine"),
+    ("e", "Solar radiation"): A("uv|ultraviolet|uv light|uv rays|sunburn|sun exposure|sunshine"),
     ("e", "UV-emitting tanning devices"): A("uv|sunbed|sunbeds|tanning bed|tanning beds|solarium"),
     ("e", "Estrogen-progestogen oral contraceptives"): A("the pill|birth control|contraceptive pill"),
+    ("e", "Outdoor air pollution, particulate matter"): A("=PM2.5|=particulate matter|pm25"),
+    ("e", "Helicobacter pylori"): A("=H. pylori"),
+    ("e", "Lead compounds, inorganic"): A("=lead"),
+    ("e", "Painter (occupational)"): A("paint"),
+    ("r", "pm25"): A("pm25"),
+    ("r", "high_sodium"): A("salt|sodium"),
+    ("r", "high_bmi"): A("weight|body weight"),
+    ("d", "hypertension"): A("=blood pressure"),
+    ("d", "hearing_loss"): A("=hearing loss"),
+    ("j", "construction-labourer"): A("builder|bricklayer"),
+    ("j", "night-shift-nurse"): A("cabin crew"),
+    ("j", "healthcare-bloodborne"): A("doctor"),
 }
 
 EN_RULES = [
@@ -458,8 +472,8 @@ LOCAL = {
                           "edulcorante|edulcorantes|refresco light|bebida light|sin azúcar|refresco sin azúcar",
                           "подсластитель|подсластители|заменитель сахара|диетическая газировка|без сахара"),
     ("e", "Tobacco smoking"): L("吸烟|抽烟|香烟|烟草|卷烟|雪茄",
-                                "tabac|tabagisme|cigarette|cigarettes|fumer|fumeur|cigare",
-                                "tabaco|tabaquismo|cigarrillo|cigarrillos|fumar|fumador|cigarro",
+                                "=tabac|tabagisme|cigarette|cigarettes|fumer|fumeur|cigare",
+                                "=tabaco|tabaquismo|cigarrillo|cigarrillos|fumar|fumador|cigarro",
                                 "табак|курение|сигареты|сигарета|курить|курильщик|сигара"),
     ("e", "Tobacco smoke, secondhand"): L("二手烟|被动吸烟", "tabagisme passif|fumée de tabac ambiante|fumée secondaire",
                                           "humo de segunda mano|tabaquismo pasivo|fumador pasivo",
@@ -485,7 +499,7 @@ LOCAL = {
     ("e", "Outdoor air pollution"): L("空气污染|雾霾|大气污染|尾气",
                                       "pollution de l’air|pollution atmosphérique|smog|particules fines",
                                       "contaminación del aire|polución|contaminación atmosférica|smog|partículas finas",
-                                      "загрязнение воздуха|смог|выхлопы|мелкие частицы|загрязнённый воздух"),
+                                      "=загрязнение воздуха|смог|выхлопы|мелкие частицы|загрязнённый воздух"),
     ("e", "Outdoor air pollution, particulate matter"): L("空气污染|雾霾|大气污染|细颗粒物",
                                                           "pollution de l’air|pollution atmosphérique|smog|particules fines",
                                                           "contaminación del aire|polución|contaminación atmosférica|smog|partículas finas",
@@ -536,6 +550,24 @@ LOCAL = {
     ("v", "Cyclamates (sodium cyclamate)"): L("=甜蜜素|环己基氨基磺酸钠", "=cyclamate|édulcorant", "=ciclamato|edulcorante", "=цикламат|подсластитель"),
     ("v", "Hair colouring products (personal use of)"): L("=染发剂|染发", "=teinture pour cheveux|coloration capillaire",
                                                          "=tinte para el pelo|tinte de cabello", "=краска для волос|окрашивание волос"),
+    # ---- names people type for a compound or a mixture; one Chinese character needs its own entry (铅 stands inside 无机铅化合物)
+    ("e", "Lead compounds, inorganic"): L("=铅|铅中毒", "=plomb", "=plomo", "=свинец"),
+    ("e", "Arsenic & inorganic arsenic compounds"): L("=砷|砒霜", "", "", ""),
+    ("e", "Cadmium & cadmium compounds"): L("=镉", "", "", ""),
+    ("e", "Radon-222 & decay products"): L("=氡", "", "", ""),
+    ("e", "Aflatoxins"): L("黄曲霉素|黄曲霉|发霉花生|发霉的花生|发霉食物", "", "", ""),
+    # ---- jobs: the words people use for their own job, and its feminine form. Most synonyms come translated
+    #      from the job pages (c.wmem in build_items)
+    ("j", "construction-labourer"): L("建筑工人|泥瓦匠|瓦工|农民工|装修工人|装修工", "=maçon|maçonne|ouvrier du bâtiment",
+                                      "=albañil|albañila|obrero de la construcción", "=каменщик|строитель"),
+    ("j", "driver"): L("司机|货车司机|网约车司机", "chauffeur|chauffeur routier|chauffeuse|conducteur|conductrice|camionneur",
+                       "conductor|conductora|camionero|camionera|chófer", "дальнобойщик|шофёр"),
+    ("j", "night-shift-nurse"): L("", "=infirmière|=infirmier", "=enfermera|=enfermero", ""),
+    ("j", "healthcare-bloodborne"): L("医生", "médecin", "médico|médica", "врач|доктор"),
+    ("j", "hairdresser"): L("", "=coiffeuse|=coiffeur", "=peluquera|=peluquero", ""),
+    ("j", "cook-chef"): L("", "cuisinière", "cocinera", ""),
+    ("j", "farmer-pesticide"): L("", "agricultrice|fermier|fermière|paysan|paysanne", "agricultora|campesino|campesina", ""),
+    ("j", "firefighter"): L("", "pompière", "bombera", ""),
     # ---- chronic diseases
     ("d", "chd"): L("", "infarctus|infarctus du myocarde|crise cardiaque|angine de poitrine|cardiopathie ischémique|maladie du cœur|maladie cardiaque|coronaropathie",
                     "infarto|infarto de miocardio|ataque al corazón|angina de pecho|cardiopatía isquémica|enfermedad del corazón|enfermedad cardíaca|coronariopatía",
@@ -582,7 +614,7 @@ LOCAL = {
     ("d", "erectile_dysfunction"): L("", "impuissance|dysfonction érectile", "impotencia|disfunción eréctil", "импотенция|эректильная дисфункция"),
     ("d", "periodontitis_disease"): L("", "maladie des gencives|parodontite|gencives", "enfermedad de las encías|periodontitis|encías", "болезнь дёсен|пародонтит|дёсны"),
     ("d", "atopic_dermatitis"): L("", "eczéma|dermatite atopique", "eccema|dermatitis atópica", "экзема|атопический дерматит"),
-    ("d", "hearing_loss"): L("", "surdité|perte d’audition|malentendant", "sordera|pérdida de audición", "глухота|потеря слуха|тугоухость"),
+    ("d", "hearing_loss"): L("=听力损失", "=perte auditive|surdité|perte d’audition|malentendant", "=pérdida de audición|sordera", "=потеря слуха|глухота|тугоухость"),
     # ---- chronic risk factors (zh aliases come from the dataset's aliases_zh)
     ("r", "smoking"): L("", "tabac|tabagisme|fumeur|cigarette|cigarettes|fumer", "tabaco|tabaquismo|fumador|cigarrillo|cigarrillos|fumar",
                         "табак|курение|курильщик|сигареты|курить"),
@@ -596,6 +628,10 @@ LOCAL = {
     ("r", "high_bmi"): L("体重指数|超重|肥胖", "imc|surpoids|obésité|poids", "imc|sobrepeso|obesidad|peso", "имт|лишний вес|ожирение|вес"),
     ("r", "red_meat"): L("红肉|牛肉|猪肉|羊肉", "viande rouge|bœuf|porc", "carne roja|ternera|cerdo", "красное мясо|говядина|свинина"),
     ("r", "processed_meat"): L("加工肉|火腿|香肠|培根|腊肉", "charcuterie|jambon|saucisse|bacon", "embutidos|jamón|salchichas|fiambre", "колбаса|ветчина|сосиски|бекон"),
+    ("r", "added_sugar"): L("=糖|白糖", "=sucre", "=azúcar", "=сахар"),
+    ("r", "high_sodium"): L("", "=sel", "=sal", "=соль"),
+    ("r", "pesticides"): L("=农药|杀虫剂", "", "", ""),
+    ("r", "lead"): L("铅", "plomb", "plomo", "свинец"),
     ("r", "coffee"): L("", "café|caféine", "café|cafeína", "кофе|кофеин"),
     ("r", "ssb"): L("含糖饮料|汽水|可乐|饮料|奶茶", "boissons sucrées|soda|sodas|limonade|jus", "bebidas azucaradas|refrescos|gaseosa|soda",
                     "сладкие напитки|газировка|сладкая вода|лимонад"),
@@ -916,7 +952,9 @@ def build_cards(c, lang, problems):
                            [[exposure slug, [established cancer slugs], [suspected cancer slugs], how], ...]]
                            how: o the occupation itself (IARC), s a usual source of exposure, t only in some tasks
       R  risk id       -> [name, category];   D  disease id -> [name, body system]
-      K  [risk id, disease id, grade index (GRADES), 1 raises | 0 lowers the risk, RR, CI low, CI high]
+      K  [risk id, disease id, grade index (GRADES), 1 raises | 0 lowers the risk, RR, CI low, CI high(, 1 when the
+          estimate measures a related outcome: a wider group, a stand-in, the course of the disease. The tool keeps
+          those out of its counts, and so does the card)]
     """
     g = c.graph
     organ, cat_i18n = g["meta"]["organ_i18n"], g["meta"]["category_i18n"]
@@ -972,7 +1010,13 @@ def build_cards(c, lang, problems):
             problems.append("job %r: IARC occupation %r is not an exposure of the graph" % (j["id"], occ))
     R, D = chronic_names(c, lang)
     K = [[l["risk"], l["disease"], GRADES.index(l["grade"]), 1 if l["direction"] == "harmful" else 0,
-          l.get("rr"), l.get("ci_low"), l.get("ci_high")] for l in c.dataset["links"]]
+          l.get("rr"), l.get("ci_low"), l.get("ci_high")] + ([1] if l.get("related_outcome") else [])
+         for l in c.dataset["links"]]
+    for kind, col, rows in (("risk", 0, c.risks), ("disease", 1, c.diseases)):
+        n = Counter(k[col] for k in K if len(k) == 7)
+        for x in rows:
+            if n[x["id"]] != x["n_links"]:
+                problems.append("%s %r: the card counts %d links, the tool %d" % (kind, x["id"], n[x["id"]], x["n_links"]))
     return {"v": 1, "E": E, "C": C, "L": L, "J": J, "R": R, "D": D, "K": K}
 
 
@@ -995,7 +1039,7 @@ def build_items(c, lang, problems):
         aliases = clean_aliases(name, [e["id"]], e.get("aliases"), extra_zh, en_rules(e["name"]),
                                 EN_EXTRA.get(("e", e["id"])), local(("e", e["id"]), lang), alt(e["name"], lang))
         items.append(["e", e["slug"] if c.routes == "path" else e["id"], name, aliases, e["group"],
-                      c.links_e[e["id"]]])
+                      c.links_e[e["id"]]] + ([CROSS[e["id"]]] if e["id"] in CROSS else []))
 
     # ---- cancers
     for k in c.cancers:
@@ -1029,7 +1073,7 @@ def build_items(c, lang, problems):
         name = {"en": r["name"], "zh": r.get("name_zh") or r["name"]}.get(lang) or nm["r"][rid]
         cat = {"en": r["category"], "zh": r.get("category_zh") or r["category"]}.get(lang) or nm["cat"][r["category"]]
         zh = r.get("aliases_zh") if lang == "zh" else []
-        aliases = clean_aliases(name, r.get("aliases"), zh, local(("r", rid), lang), alt(r["name"], lang))
+        aliases = clean_aliases(name, r.get("aliases"), zh, EN_EXTRA.get(("r", rid)), local(("r", rid), lang), alt(r["name"], lang))
         items.append(["r", rid, name, aliases, cat, r["n_links"]])
 
     # ---- chronic diseases
@@ -1047,7 +1091,7 @@ def build_items(c, lang, problems):
             en_list = fb_en
             c.fallback["disease aliases from fallback"] += 1
         zh_list = (words(d.get("aliases_zh")) or fb_zh) if lang == "zh" else []
-        aliases = clean_aliases(name, en_list, zh_list, local(("d", did), lang), alt(d["name"], lang),
+        aliases = clean_aliases(name, en_list, zh_list, EN_EXTRA.get(("d", did)), local(("d", did), lang), alt(d["name"], lang),
                                 group_words(d["system"], system, lang))
         items.append(["d", did, name, aliases, system, d["n_links"]])
 
@@ -1060,7 +1104,10 @@ def build_items(c, lang, problems):
         titles = [x["title"] for x in (j.get("isco") or []) + (j.get("soc") or [])] + list(j.get("esco") or [])
         zh = (syn.get("zh") or []) + [x["title"] for x in (j.get("cn_occ") or [])] + \
             ((j.get("product_terms") or {}).get("zh") or []) if lang == "zh" else []
-        aliases = clean_aliases(name, syn.get("en"), titles, zh, alt(j["name"]["en"], lang))
+        # the pages' own fr, es and ru words for the job, from the translation memory; LOCAL adds everyday ones
+        tr = [c.wmem[lang][x] for x in syn.get("en") or [] if x in c.wmem[lang]] if lang in c.wmem else []
+        aliases = clean_aliases(name, syn.get("en"), titles, zh, tr, EN_EXTRA.get(("j", j["id"])),
+                                local(("j", j["id"]), lang), alt(j["name"]["en"], lang))
         items.append(["j", job_url(lang, j["id"]), name, aliases, sector_name(c, j["sector"], lang),
                       len(job_agents(j))])
 
@@ -1085,7 +1132,7 @@ def check_items(c, items_by_lang, problems):
     """Structural checks that must hold in every language."""
     known = {("e", e["id"]) for e in c.exposures} | {("c", k["id"]) for k in c.cancers} \
         | {("v", x["name"]) for x in c.evaluated} | {("r", r["id"]) for r in c.risks} \
-        | {("d", d["id"]) for d in c.diseases} | {("s", s[0]) for s in SITE}
+        | {("d", d["id"]) for d in c.diseases} | {("s", s[0]) for s in SITE} | {("j", j["id"]) for j in c.wp["jobs"]}
     for table, label in ((LOCAL, "LOCAL"), (EN_EXTRA, "EN_EXTRA")):
         for key in table:
             if key not in known:
