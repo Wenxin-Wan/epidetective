@@ -410,10 +410,15 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
    Established links in madder, suspected in amber, the chronic grades in their swatch colours. ---------- */
 .sc-hero .lede{margin-top:18px;max-width:62ch}
 .sc-hero .search{margin-top:28px}
+/* with a card on the page the header steps back: the card starts in the first screen */
+.tool-hero.sc-hero.has-card .lede{display:none}
+.tool-hero.plain.sc-hero.has-card .wrap{padding-block:clamp(20px,2.4vw,32px)}
+html .tool-hero.plain.sc-hero.has-card h1{font-size:var(--f-h3);margin-top:6px}
+.tool-hero.sc-hero.has-card .search{margin-top:14px}
 .sc-wrap .wrap{padding-block:clamp(28px,4vw,48px) clamp(48px,6vw,80px)}
 .sc-msg{margin:0 0 16px;color:var(--ink-soft)}
 .sc-msg:empty{display:none}
-.sc-card{max-width:880px;padding:clamp(20px,3vw,36px);background:var(--paper-hi);border:1px solid var(--rule)}
+.sc-card{max-width:1280px;padding:clamp(20px,3vw,36px);background:var(--paper-hi);border:1px solid var(--rule)}
 .sc-kind{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 10px;color:var(--ink-faint)}
 .sc-kind-m{display:inline-flex;align-items:center;text-transform:none;letter-spacing:0;font-weight:500;font-size:.85rem}
 .sc-h{margin:0;font-size:var(--f-h2);line-height:1.15;font-variation-settings:var(--display);letter-spacing:var(--display-track);overflow-wrap:anywhere}
@@ -437,6 +442,105 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
   text-underline-offset:3px;font-size:.95rem}
 .sc-more[open]{display:flex}
 .sc-more[open] summary{flex-basis:100%}
+/* the opening of a card: words left, one chart right; under the network the lists stand two abreast */
+.sc-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px clamp(28px,4vw,64px);align-items:start}
+.sc-intro.is-plain{grid-template-columns:minmax(0,1fr)}
+.sc-intro>.sc-bars,.sc-intro>.sc-sec{margin-top:0}
+.sc-intro>.sc-sec{padding-top:0;border-top:0}
+.sc-intro>.sc-sec .sc-note{margin-top:12px}
+.sc-intro .sc-bar{grid-template-columns:minmax(7rem,11rem) 1fr 2rem}
+.sc-intro .sc-st{grid-template-columns:minmax(8rem,13rem) auto 1fr}
+.sc-grades .sc-bar{min-height:26px}
+.sc-grades .is-none{color:var(--ink-faint)}
+.sc-bar-s.strong{background:var(--madder)}
+.sc-bar-s.moderate{background:var(--sage)}
+.sc-bar-s.suggestive{background:var(--ev-possible)}
+.sc-bar-s.weak{background:var(--ev-ncl)}
+.sc-bar-s.conflicting{background:var(--ev-conflict)}
+.sc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:0 clamp(28px,4vw,64px)}
+
+/* the network (assets/search-net.js): causes in brown, outcomes in water, the line carries the evidence */
+.sc-net{--l:var(--ink-faint);margin:32px calc(-1 * clamp(20px,3vw,36px)) 0;padding:24px clamp(20px,3vw,36px) 20px;background:var(--paper);
+        border-block:1px solid var(--rule)}
+.sc-net+.sc-sec,.sc-net+.sc-cols>.sc-sec{border-top:0;margin-top:12px}
+.sc-net-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,17.5rem);grid-template-areas:"path path" "stage panel" "foot foot";
+        gap:0 28px;margin-top:10px;scroll-margin-top:12px}
+.sc-net-trail{grid-area:path}
+.sc-net-trail ol{display:flex;flex-wrap:wrap;gap:2px 0;margin:6px 0 0;padding:0;list-style:none;font-size:.95rem}
+.sc-net-trail li{display:flex;align-items:center}
+.sc-net-trail li+li::before{content:"\203A";margin:0 10px;color:var(--ink-faint)}
+.sc-net-trail button{min-height:32px;padding:2px 0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;
+        text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:5px;text-align:start}
+.sc-net-trail button:hover{text-decoration-color:var(--ink)}
+.sc-net-trail [aria-current]{font-weight:600}
+.sc-net-stage{grid-area:stage;min-width:0;min-height:260px}
+.sc-net-stage svg{display:block;max-width:100%;overflow:hidden;font-family:inherit}
+.sc-net-rings path{fill:none;stroke:var(--brown);stroke-width:.8;opacity:.26}
+.sc-net-heads text{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-faint)}
+.est,.strong{--l:var(--madder)}
+.sus,.moderate{--l:var(--sage)}
+.suggestive{--l:var(--ev-possible)}
+.weak{--l:var(--ev-ncl)}
+.conflicting{--l:var(--ev-conflict)}
+.same{--l:var(--ink-faint)}
+.sc-ed{fill:none;stroke:var(--l);stroke-width:1.3;opacity:.62;transition:opacity .2s}
+.sc-ed.strong{stroke-width:2}
+.sc-ed.sus,.sc-ed.weak,.sc-ed.conflicting{stroke-dasharray:5 4}
+.sc-ed.same{stroke-dasharray:1 4;stroke-linecap:round}
+.sc-ed.is-prev{stroke-width:2.6;opacity:1}
+.sc-nd circle{stroke:var(--paper);stroke-width:1.5}
+.sc-nd.is-e circle,.sc-nd.is-r circle{fill:var(--brown-ink)}
+.sc-nd.is-c circle,.sc-nd.is-d circle{fill:var(--water-deep)}
+.sc-nd text{font-size:14px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.sc-nd.is-mid text{font-size:16px;font-weight:600;stroke-width:5px}
+.sc-nd.is-prev text{font-weight:600}
+.sc-nd-dir{fill:var(--ink-faint)}
+.sc-nd-hit{fill:transparent}
+.sc-nd[role=button]{cursor:pointer;transition:opacity .2s}
+.sc-nd.is-gone{pointer-events:none}
+.sc-nd:focus{outline:0}
+.sc-nd:focus-visible .sc-nd-hit{stroke:var(--water-ink);stroke-width:2}
+.has-hot .sc-ed{opacity:.14}
+.has-hot .sc-nd:not(.is-hot):not(.is-mid){opacity:.5}
+.has-hot .sc-ed.is-hot{opacity:1;stroke-width:3}
+.sc-nd.is-hot text{text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:4px}
+.sc-net-panel{grid-area:panel;align-self:start;position:sticky;top:16px;margin-top:10px;padding:18px 20px 20px;background:var(--paper-hi);border:1px solid var(--rule)}
+.sc-net-name{margin:0;font-size:var(--f-h3);line-height:1.25;overflow-wrap:anywhere}
+.sc-net-name:focus{outline:0}
+.sc-net-how{margin:12px 0 0;padding-inline-start:1.1em;font-size:.92rem;line-height:1.45;color:var(--ink-soft)}
+.sc-net-how li+li{margin-top:8px}
+.sc-net-link{margin-top:14px;padding-top:12px;border-top:2px solid var(--l)}
+.sc-net-with{margin:0;font-size:.88rem;color:var(--ink-faint)}
+.sc-net-str{display:flex;align-items:center;margin:4px 0 0;font-weight:600}
+.sc-net-rr{margin:4px 0 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+.sc-net-says,.sc-net-desc,.sc-net-sum{margin:8px 0 0;font-size:.92rem;line-height:1.45;color:var(--ink-soft)}
+.sc-net-desc,.sc-net-sum{margin-top:12px}
+.sc-net-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}   /* the card has all of it; here the panel keeps its height */
+.sc-net-sum b{display:block;color:var(--ink)}
+.sc-net-open{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;color:var(--ink);font-weight:600;
+        text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:5px}
+.sc-net-open:hover{text-decoration-color:var(--ink)}
+.swl{display:inline-block;flex:none;width:22px;height:0;margin-inline-end:9px;border-top:3px solid var(--l)}
+.swl.sus,.swl.weak,.swl.conflicting{border-top-style:dashed}
+.swl.same{border-top-style:dotted}
+.sc-net-foot{grid-area:foot;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:12px;font-size:.9rem;color:var(--ink-soft)}
+.sc-net-key{display:flex;flex-wrap:wrap;gap:8px}
+.sc-net-k{display:inline-flex;align-items:center;gap:0;min-height:36px;padding:4px 12px;border:1px solid var(--rule);background:var(--paper-hi);color:var(--ink);font:inherit;cursor:pointer}
+.sc-net-k:hover{border-color:var(--ink)}
+.sc-net-k .sc-chip-m{margin-inline-start:7px}
+.sc-net-k.is-off{background:none;color:var(--ink-faint);text-decoration:line-through}
+.sc-net-k.is-off .swl{opacity:.35}
+.sc-net-dirs,.sc-net-part{margin:0}
+.sc-net-all{min-height:36px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;
+        text-decoration:underline;text-decoration-color:var(--brown);text-underline-offset:5px}
+@media (max-width:1000px){
+  .sc-net-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"path" "panel" "stage" "foot"}
+  .sc-net-panel{position:static}
+  .sc-net-stage{margin-top:12px}
+}
+@media (max-width:860px){.sc-intro{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.sc-ed,.sc-nd[role=button]{transition:none}}
+
 /* bars: established + suspected per row */
 .sc-bars{margin:24px 0 0}
 .sc-cap{font-size:.88rem;color:var(--ink-faint);margin-bottom:10px}
@@ -493,24 +597,24 @@ html[lang="ru"] .title-block h1{font-size:clamp(2.1rem,3.5vw,3rem)}
 .sc-fp-ci.conflicting,.sc-fp-dot.conflicting{background:var(--ev-conflict)}
 .sc-src{margin:24px 0 0;font-size:.88rem;color:var(--ink-faint)}
 .sc-acts.inst-actions{margin-top:28px}
-.sc-others{max-width:880px;margin-top:36px}
+.sc-others{max-width:1280px;margin-top:36px}
 .sc-olist{list-style:none;margin:6px 0 0;padding:0;columns:2 18rem;column-gap:32px}
 .sc-olist li{break-inside:avoid;padding:5px 0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
-.sc-foot{margin:36px 0 0;max-width:880px;font-size:.88rem;color:var(--ink-faint)}
+.sc-foot{margin:36px 0 0;max-width:72ch;font-size:.88rem;color:var(--ink-faint)}
 .sc-disc{margin:24px 0 0;padding:10px 14px;border-inline-start:3px solid var(--brown);background:var(--paper);font-size:.88rem;color:var(--ink-soft);max-width:72ch}
 .sc-tag{margin-inline-start:10px;font-style:italic}
 .sc-via{margin:0 0 12px}
 .sc-suggest{max-width:880px}
 @media (max-width:640px){
-  .sc-bar{grid-template-columns:1fr 2.5rem;gap:4px 10px}
+  .sc-bar,.sc-intro .sc-bar{grid-template-columns:1fr 2.5rem;gap:4px 10px}
   .sc-bar-l{grid-column:1 / -1}
-  .sc-st{grid-template-columns:1fr auto;gap:4px 12px}
+  .sc-st,.sc-intro .sc-st{grid-template-columns:1fr auto;gap:4px 12px}
   .sc-st-l{grid-column:1 / -1}
   .sc-fp{grid-template-columns:1fr;gap:2px;padding:6px 0}
   .sc-fp-axis .sc-fp-l,.sc-fp-axis .sc-fp-v{display:none}
 }
 @media (forced-colors:active){
-  .sc-bar-s,.sc-key-s,.sc-st-m i.on,.sc-fp-dot,.sc-fp-ci{forced-color-adjust:none}
+  .sc-bar-s,.sc-key-s,.sc-st-m i.on,.sc-fp-dot,.sc-fp-ci,.swl,.sc-net-stage svg{forced-color-adjust:none}
 }
 
 /* ---------- buttons: one filled style; the secondary action is a link ---------- */

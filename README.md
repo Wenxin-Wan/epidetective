@@ -123,7 +123,10 @@ two scripts and two files per language:
 
 - `assets/search.js`: the box, the matching and the ranking. The best match is the
   first row of the list and the card that Enter opens; both come from `find()`.
-- `assets/search-card.js`: draws the cards.
+- `assets/search-card.js`: draws the cards, and opens a card in place when a link leads
+  to another one (no page load; Back works).
+- `assets/search-net.js`: the network under a cancer, agent, risk factor or disease
+  card. It reads the same data as the card, so it needs no build step of its own.
 - `assets/search/<lang>.json` (names and words) and `cards-<lang>.json` (evidence),
   written by `python3 scripts/build_search_index.py`. Run it locally and commit the
   output; the Rebuild Action does not run it. `--check` says whether the files on disk
