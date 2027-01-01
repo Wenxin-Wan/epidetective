@@ -27,6 +27,8 @@ const CASES = {
     // questions
     "does coffee cause cancer?": "r:coffee~", "is aspartame safe?": "e:aspartame~", "can alcohol cause breast cancer": "e:alcoholic-drinks~",
     "breast cancer risk factors": "c:breast-cancer~", "what causes lung cancer": "c:lung-cancer~",
+    // the other word of a phrase decides: a vaccine against HPV is no flu vaccine, a kidney stone is no kidney cancer
+    "hpv vaccine": "e:hpv-type-16~", "flu vaccine": "r:flu_vaccination", "kidney stones": "list~", "breast lump": "list~", "my son has leukaemia": "c:leukaemia~",
     // typing errors
     "asbestoes": "e:asbestos~", "smokng": "e:tobacco-smoking~", "diabetis": "d:t2d~", "luekemia": "c:leukaemia~",
     // too broad, or only a part of another name: no card
