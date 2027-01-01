@@ -115,6 +115,7 @@
       fill(el, null, [
         h("div", { class: "controls" }, h("label", {}, "Category ", sel), h("label", {}, "Minimum support ", range, minOut),
           checkbox(ui, "ghosts", "predicted by neighbours", draw), checkbox(ui, "chains", "joined by chains", draw), countEl),
+        h("p", { class: "swipe", text: "Swipe the map sideways to see every condition." }),
         host,
         h("div", { class: "g-legend" },
           h("span", {}, h("i", { style: "background:var(--ink)" }), "Link held (darker = stronger grade)"),

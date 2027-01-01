@@ -19,7 +19,7 @@
   var CJK = /[\u2e80-\u9fff\uf900-\ufaff]/, CYR = /[\u0400-\u04ff]/;
   /* words that carry no meaning, and words of a question that name nothing ("does my phone cause cancer"): never searched alone */
   var STOP = 'and for are can does what how why with from that this les la le des du de un une pour que qui los las el una por con del al y se si en et au il est es sur dans avec sans и в на не ли от о с у к по за из';
-  var GENERIC = 'cancer cause causing caused risk factor do did my me could is it its be an a as so if we he she no am pm up give you your link linked bad safe dangerous harmful carcinogen carcinogenic of to in on at or by get getting about food eat eating eaten drink drinking will mum mom mother father dad had have has family people thing stuff use using much many every day daily too chemical worker factory disease drug pregnancy pregnant birth baby home after before men women child children ce ou ne me te va causa causar causan riesgo risque grossesse enceinte embarazo беременность donne provoque provoca produce cancérogène cancerígeno рак рака вызывает опасно вредно можно риск';
+  var GENERIC = 'cancer cause causing caused risk factor do did my me could is it its be an a as so if we he she no am pm up give you your link linked bad safe dangerous harmful carcinogen carcinogenic of to in on at or by get getting about food eat eating eaten drink drinking will mum mom mother father dad had have has family people thing stuff use using much many every day daily too chemical worker factory disease drug vaccine vaccines vaccination vaccin vacuna вакцина pregnancy pregnant birth baby home after before men women child children ce ou ne me te va causa causar causan riesgo risque grossesse enceinte embarazo беременность donne provoque provoca produce cancérogène cancerígeno рак рака вызывает опасно вредно можно риск';
   /* the question a Chinese query opens and ends with: 喝酒会得癌吗 -> 喝酒 */
   var ZH_HEAD = /^(会不会|是不是|是否|为什么|吃|喝)/;
   var ZH_TAIL = /(会不会|会|能|可能|容易)?(得癌症?|致癌|患癌|引起癌症|导致癌症|有害|伤身|有毒)?(吗|么|嘛|呢)?$/;
@@ -192,6 +192,12 @@
   /* the longest names and aliases that stand whole in a question: 甲醛会导致白血病吗 -> 甲醛, "can alcohol cause breast cancer"
      -> alcohol. A cause goes before an outcome, whose card it lists; a page of the site comes last. A word that is not
      itself a name never stands for the phrase (celiac disease, office worker, beta carotene) */
+  /* an organ that stands for its cancer ("kidney") next to another word of its own: the query is about something else
+     (kidney stones, breast lump), so the page lists what it found and opens no card */
+  function organ(idx, s, l, r, cjk) {
+    function other(w) { return w && !GENERIC[w] && !STOP[w]; }
+    return !/[^cs]/.test(idx.exact[s].k) && s.indexOf(' ') < 0 && idx.organ(s, cjk) && (cjk ? l || r : other(l) || other(r));
+  }
   function inside(idx, q) {
     var cjk = CJK.test(q), u = cjk ? q.split('') : q.split(' '), got = [], n, i, s, e;
     function cut(i) { return i > 0 && i < u.length && /[a-z0-9]/.test(u[i - 1]) && /[a-z0-9]/.test(u[i]); }
@@ -203,7 +209,7 @@
         if (!cjk && s.split(' ').every(function (w) { return GENERIC[w] || STOP[w] || /^\d+$/.test(w); })) continue;
         if (!/[^s]/.test(e.k) && (cjk ? n < 4 : n < 2)) continue;                  /* one word of a page's words says too little */
         if (got.some(function (g) { return i < g.i + g.n && g.i < i + n; })) continue;
-        got.push({i: i, n: n, q: s, t: e.t, p: !/[^s]/.test(e.k) ? 2 : /[cd]/.test(e.k) ? 1 : 0});
+        got.push({i: i, n: n, q: s, t: e.t, p: !/[^s]/.test(e.k) ? 2 : /[cd]/.test(e.k) ? 1 : 0, list: organ(idx, s, u[i - 1], u[i + n], cjk)});
       }
     }
     return got.sort(function (a, b) { return a.p - b.p || b.q.length - a.q.length || a.i - b.i; })[0];
@@ -227,7 +233,7 @@
   function search(idx, q, max) {
     var r = find(idx, q, max), p, t, l, fixed;
     if (r.length) return r;
-    function by(p) { t = find(idx, p.q, max); t.via = p.t; return t; }
+    function by(p) { t = find(idx, p.q, max); t.via = p.t; if (p.list) t.best = null; return t; }
     if (CJK.test(q)) {
       p = q.replace(ZH_TAIL, '');
       if (p && p !== q && (idx.exact[p] || idx.exact[p.replace(ZH_HEAD, '')])) {
@@ -281,6 +287,10 @@
         return {it: it, t: it[0], N: N, n: N[0][1], a: a, g: gw, k: typeof it[5] === 'number' ? it[5] : 0, x: it[6] || []};
       });
       idx.exact = exact;
+      idx.organ = function (s, cjk) {                     /* only a part of cancers' names, never a whole one (leukaemia) */
+        var names = []; idx.forEach(function (o) { if (o.t === 'c') o.N.forEach(function (n) { names.push(n[1]); }); });
+        return names.indexOf(s) < 0 && names.some(function (n) { return cjk ? n.indexOf(s) >= 0 : whole(n, s); });
+      };
       idx.vocab = vocab;
       idx.lang = (/(\w+)\.json/.exec(u) || [])[1];
       return {paths: d.routes === 'path', idx: idx};
